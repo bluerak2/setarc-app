@@ -44,6 +44,6 @@ jobs:
       - name: Upload REPUP APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: REPUP-v0.2-APK
-          path: REPUP-v0.2-android.apk
+          name: REPUP-v0.3-APK
+          path: REPUP-v0.3-android.apk
           retention-days: 30
