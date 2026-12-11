@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192-v14.png?v=13" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=13" />
-  <title>SETARC v2.0</title>
+  <title>SETARC v2.3</title>
   <style>
     /* =======================================================================
        SETARC v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
@@ -3060,27 +3060,106 @@
       border-color: var(--volt);
     }
 
+
+    /* SETARC v2.1 Minimalist Declutter Polish */
+    .cockpit-sub-row.three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .cockpit-sub-row.three .cockpit-sub-btn {
+      font-size: 12.5px;
+      padding: 0 6px;
+    }
+    .rir-banner.compact {
+      padding: 9px 11px;
+    }
+    .rir-banner.compact .rir-reason {
+      display: none;
+    }
+    .rir-banner.compact .rir-reason.open {
+      display: block;
+      margin-top: 5px;
+    }
+    .ib-rec-strip.slim {
+      padding: 8px 11px;
+      margin-bottom: 10px;
+    }
+
+
+    /* SETARC v2.2 Prominent Free Workout CTA & Clean Hero */
+    .free-cta {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 16px;
+      margin-top: 8px;
+      border-radius: 14px;
+      background: var(--volt-soft);
+      border: 1.5px solid var(--volt);
+      color: var(--volt-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      transition: transform 140ms var(--ease), background-color 160ms ease;
+    }
+    .free-cta:active {
+      transform: scale(0.985);
+    }
+    .free-cta-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .free-cta-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .train-free-hero {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--volt);
+      color: var(--on-brand);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      margin-bottom: 8px;
+      box-shadow: var(--shadow-card);
+      transition: transform 140ms var(--ease);
+    }
+    .train-free-hero:active {
+      transform: scale(0.985);
+    }
+    .train-sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 2px 8px;
+    }
+
   </style>
 </head>
 <body>
 
   <!-- ==================== 1. TODAY (HOME) TAB ==================== -->
   <main id="page-today" class="page active">
-    <div id="pwa-install-box" style="background:var(--teal-soft);border:1px solid var(--teal-border);color:var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:12px;display:none;align-items:center;justify-content:space-between;gap:10px;">
-      <div>
-        <div style="font-size:13.5px;font-weight:600;">SETARC 단독 앱으로 설치</div>
-        <div style="font-size:11.5px;color:var(--ink-2);">주소창 없이 홈 화면에서 바로 실행</div>
-      </div>
+    <div id="pwa-install-box" style="background:var(--teal-soft);border:1px solid var(--teal-border);color:var(--ink);border-radius:12px;padding:11px 14px;margin-bottom:12px;display:none;align-items:center;justify-content:space-between;gap:10px;">
+      <div style="font-size:13px;font-weight:600;">홈 화면에 SETARC 설치</div>
       <button id="pwa-install-btn" style="background:var(--volt);color:var(--on-brand);padding:7px 13px;border-radius:9px;font-size:12.5px;font-weight:700;">설치</button>
     </div>
     <div id="ios-install-box" class="ios-install-box">
       <div style="min-width:0;flex:1;">
-        <div style="font-size:13.5px;font-weight:700;color:var(--ink);">아이폰 홈 화면에 SETARC 추가</div>
-        <div style="font-size:12px;color:var(--ink-2);margin-top:2px;">Safari 하단 공유(□↑) → 홈 화면에 추가</div>
+        <div style="font-size:13px;font-weight:700;color:var(--ink);">아이폰 홈 화면에 추가</div>
+        <div style="font-size:11.5px;color:var(--ink-2);margin-top:1px;">Safari 공유(□↑) → 홈 화면에 추가</div>
       </div>
       <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-        <button type="button" onclick="openIosInstallGuideSheet()" style="background:var(--volt);color:var(--on-brand);padding:8px 12px;border-radius:10px;font-size:12.5px;font-weight:700;min-height:36px;">방법</button>
-        <button type="button" onclick="dismissIosInstallBanner()" aria-label="닫기" style="width:32px;height:32px;border-radius:9px;background:var(--surface-2);color:var(--ink-2);font-size:14px;">✕</button>
+        <button type="button" onclick="openIosInstallGuideSheet()" style="background:var(--volt);color:var(--on-brand);padding:7px 11px;border-radius:9px;font-size:12px;font-weight:700;min-height:34px;">방법</button>
+        <button type="button" onclick="dismissIosInstallBanner()" aria-label="닫기" style="width:32px;height:32px;border-radius:9px;background:var(--surface-2);color:var(--ink-2);font-size:13px;">✕</button>
       </div>
     </div>
 
@@ -3100,74 +3179,51 @@
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
         <span class="date-pill" id="today-date-pill">12.11 금</span>
-        <button class="icon-sq" onclick="openHelpHubSheet()" aria-label="사용법 가이드">
+        <button class="icon-sq" onclick="openHelpHubSheet()" aria-label="가이드">
           <svg class="ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         </button>
       </div>
     </header>
 
-    <!-- 1. PRIMARY HERO: 오늘 운동 시작하기 -->
+    <!-- 1. 오늘 추천 운동 & 자유 운동 -->
     <section class="cockpit">
       <div class="cycle-rail" id="cockpit-cycle-rail"></div>
-      <div class="cockpit-mid">
+      <div class="cockpit-mid" style="margin-bottom:14px;">
         <div style="min-width:0;flex:1;">
           <div style="display:inline-flex;align-items:center;gap:6px;margin-bottom:5px;">
-            <span style="font-size:11.5px;font-weight:600;color:var(--volt-text);letter-spacing:0.2px;">오늘 추천 운동</span>
-            <span id="cockpit-day-tag" style="font-size:11.5px;font-weight:600;background:var(--surface-2);color:var(--ink-2);padding:2px 7px;border-radius:6px;">목</span><span id="cockpit-streak-pill" class="streak-chip" style="display:none;"></span>
+            <span style="font-size:11.5px;font-weight:600;color:var(--volt-text);">오늘 추천</span>
+            <span id="cockpit-day-tag" style="font-size:11.5px;font-weight:600;background:var(--surface-2);color:var(--ink-2);padding:2px 7px;border-radius:6px;">월</span><span id="cockpit-streak-pill" class="streak-chip" style="display:none;"></span>
           </div>
-          <div id="cockpit-title" style="font-size:24px;font-weight:700;letter-spacing:-0.5px;line-height:1.18;">등, 이두</div>
-          <div id="cockpit-preview" style="font-size:12.5px;color:var(--ink-2);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
-          <div id="cockpit-meta" style="font-size:12px;color:var(--ink-2);margin-top:6px;font-weight:600;"></div>
+          <div id="cockpit-title" style="font-size:23px;font-weight:700;letter-spacing:-0.5px;line-height:1.22;">상체 A</div>
+          <div id="cockpit-meta" style="font-size:12.5px;color:var(--ink-2);margin-top:5px;font-weight:600;"></div>
         </div>
-
-        <button class="readiness-ring-btn" onclick="openReadinessSheet()" aria-label="훈련 준비도 상세">
-          <div class="ring-svg-wrap">
-            <svg width="68" height="68" viewBox="0 0 68 68" style="transform:rotate(-90deg);display:block;">
-              <circle cx="34" cy="34" r="28" fill="none" stroke="var(--surface-3)" stroke-width="5.5"/>
-              <circle id="ring-arc" cx="34" cy="34" r="28" fill="none" stroke="var(--volt)" stroke-width="5.5" stroke-linecap="round"
-                stroke-dasharray="175.9" stroke-dashoffset="22" style="transition:stroke-dashoffset 600ms var(--ease);"/>
-            </svg>
-            <div class="ring-center">
-              <span id="ring-score" class="num" style="font-size:16.5px;font-weight:700;color:var(--ink);line-height:1;letter-spacing:-0.03em;">92%</span>
-            </div>
-          </div>
-          <span id="ring-lbl" class="ring-sub-lbl">준비됨</span>
-        </button>
       </div>
 
       <button class="volt-cta" id="cockpit-open-btn" onclick="previewRecommendedRoutine()">
-        <span>오늘 운동 시작하기</span>
+        <span>루틴 시작</span>
         <svg class="ico-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </button>
+      <button class="free-cta" onclick="previewFreeWorkout()">
+        <svg class="ico-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span>운동 시작</span>
+      </button>
       <div class="cockpit-sub-row">
-        <button class="cockpit-sub-btn" onclick="previewFreeWorkout()">
-          <svg class="ico-xs" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          <span>자유 운동</span>
+        <button class="cockpit-sub-btn" onclick="switchTab('train')">
+          <span>전체 루틴</span>
         </button>
         <button id="cockpit-cardio-btn" class="cockpit-sub-btn" onclick="startCardioOnlySession()">
-          <svg class="ico-xs" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-          <span>유산소만 하기</span>
+          <span>유산소</span>
         </button>
       </div>
     </section>
 
-    <!-- 3. 내 루틴 바로 시작 · 편집 -->
-    <div class="carousel-head" style="margin-top:8px;">
-      <h2 class="h2">내 운동 루틴</h2>
-      <div style="display:flex;gap:12px;">
-        <button onclick="switchTab('train')" class="cap" style="color:var(--ink-2);font-weight:700;">전체 관리</button>
-        <button onclick="openNewRoutineSheet()" class="cap" style="color:var(--volt-text);font-weight:600;">+ 새 루틴 짜기</button>
-      </div>
-    </div>
-    <div class="rt-vlist" id="today-routine-carousel"></div>
-
-    <!-- 4. 이번 주 운동 페이스 & 오늘 수분·단백질 (큼직한 1열 카드) -->
+    <!-- 2. 이번 주 페이스 & 오늘 수분·단백질 -->
     <section class="home-stack">
       <div class="home-metric-card tap-card" onclick="switchTab('report'); setReportSub('volume')" style="cursor:pointer;">
         <div class="home-pace-row">
           <div style="min-width:0;flex:1;">
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
-              <span class="h2">이번 주 운동</span>
+              <span class="h2">이번 주</span>
               <span id="bento-week-cnt" class="badge b-teal">0회</span>
             </div>
             <div style="font-size:26px;font-weight:700;letter-spacing:-0.6px;line-height:1.1;" class="num">
@@ -3182,11 +3238,11 @@
       <div class="home-metric-card">
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="h2">오늘 수분 · 단백질</span>
-            <button onclick="undoWater()" class="cap" style="color:var(--ink-2);padding:6px 10px;border-radius:9px;background:var(--surface-2);font-weight:600;" title="직전 수분 취소">↺ 취소</button>
+            <span class="h2">수분 · 단백질</span>
+            <button onclick="undoWater()" class="cap" style="color:var(--ink-2);padding:5px 9px;border-radius:8px;background:var(--surface-2);font-weight:600;" title="직전 수분 취소">↺ 취소</button>
           </div>
           <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:10px;">
-            <span class="cap">수분 섭취</span>
+            <span class="cap">수분</span>
             <span style="font-size:17px;font-weight:700;" class="num"><span id="w-cur" style="color:var(--volt-text);">0</span><span class="cap"> / <span id="w-goal">2,400</span>ml</span></span>
           </div>
           <div class="cup-grid">
@@ -3196,52 +3252,36 @@
           </div>
         </div>
 
-        <div style="border-top:1px solid var(--border);padding-top:14px;margin-top:14px;">
+        <div style="border-top:1px solid var(--border);padding-top:12px;margin-top:12px;">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="cap">단백질 섭취</span>
-            <span style="font-size:17px;font-weight:700;" class="num"><span id="p-cur" style="color:var(--volt-text);">0</span><span class="cap"> / <span id="p-goal">121</span>g</span></span>
+            <span class="cap">단백질</span>
+            <span style="font-size:17px;font-weight:700;" class="num"><span id="p-cur" style="color:var(--volt-text);">0</span><span class="cap"> / <span id="p-goal">112</span>g</span></span>
           </div>
           <button class="prot-open-btn" onclick="openProteinSheet()">
             <svg class="ico-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            <span>음식별 단백질 추가</span>
+            <span>단백질 추가</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- 4.5 초보자 친화 RIR 빠른 안내 카드 (닫기 가능) -->
-    <div id="home-rir-tip" class="home-rir-tip">
-      <div onclick="openRirExplainSheet()" style="min-width:0;flex:1;cursor:pointer;">
-        <div style="display:flex;align-items:center;gap:6px;">
-          <span class="badge b-volt" style="font-size:11px;padding:2px 7px;">RIR 10초 가이드</span>
-          <span style="font-size:13.5px;font-weight:700;color:var(--ink);">RIR이 뭔가요?</span>
-        </div>
-        <div class="cap" style="margin-top:3px;">세트 끝나고 "몇 개 더 들 수 있는지"만 고르면 증량을 자동 계산해 드려요 →</div>
-      </div>
-      <button type="button" onclick="dismissHomeRirTip()" aria-label="안내 닫기" style="width:32px;height:32px;border-radius:9px;background:var(--surface-2);color:var(--ink-3);font-size:13px;flex-shrink:0;">✕</button>
-    </div>
-
-    <!-- 5. 접이식 스마트 코칭 (초보자에게 깔끔한 홈 · 중급자에게 1탭 고급 기능) -->
+    <!-- 3. 접이식 코칭 (다음 주 세팅 · 컨디션 모드) -->
     <div class="coach-panel" id="smart-coach-panel">
       <button class="coach-head" onclick="toggleSmartCoachPanel()">
-        <div style="min-width:0;flex:1;">
-          <div style="display:flex;align-items:center;gap:6px;">
-            <span style="font-size:14px;font-weight:600;color:var(--ink);">스마트 코칭 · 자동 최적화</span>
-            <span class="badge b-volt" id="coach-summary-badge" style="font-size:10.5px;">RIR·체성분 연동</span>
-          </div>
-          <div class="cap" id="coach-summary-sub" style="margin-top:2px;font-size:11.5px;color:var(--ink-3);">자동 증량 · 종목 교체 · 컨디션 모드</div>
+        <div style="min-width:0;flex:1;display:flex;align-items:center;gap:8px;">
+          <span style="font-size:14px;font-weight:600;color:var(--ink);">다음 주 세팅 · 컨디션</span>
+          <span class="badge b-volt" id="coach-summary-badge" style="font-size:10.5px;">자동</span>
         </div>
         <svg class="ico-sm coach-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
       <div class="coach-body">
         <div class="nextweek-card tap-card" id="nextweek-banner" onclick="openNextWeekOptimizerSheet()" style="margin-bottom:8px;background:var(--surface-2);">
           <div style="min-width:0;flex:1;">
-            <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px;">
-              <span class="badge b-volt" id="nw-badge">자동 최적화</span>
-              <span class="cap" id="nw-status-txt" style="color:var(--volt-text);">이번 주 0/4 완료</span>
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+              <span class="badge b-volt" id="nw-badge">자동 세팅</span>
+              <span class="cap" id="nw-status-txt" style="color:var(--volt-text);">0/4 완료</span>
             </div>
-            <div style="font-size:14px;font-weight:600;color:var(--ink);">다음 주 최적 루틴 자동 세팅</div>
-            <div class="cap" style="margin-top:2px;">이번 주 기록 기반 중량·세트 자동 계산</div>
+            <div style="font-size:14px;font-weight:600;color:var(--ink);">다음 주 루틴 자동 세팅</div>
           </div>
           <div class="icon-sq accent">
             <svg class="ico-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
@@ -3250,23 +3290,23 @@
 
         <div id="block-rotation-card" style="display:none;"></div>
 
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+        <div style="display:flex;gap:8px;margin-top:4px;">
           <button class="toggle-pill" id="pill-tired" onclick="toggleTiredMode()" style="flex:1;justify-content:center;">
             <svg class="ico-xs" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            <span>컨디션 저하 · 보조 -1세트</span>
+            <span>컨디션 저하 (-1세트)</span>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- 6. 최근 완료 운동 (달력 바로가기) -->
+    <!-- 4. 최근 운동 -->
     <div class="card tap-card" onclick="jumpToLatestRecord()" style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;margin-top:4px;">
-      <div>
-        <div class="cap" style="color:var(--teal-text);">최근 완료 운동</div>
-        <div id="today-last-title" style="font-size:15px;font-weight:600;margin-top:2px;">아직 기록이 없어요</div>
-        <div id="today-last-sub" class="cap" style="color:var(--ink-3);margin-top:1px;">첫 운동을 완료하면 달력에 자동 저장됩니다</div>
+      <div style="min-width:0;flex:1;">
+        <div class="cap" style="color:var(--teal-text);">최근 운동</div>
+        <div id="today-last-title" style="font-size:14.5px;font-weight:600;margin-top:2px;">기록 없음</div>
+        <div id="today-last-sub" class="cap" style="color:var(--ink-3);margin-top:1px;">첫 운동을 시작해 보세요</div>
       </div>
-      <div class="icon-sq" style="background:var(--surface-2);">
+      <div class="icon-sq" style="background:var(--surface-2);flex-shrink:0;">
         <svg class="ico-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
     </div>
@@ -3277,8 +3317,7 @@
     <div id="train-idle">
       <div class="top-bar">
         <div>
-          <div class="eyebrow">ROUTINE BUILDER</div>
-          <h1 class="h1">루틴 짜기 · 관리</h1>
+          <h1 class="h1">운동 루틴</h1>
         </div>
         <button class="icon-sq accent" onclick="openNewRoutineSheet()" aria-label="새 루틴 추가">
           <svg class="ico-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -3319,8 +3358,7 @@
   <main id="page-report" class="page">
     <div class="top-bar">
       <div>
-        <div class="eyebrow">ANALYTICS & CALENDAR</div>
-        <h1 class="h1">운동 분석 · 달력</h1>
+        <h1 class="h1">운동 분석</h1>
       </div>
       <button class="icon-sq accent" onclick="previewFreeWorkout(uiState.selectedCalDate)" aria-label="기록 추가">
         <svg class="ico-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -3328,9 +3366,9 @@
     </div>
 
     <div class="seg" id="report-sub-seg" style="grid-template-columns:repeat(3,1fr);">
-      <button class="seg-b active" id="rs-calendar" onclick="setReportSub('calendar')">운동 달력</button>
-      <button class="seg-b" id="rs-volume" onclick="setReportSub('volume')">근육 회복·볼륨</button>
-      <button class="seg-b" id="rs-trend" onclick="setReportSub('trend')">종목별 성장</button>
+      <button class="seg-b active" id="rs-calendar" onclick="setReportSub('calendar')">달력</button>
+      <button class="seg-b" id="rs-volume" onclick="setReportSub('volume')">근육 회복</button>
+      <button class="seg-b" id="rs-trend" onclick="setReportSub('trend')">성장</button>
     </div>
 
     <!-- SUB 1: CALENDAR -->
@@ -3348,21 +3386,17 @@
           </div>
           <div style="display:flex;align-items:center;gap:4px;">
             <button class="cal-mode-btn" id="cal-mode-month" onclick="setCalViewMode('month')">월간</button>
-            <button class="cal-mode-btn" id="cal-mode-week" onclick="setCalViewMode('week')">주간(1줄)</button>
+            <button class="cal-mode-btn" id="cal-mode-week" onclick="setCalViewMode('week')">주간</button>
           </div>
         </div>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;">
           <div class="cap num" id="cal-month-summary" style="color:var(--teal-text);font-size:12.5px;font-weight:600;">0회 · 0 kg</div>
-          <div id="cal-kcal-legend" class="cap" style="font-size:11.5px;color:var(--ink-3);">부위 · kcal</div>
-        </div>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;font-size:11.5px;color:var(--ink-3);font-weight:600;">
-          <span>색상 진하기 = 당일 운동 강도</span>
-          <div style="display:flex;align-items:center;gap:4px;">
+          <div style="display:flex;align-items:center;gap:4px;font-size:11px;color:var(--ink-3);font-weight:600;">
             <span>약</span>
-            <span style="width:10px;height:10px;border-radius:3px;background:var(--cal-v1);display:inline-block;"></span>
-            <span style="width:10px;height:10px;border-radius:3px;background:var(--cal-v2);display:inline-block;"></span>
-            <span style="width:10px;height:10px;border-radius:3px;background:var(--cal-v3);display:inline-block;"></span>
-            <span style="width:10px;height:10px;border-radius:3px;background:var(--cal-v4);display:inline-block;"></span>
+            <span style="width:9px;height:9px;border-radius:2px;background:var(--cal-v1);display:inline-block;"></span>
+            <span style="width:9px;height:9px;border-radius:2px;background:var(--cal-v2);display:inline-block;"></span>
+            <span style="width:9px;height:9px;border-radius:2px;background:var(--cal-v3);display:inline-block;"></span>
+            <span style="width:9px;height:9px;border-radius:2px;background:var(--cal-v4);display:inline-block;"></span>
             <span>강</span>
           </div>
         </div>
@@ -3378,33 +3412,30 @@
     <div id="rep-volume" style="display:none;">
       <div class="card">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-          <div style="min-width:0;flex:1;">
-            <div class="h2">실시간 근육 회복 · 피로 히트맵</div>
-            <div class="cap">경과 시간(시간 단위) · 세트 강도(RIR) 실시간 반영</div>
-          </div>
+          <div class="h2">근육 회복 히트맵</div>
           <span id="anatomy-live-badge" class="badge b-teal num" style="flex-shrink:0;font-size:11px;">실시간</span>
         </div>
-        <div style="display:flex;align-items:center;justify-content:flex-end;gap:5px;font-size:10.5px;color:var(--ink-2);font-weight:700;margin-bottom:8px;">
-          <span>완전 회복</span>
-          <span style="width:11px;height:11px;border-radius:3px;background:#dce3ec;border:1px solid rgba(15,23,42,0.2);display:inline-block;"></span>
-          <span style="width:11px;height:11px;border-radius:3px;background:#fca5a5;display:inline-block;"></span>
-          <span style="width:11px;height:11px;border-radius:3px;background:#f87171;display:inline-block;"></span>
-          <span style="width:11px;height:11px;border-radius:3px;background:#ef4444;display:inline-block;"></span>
-          <span style="width:11px;height:11px;border-radius:3px;background:#dc2626;display:inline-block;"></span>
-          <span>고피로</span>
+        <div style="display:flex;align-items:center;justify-content:flex-end;gap:5px;font-size:10.5px;color:var(--ink-3);font-weight:600;margin-bottom:8px;">
+          <span>회복</span>
+          <span style="width:10px;height:10px;border-radius:3px;background:#dce3ec;border:1px solid rgba(15,23,42,0.18);display:inline-block;"></span>
+          <span style="width:10px;height:10px;border-radius:3px;background:#fca5a5;display:inline-block;"></span>
+          <span style="width:10px;height:10px;border-radius:3px;background:#f87171;display:inline-block;"></span>
+          <span style="width:10px;height:10px;border-radius:3px;background:#ef4444;display:inline-block;"></span>
+          <span style="width:10px;height:10px;border-radius:3px;background:#dc2626;display:inline-block;"></span>
+          <span>피로</span>
         </div>
         <div id="body-svg-wrap" class="anatomy-plate"></div>
         <div id="anatomy-inspect-pill" style="margin-top:10px;padding:10px 12px;border-radius:11px;background:var(--surface-2);border:1px solid var(--volt-border);font-size:13px;color:var(--ink-2);text-align:center;">
-          아래 부위 버튼을 눌러 현재 회복률과 잔여 피로를 확인하세요
+          부위를 눌러 회복률을 확인하세요
         </div>
         <div id="anatomy-muscle-chips" class="am-chips"></div>
       </div>
 
       <div class="card">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
           <div>
-            <div class="h2" id="vol-week-title">이번 주 부위별 적정 세트</div>
-            <div class="cap" id="vol-week-range">음영 구간 = 근성장 최적(MAV) 범위</div>
+            <div class="h2" id="vol-week-title">주간 부위별 세트</div>
+            <div class="cap" id="vol-week-range">음영 = 적정 범위</div>
           </div>
           <div style="display:flex;gap:4px;">
             <button class="icon-sq" style="width:30px;height:30px;" onclick="shiftVolWeek(-1)">‹</button>
@@ -3413,12 +3444,11 @@
           </div>
         </div>
         <div id="mev-bars-wrap"></div>
-        <button class="btn-volt" style="margin-top:14px;" onclick="openNextWeekOptimizerSheet()">이번 주 결과로 다음 주 루틴 자동 세팅</button>
+        <button class="btn-volt" style="margin-top:12px;" onclick="openNextWeekOptimizerSheet()">다음 주 루틴 자동 세팅</button>
       </div>
 
       <div class="card">
-        <div class="h2" style="margin-bottom:4px;">최근 4주 총 볼륨 추이</div>
-        <div class="cap" style="margin-bottom:12px;">주당 총 리프팅 중량(kg)</div>
+        <div class="h2" style="margin-bottom:10px;">최근 4주 볼륨</div>
         <div id="vol-4w-bars" style="display:flex;align-items:flex-end;gap:12px;height:130px;padding-top:20px;"></div>
       </div>
     </div>
@@ -3427,11 +3457,10 @@
     <div id="rep-trend" style="display:none;">
       <div id="big3-summary-card" class="big3-hero"></div>
       <div class="card">
-        <div class="h2" style="margin-bottom:4px;">종목별 RIR 분석 · 추정 1RM</div>
-        <div class="cap" style="margin-bottom:12px;">최근 수행 RIR 기준으로 다음 중량을 제안합니다</div>
+        <div class="h2" style="margin-bottom:10px;">종목별 성장 · 1RM</div>
         <select id="trend-ex-select" onchange="renderTrendChart()"
           style="width:100%;height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--border-strong);background:var(--surface-2);font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:12px;"></select>
-        <div id="trend-rir-box" style="background:var(--surface-2);border:1px solid var(--teal-border);border-radius:14px;padding:13px 15px;margin-bottom:14px;"></div>
+        <div id="trend-rir-box" style="background:var(--surface-2);border:1px solid var(--teal-border);border-radius:14px;padding:12px 14px;margin-bottom:12px;"></div>
         <svg id="trend-svg" width="100%" height="175" viewBox="0 0 340 175"></svg>
         <div id="trend-history-rows" style="margin-top:10px;"></div>
       </div>
@@ -3442,103 +3471,49 @@
   <main id="page-body" class="page">
     <div class="top-bar">
       <div>
-        <div class="eyebrow">BODY COMPOSITION & TARGETS</div>
-        <h1 class="h1">내 몸 · 체성분</h1>
+        <h1 class="h1">체성분</h1>
       </div>
-      <span class="badge b-volt" id="ib-goal-badge">체지방 감량 · 근보강</span>
+      <span class="badge b-volt" id="ib-goal-badge">체지방 감량</span>
     </div>
 
-    <!-- Auto-Calculated Daily Water & Protein Targets -->
+    <!-- 1. 일일 목표 -->
     <div class="card" style="background:var(--cockpit-bg);border-color:var(--border-strong);">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;"><div class="cap" style="color:var(--volt-text);">일일 권장 수분 · 단백질</div><span class="badge b-muted" id="ib-source-badge" style="font-size:11px;">기본 신체 기준</span></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+        <div class="cap" style="color:var(--volt-text);">일일 목표</div>
+        <span class="badge b-muted" id="ib-source-badge" style="font-size:11px;">신체 기준</span>
+      </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
         <div style="background:var(--surface-2);border-radius:13px;padding:12px;">
-          <div class="cap">하루 권장 수분</div>
+          <div class="cap">수분</div>
           <div style="font-size:22px;font-weight:700;color:var(--volt-text);margin-top:2px;" class="num"><span id="ib-calc-water">2,400</span><span style="font-size:12px;font-weight:700;"> ml</span></div>
-          <div class="cap" style="font-size:11px;margin-top:2px;">체중 × 32ml 기준</div>
+          <div class="cap" style="font-size:11px;margin-top:2px;">체중 × 32ml</div>
         </div>
         <div style="background:var(--surface-2);border-radius:13px;padding:12px;">
-          <div class="cap">하루 권장 단백질</div>
-          <div style="font-size:22px;font-weight:700;color:var(--volt-text);margin-top:2px;" class="num"><span id="ib-calc-prot">121</span><span style="font-size:12px;font-weight:700;"> g</span></div>
-          <div class="cap" id="ib-prot-formula" style="font-size:11px;margin-top:2px;">체중 × 1.6g (제지방 2.16g/kg)</div>
+          <div class="cap">단백질</div>
+          <div style="font-size:22px;font-weight:700;color:var(--volt-text);margin-top:2px;" class="num"><span id="ib-calc-prot">112</span><span style="font-size:12px;font-weight:700;"> g</span></div>
+          <div class="cap" id="ib-prot-formula" style="font-size:11px;margin-top:2px;">체중 × 1.6g</div>
         </div>
       </div>
     </div>
 
-    <!-- 체성분 추세 연동 · 운동 코칭 & 우선 보강 부위 카드 -->
-    <div class="card">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
-        <div class="h2">체성분 연동 · 운동 전략</div>
-        <span class="badge b-volt" id="ib-strat-badge">체지방 감량</span>
-      </div>
-      <div id="ib-strat-summary" class="cap" style="line-height:1.5;margin-bottom:8px;">
-        신체 정보와 체성분을 바탕으로 운동 강도를 조절합니다.
-      </div>
-      <div id="ib-strat-prot-cta" style="display:none;margin-bottom:10px;"></div>
-      <div class="cap" style="margin-bottom:6px;color:var(--ink);">우선 보강 부위</div>
-      <div class="seg" style="grid-template-columns:repeat(4,1fr);margin-bottom:10px;" id="ib-focus-seg">
-        <button class="seg-b" data-focus="balanced" onclick="setFocusArea('balanced')">균형</button>
-        <button class="seg-b" data-focus="upper" onclick="setFocusArea('upper')">상체</button>
-        <button class="seg-b" data-focus="arms" onclick="setFocusArea('arms')">팔·어깨</button>
-        <button class="seg-b" data-focus="lower" onclick="setFocusArea('lower')">하체</button>
-      </div>
-      <div class="cap" style="margin-bottom:6px;color:var(--ink);">운동 전략</div>
-      <div class="goal-grid" id="ib-goal-seg">
-        <button type="button" class="goal-card-btn span-2" data-goal="auto" onclick="setTrainingGoal('auto')"><b>체성분 자동</b><span>체중·체성분 추세에 맞춰 자동 연동</span></button>
-        <button type="button" class="goal-card-btn" data-goal="fatloss" onclick="setTrainingGoal('fatloss')"><b>체지방 감량 집중</b><span>유산소 중심 · 가벼운 전신</span></button>
-        <button type="button" class="goal-card-btn" data-goal="cut" onclick="setTrainingGoal('cut')"><b>감량 · 근보존</b><span>웨이트 + 유산소 병행</span></button>
-        <button type="button" class="goal-card-btn" data-goal="hypertrophy" onclick="setTrainingGoal('hypertrophy')"><b>근비대</b><span>근육량 · 라인 중심</span></button>
-        <button type="button" class="goal-card-btn" data-goal="strength" onclick="setTrainingGoal('strength')"><b>근력 · 증량</b><span>고중량 스트렝스</span></button>
-      </div>
-      <div id="ib-rest-preview" class="z2-note" style="margin-top:0;margin-bottom:10px;"></div>
-      <div class="cap" style="margin-bottom:6px;color:var(--ink);">라운드숄더 보강 자동 포함</div>
-      <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:6px;" id="ib-posture-seg">
-        <button class="seg-b" data-posture="1" onclick="setRoundShoulderCare(true)">자동 포함 ON (추천)</button>
-        <button class="seg-b" data-posture="0" onclick="setRoundShoulderCare(false)">자동 포함 OFF</button>
-      </div>
-      <div id="ib-posture-preview" class="z2-note" style="margin-top:0;margin-bottom:10px;"></div>
-      <button class="btn-out" style="min-height:40px;font-size:12.5px;color:var(--volt-text);border-color:var(--volt-border);" onclick="openOnboardingTutorial(1)">
-        <span>내 목표·주간 횟수로 맞춤 분할·루틴 다시 추천받기</span>
-      </button>
-    </div>
-
-    <!-- 유산소 강도 · 추천 모드 카드 -->
-    <div class="card">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-        <div class="h2">유산소 강도 · 추천 모드</div>
-        <span class="badge b-volt" id="ib-cardio-week-badge">이번 주 유산소 0분</span>
-      </div>
-      <div id="ib-cardio-tier-desc" class="cap" style="line-height:1.5;margin-bottom:8px;">
-        신체·목표에 맞춰 유산소 시간과 강도를 추천합니다.
-      </div>
-      <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:8px;" id="ib-ecg-seg">
-        <button class="seg-b" data-ecg="1" onclick="setEcgZone2Safe(true)">Zone 2 중강도 우선</button>
-        <button class="seg-b" data-ecg="0" onclick="setEcgZone2Safe(false)">일반 · 고강도 포함</button>
-      </div>
-      <div class="z2-note" style="margin-top:0;">
-        <b style="color:var(--volt-text);">Zone 2 심박수란?</b> 최대심박의 60~70%(약 <b>115~135bpm</b>) · 숨이 살짝 차지만 옆 사람과 짧은 대화가 가능한 편안한 지방 연소 강도
-      </div>
-    </div>
-
-    <!-- BodyComp Inputs (Including Measurement Date!) -->
+    <!-- 2. 체중 · 체성분 기록 입력 -->
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-        <div class="h2">신체 · 체성분 수치 입력</div>
-        <span class="cap" id="ib-bmi-txt">BMI 23.6</span>
+        <div class="h2">체중 · 체성분 기록</div>
+        <span class="cap" id="ib-bmi-txt">BMI 23.0</span>
       </div>
-      <div id="ib-next-rec-box" class="ib-rec-strip"></div>
+      <div id="ib-next-rec-box" class="ib-rec-strip slim"></div>
       <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:10px;" id="ib-entry-mode-seg">
-        <button type="button" class="seg-b active" data-ibmode="weight" onclick="setIbEntryMode('weight')">체중만 빠르게 기록</button>
-        <button type="button" class="seg-b" data-ibmode="inbody" onclick="setIbEntryMode('inbody')">인바디 전체 기록</button>
+        <button type="button" class="seg-b active" data-ibmode="weight" onclick="setIbEntryMode('weight')">체중만</button>
+        <button type="button" class="seg-b" data-ibmode="inbody" onclick="setIbEntryMode('inbody')">인바디</button>
       </div>
-      <div id="ib-mode-note" class="ib-mode-note"></div>
-      <div style="display:grid;grid-template-columns:1.15fr 0.75fr 0.8fr;gap:8px;margin-bottom:10px;">
+      <div style="display:grid;grid-template-columns:1.15fr 0.75fr 0.8fr;gap:8px;margin-bottom:8px;">
         <div class="ib-field" style="padding:8px 10px;">
-          <label>측정 날짜</label>
+          <label>날짜</label>
           <input type="date" id="ib-date" style="font-size:13.5px;" />
         </div>
         <div class="ib-field" style="padding:8px 10px;">
-          <label>나이 (세)</label>
+          <label>나이</label>
           <input type="number" id="ib-age" value="28" min="14" max="90" style="font-size:15px;" />
         </div>
         <div class="ib-field" style="padding:8px 10px;">
@@ -3555,53 +3530,88 @@
           <input type="number" step="0.1" id="ib-height" value="174.0" oninput="previewInbodyCalc()" />
         </div>
         <div class="ib-field">
-          <label>현재 체중 (kg)</label>
+          <label>체중 (kg)</label>
           <input type="number" step="0.1" id="ib-weight" value="70.0" oninput="previewInbodyCalc()" />
         </div>
         <div class="ib-field" id="ib-smm-wrap" style="display:none;">
           <label>골격근량 (kg)</label>
-          <input type="number" step="0.1" id="ib-smm" value="" placeholder="미입력 (선택)" oninput="previewInbodyCalc()" />
+          <input type="number" step="0.1" id="ib-smm" value="" placeholder="선택" oninput="previewInbodyCalc()" />
         </div>
         <div class="ib-field" id="ib-bfp-wrap" style="display:none;">
           <label>체지방률 (%)</label>
-          <input type="number" step="0.1" id="ib-bfp" value="" placeholder="미입력 (선택)" oninput="previewInbodyCalc()" />
+          <input type="number" step="0.1" id="ib-bfp" value="" placeholder="선택" oninput="previewInbodyCalc()" />
         </div>
         <div class="ib-field">
           <label>목표 체중 (kg)</label>
-          <input type="number" step="0.1" id="ib-target-w" value="" placeholder="선택 입력" oninput="previewInbodyCalc()" />
+          <input type="number" step="0.1" id="ib-target-w" value="" placeholder="선택" oninput="previewInbodyCalc()" />
         </div>
         <div class="ib-field">
-          <label>단백질 목표 기준</label>
+          <label>단백질 기준</label>
           <select id="ib-act" onchange="onProteinFactorChange()" style="width:100%;background:transparent;border:none;color:var(--ink);font-size:13.5px;font-weight:600;outline:none;padding-top:3px;">
-            <option value="1.4">1.4g/kg (일상 근비대)</option>
-            <option value="1.6">1.6g/kg (표준·감량)</option>
-            <option value="1.8">1.8g/kg (고강도 방어)</option>
-            <option value="1.3">1.3g/kg (휴식·가벼움)</option>
+            <option value="1.4">1.4g/kg (일상)</option>
+            <option value="1.6">1.6g/kg (표준)</option>
+            <option value="1.8">1.8g/kg (고강도)</option>
+            <option value="1.3">1.3g/kg (가벼움)</option>
             <option value="custom">직접 입력 (g)</option>
           </select>
         </div>
         <div class="ib-field" id="ib-custom-prot-wrap" style="grid-column:span 2;display:none;">
-          <label>하루 단백질 목표 직접 입력 (g)</label>
+          <label>하루 단백질 직접 입력 (g)</label>
           <div style="display:flex;align-items:center;gap:8px;">
             <input type="number" step="5" min="30" max="300" id="ib-custom-prot" value="" placeholder="예: 105" oninput="onCustomProteinInput(this.value)" style="flex:1;" />
-            <span class="cap" style="font-weight:700;color:var(--volt-text);white-space:nowrap;">g / 일 (자동 저장)</span>
+            <span class="cap" style="font-weight:700;color:var(--volt-text);white-space:nowrap;">g / 일</span>
           </div>
         </div>
       </div>
-      <button id="ib-save-btn" class="btn-volt" style="margin-top:14px;" onclick="saveInbodyProfile()">오늘 체중 저장 & 목표·루틴 반영</button>
+      <button id="ib-save-btn" class="btn-volt" style="margin-top:12px;" onclick="saveInbodyProfile()">체중 저장</button>
     </div>
 
-    <!-- Editable Body Composition & Weight History Log -->
+    <!-- 3. 운동 전략 (단일 설정 위치) -->
     <div class="card">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-        <div class="h2">체중 · 체성분 변화 기록</div>
-        <span class="cap" style="color:var(--ink-3);">항목 터치로 날짜·수치 수정</span>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+        <div class="h2">운동 전략</div>
+        <span class="badge b-volt" id="ib-strat-badge">균형</span>
+      </div>
+      <div id="ib-strat-summary" class="cap" style="line-height:1.45;margin-bottom:10px;"></div>
+      <div id="ib-strat-prot-cta" style="display:none;margin-bottom:10px;"></div>
+
+      <div class="goal-grid" id="ib-goal-seg">
+        <button type="button" class="goal-card-btn span-2" data-goal="auto" onclick="setTrainingGoal('auto')"><b>체성분 자동</b><span>체중·체성분 추세 연동</span></button>
+        <button type="button" class="goal-card-btn" data-goal="fatloss" onclick="setTrainingGoal('fatloss')"><b>체지방 감량 집중</b><span>유산소 중심</span></button>
+        <button type="button" class="goal-card-btn" data-goal="cut" onclick="setTrainingGoal('cut')"><b>감량 · 근보존</b><span>웨이트 + 유산소</span></button>
+        <button type="button" class="goal-card-btn" data-goal="hypertrophy" onclick="setTrainingGoal('hypertrophy')"><b>근비대</b><span>근육량 중심</span></button>
+        <button type="button" class="goal-card-btn" data-goal="strength" onclick="setTrainingGoal('strength')"><b>근력 · 증량</b><span>고중량</span></button>
+      </div>
+
+      <div class="cap" style="margin-bottom:6px;color:var(--ink);">우선 보강 부위</div>
+      <div class="seg" style="grid-template-columns:repeat(4,1fr);margin-bottom:10px;" id="ib-focus-seg">
+        <button class="seg-b" data-focus="balanced" onclick="setFocusArea('balanced')">균형</button>
+        <button class="seg-b" data-focus="upper" onclick="setFocusArea('upper')">상체</button>
+        <button class="seg-b" data-focus="arms" onclick="setFocusArea('arms')">팔·어깨</button>
+        <button class="seg-b" data-focus="lower" onclick="setFocusArea('lower')">하체</button>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+        <span class="cap" style="color:var(--ink);">유산소 강도</span>
+        <span class="cap" id="ib-cardio-week-badge" style="color:var(--volt-text);font-weight:600;">이번 주 0분</span>
+      </div>
+      <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:10px;" id="ib-ecg-seg">
+        <button class="seg-b" data-ecg="1" onclick="setEcgZone2Safe(true)">Zone 2 (지방연소)</button>
+        <button class="seg-b" data-ecg="0" onclick="setEcgZone2Safe(false)">고강도 포함</button>
+      </div>
+
+      <button class="btn-out" style="min-height:40px;font-size:12.5px;color:var(--volt-text);border-color:var(--volt-border);" onclick="openOnboardingTutorial(1)">
+        <span>맞춤 루틴 다시 추천받기</span>
+      </button>
+    </div>
+
+    <!-- 4. 변화 기록 -->
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+        <div class="h2">변화 기록</div>
+        <span class="cap" style="color:var(--ink-3);">터치로 수정</span>
       </div>
       <div id="ib-history-list"></div>
-    </div>
-
-    <div class="disclaimer-box">
-      <b>피트니스 참고 안내</b> · 본 앱의 운동·체성분·수분·단백질·유산소 가이드는 일반 피트니스 참고용이며 의학적 진단·치료를 대체하지 않습니다. 통증이나 기저질환이 있는 경우 전문 의료진과 상담하세요.
     </div>
   </main>
 
@@ -3609,19 +3619,17 @@
   <main id="page-setup" class="page">
     <div class="top-bar">
       <div>
-        <div class="eyebrow">PREFERENCES</div>
         <h1 class="h1">설정</h1>
       </div>
-      <span class="badge b-muted num" id="setup-ver-pill">v2.0</span>
+      <span class="badge b-muted num" id="setup-ver-pill">v2.3</span>
     </div>
 
-    <!-- 1. 휴식 타이머 · 백그라운드 알림 (최우선) -->
+    <!-- 1. 휴식 타이머 · 알림 -->
     <div class="card">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-        <div class="h2">휴식 타이머 · 백그라운드 알림</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+        <div class="h2">휴식 타이머 · 알림</div>
         <span id="bg-perm-badge" class="badge b-muted">확인 중</span>
       </div>
-      <div class="cap" style="margin-bottom:12px;">화면이 꺼져도 정확한 알람(AlarmManager)으로 지연 없이 울립니다.</div>
 
       <div class="bg-status-grid" id="bg-status-grid">
         <div class="bg-stat-tile" id="st-tile-notif"><div class="lbl">알림 권한</div><div class="val" id="st-val-notif">확인 중</div></div>
@@ -3630,22 +3638,16 @@
       </div>
 
       <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:10px;" id="set-autorest-seg">
-        <button class="seg-b" data-autorest="1" onclick="setAutoRestMode(true)">맞춤 자동 휴식 (추천)</button>
-        <button class="seg-b" data-autorest="0" onclick="setAutoRestMode(false)">고정 시간 사용</button>
+        <button class="seg-b" data-autorest="1" onclick="setAutoRestMode(true)">자동 휴식 (추천)</button>
+        <button class="seg-b" data-autorest="0" onclick="setAutoRestMode(false)">고정 시간</button>
       </div>
       <div id="set-autorest-panel" style="margin-bottom:12px;">
-        <div class="cap" style="margin-bottom:6px;color:var(--ink);font-weight:600;">운동 전략 기준</div>
-        <div class="goal-grid" id="set-goal-seg">
-          <button type="button" class="goal-card-btn span-2" data-goal="auto" onclick="setTrainingGoal('auto')"><b>체성분 자동</b><span>체중·체성분 추세 자동 연동</span></button>
-          <button type="button" class="goal-card-btn" data-goal="fatloss" onclick="setTrainingGoal('fatloss')"><b>체지방 감량 집중</b><span>유산소 중심 · 짧은 휴식</span></button>
-          <button type="button" class="goal-card-btn" data-goal="cut" onclick="setTrainingGoal('cut')"><b>감량 · 근보존</b><span>웨이트 + 유산소 병행</span></button>
-          <button type="button" class="goal-card-btn" data-goal="hypertrophy" onclick="setTrainingGoal('hypertrophy')"><b>근비대</b><span>표준 회복 시간</span></button>
-          <button type="button" class="goal-card-btn" data-goal="strength" onclick="setTrainingGoal('strength')"><b>근력 · 증량</b><span>충분한 중량 회복</span></button>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;" class="z2-note">
+          <div id="set-rest-summary" style="min-width:0;flex:1;"></div>
+          <button type="button" class="badge b-muted" style="padding:5px 8px;flex-shrink:0;" onclick="switchTab('body')">전략 변경 ›</button>
         </div>
-        <div id="set-rest-summary" class="z2-note" style="margin-top:0;"></div>
       </div>
       <div id="set-fixed-rest-wrap" style="margin-bottom:12px;">
-        <div class="cap" style="margin-bottom:6px;color:var(--ink);font-weight:600;">고정 휴식 시간</div>
         <div class="seg" style="grid-template-columns:repeat(4,1fr);margin-bottom:0;" id="set-rest-seg">
           <button class="seg-b" data-sec="60" onclick="setDefaultRest(60)">60초</button>
           <button class="seg-b" data-sec="90" onclick="setDefaultRest(90)">90초</button>
@@ -3653,38 +3655,43 @@
           <button class="seg-b" data-sec="150" onclick="setDefaultRest(150)">150초</button>
         </div>
       </div>
-      <div style="margin-bottom:12px;">
-        <div class="cap" style="margin-bottom:6px;color:var(--ink);font-weight:600;">배경 음악 줄이기 (오디오 덕킹)</div>
-        <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:10px;" id="set-duck-seg">
-          <button class="seg-b" data-duck="1" onclick="setDuckAudio(true)">음악 줄이기 ON</button>
-          <button class="seg-b" data-duck="0" onclick="setDuckAudio(false)">함께 섞기 OFF</button>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;">
+        <div>
+          <div class="cap" style="margin-bottom:5px;color:var(--ink);font-weight:600;">음악 줄이기</div>
+          <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;" id="set-duck-seg">
+            <button class="seg-b" data-duck="1" onclick="setDuckAudio(true)">ON</button>
+            <button class="seg-b" data-duck="0" onclick="setDuckAudio(false)">OFF</button>
+          </div>
         </div>
-        <div class="cap" style="margin-bottom:6px;color:var(--ink);font-weight:600;">휴식 종료 10초 전 단발 알림</div>
-        <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;" id="set-pre10-seg">
-          <button class="seg-b" data-pre10="1" onclick="setPreWarn10(true)">10초 전 알림 ON</button>
-          <button class="seg-b" data-pre10="0" onclick="setPreWarn10(false)">10초 전 알림 OFF</button>
+        <div>
+          <div class="cap" style="margin-bottom:5px;color:var(--ink);font-weight:600;">10초 전 알림</div>
+          <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;" id="set-pre10-seg">
+            <button class="seg-b" data-pre10="1" onclick="setPreWarn10(true)">ON</button>
+            <button class="seg-b" data-pre10="0" onclick="setPreWarn10(false)">OFF</button>
+          </div>
         </div>
       </div>
+
       <div style="display:flex;flex-direction:column;gap:8px;">
         <div style="display:flex;gap:8px;">
           <button class="btn-out" id="set-alert-btn" onclick="cycleAlertMode()" style="flex:1;">소리+진동 알림</button>
-          <button class="btn-teal" onclick="testAlertBeep()" style="width:118px;">즉시 테스트</button>
+          <button class="btn-teal" onclick="testAlertBeep()" style="width:104px;">테스트</button>
         </div>
-        <button class="btn-volt" id="btn-req-notif" onclick="requestNotifPermission()">상단바 타이머 알림 권한 허용하기</button>
+        <button class="btn-volt" id="btn-req-notif" onclick="requestNotifPermission()">알림 권한 허용</button>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;" id="bg-fix-btn-row">
           <button class="btn-out" id="btn-exact-alarm" onclick="openExactAlarmSettingsUI()" style="font-size:12.5px;">정확한 알람 허용</button>
           <button class="btn-out" id="btn-batt-opt" onclick="openBatterySettingsUI()" style="font-size:12.5px;">배터리 제한 해제</button>
         </div>
-        <button class="btn-out" onclick="testBackgroundRest10s()">⏱ 15초 백그라운드 알림 테스트 (누르고 화면 끄기)</button>
+        <button class="btn-out" onclick="testBackgroundRest10s()">⏱ 15초 백그라운드 테스트</button>
       </div>
     </div>
 
-    <!-- 2. 화면 테마 · 포인트 컬러 · 언어 (1개 카드로 통합) -->
+    <!-- 2. 화면 · 테마 · 언어 -->
     <div class="card">
-      <div class="h2" style="margin-bottom:4px;">화면 · 테마 · 언어</div>
-      <div class="cap" style="margin-bottom:14px;">눈에 편한 테마와 포인트 컬러를 선택하세요.</div>
+      <div class="h2" style="margin-bottom:12px;">화면 · 테마 · 언어</div>
 
-      <div class="cap" style="margin-bottom:8px;color:var(--ink);font-weight:600;">포인트 컬러</div>
+      <div class="cap" style="margin-bottom:7px;color:var(--ink);font-weight:600;">포인트 컬러</div>
       <div class="accent-grid" id="set-accent-seg">
         <button type="button" class="accent-swatch-btn span-2" data-accent="teal" onclick="setAccentTheme('teal')"><span class="swatch-circle" style="background:#6dd5cb;"></span><span>틸 (기본)</span><span class="acc-chk">✓</span></button>
         <button type="button" class="accent-swatch-btn" data-accent="lavender" onclick="setAccentTheme('lavender')"><span class="swatch-circle" style="background:#bca6f5;"></span><span>라벤더</span><span class="acc-chk">✓</span></button>
@@ -3695,11 +3702,11 @@
 
       <div class="cap" style="margin-bottom:6px;color:var(--ink);font-weight:600;">화면 모드</div>
       <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:12px;" id="set-theme-seg">
-        <button class="seg-b" data-theme="light" onclick="setThemeMode('light')">라이트 모드 (기본)</button>
-        <button class="seg-b" data-theme="dark" onclick="setThemeMode('dark')">다크 모드</button>
+        <button class="seg-b" data-theme="light" onclick="setThemeMode('light')">라이트</button>
+        <button class="seg-b" data-theme="dark" onclick="setThemeMode('dark')">다크</button>
       </div>
 
-      <div class="cap" style="margin-bottom:6px;color:var(--ink);font-weight:600;">언어 · Language</div>
+      <div class="cap" style="margin-bottom:6px;color:var(--ink);font-weight:600;">언어</div>
       <div class="seg" style="grid-template-columns:repeat(3,1fr);margin-bottom:0;" id="set-lang-seg">
         <button class="seg-b" data-lang="auto" onclick="setAppLang('auto')">자동</button>
         <button class="seg-b" data-lang="ko" onclick="setAppLang('ko')">한국어</button>
@@ -3707,104 +3714,83 @@
       </div>
     </div>
 
-    <!-- 3. 고급 트레이닝 설정 (접이식 아코디언 — Progressive Disclosure) -->
+    <!-- 3. 고급 트레이닝 설정 (접이식) -->
     <div class="adv-panel" id="setup-adv-panel">
       <button type="button" class="adv-head" onclick="toggleAdvancedSetupPanel()">
         <div style="min-width:0;flex:1;">
           <div class="h2">고급 트레이닝 설정</div>
-          <div class="cap" style="margin-top:2px;color:var(--ink-3);">RIR 증량 민감도 · 라운드숄더 보강 · 증량 단위 · 횟수 자동 조절</div>
+          <div class="cap" style="margin-top:2px;color:var(--ink-3);">라운드숄더 · RIR 기준 · 증량 단위</div>
         </div>
         <svg class="ico-sm adv-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
       <div class="adv-body">
         <div class="adv-group">
-          <div style="font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:3px;">라운드숄더 보강 자동 포함</div>
-          <div class="cap" style="margin-bottom:10px;">상체 루틴 추천에 후면 어깨 보강 종목을 자동 포함합니다.</div>
-          <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:8px;" id="set-posture-seg">
-            <button class="seg-b" data-posture="1" onclick="setRoundShoulderCare(true)">자동 포함 ON</button>
-            <button class="seg-b" data-posture="0" onclick="setRoundShoulderCare(false)">자동 포함 OFF</button>
+          <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px;">라운드숄더 보강 자동 포함</div>
+          <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:6px;" id="set-posture-seg">
+            <button class="seg-b" data-posture="1" onclick="setRoundShoulderCare(true)">ON</button>
+            <button class="seg-b" data-posture="0" onclick="setRoundShoulderCare(false)">OFF</button>
           </div>
-          <div id="set-posture-summary" class="z2-note" style="margin-top:0;"></div>
+          <div id="set-posture-summary" class="cap" style="color:var(--ink-3);"></div>
         </div>
 
         <div class="adv-group">
-          <div style="font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:3px;">RIR 증량 제안 민감도</div>
-          <div class="cap" style="margin-bottom:10px;">컨디션에 맞춰 다음 주 자동 증량 기준을 선택하세요.</div>
+          <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px;">RIR 증량 기준</div>
           <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;" id="set-rir-seg">
-            <button class="seg-b" data-rir="2" onclick="setTargetRir(2)">표준 근비대 (RIR 1~2)</button>
-            <button class="seg-b" data-rir="3" onclick="setTargetRir(3)">피로 보호 (RIR 2~3)</button>
+            <button class="seg-b" data-rir="2" onclick="setTargetRir(2)">표준 (RIR 1~2)</button>
+            <button class="seg-b" data-rir="3" onclick="setTargetRir(3)">여유 (RIR 2~3)</button>
           </div>
         </div>
 
         <div class="adv-group">
-          <div style="font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:3px;">기구 증량 단위 설정</div>
-          <div class="cap" style="margin-bottom:10px;">핀 머신·케이블 기본 증량 단위 선택</div>
+          <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px;">머신·케이블 증량 단위</div>
           <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;" id="set-mstep-seg">
-            <button class="seg-b" data-mstep="2.5" onclick="setMachineStep(2.5)">머신·케이블 2.5kg</button>
-            <button class="seg-b" data-mstep="5" onclick="setMachineStep(5)">머신·케이블 5kg</button>
+            <button class="seg-b" data-mstep="2.5" onclick="setMachineStep(2.5)">2.5kg</button>
+            <button class="seg-b" data-mstep="5" onclick="setMachineStep(5)">5kg</button>
           </div>
         </div>
 
         <div class="adv-group">
-          <div style="font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:3px;">첫 세트 미달 시 다음 세트 횟수 자동 조절</div>
-          <div class="cap" style="margin-bottom:10px;">여력(RIR)에 맞춰 남은 세트 목표 횟수를 자동 조절합니다.</div>
+          <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:6px;">남은 세트 횟수 자동 조절</div>
           <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;" id="set-autorep-seg">
-            <button class="seg-b" data-auto="1" onclick="setAutoNextReps(true)">자동 조절 ON</button>
-            <button class="seg-b" data-auto="0" onclick="setAutoNextReps(false)">자동 조절 OFF</button>
+            <button class="seg-b" data-auto="1" onclick="setAutoNextReps(true)">ON</button>
+            <button class="seg-b" data-auto="0" onclick="setAutoNextReps(false)">OFF</button>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 4. 데이터 백업 · 내보내기 -->
+    <!-- 4. 데이터 · 백업 -->
     <div class="card">
-      <div class="h2" style="margin-bottom:4px;">데이터 백업 · 내보내기</div>
-      <div class="cap" style="margin-bottom:12px;">계정 없이 기기 내부에만 안전하게 저장됩니다.</div>
-      <div style="display:flex;flex-direction:column;gap:8px;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <button class="btn-out" onclick="exportBackup()">JSON 백업</button>
-          <button class="btn-out" onclick="document.getElementById('import-file').click()">백업 복원</button>
-          <input type="file" id="import-file" accept=".json,application/json,*/*" style="display:none;" onchange="importBackup(event)" />
-        </div>
-        <button class="btn-out" onclick="exportCSV()">
-          <svg class="ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>CSV 내보내기 (엑셀 / 구글 시트)</span>
-        </button>
-        <button class="btn-out" onclick="openOnboardingTutorial(0)" style="color:var(--volt-text);border-color:var(--volt-border);">
-          <span>앱 사용법 튜토리얼 다시 보기</span>
-        </button>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <button class="btn-out" style="font-size:13px;" onclick="openSamplePickerSheet()">샘플 기록 불러오기 (남/여)</button>
-          <button class="btn-danger" style="font-size:13px;" onclick="resetFreshUserData()">기록 전체 초기화</button>
-        </div>
+      <div class="h2" style="margin-bottom:10px;">데이터 · 백업</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="btn-out" style="font-size:13px;" onclick="exportBackup()">JSON 백업</button>
+        <button class="btn-out" style="font-size:13px;" onclick="document.getElementById('import-file').click()">백업 복원</button>
+        <input type="file" id="import-file" accept=".json,application/json,*/*" style="display:none;" onchange="importBackup(event)" />
+        <button class="btn-out" style="font-size:13px;" onclick="exportCSV()">CSV 내보내기</button>
+        <button class="btn-out" style="font-size:13px;color:var(--volt-text);border-color:var(--volt-border);" onclick="openOnboardingTutorial(0)">튜토리얼</button>
+        <button class="btn-out" style="font-size:13px;" onclick="openSamplePickerSheet()">샘플 불러오기</button>
+        <button class="btn-danger" style="font-size:13px;" onclick="resetFreshUserData()">전체 초기화</button>
       </div>
     </div>
 
-    <!-- 5. 앱 정보 · 법적 고지 (하단 배치) -->
+    <!-- 5. 앱 정보 -->
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-        <div>
-          <div class="h2">앱 정보 · 법적 고지</div>
-          <div class="cap" style="margin-top:2px;">완전 무료 · 광고 없음 · 기기 내 안전 보관</div>
-        </div>
-        <span class="badge b-solid-volt num" id="setup-ver-badge">v2.0</span>
+        <div class="h2">앱 정보</div>
+        <span class="badge b-solid-volt num" id="setup-ver-badge">v2.3</span>
       </div>
-      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:13px 14px;font-size:13px;color:var(--ink-2);line-height:1.7;">
-        <div style="display:flex;justify-content:space-between;"><span>앱 이름</span><b style="color:var(--ink);">SETARC</b></div>
-        <div style="display:flex;justify-content:space-between;"><span>현재 버전</span><b style="color:var(--ink);" id="setup-ver-text">v2.0 (완전 무료)</b></div>
-        <div style="display:flex;justify-content:space-between;"><span>빌드 일자</span><b style="color:var(--ink);" id="setup-build-date">2026.12.11</b></div>
-        <div style="display:flex;justify-content:space-between;"><span>오픈소스 라이선스</span><b style="color:var(--ink);">Capacitor (MIT)</b></div>
-        <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:12px;color:var(--ink-3);text-align:left;line-height:1.55;">
-          본 앱의 운동·체성분·영양 정보는 일반 피트니스 참고용이며 의학적 진단·치료를 대체하지 않습니다.
+      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:13px;padding:11px 13px;font-size:12.5px;color:var(--ink-2);line-height:1.6;">
+        <div style="display:flex;justify-content:space-between;"><span>버전</span><b style="color:var(--ink);" id="setup-ver-text">v2.3 (완전 무료)</b></div>
+        <div style="display:flex;justify-content:space-between;"><span>빌드</span><b style="color:var(--ink);" id="setup-build-date">2026.12.11</b></div>
+        <div style="margin-top:7px;padding-top:7px;border-top:1px solid var(--border);font-size:11.5px;color:var(--ink-3);line-height:1.45;">
+          일반 피트니스 참고용이며 의학적 진단·치료를 대체하지 않습니다.
         </div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
-        <button type="button" class="btn-out" style="font-size:13px;" onclick="openLegalDocumentSheet('privacy')">개인정보처리방침</button>
-        <button type="button" class="btn-out" style="font-size:13px;" onclick="openLegalDocumentSheet('terms')">이용약관 · 면책</button>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
-        <button type="button" class="btn-out" style="font-size:13px;" onclick="openLegalDocumentSheet('oss')">오픈소스 라이선스</button>
-        <button type="button" class="btn-out" style="font-size:13px;" onclick="forceRefreshAppCache()">화면 캐시 새로고침</button>
+        <button type="button" class="btn-out" style="font-size:12.5px;" onclick="openLegalDocumentSheet('privacy')">개인정보처리방침</button>
+        <button type="button" class="btn-out" style="font-size:12.5px;" onclick="openLegalDocumentSheet('terms')">이용약관</button>
+        <button type="button" class="btn-out" style="font-size:12.5px;" onclick="openLegalDocumentSheet('oss')">라이선스</button>
+        <button type="button" class="btn-out" style="font-size:12.5px;" onclick="forceRefreshAppCache()">캐시 새로고침</button>
       </div>
     </div>
   </main>
@@ -3882,7 +3868,7 @@
     </nav>
   </div>
 <script>
-const APP_VERSION = '2.0';
+const APP_VERSION = '2.3';
 const APP_BUILD_DATE = '2026.12.11';
 const APP_EDITION = 'free_store'; // 100% Free · Play Store Submission Ready (No Ads, No IAP)
 const LEGAL_URLS = {
@@ -3918,7 +3904,7 @@ function openLegalDocumentSheet(kind) {
         <div class="card" style="background:var(--surface-2);padding:13px 14px;font-size:12.5px;line-height:1.65;color:var(--ink-2);">
           <div><b style="color:var(--ink);">1. 일반 피트니스 참고 목적 (비의료 고지)</b><br/>본 앱에서 제공하는 운동 루틴, 중량·RIR 추천, 체성분 연동 가이드, 수분·단백질 및 유산소 제안은 <b>일반 피트니스 참고용이며 의학적 진단·치료·처방을 대체하지 않습니다.</b></div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">2. 안전 및 책임</b><br/>관절 통증, 어지러움, 심혈관·근골격계 기저질환이 있는 경우 운동을 중단하고 전문 의료진과 상담하세요. 모든 운동 수행의 최종 중량·강도 선택은 사용자 본인의 책임하에 안전하게 진행해야 합니다.</div>
-          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v2.0은 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
+          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v2.3은 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">4. 데이터 백업</b><br/>모든 기록은 기기 내부에만 저장되므로 기기 변경·초기화 전 설정의 JSON 백업 기능을 이용해 직접 보관해 주세요.</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
@@ -4176,33 +4162,33 @@ function analyzeInbodyStrategy() {
         soloMin = Math.max(20, soloMin - 5);
         jogMin = Math.max(10, jogMin - 3);
         suggestProt18 = (Number(ib.activity) || 1.6) < 1.8 && !ib.customProtGoal;
-        trendText = `${wDeltaStr} — 체중이 빠르게 빠지고 있어 근손실 방어를 위해 유산소를 5분 줄이고, 다음 주 루틴은 중량 유지·보조 볼륨 보호로 자동 조절합니다.`;
+        trendText = `${wDeltaStr} · 급감 감지 (유산소↓ · 중량 유지)`;
       } else if (wantsCut && dW <= -0.3) {
         mode = 'boost';
         modeLabel = '체중 순항 감량';
-        trendText = `${wDeltaStr} — 이상적인 감량 페이스입니다. 현재 유산소와 점진적 과부하·근력 유지 루틴을 그대로 이어가세요.`;
+        trendText = `${wDeltaStr} · 감량 순항 중`;
       } else if (wantsCut && dW >= 0.5) {
         mode = 'steady';
         modeLabel = '감량 밀도 보강';
         postMin = Math.min(30, postMin + 5);
         soloMin = Math.min(45, soloMin + 5);
         walkIncline = Math.min(8.0, Math.round((walkIncline + 0.5) * 10) / 10);
-        trendText = `${wDeltaStr} — 감량 목표 대비 체중이 소폭 올라 웨이트 후 유산소를 +5분 보강했습니다. 식단·수분 관리와 병행해 보세요.`;
+        trendText = `${wDeltaStr} · 유산소 +5분 보강`;
       } else if (wantsLean && dW >= 0.2 && wtTrend.weeklyPct <= 0.8) {
         mode = 'boost';
         modeLabel = '순항 증량 · 과부하 적극';
-        trendText = `${wDeltaStr} — 안정적인 증량 추세입니다. 다음 주 루틴에서 여유 종목 점진적 증량과 주력 세트 보강을 적극 제안합니다.`;
+        trendText = `${wDeltaStr} · 증량 순항 중`;
       } else {
         mode = 'steady';
         modeLabel = `${tierLabel} · 체중 안정`;
-        trendText = `${wDeltaStr} — 체중이 안정적으로 유지되고 있습니다. 현재 체중(${w}kg · BMI ${bmi}) 기준으로 수분·단백질·루틴 강도를 연동 중입니다.`;
+        trendText = `${wDeltaStr} · 안정 유지`;
       }
     } else {
       const gTxt = gender === 'F' ? '여성' : '남성';
       const gapTxt = targetW !== null && Math.abs(w - targetW) >= 0.5
         ? ` · 목표 체중 ${targetW}kg(${fmt(Math.round((targetW - w) * 10) / 10)}kg)`
         : '';
-      trendText = `신체 프로필(${gTxt} · ${age}세 · ${h}cm · ${w}kg · BMI ${bmi}${gapTxt}) 기반 추천입니다. 체중만 꾸준히 기록해도 추세에 맞춰 루틴·유산소가 자동 조절됩니다.`;
+      trendText = `${w}kg · BMI ${bmi}${gapTxt}`;
     }
 
     return {
@@ -4265,19 +4251,19 @@ function analyzeInbodyStrategy() {
       soloMin = Math.max(20, soloMin - 5);
       jogMin = Math.max(10, jogMin - 3);
       suggestProt18 = (Number(ib.activity) || 1.6) < 1.8 && !ib.customProtGoal;
-      trendText = `${deltaStr} — 근손실이 감지되어 다음 주 과도한 세트 추가와 유산소 시간을 줄이고 중량 유지·RIR 1~2 집중 모드로 전환합니다.`;
+      trendText = `${deltaStr} · 근손실 방어 (유산소↓ · 중량 유지)`;
     } else if ((dBfp <= -0.3 && dSmm >= -0.1) || dSmm >= 0.2) {
       mode = 'boost';
       modeLabel = '순항 · 증량 적극';
-      trendText = `${deltaStr} — 체성분이 긍정적으로 변화 중입니다. 여유 종목 점진적 증량과 우선 부위 보강을 적극 제안합니다.`;
+      trendText = `${deltaStr} · 순항 중`;
     } else {
       mode = 'steady';
       modeLabel = `${tierLabel} · 안정`;
-      trendText = `${deltaStr} — 안정적인 흐름입니다. 현재 체지방 구간(${tierLabel})에 맞춰 유산소와 점진적 과부하를 이어갑니다.`;
+      trendText = `${deltaStr} · 안정`;
     }
   } else {
     const gap = Math.round((w - effTargetW) * 10) / 10;
-    trendText = `최근 인바디 체지방률 ${bfp}%(${tierLabel} 구간${gap > 0 ? `, 목표 체중까지 -${gap}kg` : ''}) 기준으로 웨이트 후 ${postMin}분·단독 ${soloMin}분 유산소를 제안합니다.`;
+    trendText = `체지방 ${bfp}%${gap > 0 ? ` · 목표까지 -${gap}kg` : ''} · 유산소 ${postMin}~${soloMin}분`;
   }
 
   // Layer newer weight-only update on top of InBody strategy!
@@ -4293,18 +4279,18 @@ function analyzeInbodyStrategy() {
       soloMin = Math.max(20, soloMin - 5);
       jogMin = Math.max(10, jogMin - 3);
       suggestProt18 = (Number(ib.activity) || 1.6) < 1.8 && !ib.customProtGoal;
-      trendText = `${postNote} — 인바디 이후 체중이 빠르게 줄어 근손실 방어 모드로 전환합니다. 유산소를 줄이고 다음 주 루틴은 중량 유지·보조 볼륨 보호로 조절합니다.`;
+      trendText = `${postNote} · 급감 감지 (근손실 방어)`;
     } else if (tier === 'cut' && postDw >= 0.8) {
       postMin = Math.min(30, postMin + 5);
       soloMin = Math.min(45, soloMin + 5);
       walkIncline = Math.min(8.0, Math.round((walkIncline + 0.5) * 10) / 10);
-      trendText += ` · ${postNote} 반영(유산소 +5분 보강).`;
+      trendText = `${postNote} · 유산소 +5분 보강`;
     } else {
       if (mode === 'baseline' && postDw <= -0.3 && tier === 'cut') {
         mode = 'boost';
         modeLabel = '순항 감량 · 체중 반영';
       }
-      trendText += ` · ${postNote} 반영 중.`;
+      trendText = `${postNote} 반영 중`;
     }
   }
 
@@ -4496,10 +4482,9 @@ function getSmartRestSummaryLine() {
   const c = calcSmartRestPlan('크런치');
   const protectNote = goalInfo.strat.mode === 'protect' ? ' · 근손실 방어 반영' : '';
   if (goalInfo.effective === 'fatloss') {
-    const cp = goalInfo.strat.cardioPlan;
-    return `<b style="color:var(--volt-text);">체지방 감량 집중 전략${protectNote}</b><br/>유산소 중심 <b>${cp.postMin}~${cp.soloMin}분</b> (Zone 2 지방 연소) · 가벼운 전신 12~15회 · 짧은 휴식 <b>${formatRestKor(c.sec)}~${formatRestKor(h.sec)}</b>로 심박·칼로리 소모를 유지합니다.`;
+    return `<b style="color:var(--volt-text);">체지방 감량 집중</b> · 휴식 ${formatRestKor(c.sec)}~${formatRestKor(h.sec)}`;
   }
-  return `<b style="color:var(--volt-text);">맞춤 휴식 (${goalInfo.label}${protectNote})</b><br/>대근육 복합 <b>${formatRestKor(h.sec)}</b> · 상체/머신 <b>${formatRestKor(m.sec)}</b> · 고립 <b>${formatRestKor(i.sec)}</b> · 코어 <b>${formatRestKor(c.sec)}</b> <span style="color:var(--ink-3);">(RIR 0~1·종목 전환 시 자동 +15~30초)</span>`;
+  return `<b style="color:var(--volt-text);">${goalInfo.label}</b> · 복합 ${formatRestKor(h.sec)} / 고립 ${formatRestKor(i.sec)}`;
 }
 
 
@@ -4619,9 +4604,8 @@ function getRoundShoulderAdditionForRoutine(rt) {
 function getRoundShoulderSummaryLine() {
   const on = state.prefs.roundShoulderCare !== false;
   const st = getRoundShoulderStatus();
-  const ago = st.daysSinceLast === null ? '최근 기록 없음' : (st.daysSinceLast === 0 ? '오늘 수행' : `${st.daysSinceLast}일 전 수행`);
-  if (!on) return `현재 <b>꺼짐</b> 상태입니다. 켜면 상체 루틴 추천·다음 주 세팅 시 페이스 풀·리버스 플라이 등이 자동 포함됩니다.`;
-  return `<b style="color:var(--volt-text);">최근 7일 라운드숄더 보강 ${st.weeklySets}/${st.targetWeeklySets}세트</b> (${ago})<br/>주 6세트 미만일 때 등·가슴·어깨 루틴 추천 및 다음 주 세팅에 <b>페이스 풀 · 리버스 플라이</b> 등을 자동 포함합니다.`;
+  if (!on) return `꺼짐 · 상체 루틴에 후면 어깨 보강 미포함`;
+  return `최근 7일 ${st.weeklySets}/${st.targetWeeklySets}세트 · 부족 시 상체 루틴에 자동 추가`;
 }
 
 function getCardioRecommendations(routineTitle = '', isCardioOnly = false) {
@@ -8661,7 +8645,7 @@ function updateIbEntryModeUI() {
 
   const saveBtn = document.getElementById('ib-save-btn');
   if (saveBtn) {
-    saveBtn.textContent = isInbody ? '인바디 기록 저장 & 목표·루틴 반영' : '오늘 체중 저장 & 목표·루틴 반영';
+    saveBtn.textContent = isInbody ? '인바디 저장' : '체중 저장';
   }
   const noteEl = document.getElementById('ib-mode-note');
   if (noteEl) {
@@ -8754,7 +8738,7 @@ function renderBodyTab() {
   updateIbEntryModeUI();
   previewInbodyCalc();
   const cwEl = document.getElementById('ib-cardio-week-badge');
-  if (cwEl) cwEl.textContent = `이번 주 유산소 ${getWeeklyCardioMinutes()}분`;
+  if (cwEl) cwEl.textContent = `이번 주 ${getWeeklyCardioMinutes()}분`;
   const ecgSafe = state.prefs.ecgZone2Safe !== false;
   document.querySelectorAll('#ib-ecg-seg .seg-b').forEach(b => b.classList.toggle('active', (b.dataset.ecg === '1') === ecgSafe));
   const strat = analyzeInbodyStrategy();
@@ -8790,12 +8774,10 @@ function renderBodyTab() {
   const recBox = document.getElementById('ib-next-rec-box');
   if (recBox) {
     recBox.innerHTML = `
-      <div style="min-width:0;flex:1;">
-        <div style="font-size:11px;font-weight:600;color:var(--volt-text);">다음 체성분 추천 측정일</div>
-        <div style="font-size:13.5px;font-weight:700;color:var(--ink);margin-top:1px;" class="num">${nextRec.title}</div>
-        <div class="cap" style="font-size:11px;color:var(--ink-2);margin-top:1px;">${nextRec.sub}</div>
+      <div style="min-width:0;flex:1;font-size:12.5px;color:var(--ink-2);" class="num">
+        다음 인바디 <b style="color:var(--ink);margin-left:3px;">${nextRec.title}</b>
       </div>
-      <span class="badge ${nextRec.isToday ? 'b-solid-volt' : 'b-teal'}" style="flex-shrink:0;">${nextRec.isToday ? '측정 시기' : '2~3주 주기'}</span>
+      <span class="badge ${nextRec.isToday ? 'b-solid-volt' : 'b-teal'}" style="flex-shrink:0;font-size:10.5px;">${nextRec.isToday ? '측정 시기' : '2~3주'}</span>
     `;
   }
   const hist = (ib.history || []).map((h, origIdx) => ({ ...h, origIdx })).sort((a, b) => b.date.localeCompare(a.date));
@@ -10481,22 +10463,24 @@ function renderToday() {
   document.getElementById('cockpit-day-tag').textContent = rec.dayTag || '맞춤';
   document.getElementById('cockpit-title').textContent = rec.name;
   const rsAdd = getRoundShoulderAdditionForRoutine(rec);
-  const previewNames = rec.exercises.map(e => e.name);
-  if (rsAdd) previewNames.push(`${rsAdd.name}(자세보강)`);
-  document.getElementById('cockpit-preview').textContent = previewNames.join(' · ');
+  const prevEl = document.getElementById('cockpit-preview');
+  if (prevEl) {
+    const previewNames = rec.exercises.map(e => e.name);
+    if (rsAdd) previewNames.push(`${rsAdd.name}(자세보강)`);
+    prevEl.textContent = previewNames.join(' · ');
+  }
   const effSets = rec.exercises.reduce((s, e) => s + e.sets.filter(x => !x.warm).length, 0) + (rsAdd ? rsAdd.sets.length : 0);
-  const lastSame = [...state.workouts].filter(w => w.title.includes(rec.name.split(',')[0])).sort((a,b) => b.date.localeCompare(a.date))[0];
-  const rsMetaNote = rsAdd ? ` · +${rsAdd.name}(라운드숄더)` : '';
-  document.getElementById('cockpit-meta').textContent = `${rec.exercises.length + (rsAdd ? 1 : 0)}종목 · 본세트 ${effSets}세트${rsMetaNote} · ${lastSame ? '마지막 ' + lastSame.date.slice(5).replace('-','/') : '첫 수행'}`;
+  const rsMetaNote = rsAdd ? ` · +${rsAdd.name}` : '';
+  document.getElementById('cockpit-meta').textContent = `${rec.exercises.length + (rsAdd ? 1 : 0)}종목 · ${effSets}세트${rsMetaNote}`;
 
   const isFatlossNow = resolveTrainingGoal().effective === 'fatloss';
   const cardioBtn = document.getElementById('cockpit-cardio-btn');
   if (cardioBtn) {
     cardioBtn.classList.toggle('fatloss-hi', isFatlossNow);
     const sp = cardioBtn.querySelector('span');
-    if (sp) sp.textContent = isFatlossNow ? `유산소 집중 (${analyzeInbodyStrategy().cardioPlan.soloMin}분)` : '유산소만 하기';
+    if (sp) sp.textContent = isFatlossNow ? `유산소 ${analyzeInbodyStrategy().cardioPlan.soloMin}분` : '유산소';
   }
-  const ctaLbl = (activeSession && activeSession.started) ? `진행 중인 ${activeSession.title} 이어하기` : `오늘 운동 시작하기 · ${rec.name}`;
+  const ctaLbl = (activeSession && activeSession.started) ? `진행 중 이어하기` : `루틴 시작`;
   document.getElementById('cockpit-open-btn').innerHTML = `<span>${ctaLbl}</span><svg class="ico-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
 
   // Update 3 Core Quick Action subtitles
@@ -10539,27 +10523,25 @@ function renderToday() {
   renderBlockRotationCard();
 
   const cBadge = document.getElementById('coach-summary-badge');
-  const cSub = document.getElementById('coach-summary-sub');
-  if (cBadge && cSub) {
+  if (cBadge) {
     if (uiState.tiredMode) {
-      cBadge.textContent = '컨디션 저하 ON'; cBadge.className = 'badge b-solid-volt';
-      cSub.textContent = '보조 종목 -1세트 적용 중 · 눌러서 관리';
+      cBadge.textContent = '컨디션 저하'; cBadge.className = 'badge b-solid-volt';
     } else if (doneSplits >= splitMax && state.lastOptimizedWeek !== getWeekBounds(0).start) {
-      cBadge.textContent = '세팅 추천!'; cBadge.className = 'badge b-solid-volt';
-      cSub.textContent = `이번 주 ${doneSplits}/${splitMax} 완료 · 다음 주 루틴 자동 세팅 가능`;
+      cBadge.textContent = '세팅 추천'; cBadge.className = 'badge b-solid-volt';
     } else {
-      cBadge.textContent = 'RIR·체성분 연동'; cBadge.className = 'badge b-volt';
-      cSub.textContent = '자동 증량 · 종목 교체 · 컨디션 모드';
+      cBadge.textContent = `${doneSplits}/${splitMax}`; cBadge.className = 'badge b-volt';
     }
   }
 
-  const rdy = evaluateReadiness();
-  const circ = 2 * Math.PI * 28;
   const arc = document.getElementById('ring-arc');
-  arc.setAttribute('stroke-dashoffset', (circ * (1 - rdy.score / 100)).toFixed(1));
-  arc.setAttribute('stroke', rdy.score >= 80 ? 'var(--volt)' : rdy.score >= 65 ? 'var(--teal-text)' : 'var(--warn)');
-  document.getElementById('ring-score').textContent = rdy.score + '%';
-  document.getElementById('ring-lbl').textContent = rdy.shortLbl;
+  if (arc) {
+    const rdy = evaluateReadiness();
+    const circ = 2 * Math.PI * 28;
+    arc.setAttribute('stroke-dashoffset', (circ * (1 - rdy.score / 100)).toFixed(1));
+    arc.setAttribute('stroke', rdy.score >= 80 ? 'var(--volt)' : rdy.score >= 65 ? 'var(--teal-text)' : 'var(--warn)');
+    const rs = document.getElementById('ring-score'); if (rs) rs.textContent = rdy.score + '%';
+    const rl = document.getElementById('ring-lbl'); if (rl) rl.textContent = rdy.shortLbl;
+  }
 
   document.getElementById('pill-tired').classList.toggle('on', uiState.tiredMode);
   try { const rt = document.getElementById('home-rir-tip'); if (rt) rt.style.display = localStorage.getItem('setarc_rir_tip_dismissed') ? 'none' : 'flex'; } catch (e) {}
@@ -10588,7 +10570,8 @@ function renderToday() {
 
   renderNutritionCard();
 
-  document.getElementById('today-routine-carousel').innerHTML = state.routines.map(rt => {
+  const rtCar = document.getElementById('today-routine-carousel');
+  if (rtCar) rtCar.innerHTML = state.routines.map(rt => {
     const isRec = rt.id === rec.id;
     const eff = rt.exercises.reduce((s, e) => s + e.sets.filter(x => !x.warm).length, 0);
     return `
@@ -10614,10 +10597,10 @@ function renderToday() {
     const info = calcWorkoutVolume(latest);
     const cal = calcWorkoutCalories(latest);
     document.getElementById('today-last-title').textContent = `${latest.date.slice(5).replace('-','/')} (${getDayKor(latest.date)}) · ${latest.title}`;
-    document.getElementById('today-last-sub').textContent = `${latest.durationMin || 55}분 · ${info.vol.toLocaleString()}kg · ~${cal.total.toLocaleString()} kcal · 평균 RIR ${info.avgRir}`;
+    document.getElementById('today-last-sub').textContent = `${latest.durationMin || 55}분 · ${info.vol.toLocaleString()}kg · ~${cal.total.toLocaleString()}kcal`;
   } else {
-    document.getElementById('today-last-title').textContent = '아직 기록이 없어요';
-    document.getElementById('today-last-sub').textContent = '첫 운동을 완료하면 달력에 자동 저장됩니다';
+    document.getElementById('today-last-title').textContent = '기록 없음';
+    document.getElementById('today-last-sub').textContent = '첫 운동을 시작해 보세요';
   }
 }
 
@@ -10738,10 +10721,7 @@ function renderTrainTab() {
     document.getElementById('train-idle').style.display = 'none';
     document.getElementById('train-session').style.display = 'block';
     renderSessionStudio(); updateStickyActionBar();
-  if (s.done) {
-    const rowEl = document.querySelector(`#ex-card-${ei} .set-row:nth-of-type(${si + 1})`);
-    if (rowEl) { rowEl.classList.add('just-checked'); setTimeout(() => rowEl.classList.remove('just-checked'), 340); }
-  } return;
+    return;
   }
   document.getElementById('train-idle').style.display = 'block';
   document.getElementById('train-session').style.display = 'none';
@@ -10749,45 +10729,42 @@ function renderTrainTab() {
 
   const rec = pickRecommendedRoutine();
   const trainTopActions = `
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
-      <button class="btn-volt" style="min-height:44px;font-size:13.5px;" onclick="openNewRoutineSheet()">+ 새 루틴 짜기</button>
-      <button class="btn-out" style="min-height:44px;font-size:13.5px;" onclick="previewFreeWorkout()">자유 운동 시작</button>
+    <button type="button" class="train-free-hero" onclick="previewFreeWorkout()">
+      <span style="display:inline-flex;align-items:center;gap:7px;font-size:16px;font-weight:700;">
+        <svg class="ico-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span>운동 시작</span>
+      </span>
+      <svg class="ico-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </button>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px;">
+      <button class="btn-out" style="min-height:40px;font-size:13px;" onclick="startCardioOnlySession()">유산소</button>
+      <button class="btn-out" style="min-height:40px;font-size:13px;" onclick="openNewRoutineSheet()">+ 새 루틴</button>
     </div>
-    <button class="btn-out" style="min-height:40px;font-size:12.5px;margin-bottom:12px;color:var(--volt-text);border-color:var(--volt-border);" onclick="openOnboardingTutorial(1)">
-      <span>내 목표·주간 횟수 맞춤 분할 추천받기</span>
-    </button>`;
+    <div class="train-sec-head">
+      <span class="h2">내 루틴</span>
+      <button type="button" class="cap" style="color:var(--volt-text);font-weight:600;" onclick="openOnboardingTutorial(1)">맞춤 추천 ›</button>
+    </div>`;
   document.getElementById('train-routine-list').innerHTML = trainTopActions + state.routines.map(rt => {
     const isRec = rt.id === rec.id;
     const eff = rt.exercises.reduce((s, e) => s + e.sets.filter(x => !x.warm).length, 0);
     return `
       <div class="card" style="${isRec?'border-color:var(--teal-border);':''}">
-        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px;">
-          <div style="min-width:0;flex:1;">
-            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap;">
-              <span class="rt-card-title">${rt.name}</span>
-              ${rt.dayTag ? `<span class="badge b-muted">${rt.dayTag}</span>` : ''}
-              ${isRec ? `<span class="badge b-volt">다음 추천</span>` : ''}
-            </div>
-            <div class="cap" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${rt.exercises.map(e=>e.name).join(' · ')}</div>
-            <div class="cap" style="color:var(--ink-3);margin-top:3px;">${rt.exercises.length}종목 · 본세트 ${eff}세트</div>
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap;">
+            <span class="rt-card-title">${rt.name}</span>
+            ${rt.dayTag ? `<span class="badge b-muted">${rt.dayTag}</span>` : ''}
+            ${isRec ? `<span class="badge b-volt">추천</span>` : ''}
           </div>
+          <div class="cap" style="color:var(--ink-3);">${rt.exercises.length}종목 · ${eff}세트</div>
         </div>
         <div style="display:flex;gap:8px;">
-          <button onclick="openRoutineEditor('${rt.id}')" class="btn-out" style="flex:0.42;min-height:40px;font-size:13px;">
-            <svg class="ico-xs" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-            <span>루틴 편집</span>
-          </button>
-          <button onclick="previewRoutine('${rt.id}')" style="flex:0.58;min-height:40px;border-radius:12px;background:${isRec?'var(--volt)':'var(--surface-2)'};color:${isRec?'var(--on-brand)':'var(--ink)'};border:${isRec?'none':'1px solid var(--border-strong)'};font-size:13.5px;font-weight:700;">
-            루틴 보기 · 시작
+          <button onclick="openRoutineEditor('${rt.id}')" class="btn-out" style="flex:0.36;min-height:38px;font-size:13px;">편집</button>
+          <button onclick="previewRoutine('${rt.id}')" style="flex:0.64;min-height:38px;border-radius:12px;background:${isRec?'var(--volt)':'var(--surface-2)'};color:${isRec?'var(--on-brand)':'var(--ink)'};border:${isRec?'none':'1px solid var(--border-strong)'};font-size:13.5px;font-weight:700;">
+            루틴 시작
           </button>
         </div>
       </div>`;
-  }).join('') + `
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
-      <button class="btn-out" onclick="openNewRoutineSheet()">+ 새 루틴 만들기</button>
-      <button class="btn-out" onclick="previewFreeWorkout()">+ 자유 운동 시작</button>
-    </div>
-    <button class="btn-out" onclick="startCardioOnlySession()">+ 유산소 단독 세션 시작 (트레드밀·야외·사이클)</button>`;
+  }).join('');
 }
 
 function previewRecommendedRoutine() { if (activeSession && activeSession.started) { switchTab('train'); return; } previewRoutine(pickRecommendedRoutine().id); }
@@ -10827,17 +10804,16 @@ function previewFreeWorkout(dateISO = null) {
   freePickDate = dateISO || todayISO();
   const filters = ['전체','라운드숄더','가슴','등','하체','어깨','팔','복근'];
   openSheet(`
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
-      <h3 style="margin:0;font-size:19px;font-weight:700;">자유 운동 시작</h3>
-      <button class="badge b-volt" style="padding:6px 10px;font-size:11.5px;" onclick="launchFreeWorkoutNow(true)">빈 세션으로 바로 시작 →</button>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+      <h3 style="margin:0;font-size:19px;font-weight:700;">운동 구성</h3>
+      <button class="badge b-volt" style="padding:6px 10px;font-size:11.5px;" onclick="launchFreeWorkoutNow(true)">빈 화면 열기 →</button>
     </div>
-    <div class="cap" style="margin-bottom:10px;">S·A티어 상위 종목부터 정렬됩니다. 띄어쓰기 없이 검색해도 바로 찾을 수 있어요.</div>
-    <input id="free-search" placeholder="종목 검색 (예: 인클라인바벨, 랫풀다운, 베이지안, 앱휠)..." oninput="renderFreePickerList()"
+    <input id="free-search" placeholder="종목 검색 (예: 벤치, 랫풀다운, 스쿼트)..." oninput="renderFreePickerList()"
       style="width:100%;height:40px;padding:0 12px;border-radius:11px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);font-size:13.5px;margin-bottom:9px;"/>
     <div class="chip-row">${filters.map(f => `<button class="chip ${f==='전체'?'active':''}" onclick="setFreePickFilter('${f}', this)">${f}</button>`).join('')}</div>
     <div class="equip-chip-row">${[['all','전체 기구'],['machine','머신'],['dumbbell','덤벨'],['barbell','바벨'],['cable','케이블'],['bodyweight','맨몸']].map(([k,lbl]) => `<button type="button" class="equip-chip ${k==='all'?'active':''}" onclick="setFreePickEquip('${k}', this)">${lbl}</button>`).join('')}</div>
     <div id="free-pick-list" style="max-height:40vh;overflow-y:auto;background:var(--surface);border-radius:14px;border:1px solid var(--border);padding:0 10px;margin-bottom:12px;"></div>
-    <button id="free-start-cta" class="btn-volt" onclick="launchFreeWorkoutNow(false)">빈 자유 운동 바로 시작하기</button>
+    <button id="free-start-cta" class="btn-volt" onclick="launchFreeWorkoutNow(false)">빈 화면으로 구성</button>
   `);
   renderFreePickerList();
 }
@@ -10892,8 +10868,8 @@ function renderFreePickerList() {
   const cta = document.getElementById('free-start-cta');
   if (cta) {
     cta.textContent = freePickSelected.length > 0
-      ? `선택한 ${freePickSelected.length}개 종목으로 자유 운동 시작`
-      : '빈 자유 운동 바로 시작하기';
+      ? `선택한 ${freePickSelected.length}개 종목 담기`
+      : '빈 화면으로 구성';
   }
 }
 
@@ -10917,10 +10893,8 @@ function launchFreeWorkoutNow(forceEmpty = false) {
       return { name: n, sets: [{w,r,rir:2},{w,r,rir:2},{w,r,rir:1}] };
     });
   }
-  loadSessionDraft(title, exTemplates, freePickDate || todayISO(), '', null);
-  if (!picks.length) {
-    showToast("'+ 웨이트 종목 추가하기'로 원하는 운동을 자유롭게 추가하세요");
-  }
+  loadSessionDraft(title, exTemplates, freePickDate || todayISO(), '', null, { isFreeWorkout: true });
+  showToast(picks.length ? "무게·세트를 확인한 뒤 '운동 시작하기'를 눌러주세요" : "종목을 추가한 뒤 '운동 시작하기'를 눌러주세요");
 }
 function copyWorkoutAsSession(wId) { const w = state.workouts.find(x => x.id === wId); if (w) loadSessionDraft(w.title, w.exercises, todayISO(), `${w.date.slice(5)} 기록 따라하기`, null); }
 
@@ -10943,11 +10917,12 @@ function startCardioOnlySession(dateISO = null) {
   switchTab('train');
 }
 
-function loadSessionDraft(title, exTemplate, dateISO, memo, sourceRtId = null) {
+function loadSessionDraft(title, exTemplate, dateISO, memo, sourceRtId = null, opts = {}) {
   motionState.activeExIdx = 0;
   clearInterval(elapsedTimer); elapsedSec = 0; sessionAccumSec = 0; sessionResumedAt = 0; isPaused = false;
-  const isFatlossMode = resolveTrainingGoal().effective === 'fatloss' || /체지방|유산소 집중/.test(title || '');
-  const isCardioOnlyRt = !exTemplate || exTemplate.length === 0;
+  const isFree = !!opts.isFreeWorkout;
+  const isFatlossMode = !isFree && (resolveTrainingGoal().effective === 'fatloss' || /체지방|유산소 집중/.test(title || ''));
+  const isCardioOnlyRt = !isFree && (!exTemplate || exTemplate.length === 0);
   const cRec = getCardioRecommendations(title, isCardioOnlyRt);
   const topC = cRec.presets[0];
   activeSession = {
@@ -11043,7 +11018,7 @@ function renderSessionStudio() {
   saveActiveSession();
   const started = activeSession.started;
   const badge = document.getElementById('hud-mode-badge');
-  badge.textContent = started ? (isPaused ? '일시정지됨' : '● 운동 진행 중') : '루틴 미리보기 · 시작 전';
+  badge.textContent = started ? (isPaused ? '일시정지됨' : '● 운동 진행 중') : (activeSession.sourceRtId ? '루틴 구성 · 시작 전' : '운동 구성 · 시작 전');
   badge.className = 'badge ' + (started ? 'b-teal' : 'b-volt');
 
   document.getElementById('live-title').textContent = activeSession.title;
@@ -11134,14 +11109,14 @@ function renderSessionStudio() {
           <div><div class="ex-m-lbl">${started ? '완료 볼륨' : '예정 볼륨'}${isBilateralDb ? '(양손)' : ''}</div><div class="ex-m-val">${Math.round(started ? exVol : plannedVol).toLocaleString()}kg</div></div>
         </div>
 
-        <div class="rir-banner">
+        ${rirRec.action !== 'init' ? `
+        <div class="rir-banner compact">
           <div class="rir-top">
             <div style="min-width:0;flex:1;cursor:pointer;" onclick="toggleRirBanner(${ei})">
-              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span style="font-size:12.5px;font-weight:600;color:var(--volt-text);">RIR 제안 · ${rirRec.label}</span><button type="button" class="rir-help-chip" onclick="event.stopPropagation();openRirExplainSheet()">RIR이란?</button></div>
+              <div style="font-size:12.5px;font-weight:600;color:var(--volt-text);">${rirRec.label} <span style="font-size:11px;color:var(--ink-3);font-weight:500;">${ex.rirOpen ? '▴' : '▾'}</span></div>
               <div class="rir-reason ${ex.rirOpen ? 'open' : ''}">${rirRec.reason}</div>
-              <button type="button" class="rir-toggle-btn">${ex.rirOpen ? '접기 ▴' : '전체 보기 ▾'}</button>
             </div>
-            <div class="step-pick-row" title="기구 증량 단위">
+            <div class="step-pick-row" title="증량 단위">
               ${[1, 2.5, 5].map(stVal => `<button type="button" class="step-chip ${rirRec.step===stVal?'on':''}" onclick="setExerciseStep('${escJs(ex.name)}', ${stVal})">${stVal}kg</button>`).join('')}
             </div>
           </div>
@@ -11150,26 +11125,30 @@ function renderSessionStudio() {
               ${rirRec.options.map(opt => `<button type="button" class="prog-opt-btn ${opt.primary?'primary':''}" onclick="applyProgressionChoice(${ei}, ${opt.w}, ${opt.r}, '${escJs(opt.label)}')">${opt.label}</button>`).join('')}
             </div>
           ` : ''}
-        </div>
+        </div>` : ''}
 
-        <div class="set-head"><span>세트</span><span>무게(kg)${isPerHandDb ? '<span style="display:block;font-size:10px;font-weight:700;color:var(--volt-text);line-height:1.15;">한 손 기준</span>' : ''}</span><span>횟수</span><span><button type="button" class="rir-help-chip" onclick="openRirExplainSheet()">RIR ?</button></span><span>완료 체크</span><span></span></div>
-        ${ex.sets.map((s, si) => {
-          const wIdx = ex.sets.slice(0, si + 1).filter(x => !x.warm).length;
-          const isNextRow = nextPending && nextPending.ei === ei && nextPending.si === si;
-          const prevSet = (!s.warm && prev && prev.sets && prev.sets[wIdx - 1]) ? prev.sets[wIdx - 1] : null;
-          return `
-            <div class="set-row ${s.done ? 'is-done' : isNextRow ? 'is-next' : ''}">
-              <button class="set-idx ${s.warm?'warm':''}" onclick="toggleWarm(${ei},${si})">${s.warm ? 'W' : wIdx}</button>
-              <input class="num-in" type="number" step="0.5" value="${s.w}" oninput="activeSession.exercises[${ei}].sets[${si}].w=Number(this.value);saveActiveSession();" onchange="renderSessionStudio();" />
-              <input class="num-in" type="number" value="${s.r}" oninput="activeSession.exercises[${ei}].sets[${si}].r=Number(this.value);saveActiveSession();" onchange="renderSessionStudio();" />
-              <div class="rir-box"><button onclick="stepRir(${ei},${si},-1)">−</button><span>R${s.rir}</span><button onclick="stepRir(${ei},${si},1)">+</button></div>
-              <button class="chk-pill ${s.done ? 'on' : (!started ? 'standby' : '')}" onclick="toggleSetDone(${ei},${si})">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>${s.done ? '완료' : '체크'}</span>
-              </button>
-              <button onclick="removeSet(${ei},${si})" style="color:var(--ink-3);font-size:13px;">✕</button>
-            </div>${prevSet ? `<div class="prev-set-hint"><span>직전 기록: <b class="num">${prevSet.w}kg × ${prevSet.r}회</b>${typeof prevSet.rir==='number' ? ` · R${prevSet.rir}` : ''}</span></div>` : ''}`;
-        }).join('')}
+        <div class="set-head"><span>세트</span><span>무게(kg)${isPerHandDb ? '<span style="display:block;font-size:10px;font-weight:700;color:var(--volt-text);line-height:1.15;">한 손</span>' : ''}</span><span>횟수</span><span><button type="button" class="rir-help-chip" onclick="openRirExplainSheet()">RIR ?</button></span><span>완료</span><span></span></div>
+        ${(() => {
+          const prevSetsArr = (prev && Array.isArray(prev.sets)) ? prev.sets : [];
+          const prevSetsVary = prevSetsArr.length > 1 && prevSetsArr.some(ps => ps.w !== prevSetsArr[0].w || ps.r !== prevSetsArr[0].r);
+          return ex.sets.map((s, si) => {
+            const wIdx = ex.sets.slice(0, si + 1).filter(x => !x.warm).length;
+            const isNextRow = nextPending && nextPending.ei === ei && nextPending.si === si;
+            const prevSet = (!s.warm && prevSetsVary && prevSetsArr[wIdx - 1]) ? prevSetsArr[wIdx - 1] : null;
+            return `
+              <div class="set-row ${s.done ? 'is-done' : isNextRow ? 'is-next' : ''}">
+                <button class="set-idx ${s.warm?'warm':''}" onclick="toggleWarm(${ei},${si})">${s.warm ? 'W' : wIdx}</button>
+                <input class="num-in" type="number" step="0.5" value="${s.w}" oninput="activeSession.exercises[${ei}].sets[${si}].w=Number(this.value);saveActiveSession();" onchange="renderSessionStudio();" />
+                <input class="num-in" type="number" value="${s.r}" oninput="activeSession.exercises[${ei}].sets[${si}].r=Number(this.value);saveActiveSession();" onchange="renderSessionStudio();" />
+                <div class="rir-box"><button onclick="stepRir(${ei},${si},-1)">−</button><span>R${s.rir}</span><button onclick="stepRir(${ei},${si},1)">+</button></div>
+                <button class="chk-pill ${s.done ? 'on' : (!started ? 'standby' : '')}" onclick="toggleSetDone(${ei},${si})">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span>${s.done ? '완료' : '체크'}</span>
+                </button>
+                <button onclick="removeSet(${ei},${si})" style="color:var(--ink-3);font-size:13px;">✕</button>
+              </div>${prevSet ? `<div class="prev-set-hint"><span>직전 <b class="num">${prevSet.w}×${prevSet.r}</b></span></div>` : ''}`;
+          }).join('');
+        })()}
 
         <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
           <div style="display:flex;gap:12px;">
@@ -11188,9 +11167,11 @@ function renderSessionStudio() {
   const capWarnHtml = over11Muscles.length
     ? `<div class="vol-cap-warn"><b>1세션 볼륨 가이드 (11세트 초과):</b> ${over11Muscles.join(', ')} — 메타분석 기준 한 세션에 같은 부위 11세트를 넘기면 피로로 자극 효율이 떨어집니다. 주 2회 분할로 나누는 것을 권장합니다.</div>`
     : '';
-  const putCardioFirst = !!(activeSession.isCardioOnly || activeSession.cardioFirst || resolveTrainingGoal().effective === 'fatloss');
+  const isEmptyFree = !activeSession.isCardioOnly && activeSession.exercises.length === 0;
+  const putCardioFirst = !isEmptyFree && !!(activeSession.isCardioOnly || activeSession.cardioFirst || resolveTrainingGoal().effective === 'fatloss');
+  const addExBtnCls = isEmptyFree ? 'btn-volt' : 'btn-out';
   document.getElementById('live-ex-cards').innerHTML = (putCardioFirst ? cardioCardHtml : '') + capWarnHtml + exCardsHtml + `
-    <div style="margin-bottom:12px;"><button class="btn-out" onclick="openExercisePickerSheet('add')">+ 웨이트 종목 추가하기</button></div>
+    <div style="margin-bottom:12px;"><button class="${addExBtnCls}" onclick="openExercisePickerSheet('add')">+ 종목 추가하기</button></div>
     ${putCardioFirst ? '' : cardioCardHtml}
     <div class="card">
       <div class="h2" style="margin-bottom:8px;">세션 메모</div>
@@ -11220,33 +11201,21 @@ function renderSessionCardioCard() {
   return `
     <div class="card" id="session-cardio-card">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-        <div>
-          <div class="h2">유산소 추천 · 선택</div>
-          <div class="cap" style="margin-top:2px;">${meta.tag}</div>
-        </div>
+        <div class="h2">유산소</div>
         <span class="badge ${activeSession.cardioMin > 0 ? 'b-teal' : 'b-muted'} num">
           ${activeSession.cardioMin > 0 ? `${activeSession.cardioMin}분 · ~${kcal}kcal` : '생략'}
         </span>
       </div>
 
-      <div class="rir-banner" style="margin:0 0 10px;">
-        <div style="cursor:pointer;" onclick="toggleCardioReason()">
-          <div style="font-size:12px;font-weight:600;color:var(--volt-text);">체성분 맞춤 유산소 · ${cRec.summary}</div>
-          <div class="z2-note">${cRec.zone2Short}</div>
-          <div class="rir-reason ${activeSession.cardioOpen ? 'open' : ''}" style="margin-top:5px;">${cRec.detail}</div>
-          <button type="button" class="rir-toggle-btn">${activeSession.cardioOpen ? '접기 ▴' : '추천 근거 보기 ▾'}</button>
-        </div>
-      </div>
+      <div class="cap" style="color:var(--volt-text);font-weight:600;margin-bottom:8px;">추천 · ${cRec.summary}</div>
 
       <div class="cardio-preset-grid">
         ${cRec.presets.map(p => {
           const isOn = activeSession.cardioMin === p.min && curName === p.name;
           return `<button type="button" class="cardio-preset-btn ${isOn?'active':''}" onclick="applyCardioPreset('${escJs(p.name)}', ${p.min}, ${p.m1}, ${p.m2})">${p.label}</button>`;
         }).join('')}
-        <button type="button" class="cardio-preset-btn ${activeSession.cardioMin===0?'active':''}" onclick="applyCardioPreset('${escJs(curName)}', 0, 0, 0)">유산소 생략</button>
+        <button type="button" class="cardio-preset-btn ${activeSession.cardioMin===0?'active':''}" onclick="applyCardioPreset('${escJs(curName)}', 0, 0, 0)">생략</button>
       </div>
-
-      <div class="cap" style="margin-bottom:4px;">유산소 종목 선택 (12종)</div>
       <select class="cardio-select" onchange="selectCardioExercise(this.value)">${optGroups}</select>
 
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
@@ -12205,7 +12174,7 @@ function renderCalendarView() {
   if (btnW) btnW.classList.toggle('on', isWeek);
 
   const leg = document.getElementById('cal-kcal-legend');
-  if (leg) leg.textContent = `체중 ${Number(state.inbody?.weight)||70}kg 기준 · 부위/kcal`;
+  if (leg) leg.textContent = `부위 · kcal`;
 
   const scoreMap = {}, kcalMap = {}, dayListMap = {};
   state.workouts.forEach(w => {
@@ -12340,8 +12309,8 @@ function renderVolumeView() {
   const { start, end } = getWeekBounds(uiState.volWeekOffset);
   const wList = state.workouts.filter(w => w.date >= start && w.date <= end);
   const mSets = calcMuscleSets(wList, true);
-  document.getElementById('vol-week-title').textContent = uiState.volWeekOffset === 0 ? '이번 주 부위별 적정 세트' : `${start.slice(5)} 주간 부위별 세트`;
-  document.getElementById('vol-week-range').textContent = `${start.slice(5)}(월) ~ ${end.slice(5)}(일) · 음영 구간 = 최적(MAV)`;
+  document.getElementById('vol-week-title').textContent = uiState.volWeekOffset === 0 ? '주간 부위별 세트' : `${start.slice(5)} 주간 세트`;
+  document.getElementById('vol-week-range').textContent = `${start.slice(5)} ~ ${end.slice(5)} · 음영 = 적정`;
 
   document.getElementById('mev-bars-wrap').innerHTML = Object.entries(MUSCLE_GUIDE).map(([m, g]) => {
     const v = mSets[m] || 0, scale = g.mrv + 3;
@@ -14338,6 +14307,13 @@ const PHRASE_EN = [
   ['샘플 기록 불러오기 (남/여)', 'Load Sample Data (M/F)'],
   ['한국 평균 남성 샘플', 'Korean Average Male Sample'],
   ['한국 평균 여성 샘플', 'Korean Average Female Sample'],
+  ['루틴 시작', 'Start Routine'],
+  ['운동 시작', 'Start Workout'],
+  ['운동 구성', 'Build Workout'],
+  ['빈 화면 열기 →', 'Open Empty →'],
+  ['빈 화면으로 구성', 'Build from Empty'],
+  ['내 루틴', 'My Routines'],
+  ['+ 종목 추가하기', '+ Add Exercise'],
   ['기록 저장 & 수분·단백질 목표 반영', 'Save & Update Daily Targets'],
   ['체성분 변화 기록', 'Body Composition History'],
   ['항목 터치로 날짜·수치 수정', 'Tap an entry to edit'],
