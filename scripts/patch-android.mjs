@@ -17,7 +17,7 @@ if (!fs.existsSync(androidMain)) {
 fs.mkdirSync(pkgDir, { recursive: true });
 
 // 1. Copy Native Java Plugin, Foreground Service, and MainActivity
-for (const file of ['MainActivity.java', 'SetarcRestPlugin.java', 'RestTimerService.java', 'RestAlarmReceiver.java']) {
+for (const file of ['MainActivity.java', 'SetarcRestPlugin.java', 'SetarcThemePlugin.java', 'RestTimerService.java', 'RestAlarmReceiver.java']) {
   const src = path.join(root, 'native-android', file);
   const dst = path.join(pkgDir, file);
   fs.copyFileSync(src, dst);
@@ -93,7 +93,7 @@ const bgColorPath = path.join(resDir, 'values', 'ic_launcher_background.xml');
 if (fs.existsSync(bgColorPath)) {
   fs.writeFileSync(
     bgColorPath,
-    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#ffffff</color>\n</resources>\n',
+    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#000000</color>\n</resources>\n',
     'utf-8'
   );
 }
