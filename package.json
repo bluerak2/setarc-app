@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "1.7.0",
-  "versionCode": 17,
+  "version": "1.8.0",
+  "versionCode": 18,
   "private": true,
-  "description": "SETARC v1.7 100% Free Android App (Auto-Saving Protein Factor + Target-Weight/FFM Realistic Protein Target + 1.4g/kg & Custom Grams Input)",
+  "description": "SETARC v1.8 100% Free Android App (Continuous Hourly Real-Time Muscle Recovery Heatmap + RIR Intensity Weighting + Live Session Updates + Estimated Recovery Time)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"

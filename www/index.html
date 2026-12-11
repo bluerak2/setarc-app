@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192-v14.png?v=13" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=13" />
-  <title>SETARC v1.7</title>
+  <title>SETARC v1.8</title>
   <style>
     /* =======================================================================
        SETARC v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
@@ -3260,11 +3260,12 @@
     <!-- SUB 2: ANATOMY HEATMAP + MUSCLE VOLUME -->
     <div id="rep-volume" style="display:none;">
       <div class="card">
-        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-          <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+          <div style="min-width:0;flex:1;">
             <div class="h2">실시간 근육 회복 · 피로 히트맵</div>
-            <div class="cap">부위를 눌러 회복률과 잔여 피로 확인</div>
+            <div class="cap">경과 시간(시간 단위) · 세트 강도(RIR) 실시간 반영</div>
           </div>
+          <span id="anatomy-live-badge" class="badge b-teal num" style="flex-shrink:0;font-size:11px;">실시간</span>
         </div>
         <div style="display:flex;align-items:center;justify-content:flex-end;gap:5px;font-size:10.5px;color:var(--ink-2);font-weight:700;margin-bottom:8px;">
           <span>완전 회복</span>
@@ -3488,7 +3489,7 @@
         <div class="eyebrow">PREFERENCES</div>
         <h1 class="h1">설정</h1>
       </div>
-      <span class="badge b-muted num" id="setup-ver-pill">v1.7</span>
+      <span class="badge b-muted num" id="setup-ver-pill">v1.8</span>
     </div>
 
     <!-- 1. 휴식 타이머 · 백그라운드 알림 (최우선) -->
@@ -3662,11 +3663,11 @@
           <div class="h2">앱 정보 · 법적 고지</div>
           <div class="cap" style="margin-top:2px;">완전 무료 · 광고 없음 · 기기 내 안전 보관</div>
         </div>
-        <span class="badge b-solid-volt num" id="setup-ver-badge">v1.7</span>
+        <span class="badge b-solid-volt num" id="setup-ver-badge">v1.8</span>
       </div>
       <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:13px 14px;font-size:13px;color:var(--ink-2);line-height:1.7;">
         <div style="display:flex;justify-content:space-between;"><span>앱 이름</span><b style="color:var(--ink);">SETARC</b></div>
-        <div style="display:flex;justify-content:space-between;"><span>현재 버전</span><b style="color:var(--ink);" id="setup-ver-text">v1.7 (완전 무료)</b></div>
+        <div style="display:flex;justify-content:space-between;"><span>현재 버전</span><b style="color:var(--ink);" id="setup-ver-text">v1.8 (완전 무료)</b></div>
         <div style="display:flex;justify-content:space-between;"><span>빌드 일자</span><b style="color:var(--ink);" id="setup-build-date">2026.12.11</b></div>
         <div style="display:flex;justify-content:space-between;"><span>오픈소스 라이선스</span><b style="color:var(--ink);">Capacitor (MIT)</b></div>
         <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:12px;color:var(--ink-3);text-align:left;line-height:1.55;">
@@ -3757,7 +3758,7 @@
     </nav>
   </div>
 <script>
-const APP_VERSION = '1.7';
+const APP_VERSION = '1.8';
 const APP_BUILD_DATE = '2026.12.11';
 const APP_EDITION = 'free_store'; // 100% Free · Play Store Submission Ready (No Ads, No IAP)
 const LEGAL_URLS = {
@@ -3793,7 +3794,7 @@ function openLegalDocumentSheet(kind) {
         <div class="card" style="background:var(--surface-2);padding:13px 14px;font-size:12.5px;line-height:1.65;color:var(--ink-2);">
           <div><b style="color:var(--ink);">1. 일반 피트니스 참고 목적 (비의료 고지)</b><br/>본 앱에서 제공하는 운동 루틴, 중량·RIR 추천, 체성분 연동 가이드, 수분·단백질 및 유산소 제안은 <b>일반 피트니스 참고용이며 의학적 진단·치료·처방을 대체하지 않습니다.</b></div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">2. 안전 및 책임</b><br/>관절 통증, 어지러움, 심혈관·근골격계 기저질환이 있는 경우 운동을 중단하고 전문 의료진과 상담하세요. 모든 운동 수행의 최종 중량·강도 선택은 사용자 본인의 책임하에 안전하게 진행해야 합니다.</div>
-          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v1.7은 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
+          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v1.8은 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">4. 데이터 백업</b><br/>모든 기록은 기기 내부에만 저장되므로 기기 변경·초기화 전 설정의 JSON 백업 기능을 이용해 직접 보관해 주세요.</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
@@ -7295,58 +7296,120 @@ let lastAnatomyLoadMap = {};
 let lastAnatomyMetaMap = {};
 let selectedAnatomyMuscle = null;
 
-// Short-term muscle recovery & fatigue decay model (24h~72h recovery curve)
-// Large muscles recover over ~72h (3 days), small/medium muscles over ~48h (2 days)
+// Continuous Real-Time Hourly Muscle Recovery & Fatigue Decay Model (v1.8)
+// Large muscles: half-life ~20h (~66-72h full recovery) · Small/medium: half-life ~13h (~42-48h full recovery)
 const LARGE_MUSCLES = new Set(['대퇴사두', '햄스트링', '엉덩이', '광배', '가슴', '척추기립근']);
+let anatomyLiveTimer = null;
+
+function getWorkoutEndTimestamp(w) {
+  if (!w) return 0;
+  if (Number.isFinite(Number(w.completedAt)) && Number(w.completedAt) > 0) {
+    return Number(w.completedAt);
+  }
+  if (typeof w.id === 'string') {
+    const m = /^rp-(\d{13})$/.exec(w.id);
+    if (m) {
+      const ts = Number(m[1]);
+      if (Number.isFinite(ts) && formatDate(new Date(ts)) === w.date) {
+        return ts;
+      }
+    }
+  }
+  if (w.date) {
+    const dt = parseDate(w.date);
+    dt.setHours(19, 0, 0, 0); // Reasonable default evening session time for legacy date-only logs
+    return Math.min(Date.now(), dt.getTime());
+  }
+  return Date.now();
+}
+
+function formatElapsedHoursKor(hoursAgo) {
+  if (hoursAgo === null || hoursAgo === undefined) return '훈련 준비 완료';
+  if (hoursAgo < 0.08) return '방금 전 자극';
+  if (hoursAgo < 1) return `${Math.max(1, Math.round(hoursAgo * 60))}분 전 자극`;
+  const totalH = Math.floor(hoursAgo);
+  if (totalH < 24) return `${totalH}시간 전 자극`;
+  const d = Math.floor(totalH / 24);
+  const remH = totalH % 24;
+  return remH > 0 ? `${d}일 ${remH}시간 전 자극` : `${d}일 전 자극`;
+}
+
+function formatRemainingHoursKor(hoursLeft) {
+  if (!hoursLeft || hoursLeft <= 0) return '';
+  if (hoursLeft < 1) return '완전 회복까지 1시간 미만';
+  const totalH = Math.round(hoursLeft);
+  if (totalH < 24) return `완전 회복까지 약 ${totalH}시간`;
+  const d = Math.floor(totalH / 24);
+  const remH = totalH % 24;
+  return remH > 0 ? `완전 회복까지 약 ${d}일 ${remH}시간` : `완전 회복까지 약 ${d}일`;
+}
 
 function calcMuscleRecoveryMap() {
-  const todayDt = parseDate(todayISO());
+  const nowMs = Date.now();
   const fatiguePctMap = {};
   const metaMap = {};
   const rawDecay = {};
 
   Object.keys(MUSCLE_GUIDE).forEach(m => {
     rawDecay[m] = 0;
-    metaMap[m] = { lastDaysAgo: null, decayedSets: 0, fatiguePct: 0, recoveryPct: 100 };
+    metaMap[m] = { lastHoursAgo: null, lastDaysAgo: null, estReadyHours: 0, decayedSets: 0, fatiguePct: 0, recoveryPct: 100, isLiveNow: false };
   });
 
-  state.workouts.forEach(w => {
-    if (!w || !w.date) return;
-    const daysAgo = Math.round((todayDt - parseDate(w.date)) / 86400000);
-    if (daysAgo < 0 || daysAgo > 4) return;
-
-    (w.exercises || []).forEach(ex => {
-      const eff = (ex.sets || []).filter(s => !s.warm && s.done !== false).length;
-      if (!eff) return;
-      const info = getMuscleInfo(ex.name);
-      const applyTo = (m, mult) => {
-        if (rawDecay[m] === undefined) return;
-        const isLarge = LARGE_MUSCLES.has(m);
-        // Day 0: 100%, Day 1: 65%/50%, Day 2: 32%/15%, Day 3: 10%/0%, Day 4+: 0%
-        const decay = isLarge
-          ? (daysAgo === 0 ? 1.0 : daysAgo === 1 ? 0.65 : daysAgo === 2 ? 0.32 : daysAgo === 3 ? 0.10 : 0)
-          : (daysAgo === 0 ? 1.0 : daysAgo === 1 ? 0.50 : daysAgo === 2 ? 0.15 : 0);
-        if (decay > 0) {
-          rawDecay[m] += eff * mult * decay;
-          if (metaMap[m].lastDaysAgo === null || daysAgo < metaMap[m].lastDaysAgo) {
-            metaMap[m].lastDaysAgo = daysAgo;
-          }
+  const applyExerciseSets = (ex, hoursAgo, isLiveSession) => {
+    const workSets = (ex.sets || []).filter(s => !s.warm && (isLiveSession ? s.done === true : s.done !== false));
+    if (!workSets.length) return;
+    // RIR-weighted effective stimulus: RIR 0 -> 1.15x, RIR 1 -> 1.07x, RIR 2 -> 1.0x, RIR 3 -> 0.90x, RIR 4+ -> 0.80x
+    const weightedSets = workSets.reduce((sum, s) => {
+      const rir = typeof s.rir === 'number' ? s.rir : 2;
+      const mult = rir <= 0 ? 1.15 : (rir === 1 ? 1.07 : (rir === 2 ? 1.0 : (rir === 3 ? 0.90 : 0.80)));
+      return sum + mult;
+    }, 0);
+    const info = getMuscleInfo(ex.name);
+    const applyTo = (m, mult) => {
+      if (rawDecay[m] === undefined) return;
+      const isLarge = LARGE_MUSCLES.has(m);
+      const halfLife = isLarge ? 20 : 13; // hours
+      const decay = Math.pow(0.5, Math.max(0, hoursAgo) / halfLife);
+      if (decay >= 0.025) {
+        rawDecay[m] += weightedSets * mult * decay;
+        if (metaMap[m].lastHoursAgo === null || hoursAgo < metaMap[m].lastHoursAgo) {
+          metaMap[m].lastHoursAgo = Math.max(0, hoursAgo);
+          metaMap[m].lastDaysAgo = Math.floor(Math.max(0, hoursAgo) / 24);
+          if (isLiveSession) metaMap[m].isLiveNow = true;
         }
-      };
-      (info.primary || []).forEach(m => applyTo(m, 1.0));
-      (info.secondary || []).forEach(m => applyTo(m, 0.45));
-    });
+      }
+    };
+    (info.primary || []).forEach(m => applyTo(m, 1.0));
+    (info.secondary || []).forEach(m => applyTo(m, 0.45));
+  };
+
+  // 1) Historical & today's finished workouts (continuous hourly decay up to 120h / 5 days)
+  (state.workouts || []).forEach(w => {
+    if (!w || !w.date) return;
+    const endTs = getWorkoutEndTimestamp(w);
+    const hoursAgo = (nowMs - endTs) / 3600000;
+    if (hoursAgo < -1 || hoursAgo > 120) return;
+    (w.exercises || []).forEach(ex => applyExerciseSets(ex, Math.max(0, hoursAgo), false));
   });
+
+  // 2) Live in-progress workout sets (updates heatmap immediately during training!)
+  if (typeof activeSession !== 'undefined' && activeSession && activeSession.started && Array.isArray(activeSession.exercises)) {
+    activeSession.exercises.forEach(ex => applyExerciseSets(ex, 0, true));
+  }
 
   Object.keys(MUSCLE_GUIDE).forEach(m => {
     const isLarge = LARGE_MUSCLES.has(m);
-    const sessionCap = isLarge ? 12 : 9; // Single-session full fatigue reference sets
+    const halfLife = isLarge ? 20 : 13;
+    const sessionCap = isLarge ? 11 : 8.5;
     const dec = Math.round(rawDecay[m] * 10) / 10;
-    const fPct = dec <= 0.1 ? 0 : Math.min(100, Math.round((dec / sessionCap) * 100));
+    const rawPct = (dec / sessionCap) * 100;
+    const fPct = rawPct < 3.0 ? 0 : Math.min(100, Math.round(rawPct));
+    const estReadyHours = rawPct <= 8.0 ? 0 : Math.max(1, Math.round(halfLife * Math.log2(Math.min(100, rawPct) / 8.0)));
     fatiguePctMap[m] = fPct;
     metaMap[m].decayedSets = dec;
     metaMap[m].fatiguePct = fPct;
     metaMap[m].recoveryPct = 100 - fPct;
+    metaMap[m].estReadyHours = estReadyHours;
   });
 
   lastAnatomyMetaMap = metaMap;
@@ -7369,9 +7432,33 @@ function muscleHeatGrad(fatiguePct, _unused, pfx) {
   return `url(#${pfx}1)`;
 }
 
+function updateAnatomyLiveBadge() {
+  const b = document.getElementById('anatomy-live-badge');
+  if (!b) return;
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2, '0');
+  const mm = String(now.getMinutes()).padStart(2, '0');
+  b.textContent = `실시간 · ${hh}:${mm}`;
+}
+
+function startAnatomyLiveTicker() {
+  if (anatomyLiveTimer) return;
+  anatomyLiveTimer = setInterval(() => {
+    if (document.hidden) return;
+    if (uiState.currentTab === 'report' && uiState.reportSub === 'volume') {
+      const fatigueMap = calcMuscleRecoveryMap();
+      const wrap = document.getElementById('body-svg-wrap');
+      if (wrap) wrap.innerHTML = renderAnatomySvgHtml(fatigueMap);
+      renderAnatomyChips(fatigueMap);
+      updateAnatomyLiveBadge();
+      if (selectedAnatomyMuscle) inspectAnatomyMuscle(selectedAnatomyMuscle);
+    }
+  }, 60000);
+}
+
 function inspectAnatomyMuscle(m) {
   selectedAnatomyMuscle = m;
-  const meta = lastAnatomyMetaMap[m] || { fatiguePct: 0, recoveryPct: 100, lastDaysAgo: null };
+  const meta = lastAnatomyMetaMap[m] || { fatiguePct: 0, recoveryPct: 100, lastHoursAgo: null, estReadyHours: 0, isLiveNow: false };
   const fPct = meta.fatiguePct || 0;
   const rPct = meta.recoveryPct ?? 100;
   const pill = document.getElementById('anatomy-inspect-pill');
@@ -7380,11 +7467,10 @@ function inspectAnatomyMuscle(m) {
     if (fPct >= 80) { st = '고피로 · 휴식 권장'; bCls = 'b-red'; col = 'var(--red-text)'; }
     else if (fPct >= 55) { st = '피로 누적'; bCls = 'b-warn'; col = 'var(--warn)'; }
     else if (fPct >= 30) { st = '회복 중'; bCls = 'b-volt'; col = 'var(--volt-text)'; }
-    else if (fPct > 5) { st = '훈련 가능'; bCls = 'b-teal'; col = 'var(--teal-text)'; }
-    const agoTxt = meta.lastDaysAgo === null
-      ? '오늘 훈련 가능'
-      : (meta.lastDaysAgo === 0 ? '오늘 자극' : `${meta.lastDaysAgo}일 전 자극`);
-    pill.innerHTML = `<b style="color:var(--ink);font-size:14px;">${m}</b> <span class="badge ${bCls}" style="margin:0 4px;">${st}</span> 회복률 <b style="color:${col};" class="num">${rPct}%</b> <span style="color:var(--ink-3);">(잔여 피로 <b style="color:${col};" class="num">${fPct}%</b> · ${agoTxt})</span>`;
+    else if (fPct > 8) { st = '훈련 가능'; bCls = 'b-teal'; col = 'var(--teal-text)'; }
+    const agoTxt = meta.isLiveNow ? '지금 운동 중 자극' : formatElapsedHoursKor(meta.lastHoursAgo);
+    const remTxt = meta.estReadyHours > 0 ? ` · ${formatRemainingHoursKor(meta.estReadyHours)}` : (meta.lastHoursAgo !== null ? ' · 지금 훈련 가능' : '');
+    pill.innerHTML = `<div><b style="color:var(--ink);font-size:14px;">${m}</b> <span class="badge ${bCls}" style="margin:0 4px;">${st}</span> 회복률 <b style="color:${col};" class="num">${rPct}%</b></div><div class="cap" style="margin-top:4px;color:var(--ink-3);">잔여 피로 <b style="color:${col};" class="num">${fPct}%</b> · ${agoTxt}${remTxt}</div>`;
   }
   document.querySelectorAll('#body-svg-wrap .anatomy-hit').forEach(el => {
     el.classList.toggle('active-m', el.getAttribute('data-muscle') === m);
@@ -7399,9 +7485,11 @@ function renderAnatomyChips(fatigueMap) {
   if (!wrap) return;
   wrap.innerHTML = Object.keys(MUSCLE_GUIDE).map(m => {
     const fPct = fatigueMap[m] || 0;
+    const rPct = 100 - fPct;
     const dotCol = muscleHeatFill(fPct);
     const activeCls = selectedAnatomyMuscle === m ? 'active' : '';
-    return `<button class="am-chip ${activeCls}" data-muscle="${m}" onclick="inspectAnatomyMuscle('${m}')"><span class="am-dot" style="background:${dotCol};"></span><span>${m}</span></button>`;
+    const pctTxt = fPct > 0 ? ` <span class="num" style="opacity:0.78;font-size:10.5px;">${rPct}%</span>` : '';
+    return `<button class="am-chip ${activeCls}" data-muscle="${m}" onclick="inspectAnatomyMuscle('${m}')"><span class="am-dot" style="background:${dotCol};"></span><span>${m}${pctTxt}</span></button>`;
   }).join('');
 }
 
@@ -10869,7 +10957,9 @@ function saveFinishedSession() {
     }
   });
 
-  const savedWorkout = { id: 'rp-' + Date.now(), date: activeSession.date || todayISO(), title: activeSession.title, durationMin: dur, weightKg: Number(state.inbody?.weight) || 75.4, memo: activeSession.memo, cardio: cObj, exercises: finalExs };
+  const wDate = activeSession.date || todayISO();
+  const wEndTs = (wDate === todayISO()) ? Date.now() : (() => { const d = parseDate(wDate); d.setHours(19, 0, 0, 0); return d.getTime(); })();
+  const savedWorkout = { id: 'rp-' + Date.now(), date: wDate, completedAt: wEndTs, title: activeSession.title, durationMin: dur, weightKg: Number(state.inbody?.weight) || 75.4, memo: activeSession.memo, cardio: cObj, exercises: finalExs };
   state.workouts.push(savedWorkout);
   saveState(); uiState.selectedCalDate = savedWorkout.date;
   clearSession(); closeSheet();
@@ -11731,6 +11821,8 @@ function renderVolumeView() {
   const fatigueMap = calcMuscleRecoveryMap();
   document.getElementById('body-svg-wrap').innerHTML = renderAnatomySvgHtml(fatigueMap);
   renderAnatomyChips(fatigueMap);
+  updateAnatomyLiveBadge();
+  startAnatomyLiveTicker();
   const topEntry = Object.entries(fatigueMap).sort((a, b) => b[1] - a[1])[0];
   const initialM = (selectedAnatomyMuscle && MUSCLE_GUIDE[selectedAnatomyMuscle])
     ? selectedAnatomyMuscle
@@ -13558,7 +13650,8 @@ const PHRASE_EN = [
   ['주간(1줄)', 'Week'],
   ['색상 진하기 = 당일 운동 강도', 'Darker shade = Higher workout intensity'],
   ['부위 · kcal', 'Muscle · kcal'],
-  ['실시간 근육 회복 · 피로 히트맵', 'Muscle Recovery Heatmap'],
+  ['실시간 근육 회복 · 피로 히트맵', 'Real-Time Muscle Recovery Heatmap'],
+  ['경과 시간(시간 단위) · 세트 강도(RIR) 실시간 반영', 'Hourly recovery decay · RIR intensity weighted'],
   ['부위를 눌러 회복률과 잔여 피로 확인', 'Tap any muscle to inspect recovery'],
   ['완전 회복', 'Fresh'],
   ['고피로', 'Fatigued'],
