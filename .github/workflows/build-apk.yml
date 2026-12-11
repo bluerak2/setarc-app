@@ -1,0 +1,49 @@
+name: Build REPUP Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Capacitor dependencies
+        run: npm install
+
+      - name: Generate Android project & apply REPUP v0.1 native plugin & persistent keystore
+        run: |
+          npx cap add android
+          node scripts/patch-android.mjs
+          npx cap sync android
+
+      - name: Build installable Android APK (consistent signature for data-preserving updates)
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Rename APK output
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk REPUP-v0.1-android.apk
+
+      - name: Upload REPUP APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: REPUP-v0.1-APK
+          path: REPUP-v0.1-android.apk
+          retention-days: 30
