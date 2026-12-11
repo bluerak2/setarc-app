@@ -1,0 +1,12 @@
+{
+  "appId": "app.repup.workout",
+  "appName": "REPUP",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#0c0e13",
+    "allowMixedContent": false
+  }
+}

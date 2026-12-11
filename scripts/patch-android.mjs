@@ -1,0 +1,122 @@
+import fs from 'fs';
+import path from 'path';
+
+const root = process.cwd();
+const androidMain = path.join(root, 'android', 'app', 'src', 'main');
+const pkgDir = path.join(androidMain, 'java', 'app', 'repup', 'workout');
+
+if (!fs.existsSync(androidMain)) {
+  console.error('android/ folder not found. Run `npx cap add android` first.');
+  process.exit(1);
+}
+
+fs.mkdirSync(pkgDir, { recursive: true });
+
+// 1. Copy Native Java Plugin, Foreground Service, and MainActivity
+for (const file of ['MainActivity.java', 'RepupRestPlugin.java', 'RestTimerService.java']) {
+  const src = path.join(root, 'native-android', file);
+  const dst = path.join(pkgDir, file);
+  fs.copyFileSync(src, dst);
+  console.log('Copied:', dst);
+}
+
+// 2. Patch AndroidManifest.xml (permissions + specialUse foreground service)
+const manifestPath = path.join(androidMain, 'AndroidManifest.xml');
+let manifest = fs.readFileSync(manifestPath, 'utf-8');
+
+const neededPerms = [
+  'android.permission.POST_NOTIFICATIONS',
+  'android.permission.FOREGROUND_SERVICE',
+  'android.permission.FOREGROUND_SERVICE_SPECIAL_USE',
+  'android.permission.VIBRATE',
+  'android.permission.WAKE_LOCK'
+];
+
+for (const perm of neededPerms) {
+  if (!manifest.includes(perm)) {
+    manifest = manifest.replace(
+      '</manifest>',
+      `    <uses-permission android:name="${perm}" />\n</manifest>`
+    );
+  }
+}
+
+if (!manifest.includes('RestTimerService')) {
+  const serviceBlock = `
+        <service
+            android:name=".RestTimerService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Workout rest timer countdown in status bar with audio alerts" />
+        </service>
+    </application>`;
+  manifest = manifest.replace('</application>', serviceBlock);
+}
+
+fs.writeFileSync(manifestPath, manifest, 'utf-8');
+console.log('Patched AndroidManifest.xml');
+
+// 3. Copy monochrome white notification small icon + app launcher icons
+const resDir = path.join(androidMain, 'res');
+const drawableDir = path.join(resDir, 'drawable');
+fs.mkdirSync(drawableDir, { recursive: true });
+fs.copyFileSync(path.join(root, 'www', 'badge-96.png'), path.join(drawableDir, 'ic_stat_repup.png'));
+
+const mipmapFolders = ['mipmap-mdpi', 'mipmap-hdpi', 'mipmap-xhdpi', 'mipmap-xxhdpi', 'mipmap-xxxhdpi'];
+const icon192 = path.join(root, 'www', 'icon-192-v14.png');
+const icon512 = path.join(root, 'www', 'icon-512-v14.png');
+
+for (const folder of mipmapFolders) {
+  const dir = path.join(resDir, folder);
+  if (fs.existsSync(dir)) {
+    const srcIcon = (folder === 'mipmap-xxhdpi' || folder === 'mipmap-xxxhdpi') ? icon512 : icon192;
+    for (const target of ['ic_launcher.png', 'ic_launcher_round.png', 'ic_launcher_foreground.png']) {
+      fs.copyFileSync(srcIcon, path.join(dir, target));
+    }
+  }
+}
+
+const bgColorPath = path.join(resDir, 'values', 'ic_launcher_background.xml');
+if (fs.existsSync(bgColorPath)) {
+  fs.writeFileSync(
+    bgColorPath,
+    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#0c0e13</color>\n</resources>\n',
+    'utf-8'
+  );
+}
+
+// 4. Copy persistent signing keystore into android/app/ and wire signingConfigs in build.gradle
+const srcKeystore = path.join(root, 'android-signing', 'repup-dev.jks');
+const dstKeystore = path.join(root, 'android', 'app', 'repup-dev.jks');
+if (fs.existsSync(srcKeystore)) {
+  fs.copyFileSync(srcKeystore, dstKeystore);
+  console.log('Copied persistent signing keystore:', dstKeystore);
+}
+
+const appGradlePath = path.join(root, 'android', 'app', 'build.gradle');
+if (fs.existsSync(appGradlePath)) {
+  let gradle = fs.readFileSync(appGradlePath, 'utf-8');
+  gradle = gradle.replace(/versionCode\s+\d+/, 'versionCode 1');
+  gradle = gradle.replace(/versionName\s+"[^"]+"/, 'versionName "0.1"');
+
+  if (!gradle.includes('repup-dev.jks') && fs.existsSync(dstKeystore)) {
+    const signingBlock = `
+    signingConfigs {
+        debug {
+            storeFile file('repup-dev.jks')
+            storePassword 'repup2026dev'
+            keyAlias 'repupdev'
+            keyPassword 'repup2026dev'
+        }
+    }
+    buildTypes {`;
+    gradle = gradle.replace('    buildTypes {', signingBlock);
+  }
+  fs.writeFileSync(appGradlePath, gradle, 'utf-8');
+  console.log('Updated app/build.gradle to v0.1 (versionCode 1) with persistent signing keystore');
+}
+
+console.log('Android native v0.1 patch complete!');
