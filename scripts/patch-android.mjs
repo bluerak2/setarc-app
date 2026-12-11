@@ -3,8 +3,8 @@ import path from 'path';
 
 const root = process.cwd();
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf-8'));
-const appVersionName = String(pkg.version || '1.3.0').replace(/\.0$/, '');
-const appVersionCode = Number(pkg.versionCode) || 13;
+const appVersionName = String(pkg.version || '1.4.0').replace(/\.0$/, '');
+const appVersionCode = Number(pkg.versionCode) || 14;
 
 const androidMain = path.join(root, 'android', 'app', 'src', 'main');
 const pkgDir = path.join(androidMain, 'java', 'app', 'setarc', 'workout');
