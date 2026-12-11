@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#14161b" id="meta-theme-color" />
+  <meta name="theme-color" content="#131210" id="meta-theme-color" />
   <meta name="color-scheme" content="dark light" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SETARC" />
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="icon" type="image/png" href="/icon-192-v14.png" />
-  <link rel="apple-touch-icon" href="/icon-192-v14.png" />
-  <title>SETARC v0.6</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./icon-192-v14.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
+  <title>SETARC v0.7</title>
   <style>
     /* =======================================================================
        SETARC v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
@@ -1738,6 +1738,248 @@
     .cal-tag { font-size: 10.5px; }
     .cal-kcal { font-size: 10px; }
 
+
+    /* =========================================================================
+       SETARC v0.7 COLOR OPTIMIZATION & RING FIX
+       Synthesized from 5 UI Color & Mobile Design Systems:
+       - Warm-tinted obsidian neutrals for Warm Amber / Cool slate for Cobalt
+       - 3-tier lightness elevation + subtle top-light edge highlight (Sajid)
+       - Dual-layer natural shadows in Light Mode (Sajid)
+       - Harmonized chroma semantic colors (UX Tools & Rachel How)
+       - 100% WCAG AA/AAA verified contrast ratios across all 4 theme pairs
+       - Interference-free Readiness Ring (score centered inside, status below)
+       ========================================================================= */
+    :root {
+      /* Warm Obsidian Neutrals (harmonized with Warm Amber, Hue ~55 deg) */
+      --bg: #131210;
+      --bg-2: #191714;
+      --surface: #1d1b18;
+      --surface-grad: linear-gradient(180deg, rgba(255, 248, 236, 0.036) 0%, rgba(255, 248, 236, 0) 100%);
+      --surface-2: #26231f;
+      --surface-3: #312d28;
+      --cockpit-bg: linear-gradient(180deg, #24211d 0%, #1c1a17 100%);
+      --hud-bg: linear-gradient(180deg, #24211d 0%, #1c1a17 100%);
+      --dock-bg: rgba(25, 23, 20, 0.92);
+
+      /* Soft Warm Off-White Text (Never harsh 100% #FFF on dark) */
+      --ink: #f2efea;
+      --ink-2: #b8b1a6;
+      --ink-3: #968e83;
+      --border: rgba(255, 245, 230, 0.08);
+      --border-hi: rgba(255, 245, 230, 0.15);
+      --border-strong: rgba(255, 245, 230, 0.14);
+
+      /* Primary Brand: Warm Amber (AAA 9.86:1 with #151310 ink) */
+      --volt: #f5b041;
+      --volt-hover: #e89e2c;
+      --volt-text: #f7c066;
+      --volt-soft: rgba(245, 176, 65, 0.14);
+      --volt-border: rgba(245, 176, 65, 0.36);
+      --on-brand: #151310;
+
+      /* Harmonized Semantic Palette (matched chroma band) */
+      --teal: #269668;
+      --teal-text: #62d4a2;
+      --teal-soft: rgba(38, 150, 104, 0.15);
+      --teal-done: rgba(38, 150, 104, 0.12);
+      --teal-border: rgba(98, 212, 162, 0.30);
+      --warn: #f0a33a;
+      --warn-soft: rgba(240, 163, 58, 0.14);
+      --red: #d9534f;
+      --red-text: #f28482;
+      --red-soft: rgba(217, 83, 79, 0.14);
+
+      /* Calendar Warm Amber Scale */
+      --cal-v1: rgba(245, 176, 65, 0.16);
+      --cal-v2: rgba(245, 176, 65, 0.34);
+      --cal-v3: rgba(245, 176, 65, 0.64);
+      --cal-v4: #f5b041;
+      --cal-v3-ink: #151310;
+      --cal-v4-ink: #151310;
+
+      --shadow-card: 0 1px 0 rgba(255, 248, 236, 0.05) inset, 0 4px 14px rgba(0, 0, 0, 0.24);
+      --shadow-float: 0 14px 34px rgba(0, 0, 0, 0.52);
+    }
+
+    /* Cool Slate Neutrals + Cobalt Blue Accent (Dark Mode · AA 5.10:1 on CTA) */
+    body.accent-cobalt {
+      --bg: #101318;
+      --bg-2: #151921;
+      --surface: #181d27;
+      --surface-grad: linear-gradient(180deg, rgba(235, 244, 255, 0.036) 0%, rgba(235, 244, 255, 0) 100%);
+      --surface-2: #212734;
+      --surface-3: #2b3344;
+      --cockpit-bg: linear-gradient(180deg, #1f2634 0%, #171c26 100%);
+      --hud-bg: linear-gradient(180deg, #1f2634 0%, #171c26 100%);
+      --dock-bg: rgba(21, 25, 33, 0.92);
+
+      --ink: #eef2f8;
+      --ink-2: #abb6c8;
+      --ink-3: #8c99b0;
+      --border: rgba(225, 238, 255, 0.08);
+      --border-hi: rgba(225, 238, 255, 0.15);
+      --border-strong: rgba(225, 238, 255, 0.14);
+
+      --volt: #2b67e0;
+      --volt-hover: #2157c7;
+      --volt-text: #7db2ff;
+      --volt-soft: rgba(43, 103, 224, 0.16);
+      --volt-border: rgba(125, 178, 255, 0.34);
+      --on-brand: #ffffff;
+
+      --teal: #1f9469;
+      --teal-text: #5dd4a8;
+      --red: #dc5458;
+      --red-text: #f28488;
+      --warn: #eab049;
+
+      --cal-v1: rgba(59, 122, 245, 0.18);
+      --cal-v2: rgba(59, 122, 245, 0.38);
+      --cal-v3: rgba(43, 103, 224, 0.72);
+      --cal-v4: #2b67e0;
+      --cal-v3-ink: #ffffff;
+      --cal-v4-ink: #ffffff;
+
+      --shadow-card: 0 1px 0 rgba(235, 244, 255, 0.05) inset, 0 4px 14px rgba(0, 0, 0, 0.26);
+    }
+
+    /* Warm Alabaster Light Mode + Rich Amber (AA 4.91:1 on CTA · Dual-Layer Shadow) */
+    body.theme-light {
+      --bg: #f5f3ef;
+      --bg-2: #ffffff;
+      --surface: #ffffff;
+      --surface-grad: none;
+      --surface-2: #efece6;
+      --surface-3: #e4dfd6;
+      --cockpit-bg: #ffffff;
+      --hud-bg: #ffffff;
+      --dock-bg: rgba(255, 255, 255, 0.94);
+
+      --ink: #1a1815;
+      --ink-2: #524d45;
+      --ink-3: #6b645a;
+      --border: rgba(26, 24, 21, 0.07);
+      --border-hi: #ffffff;
+      --border-strong: rgba(26, 24, 21, 0.14);
+
+      --volt: #ad5b04;
+      --volt-hover: #924c03;
+      --volt-text: #a15605;
+      --volt-soft: rgba(173, 91, 4, 0.10);
+      --volt-border: rgba(173, 91, 4, 0.28);
+      --on-brand: #ffffff;
+
+      --teal: #157a50;
+      --teal-text: #157a50;
+      --teal-soft: rgba(21, 122, 80, 0.10);
+      --teal-border: rgba(21, 122, 80, 0.26);
+      --red: #c62828;
+      --red-text: #c62828;
+
+      --cal-v1: rgba(173, 91, 4, 0.14);
+      --cal-v2: rgba(173, 91, 4, 0.34);
+      --cal-v3: rgba(173, 91, 4, 0.66);
+      --cal-v4: #ad5b04;
+      --cal-v3-ink: #ffffff;
+      --cal-v4-ink: #ffffff;
+
+      --shadow-card: 0 1px 2px rgba(26, 24, 21, 0.06), 0 6px 16px rgba(26, 24, 21, 0.045);
+      --shadow-float: 0 2px 6px rgba(26, 24, 21, 0.08), 0 12px 28px rgba(26, 24, 21, 0.10);
+    }
+
+    /* Cool Mist Light Mode + Cobalt Blue (AA 5.17:1 on CTA · Dual-Layer Shadow) */
+    body.theme-light.accent-cobalt {
+      --bg: #f1f4f9;
+      --bg-2: #ffffff;
+      --surface: #ffffff;
+      --surface-grad: none;
+      --surface-2: #e9eef6;
+      --surface-3: #dce3ef;
+      --cockpit-bg: #ffffff;
+      --hud-bg: #ffffff;
+      --dock-bg: rgba(255, 255, 255, 0.94);
+
+      --ink: #111622;
+      --ink-2: #475266;
+      --ink-3: #5c687d;
+      --border: rgba(17, 22, 34, 0.07);
+      --border-hi: #ffffff;
+      --border-strong: rgba(17, 22, 34, 0.14);
+
+      --volt: #2563eb;
+      --volt-hover: #1d4ed8;
+      --volt-text: #1d4ed8;
+      --volt-soft: rgba(37, 99, 235, 0.10);
+      --volt-border: rgba(37, 99, 235, 0.28);
+      --on-brand: #ffffff;
+
+      --cal-v1: rgba(37, 99, 235, 0.14);
+      --cal-v2: rgba(37, 99, 235, 0.34);
+      --cal-v3: rgba(37, 99, 235, 0.66);
+      --cal-v4: #2563eb;
+      --cal-v3-ink: #ffffff;
+      --cal-v4-ink: #ffffff;
+
+      --shadow-card: 0 1px 2px rgba(17, 22, 34, 0.06), 0 6px 16px rgba(17, 22, 34, 0.045);
+      --shadow-float: 0 2px 6px rgba(17, 22, 34, 0.08), 0 12px 28px rgba(17, 22, 34, 0.10);
+    }
+
+    /* Apply Top-Light Edge Highlight + Subtle Sheen to Cards & Cockpit */
+    .card, .home-metric-card, .adv-panel, .coach-panel {
+      background-image: var(--surface-grad);
+      border-top-color: var(--border-hi);
+      box-shadow: var(--shadow-card);
+    }
+    .cockpit {
+      background: var(--cockpit-bg);
+      border-top-color: var(--border-hi);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Readiness Ring — Zero Overlap (Number inside circle, status cleanly underneath) */
+    .readiness-ring-btn {
+      width: auto;
+      min-width: 72px;
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-shrink: 0;
+      padding: 2px;
+    }
+    .ring-svg-wrap {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ring-sub-lbl {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-2);
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    /* iOS Safari Home Screen Install Banner */
+    .ios-install-box {
+      background: var(--surface);
+      background-image: var(--surface-grad);
+      border: 1px solid var(--volt-border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow-card);
+    }
+
   </style>
 </head>
 <body>
@@ -1750,6 +1992,16 @@
         <div style="font-size:11.5px;color:var(--ink-2);">주소창 없이 홈 화면에서 바로 실행</div>
       </div>
       <button id="pwa-install-btn" style="background:var(--volt);color:var(--on-brand);padding:7px 13px;border-radius:9px;font-size:12.5px;font-weight:700;">설치</button>
+    </div>
+    <div id="ios-install-box" class="ios-install-box">
+      <div style="min-width:0;flex:1;">
+        <div style="font-size:13.5px;font-weight:700;color:var(--ink);">아이폰 홈 화면에 SETARC 추가</div>
+        <div style="font-size:12px;color:var(--ink-2);margin-top:2px;">Safari 하단 공유(□↑) → 홈 화면에 추가</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+        <button type="button" onclick="openIosInstallGuideSheet()" style="background:var(--volt);color:var(--on-brand);padding:8px 12px;border-radius:10px;font-size:12.5px;font-weight:700;min-height:36px;">방법</button>
+        <button type="button" onclick="dismissIosInstallBanner()" aria-label="닫기" style="width:32px;height:32px;border-radius:9px;background:var(--surface-2);color:var(--ink-2);font-size:14px;">✕</button>
+      </div>
     </div>
 
     <header class="top-bar">
@@ -1789,15 +2041,17 @@
         </div>
 
         <button class="readiness-ring-btn" onclick="openReadinessSheet()" aria-label="훈련 준비도 상세">
-          <svg width="76" height="76" viewBox="0 0 76 76" style="transform:rotate(-90deg);">
-            <circle cx="38" cy="38" r="31" fill="none" stroke="var(--surface-3)" stroke-width="6"/>
-            <circle id="ring-arc" cx="38" cy="38" r="31" fill="none" stroke="var(--volt)" stroke-width="6" stroke-linecap="round"
-              stroke-dasharray="194.8" stroke-dashoffset="24" style="transition:stroke-dashoffset 600ms var(--ease);"/>
-          </svg>
-          <div class="ring-center">
-            <span id="ring-score" class="num" style="font-size:16px;font-weight:700;color:var(--ink);line-height:1;">92%</span>
-            <span id="ring-lbl" style="font-size:12px;font-weight:600;color:var(--ink-2);margin-top:2px;">준비됨</span>
+          <div class="ring-svg-wrap">
+            <svg width="68" height="68" viewBox="0 0 68 68" style="transform:rotate(-90deg);display:block;">
+              <circle cx="34" cy="34" r="28" fill="none" stroke="var(--surface-3)" stroke-width="5.5"/>
+              <circle id="ring-arc" cx="34" cy="34" r="28" fill="none" stroke="var(--volt)" stroke-width="5.5" stroke-linecap="round"
+                stroke-dasharray="175.9" stroke-dashoffset="22" style="transition:stroke-dashoffset 600ms var(--ease);"/>
+            </svg>
+            <div class="ring-center">
+              <span id="ring-score" class="num" style="font-size:16.5px;font-weight:700;color:var(--ink);line-height:1;letter-spacing:-0.03em;">92%</span>
+            </div>
           </div>
+          <span id="ring-lbl" class="ring-sub-lbl">준비됨</span>
         </button>
       </div>
 
@@ -2250,7 +2504,7 @@
         <div class="eyebrow">PREFERENCES</div>
         <h1 class="h1">설정</h1>
       </div>
-      <span class="badge b-muted num" id="setup-ver-pill">v0.6</span>
+      <span class="badge b-muted num" id="setup-ver-pill">v0.7</span>
     </div>
 
     <!-- 1. 휴식 타이머 · 백그라운드 알림 (최우선) -->
@@ -2421,11 +2675,11 @@
           <div class="h2">앱 정보 · 법적 고지</div>
           <div class="cap" style="margin-top:2px;">완전 무료 · 광고 없음 · 기기 내 안전 보관</div>
         </div>
-        <span class="badge b-solid-volt num" id="setup-ver-badge">v0.6</span>
+        <span class="badge b-solid-volt num" id="setup-ver-badge">v0.7</span>
       </div>
       <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:13px 14px;font-size:13px;color:var(--ink-2);line-height:1.7;">
         <div style="display:flex;justify-content:space-between;"><span>앱 이름</span><b style="color:var(--ink);">SETARC</b></div>
-        <div style="display:flex;justify-content:space-between;"><span>현재 버전</span><b style="color:var(--ink);" id="setup-ver-text">v0.6 (완전 무료)</b></div>
+        <div style="display:flex;justify-content:space-between;"><span>현재 버전</span><b style="color:var(--ink);" id="setup-ver-text">v0.7 (완전 무료)</b></div>
         <div style="display:flex;justify-content:space-between;"><span>빌드 일자</span><b style="color:var(--ink);" id="setup-build-date">2026.12.11</b></div>
         <div style="display:flex;justify-content:space-between;"><span>오픈소스 라이선스</span><b style="color:var(--ink);">Capacitor (MIT)</b></div>
         <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:12px;color:var(--ink-3);text-align:left;line-height:1.55;">
@@ -2516,7 +2770,7 @@
     </nav>
   </div>
 <script>
-const APP_VERSION = '0.6';
+const APP_VERSION = '0.7';
 const APP_BUILD_DATE = '2026.12.11';
 const APP_EDITION = 'free_store'; // 100% Free · Play Store Submission Ready (No Ads, No IAP)
 const LEGAL_URLS = {
@@ -2552,7 +2806,7 @@ function openLegalDocumentSheet(kind) {
         <div class="card" style="background:var(--surface-2);padding:13px 14px;font-size:12.5px;line-height:1.65;color:var(--ink-2);">
           <div><b style="color:var(--ink);">1. 일반 피트니스 참고 목적 (비의료 고지)</b><br/>본 앱에서 제공하는 운동 루틴, 중량·RIR 추천, 체성분 연동 가이드, 수분·단백질 및 유산소 제안은 <b>일반 피트니스 참고용이며 의학적 진단·치료·처방을 대체하지 않습니다.</b></div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">2. 안전 및 책임</b><br/>관절 통증, 어지러움, 심혈관·근골격계 기저질환이 있는 경우 운동을 중단하고 전문 의료진과 상담하세요. 모든 운동 수행의 최종 중량·강도 선택은 사용자 본인의 책임하에 안전하게 진행해야 합니다.</div>
-          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v0.6는 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
+          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v0.7은 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">4. 데이터 백업</b><br/>모든 기록은 기기 내부에만 저장되므로 기기 변경·초기화 전 설정의 JSON 백업 기능을 이용해 직접 보관해 주세요.</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
@@ -7584,7 +7838,7 @@ function renderToday() {
   }
 
   const rdy = evaluateReadiness();
-  const circ = 2 * Math.PI * 31;
+  const circ = 2 * Math.PI * 28;
   const arc = document.getElementById('ring-arc');
   arc.setAttribute('stroke-dashoffset', (circ * (1 - rdy.score / 100)).toFixed(1));
   arc.setAttribute('stroke', rdy.score >= 80 ? 'var(--volt)' : rdy.score >= 70 ? 'var(--teal-text)' : 'var(--warn)');
@@ -9227,7 +9481,7 @@ function applyTheme(mode, accent) {
   document.body.classList.toggle('theme-light', isLight);
   document.body.classList.toggle('accent-cobalt', acc === 'cobalt');
   const meta = document.getElementById('meta-theme-color');
-  if (meta) meta.setAttribute('content', isLight ? '#f3f4f7' : '#14161b');
+  if (meta) meta.setAttribute('content', isLight ? (acc === 'cobalt' ? '#f1f4f9' : '#f5f3ef') : (acc === 'cobalt' ? '#101318' : '#131210'));
 }
 function setThemeMode(mode) {
   state.prefs.theme = mode === 'light' ? 'light' : 'dark';
@@ -10039,6 +10293,46 @@ async function forceRefreshAppCache() {
   location.replace(location.pathname + '?v=' + APP_VERSION + '&t=' + Date.now());
 }
 
+
+function isIosSafariBrowser() {
+  try {
+    const ua = navigator.userAgent || '';
+    const isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const isStandalone = (window.navigator.standalone === true) || window.matchMedia('(display-mode: standalone)').matches;
+    return isIos && !isStandalone && !getNativeRestPlugin();
+  } catch (e) { return false; }
+}
+function dismissIosInstallBanner() {
+  try { localStorage.setItem('setarc_ios_banner_dismissed', '1'); } catch (e) {}
+  const el = document.getElementById('ios-install-box');
+  if (el) el.style.display = 'none';
+}
+function openIosInstallGuideSheet() {
+  openSheet(`
+    <div style="text-align:left;">
+      <h3 style="margin:0 0 8px;font-size:19px;font-weight:700;">아이폰 홈 화면에 앱으로 추가</h3>
+      <p class="sub" style="margin:0 0 12px;">Safari에서 한 번만 추가하면 주소창 없이 일반 앱처럼 바로 실행할 수 있어요.</p>
+      <div class="card" style="background:var(--surface-2);padding:14px;font-size:13px;line-height:1.7;color:var(--ink-2);">
+        <div><b style="color:var(--volt-text);">1단계.</b> 반드시 <b>Safari 브라우저</b>로 이 주소를 엽니다. (카카오톡 내부 브라우저라면 오른쪽 아래 Safari로 열기)</div>
+        <div style="margin-top:6px;"><b style="color:var(--volt-text);">2단계.</b> Safari 하단 가운데 <b>공유 아이콘(□↑)</b>을 누릅니다.</div>
+        <div style="margin-top:6px;"><b style="color:var(--volt-text);">3단계.</b> 아래로 내려 <b>'홈 화면에 추가'</b>를 누른 뒤 오른쪽 위 <b>'추가'</b>를 누르면 완료!</div>
+      </div>
+      <div class="cap" style="margin:0 0 12px;color:var(--ink-3);line-height:1.5;">
+        ※ 모든 운동 기록은 아이폰 내부에만 독립 저장됩니다. iOS 정책상 화면을 켜둔 상태에서 휴식 타이머 알림이 가장 정확히 동작합니다.
+      </div>
+      <button type="button" class="btn-volt" onclick="closeSheet()">확인했어요</button>
+    </div>
+  `);
+}
+if (isIosSafariBrowser()) {
+  try {
+    if (!localStorage.getItem('setarc_ios_banner_dismissed')) {
+      const ibox = document.getElementById('ios-install-box');
+      if (ibox) ibox.style.display = 'flex';
+    }
+  } catch (e) {}
+}
+
 if (!getNativeRestPlugin() && 'serviceWorker' in navigator && location.protocol.startsWith('http')) {
   let _swRefreshing = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -10047,7 +10341,7 @@ if (!getNativeRestPlugin() && 'serviceWorker' in navigator && location.protocol.
     location.reload();
   });
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(reg => {
+    navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
       swRegRef = reg;
       reg.update().catch(() => {});
       if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });

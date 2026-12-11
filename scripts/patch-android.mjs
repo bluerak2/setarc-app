@@ -3,8 +3,8 @@ import path from 'path';
 
 const root = process.cwd();
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf-8'));
-const appVersionName = String(pkg.version || '0.6.0').replace(/\.0$/, '');
-const appVersionCode = Number(pkg.versionCode) || 6;
+const appVersionName = String(pkg.version || '0.7.0').replace(/\.0$/, '');
+const appVersionCode = Number(pkg.versionCode) || 7;
 
 const androidMain = path.join(root, 'android', 'app', 'src', 'main');
 const pkgDir = path.join(androidMain, 'java', 'app', 'setarc', 'workout');
@@ -93,7 +93,7 @@ const bgColorPath = path.join(resDir, 'values', 'ic_launcher_background.xml');
 if (fs.existsSync(bgColorPath)) {
   fs.writeFileSync(
     bgColorPath,
-    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#14161b</color>\n</resources>\n',
+    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#131210</color>\n</resources>\n',
     'utf-8'
   );
 }

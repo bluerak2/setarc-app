@@ -14,8 +14,8 @@ public class MainActivity extends BridgeActivity {
         try {
             Window w = getWindow();
             if (w != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-                w.setStatusBarColor(Color.parseColor("#14161b"));
-                w.setNavigationBarColor(Color.parseColor("#14161b"));
+                w.setStatusBarColor(Color.parseColor("#131210"));
+                w.setNavigationBarColor(Color.parseColor("#131210"));
             }
         } catch (Exception ignored) {}
     }

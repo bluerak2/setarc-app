@@ -1,5 +1,5 @@
-const CACHE_NAME = 'setarc-v0.6';
-const ASSETS = ['/', '/index.html', '/manifest.json', '/icon-192-v14.png', '/icon-512-v14.png', '/badge-96.png'];
+const CACHE_NAME = 'setarc-v0.7';
+const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png', './badge-96.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
@@ -24,18 +24,19 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const reqUrl = new URL(e.request.url);
-  const isDoc = e.request.mode === 'navigate' || e.request.destination === 'document' || reqUrl.pathname === '/' || reqUrl.pathname.endsWith('/index.html');
+  if (reqUrl.origin !== self.location.origin) return;
+  const isDoc = e.request.mode === 'navigate' || e.request.destination === 'document' || reqUrl.pathname.endsWith('/') || reqUrl.pathname.endsWith('/index.html');
   if (isDoc) {
     e.respondWith(
       fetch(new Request(e.request.url, { cache: 'no-store' }))
         .then(r => {
           if (r && r.ok) {
             const cl = r.clone();
-            caches.open(CACHE_NAME).then(c => c.put('/index.html', cl));
+            caches.open(CACHE_NAME).then(c => c.put('./index.html', cl));
           }
           return r;
         })
-        .catch(() => caches.match('/index.html').then(r => r || caches.match('/')))
+        .catch(() => caches.match('./index.html').then(r => r || caches.match('./')))
     );
     return;
   }
@@ -78,7 +79,6 @@ self.addEventListener('message', e => {
     const endTime = Number(data.endTime) || 0;
     const delay = Math.max(0, endTime - Date.now());
 
-    // Optional single 10-second pre-warning in background / screen-off
     if (data.preWarn10 && delay > 11000) {
       const delay10 = Math.max(0, endTime - 10000 - Date.now());
       swPre10Timer = setTimeout(() => {
@@ -86,8 +86,8 @@ self.addEventListener('message', e => {
           if (vis) return;
           return self.registration.showNotification('SETARC · 휴식 10초 전', {
             body: data.preBody || '10초 뒤 휴식이 종료됩니다. 다음 세트를 준비하세요!',
-            icon: '/icon-192-v14.png',
-            badge: '/badge-96.png',
+            icon: './icon-192-v14.png',
+            badge: './badge-96.png',
             vibrate: [200],
             tag: 'setarc-rest-10s',
             renotify: true,
@@ -105,8 +105,8 @@ self.addEventListener('message', e => {
         .catch(() => {});
       self.registration.showNotification('SETARC · 휴식 완료!', {
         body: data.body || '휴식이 끝났습니다. 다음 세트를 시작하세요!',
-        icon: '/icon-192-v14.png',
-        badge: '/badge-96.png',
+        icon: './icon-192-v14.png',
+        badge: './badge-96.png',
         vibrate: [250, 90, 250, 90, 380],
         tag: 'setarc-rest-done',
         renotify: true,
@@ -125,8 +125,8 @@ self.addEventListener('message', e => {
     if (alertMode === 'mute') return;
     self.registration.showNotification(data.title || 'SETARC · 휴식 완료!', {
       body: data.body || '다음 세트를 시작하세요!',
-      icon: '/icon-192-v14.png',
-      badge: '/badge-96.png',
+      icon: './icon-192-v14.png',
+      badge: './badge-96.png',
       vibrate: Array.isArray(data.vibrate) ? data.vibrate : [250, 90, 250, 90, 380],
       tag: data.tag || 'setarc-rest-done',
       renotify: true,
@@ -143,7 +143,7 @@ self.addEventListener('notificationclick', e => {
       for (const client of clientList) {
         if ('focus' in client) return client.focus();
       }
-      if (self.clients.openWindow) return self.clients.openWindow('/');
+      if (self.clients.openWindow) return self.clients.openWindow('./');
     })
   );
 });
