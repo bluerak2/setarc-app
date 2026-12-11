@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f1516" id="meta-theme-color" />
+  <meta name="theme-color" content="#eff6f5" id="meta-theme-color" />
   <meta name="color-scheme" content="dark light" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SETARC" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="./icon-192-v14.png?v=09" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=09" />
-  <title>SETARC v1.0</title>
+  <link rel="icon" type="image/png" href="./icon-192-v14.png?v=11" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=11" />
+  <title>SETARC v1.1</title>
   <style>
     /* =======================================================================
        SETARC v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
@@ -2477,6 +2477,278 @@
       opacity: 1;
     }
 
+
+    /* =========================================================================
+       SETARC v1.1 HARMONIZED 5-THEME COMPANION TOKENS + MOTION STAGE + RIR UX
+       ========================================================================= */
+    :root {
+      --teal: #38b2ac;
+      --teal-text: #72e2d1;
+      --teal-soft: rgba(56, 178, 172, 0.16);
+      --teal-done: rgba(56, 178, 172, 0.13);
+      --teal-border: rgba(114, 226, 209, 0.32);
+      --on-comp: #0d1718;
+    }
+    body.theme-light {
+      --teal: #0e7490;
+      --teal-text: #0e6a75;
+      --teal-soft: rgba(14, 116, 144, 0.10);
+      --teal-done: rgba(14, 116, 144, 0.09);
+      --teal-border: rgba(14, 116, 144, 0.28);
+      --on-comp: #ffffff;
+    }
+    body.accent-lavender {
+      --teal: #8e9cf2;
+      --teal-text: #a6b5ff;
+      --teal-soft: rgba(142, 156, 242, 0.16);
+      --teal-done: rgba(142, 156, 242, 0.13);
+      --teal-border: rgba(166, 181, 255, 0.34);
+      --on-comp: #15111e;
+    }
+    body.theme-light.accent-lavender {
+      --teal: #4f46b8;
+      --teal-text: #463fa8;
+      --teal-soft: rgba(79, 70, 184, 0.10);
+      --teal-done: rgba(79, 70, 184, 0.08);
+      --teal-border: rgba(79, 70, 184, 0.28);
+      --on-comp: #ffffff;
+    }
+    body.accent-pink {
+      --teal: #d694c2;
+      --teal-text: #e6afd6;
+      --teal-soft: rgba(214, 148, 194, 0.16);
+      --teal-done: rgba(214, 148, 194, 0.13);
+      --teal-border: rgba(230, 175, 214, 0.34);
+      --on-comp: #1c1116;
+    }
+    body.theme-light.accent-pink {
+      --teal: #8c4272;
+      --teal-text: #7f3a67;
+      --teal-soft: rgba(140, 66, 114, 0.10);
+      --teal-done: rgba(140, 66, 114, 0.08);
+      --teal-border: rgba(140, 66, 114, 0.28);
+      --on-comp: #ffffff;
+    }
+    body.accent-amber {
+      --teal: #d4a857;
+      --teal-text: #e5c17a;
+      --teal-soft: rgba(212, 168, 87, 0.16);
+      --teal-done: rgba(212, 168, 87, 0.13);
+      --teal-border: rgba(229, 193, 122, 0.34);
+      --on-comp: #151310;
+    }
+    body.theme-light.accent-amber {
+      --teal: #7b6120;
+      --teal-text: #6e561b;
+      --teal-soft: rgba(123, 97, 32, 0.11);
+      --teal-done: rgba(123, 97, 32, 0.09);
+      --teal-border: rgba(123, 97, 32, 0.28);
+      --on-comp: #ffffff;
+    }
+    body.accent-cobalt {
+      --teal: #3898db;
+      --teal-text: #76c4f7;
+      --teal-soft: rgba(56, 152, 219, 0.16);
+      --teal-done: rgba(56, 152, 219, 0.13);
+      --teal-border: rgba(118, 196, 247, 0.34);
+      --on-comp: #0f151d;
+    }
+    body.theme-light.accent-cobalt {
+      --teal: #0f6b99;
+      --teal-text: #0c5e87;
+      --teal-soft: rgba(15, 107, 153, 0.10);
+      --teal-done: rgba(15, 107, 153, 0.09);
+      --teal-border: rgba(15, 107, 153, 0.28);
+      --on-comp: #ffffff;
+    }
+
+    .chk-pill.on {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: var(--on-comp);
+    }
+    .btn-teal {
+      color: var(--teal-text);
+      border-color: var(--teal-border);
+      background: var(--teal-soft);
+    }
+    body.theme-light .ex-thumb,
+    body.theme-light .ex-thumb-sm,
+    body.theme-light .rep-ex-thumb {
+      background: radial-gradient(circle at 50% 35%, #ffffff 0%, var(--surface-2) 100%);
+      border-color: var(--border-strong);
+    }
+
+    /* Planfit-Style Top Live Exercise Motion Player */
+    .motion-stage-card {
+      background: var(--surface);
+      background-image: var(--surface-grad);
+      border: 1px solid var(--border-strong);
+      border-top-color: var(--border-hi);
+      border-radius: var(--r-xl);
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+    .motion-stage-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .motion-canvas-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 215px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 32%, var(--surface-2) 0%, var(--bg) 100%);
+      border: 1px solid var(--border);
+    }
+    body.theme-light .motion-canvas-box {
+      background: radial-gradient(circle at 50% 28%, #ffffff 0%, var(--surface-2) 100%);
+    }
+    .motion-canvas-box canvas {
+      width: 100%; height: 100%; display: block;
+    }
+    .motion-phase-pill {
+      position: absolute; left: 10px; top: 10px;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700;
+      background: rgba(15, 21, 22, 0.72); color: #f4f7f8;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    body.theme-light .motion-phase-pill {
+      background: rgba(255, 255, 255, 0.90); color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+    .motion-phase-dot {
+      width: 7px; height: 7px; border-radius: 99px;
+      background: #ef4444;
+      transition: background-color 180ms ease;
+    }
+    .motion-ctrl-bar {
+      position: absolute; right: 10px; bottom: 10px;
+      display: flex; align-items: center; gap: 5px;
+    }
+    .motion-ctrl-btn {
+      padding: 5px 9px; border-radius: 9px; min-height: 30px;
+      font-size: 11.5px; font-weight: 700;
+      background: rgba(15, 21, 22, 0.68); color: #f4f7f8;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    }
+    body.theme-light .motion-ctrl-btn {
+      background: rgba(255, 255, 255, 0.90); color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+    .motion-cue-row {
+      margin-top: 10px;
+      display: flex; align-items: flex-start; gap: 8px;
+      padding: 9px 11px; border-radius: 12px;
+      background: var(--surface-2);
+      font-size: 12.5px; line-height: 1.48; color: var(--ink-2);
+    }
+    .motion-stage-card.collapsed .motion-canvas-box,
+    .motion-stage-card.collapsed .motion-cue-row {
+      display: none;
+    }
+    .motion-stage-card.collapsed .motion-stage-head {
+      margin-bottom: 0;
+    }
+
+    /* Inline RIR Guide Pill & Home Beginner RIR Tip */
+    .rir-help-chip {
+      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+      padding: 2px 7px; border-radius: 999px;
+      background: var(--volt-soft); color: var(--volt-text);
+      border: 1px solid var(--volt-border);
+      font-size: 11px; font-weight: 700; line-height: 1.25;
+      min-height: 24px;
+    }
+    .home-rir-tip {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--surface);
+      background-image: var(--surface-grad);
+      border: 1px solid var(--volt-border);
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Inline Previous Set Hint, PR Badge & Plate Calculator */
+    .prev-set-hint {
+      font-size: 11px; color: var(--ink-3); font-weight: 500;
+      padding: 0 6px 5px 44px;
+      margin-top: -2px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .pr-trophy-badge {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 2px 7px; border-radius: 7px;
+      background: var(--volt); color: var(--on-brand);
+      font-size: 10.5px; font-weight: 700;
+    }
+    .plate-bar-viz {
+      display: flex; align-items: center; justify-content: center; gap: 3px;
+      padding: 18px 10px; border-radius: 16px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      margin-bottom: 12px; min-height: 92px;
+    }
+    .plate-disc {
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 5px; font-size: 10.5px; font-weight: 700; color: #ffffff;
+      writing-mode: vertical-rl; text-orientation: mixed;
+      box-shadow: inset 1px 0 0 rgba(255,255,255,0.28);
+    }
+
+    /* Studio-Refined Anatomy Heatmap Plate */
+    .anatomy-plate {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      padding: 12px; border-radius: 18px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .anatomy-card-col {
+      display: flex; flex-direction: column; align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 4px 8px;
+    }
+    .anatomy-view-lbl {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+      color: var(--ink-3); margin-bottom: 4px;
+    }
+    .anatomy-hit {
+      cursor: pointer;
+      transition: filter 180ms ease, stroke-width 180ms ease;
+    }
+    .anatomy-hit.active-m {
+      stroke: var(--volt) !important;
+      stroke-width: 2.3 !important;
+      filter: drop-shadow(0 0 5px var(--volt));
+    }
+
+    /* Picker Equipment Filter Row */
+    .equip-chip-row {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .equip-chip-row::-webkit-scrollbar { display: none; }
+    .equip-chip {
+      flex-shrink: 0; padding: 5px 11px; border-radius: 999px; min-height: 30px;
+      font-size: 12px; font-weight: 600;
+      background: var(--surface-2); color: var(--ink-2);
+      border: 1px solid var(--border);
+    }
+    .equip-chip.active {
+      background: var(--teal-soft); color: var(--teal-text);
+      border-color: var(--teal-border);
+    }
+
   </style>
 </head>
 <body>
@@ -2626,6 +2898,18 @@
       </div>
     </section>
 
+    <!-- 4.5 초보자 친화 RIR 빠른 안내 카드 (닫기 가능) -->
+    <div id="home-rir-tip" class="home-rir-tip">
+      <div onclick="openRirExplainSheet()" style="min-width:0;flex:1;cursor:pointer;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <span class="badge b-volt" style="font-size:11px;padding:2px 7px;">RIR 10초 가이드</span>
+          <span style="font-size:13.5px;font-weight:700;color:var(--ink);">RIR이 뭔가요?</span>
+        </div>
+        <div class="cap" style="margin-top:3px;">세트 끝나고 "몇 개 더 들 수 있는지"만 고르면 증량을 자동 계산해 드려요 →</div>
+      </div>
+      <button type="button" onclick="dismissHomeRirTip()" aria-label="안내 닫기" style="width:32px;height:32px;border-radius:9px;background:var(--surface-2);color:var(--ink-3);font-size:13px;flex-shrink:0;">✕</button>
+    </div>
+
     <!-- 5. 접이식 스마트 코칭 (초보자에게 깔끔한 홈 · 중급자에게 1탭 고급 기능) -->
     <div class="coach-panel" id="smart-coach-panel">
       <button class="coach-head" onclick="toggleSmartCoachPanel()">
@@ -2716,6 +3000,7 @@
       </div>
 
       <div class="ex-rail" id="live-ex-rail"></div>
+      <div id="live-motion-stage"></div>
       <div id="live-ex-cards" style="padding-bottom:155px;"></div>
     </div>
   </main>
@@ -2724,8 +3009,8 @@
   <main id="page-report" class="page">
     <div class="top-bar">
       <div>
-        <div class="eyebrow">CALENDAR & REPORT</div>
-        <h1 class="h1">운동 달력 · 리포트</h1>
+        <div class="eyebrow">ANALYTICS & CALENDAR</div>
+        <h1 class="h1">운동 분석 · 달력</h1>
       </div>
       <button class="icon-sq accent" onclick="previewFreeWorkout(uiState.selectedCalDate)" aria-label="기록 추가">
         <svg class="ico-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -3001,7 +3286,7 @@
         <div class="eyebrow">PREFERENCES</div>
         <h1 class="h1">설정</h1>
       </div>
-      <span class="badge b-muted num" id="setup-ver-pill">v1.0</span>
+      <span class="badge b-muted num" id="setup-ver-pill">v1.1</span>
     </div>
 
     <!-- 1. 휴식 타이머 · 백그라운드 알림 (최우선) -->
@@ -3083,8 +3368,8 @@
 
       <div class="cap" style="margin-bottom:6px;color:var(--ink);font-weight:600;">화면 모드</div>
       <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:12px;" id="set-theme-seg">
-        <button class="seg-b" data-theme="dark" onclick="setThemeMode('dark')">다크 모드 (기본)</button>
-        <button class="seg-b" data-theme="light" onclick="setThemeMode('light')">라이트 모드</button>
+        <button class="seg-b" data-theme="light" onclick="setThemeMode('light')">라이트 모드 (기본)</button>
+        <button class="seg-b" data-theme="dark" onclick="setThemeMode('dark')">다크 모드</button>
       </div>
 
       <div class="cap" style="margin-bottom:6px;color:var(--ink);font-weight:600;">언어 · Language</div>
@@ -3175,11 +3460,11 @@
           <div class="h2">앱 정보 · 법적 고지</div>
           <div class="cap" style="margin-top:2px;">완전 무료 · 광고 없음 · 기기 내 안전 보관</div>
         </div>
-        <span class="badge b-solid-volt num" id="setup-ver-badge">v1.0</span>
+        <span class="badge b-solid-volt num" id="setup-ver-badge">v1.1</span>
       </div>
       <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:13px 14px;font-size:13px;color:var(--ink-2);line-height:1.7;">
         <div style="display:flex;justify-content:space-between;"><span>앱 이름</span><b style="color:var(--ink);">SETARC</b></div>
-        <div style="display:flex;justify-content:space-between;"><span>현재 버전</span><b style="color:var(--ink);" id="setup-ver-text">v1.0 (완전 무료)</b></div>
+        <div style="display:flex;justify-content:space-between;"><span>현재 버전</span><b style="color:var(--ink);" id="setup-ver-text">v1.1 (완전 무료)</b></div>
         <div style="display:flex;justify-content:space-between;"><span>빌드 일자</span><b style="color:var(--ink);" id="setup-build-date">2026.12.11</b></div>
         <div style="display:flex;justify-content:space-between;"><span>오픈소스 라이선스</span><b style="color:var(--ink);">Capacitor (MIT)</b></div>
         <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:12px;color:var(--ink-3);text-align:left;line-height:1.55;">
@@ -3253,11 +3538,11 @@
       <button class="dock-btn" data-tab="train" onclick="switchTab('train')">
         <span id="dock-live-dot" class="dock-live-dot"></span>
         <svg class="ico-sm" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-        <span>루틴</span>
+        <span>운동</span>
       </button>
       <button class="dock-btn" data-tab="report" onclick="switchTab('report')">
-        <svg class="ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <span>달력</span>
+        <svg class="ico-sm" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>분석</span>
       </button>
       <button class="dock-btn" data-tab="body" onclick="switchTab('body')">
         <svg class="ico-sm" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -3270,7 +3555,7 @@
     </nav>
   </div>
 <script>
-const APP_VERSION = '1.0';
+const APP_VERSION = '1.1';
 const APP_BUILD_DATE = '2026.12.11';
 const APP_EDITION = 'free_store'; // 100% Free · Play Store Submission Ready (No Ads, No IAP)
 const LEGAL_URLS = {
@@ -3306,7 +3591,7 @@ function openLegalDocumentSheet(kind) {
         <div class="card" style="background:var(--surface-2);padding:13px 14px;font-size:12.5px;line-height:1.65;color:var(--ink-2);">
           <div><b style="color:var(--ink);">1. 일반 피트니스 참고 목적 (비의료 고지)</b><br/>본 앱에서 제공하는 운동 루틴, 중량·RIR 추천, 체성분 연동 가이드, 수분·단백질 및 유산소 제안은 <b>일반 피트니스 참고용이며 의학적 진단·치료·처방을 대체하지 않습니다.</b></div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">2. 안전 및 책임</b><br/>관절 통증, 어지러움, 심혈관·근골격계 기저질환이 있는 경우 운동을 중단하고 전문 의료진과 상담하세요. 모든 운동 수행의 최종 중량·강도 선택은 사용자 본인의 책임하에 안전하게 진행해야 합니다.</div>
-          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v1.0은 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
+          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v1.1은 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">4. 데이터 백업</b><br/>모든 기록은 기기 내부에만 저장되므로 기기 변경·초기화 전 설정의 JSON 백업 기능을 이용해 직접 보관해 주세요.</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
@@ -5859,14 +6144,791 @@ function renderExerciseIllustration(exName, size = 60) {
   return `<svg width="${size}" height="${size}" viewBox="0 0 120 120">${defs}${fn()}</svg>`;
 }
 
+
+/* =========================================================================
+   SETARC v1.1 SMOOTH 60FPS EXERCISE MOTION PLAYER (PLANFIT-STYLE)
+   ========================================================================= */
+const motionState = {
+  collapsed: false,
+  paused: false,
+  speed: 1.0,
+  liveExName: null,
+  liveRaf: 0,
+  sheetRaf: 0
+};
+
+function stopMotionLoop(which) {
+  if ((which === 'live' || which === 'all') && motionState.liveRaf) {
+    cancelAnimationFrame(motionState.liveRaf);
+    motionState.liveRaf = 0;
+  }
+  if ((which === 'sheet' || which === 'all') && motionState.sheetRaf) {
+    cancelAnimationFrame(motionState.sheetRaf);
+    motionState.sheetRaf = 0;
+  }
+}
+
+function toggleMotionCollapsed() {
+  motionState.collapsed = !motionState.collapsed;
+  const card = document.getElementById('live-motion-card');
+  if (card) card.classList.toggle('collapsed', motionState.collapsed);
+  const btn = document.getElementById('btn-motion-collapse');
+  if (btn) btn.textContent = motionState.collapsed ? '영상 펼치기 ▾' : '영상 접기 ▴';
+  if (motionState.collapsed) stopMotionLoop('live');
+  else if (motionState.liveExName) startMotionCanvas('live-motion-canvas', motionState.liveExName, 'live');
+}
+
+function toggleMotionPause() {
+  motionState.paused = !motionState.paused;
+  document.querySelectorAll('.js-motion-pause-btn').forEach(b => {
+    b.textContent = motionState.paused ? '▶ 재생' : '⏸ 일시정지';
+  });
+}
+
+function toggleMotionSpeed() {
+  motionState.speed = motionState.speed === 1.0 ? 0.7 : 1.0;
+  document.querySelectorAll('.js-motion-speed-btn').forEach(b => {
+    b.textContent = motionState.speed === 0.7 ? '0.7x 천천히' : '1.0x';
+  });
+}
+
+function focusLiveMotionExercise(exIdx) {
+  uiState.lastActiveExIdx = exIdx;
+  if (!activeSession || !activeSession.exercises[exIdx]) return;
+  renderLiveMotionStage(activeSession.exercises[exIdx].name, exIdx);
+}
+
+function evalTempoPhase(elapsedSec) {
+  const cycle = 3.6;
+  const u = (((elapsedSec % cycle) + cycle) % cycle) / cycle;
+  const ease = t => 0.5 - 0.5 * Math.cos(Math.PI * Math.max(0, Math.min(1, t)));
+  if (u < 0.28) return { p: ease(u / 0.28), label: '▲ 수축 · 힘주기', dot: '#ef4444', isConc: true };
+  if (u < 0.38) return { p: 1.0, label: '● 정점 1초 수축', dot: '#f43f5e', isConc: true };
+  if (u < 0.90) return { p: 1.0 - ease((u - 0.38) / 0.52), label: '▼ 이완 · 2~3초 천천히', dot: '#f59e0b', isConc: false };
+  return { p: 0.0, label: '○ 준비 · 호흡 정돈', dot: '#64748b', isConc: false };
+}
+
+function drawMotionFrame(ctx, W, H, exName, p, isConc, isLight) {
+  const pat = typeof getExercisePattern === 'function' ? getExercisePattern(exName) : 'chest_flat_press';
+  const eq = typeof getExerciseEquipType === 'function' ? getExerciseEquipType(exName) : 'barbell';
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.save();
+  const sc = Math.min(W / 320, H / 180);
+  ctx.translate((W - 320 * sc) / 2, (H - 180 * sc) / 2);
+  ctx.scale(sc, sc);
+  const fY = 152;
+
+  ctx.strokeStyle = isLight ? 'rgba(16, 29, 30, 0.055)' : 'rgba(255, 255, 255, 0.055)';
+  ctx.lineWidth = 1;
+  for (let gx = 40; gx <= 280; gx += 48) {
+    ctx.beginPath(); ctx.moveTo(gx, 10); ctx.lineTo(gx, fY); ctx.stroke();
+  }
+  const flGrad = ctx.createLinearGradient(0, fY, 0, 180);
+  flGrad.addColorStop(0, isLight ? 'rgba(21,126,119,0.11)' : 'rgba(255,255,255,0.08)');
+  flGrad.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = flGrad;
+  ctx.fillRect(0, fY, 320, 28);
+  ctx.strokeStyle = isLight ? 'rgba(16,29,30,0.16)' : 'rgba(255,255,255,0.16)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(18, fY); ctx.lineTo(302, fY); ctx.stroke();
+
+  const bodyBase = isLight ? '#c8d5df' : '#9eb0c2';
+  const bodyHi = isLight ? '#eef4f8' : '#dde7f0';
+  const bodyEdge = isLight ? '#405363' : '#1b2633';
+  const steelCol = isLight ? '#4b5d6c' : '#7b8fa3';
+  const padCol = isLight ? '#2a3a45' : '#2f3d4b';
+  const plateCol = isLight ? '#162c2e' : '#1c2430';
+  const pulseAlpha = 0.45 + 0.55 * p;
+  const muscleHot = isConc ? `rgba(239, 68, 68, ${pulseAlpha.toFixed(2)})` : `rgba(245, 158, 11, ${(0.42 + 0.45 * p).toFixed(2)})`;
+  const muscleCore = isConc ? '#ef4444' : '#f59e0b';
+
+  const limb = (x1, y1, x2, y2, r1, r2, hot = false) => {
+    const dx = x2 - x1, dy = y2 - y1;
+    const len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len, uy = dy / len;
+    const nx = -uy, ny = ux;
+    const g = ctx.createLinearGradient(x1 + nx * r1, y1 + ny * r1, x1 - nx * r1, y1 - ny * r1);
+    if (hot) {
+      g.addColorStop(0, isConc ? '#fda4af' : '#fde68a');
+      g.addColorStop(0.5, muscleCore);
+      g.addColorStop(1, isConc ? '#9f1239' : '#b45309');
+    } else {
+      g.addColorStop(0, bodyHi);
+      g.addColorStop(0.55, bodyBase);
+      g.addColorStop(1, isLight ? '#98aab8' : '#657789');
+    }
+    ctx.save();
+    if (hot) {
+      ctx.shadowColor = muscleHot;
+      ctx.shadowBlur = 12 * (0.5 + 0.5 * p);
+    }
+    ctx.beginPath();
+    ctx.moveTo(x1 + nx * r1, y1 + ny * r1);
+    ctx.quadraticCurveTo((x1 + x2) / 2 + nx * (r1 + r2) * 0.58, (y1 + y2) / 2 + ny * (r1 + r2) * 0.58, x2 + nx * r2, y2 + ny * r2);
+    ctx.arc(x2, y2, r2, Math.atan2(ny, nx), Math.atan2(-ny, -nx), false);
+    ctx.quadraticCurveTo((x1 + x2) / 2 - nx * (r1 + r2) * 0.58, (y1 + y2) / 2 - ny * (r1 + r2) * 0.58, x1 - nx * r1, y1 - ny * r1);
+    ctx.arc(x1, y1, r1, Math.atan2(-ny, -nx), Math.atan2(ny, nx), false);
+    ctx.closePath();
+    ctx.fillStyle = g;
+    ctx.fill();
+    ctx.lineWidth = 1.25;
+    ctx.strokeStyle = hot ? (isConc ? '#7f1d1d' : '#78350f') : bodyEdge;
+    ctx.stroke();
+    ctx.restore();
+  };
+
+  const head = (x, y, r = 10) => {
+    const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, 1, x, y, r);
+    g.addColorStop(0, '#ffffff');
+    g.addColorStop(0.65, bodyBase);
+    g.addColorStop(1, isLight ? '#8ea0b0' : '#586a7c');
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = g; ctx.fill();
+    ctx.lineWidth = 1.25; ctx.strokeStyle = bodyEdge; ctx.stroke();
+  };
+
+  const bench = (x1, y1, x2, y2, thick = 9) => {
+    ctx.save();
+    ctx.strokeStyle = steelCol; ctx.lineWidth = 4; ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(lerp(x1, x2, 0.2), lerp(y1, y2, 0.2) + 4); ctx.lineTo(lerp(x1, x2, 0.2), fY);
+    ctx.moveTo(lerp(x1, x2, 0.8), lerp(y1, y2, 0.8) + 4); ctx.lineTo(lerp(x1, x2, 0.8), fY);
+    ctx.stroke();
+    ctx.strokeStyle = padCol; ctx.lineWidth = thick; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.restore();
+  };
+
+  const plateWeight = (x, y, r = 13) => {
+    ctx.save();
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle = plateCol; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = steelCol; ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y, r * 0.32, 0, Math.PI * 2);
+    ctx.fillStyle = '#94a3b8'; ctx.fill();
+    ctx.restore();
+  };
+
+  const dumbbell = (x, y, angle = 0) => {
+    ctx.save();
+    ctx.translate(x, y); ctx.rotate(angle);
+    ctx.fillStyle = steelCol; ctx.fillRect(-10, -2, 20, 4);
+    ctx.fillStyle = plateCol;
+    ctx.fillRect(-14, -7, 6, 14);
+    ctx.fillRect(8, -7, 6, 14);
+    ctx.restore();
+  };
+
+  const cableTower = (tx, stackMoveY) => {
+    ctx.save();
+    ctx.fillStyle = isLight ? '#d8e3eb' : '#25313e';
+    ctx.strokeStyle = steelCol; ctx.lineWidth = 2;
+    ctx.fillRect(tx - 13, 22, 26, fY - 22);
+    ctx.strokeRect(tx - 13, 22, 26, fY - 22);
+    const sy = 94 - stackMoveY * 22;
+    for (let k = 0; k < 5; k++) {
+      ctx.fillStyle = k === 0 ? (isLight ? '#157e77' : '#6dd5cb') : plateCol;
+      ctx.fillRect(tx - 9, sy + k * 7, 18, 5);
+    }
+    ctx.restore();
+  };
+
+  const glowZone = (x, y, rx, ry, rot = 0) => {
+    ctx.save();
+    ctx.translate(x, y); ctx.rotate(rot);
+    const g = ctx.createRadialGradient(0, 0, 2, 0, 0, Math.max(rx, ry));
+    g.addColorStop(0, muscleHot);
+    g.addColorStop(1, 'rgba(239,68,68,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  };
+
+  const arrow = (x1, y1, x2, y2) => {
+    ctx.save();
+    ctx.strokeStyle = isConc ? '#0ea5e9' : '#f59e0b';
+    ctx.fillStyle = ctx.strokeStyle;
+    ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - 7 * Math.cos(ang - 0.5), y2 - 7 * Math.sin(ang - 0.5));
+    ctx.lineTo(x2 - 7 * Math.cos(ang + 0.5), y2 - 7 * Math.sin(ang + 0.5));
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  };
+
+  if (pat === 'chest_flat_press' || pat === 'chest_decline_press') {
+    if (exName.includes('딥스')) {
+      ctx.strokeStyle = steelCol; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(128, 76); ctx.lineTo(128, fY); ctx.moveTo(192, 76); ctx.lineTo(192, fY);
+      ctx.moveTo(118, 76); ctx.lineTo(202, 76); ctx.stroke();
+      const dy = lerp(22, 0, p);
+      limb(154, 78 + dy, 148, 114 + dy, 7, 5, false);
+      limb(166, 78 + dy, 172, 114 + dy, 7, 5, false);
+      limb(160, 48 + dy, 160, 82 + dy, 13, 10, true);
+      glowZone(160, 56 + dy, 18, 12);
+      head(160, 32 + dy, 9);
+      const elbY = lerp(46, 62, p);
+      limb(146, 52 + dy, 132, elbY + dy, 5.5, 4.5, true); limb(132, elbY + dy, 136, 76, 4.5, 3.8, false);
+      limb(174, 52 + dy, 188, elbY + dy, 5.5, 4.5, true); limb(188, elbY + dy, 184, 76, 4.5, 3.8, false);
+      arrow(218, isConc ? 90 : 54, 218, isConc ? 54 : 90);
+    } else if (exName.includes('푸쉬업')) {
+      const lift = lerp(0, 26, p);
+      limb(92, fY - 6, 142, fY - 12 - lift * 0.45, 6.5, 5, false);
+      limb(142, fY - 12 - lift * 0.45, 204, fY - 18 - lift, 10, 8.5, true);
+      glowZone(196, fY - 16 - lift, 18, 10, -0.2);
+      head(220, fY - 22 - lift, 9);
+      const ex = lerp(192, 204, p), ey = lerp(fY - 4, fY - 10 - lift * 0.45, p);
+      limb(200, fY - 16 - lift, ex, ey, 5.2, 4.4, true);
+      limb(ex, ey, 206, fY - 3, 4.2, 3.5, false);
+      arrow(248, isConc ? 136 : 104, 248, isConc ? 104 : 136);
+    } else {
+      const dec = pat === 'chest_decline_press' ? 10 : 0;
+      bench(92, 114 + dec, 212, 114 - dec, 9);
+      ctx.strokeStyle = steelCol; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(118, 52); ctx.lineTo(118, fY); ctx.stroke();
+      limb(204, 110 - dec, 232, 118, 7.5, 6, false);
+      limb(232, 118, 238, fY - 4, 5.5, 4, false);
+      limb(134, 106 + dec * 0.5, 204, 108 - dec * 0.5, 11, 9, true);
+      glowZone(146, 102 + dec * 0.3, 18, 11);
+      head(114, 104 + dec * 0.6, 9);
+      const barY = lerp(94, 52, p);
+      const elbX = lerp(138, 146, p), elbY = lerp(118, 76, p);
+      limb(144, 102, elbX, elbY, 5.5, 4.6, true);
+      limb(elbX, elbY, 146, barY, 4.4, 3.6, false);
+      if (eq === 'dumbbell') dumbbell(146, barY, 0);
+      else plateWeight(146, barY, 15);
+      arrow(186, isConc ? 92 : 52, 186, isConc ? 52 : 92);
+    }
+  } else if (pat === 'chest_incline_press' || pat === 'shoulder_press') {
+    const isSh = pat === 'shoulder_press';
+    const backX = isSh ? 132 : 114, backY = isSh ? 64 : 78;
+    bench(backX, backY, 162, 118, 9);
+    bench(158, 118, 198, 118, 8);
+    limb(166, 116, 208, 118, 7.5, 6, false);
+    limb(208, 118, 214, fY - 4, 5.5, 4, false);
+    limb(backX + 16, backY + 12, 164, 112, 11, 9.5, !isSh);
+    if (!isSh) glowZone(backX + 26, backY + 20, 16, 11, -0.4);
+    head(backX + 8, backY - 4, 9);
+    const handX = lerp(backX + 28, backX + 22, p);
+    const handY = lerp(backY + 10, backY - 30, p);
+    const elbX = lerp(backX + 20, backX + 22, p);
+    const elbY = lerp(backY + 34, backY - 6, p);
+    limb(backX + 18, backY + 14, elbX, elbY, 5.8, 4.6, isSh);
+    if (isSh) glowZone(backX + 18, backY + 12, 13, 11);
+    limb(elbX, elbY, handX, handY, 4.5, 3.6, false);
+    if (eq === 'dumbbell') dumbbell(handX, handY, 0);
+    else plateWeight(handX, handY, 13);
+    arrow(handX + 34, isConc ? backY + 8 : backY - 28, handX + 34, isConc ? backY - 28 : backY + 8);
+  } else if (pat === 'chest_flat_fly' || pat === 'chest_incline_fly') {
+    if (eq === 'cable') { cableTower(52, p); cableTower(268, p); }
+    head(160, 38, 9.5);
+    limb(160, 52, 160, 96, 14, 10.5, true);
+    glowZone(160, 64, 24, 14);
+    limb(151, 98, 146, fY - 4, 6.5, 4.5, false);
+    limb(169, 98, 174, fY - 4, 6.5, 4.5, false);
+    const hxL = lerp(100, 150, p), hxR = lerp(220, 170, p);
+    const hy = pat === 'chest_incline_fly' ? lerp(88, 60, p) : lerp(66, 70, p);
+    const exL = lerp(122, 142, p), exR = lerp(198, 178, p);
+    if (eq === 'cable') {
+      ctx.strokeStyle = steelCol; ctx.lineWidth = 1.6;
+      const cy = pat === 'chest_incline_fly' ? 124 : 52;
+      ctx.beginPath(); ctx.moveTo(64, cy); ctx.lineTo(hxL, hy); ctx.moveTo(256, cy); ctx.lineTo(hxR, hy); ctx.stroke();
+    }
+    limb(144, 58, exL, hy + 4, 5.5, 4.5, false); limb(exL, hy + 4, hxL, hy, 4.5, 3.6, false);
+    limb(176, 58, exR, hy + 4, 5.5, 4.5, false); limb(exR, hy + 4, hxR, hy, 4.5, 3.6, false);
+    if (eq === 'dumbbell') { dumbbell(hxL, hy, 1.3); dumbbell(hxR, hy, -1.3); }
+    arrow(102, 42, isConc ? 140 : 88, 42);
+    arrow(218, 42, isConc ? 180 : 232, 42);
+  } else if (pat === 'back_vertical_pull') {
+    if (exName.includes('풀업') || exName.includes('친업') || exName.includes('풀 업')) {
+      ctx.strokeStyle = steelCol; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(96, 26); ctx.lineTo(224, 26); ctx.moveTo(106, 26); ctx.lineTo(106, fY); ctx.moveTo(214, 26); ctx.lineTo(214, fY); ctx.stroke();
+      const lift = lerp(0, 34, p);
+      head(160, 62 - lift, 9);
+      limb(160, 74 - lift, 160, 114 - lift, 14, 10, true);
+      glowZone(146, 86 - lift, 12, 16); glowZone(174, 86 - lift, 12, 16);
+      limb(153, 114 - lift, 150, 144 - lift, 6, 4.5, false);
+      limb(167, 114 - lift, 170, 144 - lift, 6, 4.5, false);
+      const elbY = lerp(52, 74, p), elbX = lerp(24, 34, p);
+      limb(146, 78 - lift, 160 - elbX, elbY - lift * 0.4, 5.2, 4.4, false);
+      limb(160 - elbX, elbY - lift * 0.4, 134, 28, 4.2, 3.6, false);
+      limb(174, 78 - lift, 160 + elbX, elbY - lift * 0.4, 5.2, 4.4, false);
+      limb(160 + elbX, elbY - lift * 0.4, 186, 28, 4.2, 3.6, false);
+      arrow(238, isConc ? 88 : 50, 238, isConc ? 50 : 88);
+    } else {
+      cableTower(72, p);
+      ctx.strokeStyle = steelCol; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(72, 22); ctx.lineTo(176, 22); ctx.stroke();
+      bench(152, 114, 202, 114, 9);
+      limb(176, 114, 148, 118, 7, 5.5, false); limb(148, 118, 144, fY - 4, 5.2, 4, false);
+      head(176, 56, 9);
+      limb(176, 68, 176, 110, 13.5, 10, true);
+      glowZone(164, 82, 11, 16); glowZone(188, 82, 11, 16);
+      const barY = lerp(34, 76, p);
+      ctx.strokeStyle = steelCol; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(176, 22); ctx.lineTo(176, barY); ctx.stroke();
+      ctx.strokeStyle = plateCol; ctx.lineWidth = 4; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(132, barY); ctx.lineTo(220, barY); ctx.stroke();
+      const elbY = lerp(52, 92, p);
+      limb(163, 72, 144, elbY, 5.2, 4.4, false); limb(144, elbY, 142, barY, 4.2, 3.5, false);
+      limb(189, 72, 208, elbY, 5.2, 4.4, false); limb(208, elbY, 210, barY, 4.2, 3.5, false);
+      arrow(242, isConc ? 38 : 78, 242, isConc ? 78 : 38);
+    }
+  } else if (pat === 'back_lat_row' || pat === 'back_upper_row' || pat === 'back_shrug' || pat === 'back_lat_iso') {
+    if (pat === 'back_shrug') {
+      head(160, 38, 9.5);
+      const shY = lerp(58, 46, p);
+      limb(160, 56, 160, 100, 14, 10.5, false);
+      glowZone(160, shY - 2, 22, 10);
+      limb(151, 100, 146, fY - 4, 6.5, 4.5, false); limb(169, 100, 174, fY - 4, 6.5, 4.5, false);
+      limb(144, shY, 140, 96 - (58 - shY), 5.2, 4, false); dumbbell(140, 98 - (58 - shY), 0);
+      limb(176, shY, 180, 96 - (58 - shY), 5.2, 4, false); dumbbell(180, 98 - (58 - shY), 0);
+      arrow(212, isConc ? 66 : 44, 212, isConc ? 44 : 66);
+    } else if (pat === 'back_lat_iso') {
+      cableTower(74, p);
+      head(200, 42, 9);
+      limb(194, 54, 180, 98, 11, 9, true);
+      glowZone(186, 72, 14, 16, 0.2);
+      limb(180, 98, 174, fY - 4, 6.5, 4.5, false);
+      const hx = lerp(128, 172, p), hy = lerp(58, 106, p);
+      ctx.strokeStyle = steelCol; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(86, 36); ctx.lineTo(hx, hy); ctx.stroke();
+      limb(190, 58, hx, hy, 5, 3.8, false);
+      arrow(126, isConc ? 72 : 104, 152, isConc ? 104 : 72);
+    } else {
+      cableTower(68, p);
+      bench(136, 116, 224, 116, 9);
+      limb(194, 112, 140, 126, 7.5, 5.5, false); limb(140, 126, 112, 134, 5.5, 4, false);
+      head(196, 54, 9);
+      limb(196, 66, 194, 110, 11, 9.5, true);
+      glowZone(200, 82, 14, 18);
+      const hx = lerp(122, 178, p), elbX = lerp(160, 224, p);
+      const hy = pat === 'back_upper_row' ? 76 : 92;
+      ctx.strokeStyle = steelCol; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(80, hy); ctx.lineTo(hx, hy); ctx.stroke();
+      limb(192, 72, elbX, hy + 4, 5.5, 4.5, false);
+      limb(elbX, hy + 4, hx, hy, 4.4, 3.6, false);
+      arrow(isConc ? 124 : 176, 56, isConc ? 176 : 124, 56);
+    }
+  } else if (pat === 'shoulder_lateral' || pat === 'shoulder_front' || pat === 'shoulder_rear') {
+    head(160, 38, 9.5);
+    limb(160, 52, 160, 98, 14, 10, false);
+    glowZone(144, 56, 12, 10); glowZone(176, 56, 12, 10);
+    limb(151, 98, 146, fY - 4, 6.5, 4.5, false); limb(169, 98, 174, fY - 4, 6.5, 4.5, false);
+    const ang = lerp(0.18, 1.48, p);
+    const lx = 144 - Math.sin(ang) * 44, ly = 58 + Math.cos(ang) * 44;
+    const rx = 176 + Math.sin(ang) * 44, ry = 58 + Math.cos(ang) * 44;
+    limb(144, 58, lx, ly, 5.2, 3.8, true); dumbbell(lx, ly, ang);
+    limb(176, 58, rx, ry, 5.2, 3.8, true); dumbbell(rx, ry, -ang);
+    arrow(90, isConc ? 96 : 56, 90, isConc ? 56 : 96);
+    arrow(230, isConc ? 96 : 56, 230, isConc ? 56 : 96);
+  } else if (pat === 'leg_quad_squat' || pat === 'leg_quad_unilateral') {
+    const drop = lerp(34, 0, p);
+    const hipX = lerp(136, 160, p), hipY = 92 + drop;
+    const kneeX = lerp(186, 166, p), kneeY = 122 + drop * 0.25;
+    const shX = 162, shY = 50 + drop;
+    if (eq !== 'bodyweight' && eq !== 'dumbbell') {
+      ctx.strokeStyle = steelCol; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(shX, shY - 8); ctx.lineTo(shX, shY + 6); ctx.stroke();
+      plateWeight(shX, shY - 4, 14);
+    }
+    limb(hipX, hipY, kneeX, kneeY, 9.5, 7, true);
+    glowZone((hipX + kneeX) / 2, (hipY + kneeY) / 2, 18, 12, 0.3);
+    limb(kneeX, kneeY, 162, fY - 4, 6.2, 4.4, false);
+    if (pat === 'leg_quad_unilateral') {
+      limb(hipX, hipY, 126, 126 + drop * 0.3, 8, 6, false);
+      limb(126, 126 + drop * 0.3, 108, fY - 4, 5.5, 4, false);
+    }
+    limb(shX, shY, hipX, hipY, 10.5, 9.5, false);
+    head(shX + 4, shY - 14, 9);
+    limb(shX, shY + 4, shX - 6, shY + 26, 4.8, 3.8, false);
+    if (eq === 'dumbbell') dumbbell(shX - 6, shY + 34, 1.5);
+    arrow(222, isConc ? 96 : 56, 222, isConc ? 56 : 96);
+  } else if (pat === 'leg_quad_iso' || pat === 'leg_ham_curl') {
+    const isExt = pat === 'leg_quad_iso';
+    bench(108, 106, 174, 106, 10);
+    bench(108, 62, 114, 106, 9);
+    head(122, 48, 9);
+    limb(120, 62, 124, 102, 10.5, 9, false);
+    limb(124, 102, 174, 104, 9, 7, true);
+    glowZone(150, isExt ? 98 : 109, 20, 9);
+    const ang = isExt ? lerp(1.52, 0.12, p) : lerp(0.18, 1.55, p);
+    const fx = 174 + Math.cos(ang) * 44, fy = 104 + Math.sin(ang) * 44;
+    limb(174, 104, fx, fy, 6.2, 4.4, false);
+    ctx.beginPath(); ctx.arc(fx, fy, 6.5, 0, Math.PI * 2);
+    ctx.fillStyle = padCol; ctx.fill(); ctx.strokeStyle = steelCol; ctx.lineWidth = 2; ctx.stroke();
+    arrow(228, isExt ? (isConc ? 132 : 98) : (isConc ? 98 : 132), 228, isExt ? (isConc ? 98 : 132) : (isConc ? 132 : 98));
+  } else if (pat === 'leg_hinge' || pat === 'leg_glute') {
+    if (pat === 'leg_glute') {
+      bench(78, 106, 122, 106, 10);
+      const hipY = lerp(132, 102, p);
+      head(100, 92, 8.5);
+      limb(114, 102, 166, hipY, 10.5, 9.5, true);
+      glowZone(166, hipY + 4, 18, 12);
+      plateWeight(166, hipY - 4, 13);
+      limb(166, hipY, 212, 106, 8.5, 6.5, false);
+      limb(212, 106, 214, fY - 4, 6, 4.2, false);
+      arrow(166, isConc ? 84 : 58, 166, isConc ? 58 : 84);
+    } else {
+      const hipX = lerp(128, 154, p), hipY = lerp(96, 90, p);
+      const shX = lerp(194, 158, p), shY = lerp(74, 48, p);
+      limb(hipX, hipY, 158, 122, 9, 7, true);
+      glowZone((hipX + 158) / 2 - 4, (hipY + 122) / 2 + 4, 16, 12);
+      limb(158, 122, 156, fY - 4, 6, 4.2, false);
+      limb(shX, shY, hipX, hipY, 10.5, 9, true);
+      head(shX + lerp(14, 2, p), shY - lerp(4, 14, p), 9);
+      const barX = lerp(188, 168, p), barY = lerp(128, 102, p);
+      limb(shX, shY + 4, barX, barY, 5, 3.8, false);
+      if (eq === 'dumbbell') dumbbell(barX, barY, 0);
+      else plateWeight(barX, barY, 14);
+      arrow(230, isConc ? 112 : 66, 230, isConc ? 66 : 112);
+    }
+  } else if (pat === 'leg_calf') {
+    const rise = lerp(0, 18, p);
+    head(160, 34 - rise, 9);
+    limb(160, 46 - rise, 160, 92 - rise, 12, 9, false);
+    limb(156, 92 - rise, 156, 122 - rise, 7.5, 6, false);
+    limb(156, 122 - rise, 158, fY - 6 - rise * 0.4, 6.2, 4.2, true);
+    glowZone(156, 134 - rise * 0.7, 11, 14);
+    arrow(204, isConc ? 128 : 96, 204, isConc ? 96 : 128);
+  } else if (pat === 'bicep_curl' || pat === 'bicep_brachialis' || pat === 'forearm') {
+    head(150, 36, 9.5);
+    limb(150, 48, 150, 96, 11.5, 9.5, false);
+    limb(150, 96, 148, fY - 4, 7.5, 4.8, false);
+    limb(152, 56, 154, 88, 5.8, 4.8, pat !== 'forearm');
+    if (pat !== 'forearm') glowZone(154, 72, 11, 14);
+    const ang = lerp(1.38, -0.78, p);
+    const hx = 154 + Math.cos(ang) * 32, hy = 88 + Math.sin(ang) * 32;
+    limb(154, 88, hx, hy, 4.6, 3.6, pat === 'bicep_brachialis' || pat === 'forearm');
+    if (eq === 'barbell') plateWeight(hx, hy, 11);
+    else dumbbell(hx, hy, ang);
+    arrow(208, isConc ? 106 : 64, 208, isConc ? 64 : 106);
+  } else if (pat === 'tricep_pushdown' || pat === 'tricep_overhead' || pat === 'tricep_press') {
+    if (pat === 'tricep_overhead') {
+      cableTower(74, p);
+      head(168, 46, 9);
+      limb(166, 58, 162, 102, 11, 9, false);
+      limb(162, 102, 158, fY - 4, 7, 4.5, false);
+      limb(164, 62, 160, 34, 5.5, 4.5, true);
+      glowZone(162, 48, 10, 14);
+      const ang = lerp(2.55, 0.05, p);
+      const hx = 160 + Math.cos(ang) * 30, hy = 34 - Math.sin(ang) * 24;
+      ctx.strokeStyle = steelCol; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(86, 48); ctx.lineTo(hx, hy); ctx.stroke();
+      limb(160, 34, hx, hy, 4.4, 3.5, false);
+      arrow(212, isConc ? 42 : 24, 224, isConc ? 24 : 42);
+    } else {
+      cableTower(236, p);
+      head(154, 36, 9);
+      limb(154, 48, 154, 96, 11, 9, false);
+      limb(154, 96, 152, fY - 4, 7, 4.5, false);
+      limb(156, 56, 158, 86, 5.5, 4.5, true);
+      glowZone(155, 70, 10, 14);
+      const ang = lerp(-0.55, 1.35, p);
+      const hx = 158 + Math.cos(ang) * 32, hy = 86 + Math.sin(ang) * 32;
+      ctx.strokeStyle = steelCol; ctx.lineWidth = 1.8;
+      ctx.beginPath(); ctx.moveTo(224, 26); ctx.lineTo(hx, hy); ctx.stroke();
+      limb(158, 86, hx, hy, 4.4, 3.5, false);
+      arrow(204, isConc ? 68 : 112, 204, isConc ? 112 : 68);
+    }
+  } else {
+    if (pat === 'abs_leg_raise') {
+      ctx.strokeStyle = steelCol; ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(124, 22); ctx.lineTo(196, 22); ctx.stroke();
+      head(160, 50, 8.5);
+      limb(160, 62, 160, 100, 11, 9, true);
+      glowZone(160, 84, 14, 16);
+      limb(154, 64, 142, 24, 4.5, 3.5, false); limb(166, 64, 178, 24, 4.5, 3.5, false);
+      const ang = lerp(1.52, 0.25, p);
+      const lx = 160 + Math.cos(ang) * 44, ly = 100 + Math.sin(ang) * 44;
+      limb(160, 100, lx, ly, 6.8, 4.5, false);
+      arrow(218, isConc ? 132 : 96, 218, isConc ? 96 : 132);
+    } else {
+      const curl = lerp(0, 28, p);
+      limb(166, fY - 8, 204, fY - 30, 7.5, 5.5, false);
+      limb(204, fY - 30, 228, fY - 5, 5.5, 4, false);
+      limb(118 + curl * 0.4, fY - 12 - curl, 166, fY - 8, 10, 8.5, true);
+      glowZone(146, fY - 14 - curl * 0.4, 18, 10);
+      head(104 + curl * 0.55, fY - 16 - curl * 1.15, 9);
+      arrow(102, isConc ? 124 : 96, 120, isConc ? 96 : 124);
+    }
+  }
+  ctx.restore();
+}
+
+function startMotionCanvas(canvasId, exName, slot) {
+  stopMotionLoop(slot);
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let lastTs = performance.now();
+  let accSec = 0;
+
+  const loop = (ts) => {
+    const el = document.getElementById(canvasId);
+    if (!el || !el.isConnected) {
+      stopMotionLoop(slot);
+      return;
+    }
+    if (document.hidden || (slot === 'live' && (uiState.currentTab !== 'train' || motionState.collapsed))) {
+      lastTs = ts;
+      const id = requestAnimationFrame(loop);
+      if (slot === 'live') motionState.liveRaf = id; else motionState.sheetRaf = id;
+      return;
+    }
+    const dt = Math.min(0.08, (ts - lastTs) / 1000);
+    lastTs = ts;
+    if (!motionState.paused) accSec += dt * motionState.speed;
+
+    const dpr = Math.min(2.5, window.devicePixelRatio || 1);
+    const rect = el.getBoundingClientRect();
+    const cw = Math.max(240, Math.round(rect.width));
+    const ch = Math.max(135, Math.round(rect.height));
+    if (el.width !== Math.round(cw * dpr) || el.height !== Math.round(ch * dpr)) {
+      el.width = Math.round(cw * dpr);
+      el.height = Math.round(ch * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const ph = evalTempoPhase(accSec);
+    const isLight = document.body.classList.contains('theme-light');
+    drawMotionFrame(ctx, cw, ch, exName, ph.p, ph.isConc, isLight);
+
+    const lblEl = document.getElementById(canvasId + '-phase');
+    const dotEl = document.getElementById(canvasId + '-dot');
+    if (lblEl && lblEl.textContent !== ph.label) lblEl.textContent = ph.label;
+    if (dotEl) dotEl.style.backgroundColor = ph.dot;
+
+    const id = requestAnimationFrame(loop);
+    if (slot === 'live') motionState.liveRaf = id; else motionState.sheetRaf = id;
+  };
+  const id = requestAnimationFrame(loop);
+  if (slot === 'live') motionState.liveRaf = id; else motionState.sheetRaf = id;
+}
+
+function renderLiveMotionStage(exName, exIdx) {
+  const host = document.getElementById('live-motion-stage');
+  if (!host) return;
+  if (!exName) {
+    stopMotionLoop('live');
+    host.innerHTML = '';
+    return;
+  }
+  motionState.liveExName = exName;
+  const info = getMuscleInfo(exName);
+  const prims = (info.primary || []).map(m => `<span class="badge b-volt" style="font-size:11px;padding:2px 7px;">주동근 · ${m}</span>`).join('');
+  const secs = (info.secondary || []).slice(0, 2).map(m => `<span class="badge b-muted" style="font-size:11px;padding:2px 7px;">협응 · ${m}</span>`).join('');
+  host.innerHTML = `
+    <div id="live-motion-card" class="motion-stage-card ${motionState.collapsed ? 'collapsed' : ''}">
+      <div class="motion-stage-head">
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${exIdx + 1}. ${exName}</div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;">${prims}${secs}</div>
+        </div>
+        <button id="btn-motion-collapse" type="button" class="badge b-muted" style="padding:6px 10px;min-height:32px;flex-shrink:0;" onclick="toggleMotionCollapsed()">${motionState.collapsed ? '영상 펼치기 ▾' : '영상 접기 ▴'}</button>
+      </div>
+      <div class="motion-canvas-box">
+        <canvas id="live-motion-canvas"></canvas>
+        <div class="motion-phase-pill">
+          <span id="live-motion-canvas-dot" class="motion-phase-dot"></span>
+          <span id="live-motion-canvas-phase">▲ 수축 · 힘주기</span>
+        </div>
+        <div class="motion-ctrl-bar">
+          <button type="button" class="motion-ctrl-btn js-motion-speed-btn" onclick="toggleMotionSpeed()">${motionState.speed === 0.7 ? '0.7x 천천히' : '1.0x'}</button>
+          <button type="button" class="motion-ctrl-btn js-motion-pause-btn" onclick="toggleMotionPause()">${motionState.paused ? '▶ 재생' : '⏸ 일시정지'}</button>
+          <button type="button" class="motion-ctrl-btn" onclick="openExercisePreviewSheet('${escJs(exName)}')">크게</button>
+        </div>
+      </div>
+      <div class="motion-cue-row">
+        <span style="color:var(--volt-text);font-weight:700;flex-shrink:0;">자세 팁</span>
+        <span>${info.cue}</span>
+      </div>
+    </div>`;
+  if (!motionState.collapsed) {
+    startMotionCanvas('live-motion-canvas', exName, 'live');
+  }
+}
+
+/* =========================================================================
+   SETARC v1.1 ACCESSIBLE RIR EXPLAINER, PLATE CALCULATOR & KOREAN FUN SUMMARY
+   ========================================================================= */
+function dismissHomeRirTip() {
+  try { localStorage.setItem('setarc_rir_tip_dismissed', '1'); } catch (e) {}
+  const el = document.getElementById('home-rir-tip');
+  if (el) el.style.display = 'none';
+}
+
+function getRirShortMeaning(rir) {
+  const r = Number(rir);
+  if (r <= 0) return 'RIR 0 · 한계 (더 이상 못 듦)';
+  if (r === 1) return 'RIR 1 · 1개 더 들 수 있음 (고강도)';
+  if (r === 2) return 'RIR 2 · 2개 여유 (표준 추천)';
+  if (r === 3) return 'RIR 3 · 3개 여유 (적당함)';
+  return 'RIR 4+ · 여유 많음 (증량 고려)';
+}
+
+function openRirExplainSheet() {
+  openSheet(`
+    <div style="text-align:left;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+        <h3 style="margin:0;font-size:19px;font-weight:700;">RIR 10초 완벽 가이드</h3>
+        <span class="badge b-volt">Reps In Reserve</span>
+      </div>
+      <p class="sub" style="margin:0 0 14px;"><b>RIR = 세트가 끝났을 때 "몇 개 더 들 수 있었는지"</b>를 뜻합니다. 이것만 체크하면 SETARC이 다음 주 무게와 횟수를 자동으로 맞춰줍니다.</p>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+        <div class="card" style="padding:11px 13px;margin:0;background:var(--surface-2);display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div><b style="color:var(--red-text);">R0 · 실패지점</b><div class="cap">1개도 더 못 들 만큼 완전 한계</div></div>
+          <span class="badge b-red">한계</span>
+        </div>
+        <div class="card" style="padding:11px 13px;margin:0;background:var(--surface-2);display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div><b style="color:var(--volt-text);">R1 · 1개 여유</b><div class="cap">젖 먹던 힘까지 내면 1개 더 가능</div></div>
+          <span class="badge b-volt">근비대 최상</span>
+        </div>
+        <div class="card" style="padding:11px 13px;margin:0;background:var(--teal-soft);border-color:var(--teal-border);display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div><b style="color:var(--teal-text);">R2 · 2개 여유 (추천)</b><div class="cap">자세 안 무너지고 2개 더 가능한 정도</div></div>
+          <span class="badge b-teal">표준 추천</span>
+        </div>
+        <div class="card" style="padding:11px 13px;margin:0;background:var(--surface-2);display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div><b style="color:var(--ink);">R3 · 3개 여유</b><div class="cap">적당히 힘듦 · 피로할 때·워밍업</div></div>
+          <span class="badge b-muted">안정적</span>
+        </div>
+        <div class="card" style="padding:11px 13px;margin:0;background:var(--surface-2);display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div><b style="color:var(--ink-2);">R4 · 4개 이상 여유</b><div class="cap">가벼움 → 다음 세트/주에 증량 추천</div></div>
+          <span class="badge b-muted">가벼움</span>
+        </div>
+      </div>
+      <div class="cap" style="margin-bottom:14px;padding:10px 12px;border-radius:12px;background:var(--surface-2);line-height:1.55;">
+        <b>초보자 팁:</b> 처음엔 기본값 <b>R2</b>로 두고, 너무 가벼웠으면 <b>+</b>(R3~R4), 아주 힘들었으면 <b>−</b>(R0~R1)만 눌러도 충분합니다!
+      </div>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn-out" style="flex:1;" onclick="openGuideSheet()">부위별 적정 세트표</button>
+        <button type="button" class="btn-volt" style="flex:1;" onclick="closeSheet()">이해했어요</button>
+      </div>
+    </div>
+  `);
+}
+
+let plateCalcTargetKg = 60;
+let plateCalcBarKg = 20;
+function openPlateCalcSheet(targetKg, barKg) {
+  plateCalcTargetKg = Math.max(0, Number(targetKg) || 60);
+  if (typeof barKg === 'number') plateCalcBarKg = barKg;
+  renderPlateCalcSheet();
+}
+function renderPlateCalcSheet() {
+  const perSide = Math.max(0, (plateCalcTargetKg - plateCalcBarKg) / 2);
+  const avail = [
+    { w: 20, h: 62, c: '#2563eb' },
+    { w: 15, h: 56, c: '#d97706' },
+    { w: 10, h: 50, c: '#15803d' },
+    { w: 5,  h: 42, c: '#475569' },
+    { w: 2.5,h: 35, c: '#dc2626' },
+    { w: 1.25,h: 29, c: '#64748b' }
+  ];
+  let rem = Math.round(perSide * 100) / 100;
+  const picked = [];
+  for (const p of avail) {
+    while (rem >= p.w - 0.001 && picked.length < 8) {
+      picked.push(p);
+      rem = Math.round((rem - p.w) * 100) / 100;
+    }
+  }
+  const actualTotal = plateCalcBarKg + picked.reduce((s, p) => s + p.w * 2, 0);
+  const sideHtml = picked.length
+    ? picked.map(p => `<div class="plate-disc" style="width:${p.w>=10?18:15}px;height:${p.h}px;background:${p.c};">${p.w}</div>`).join('')
+    : `<span class="cap">빈 바벨 (${plateCalcBarKg}kg)</span>`;
+  openSheet(`
+    <div style="text-align:left;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+        <h3 style="margin:0;font-size:19px;font-weight:700;">원판 계산기</h3>
+        <span class="badge b-volt num">총 ${actualTotal}kg</span>
+      </div>
+      <p class="sub" style="margin:0 0 12px;">바벨 한쪽에 끼울 원판 조합을 자동으로 계산해 드립니다.</p>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+        <span class="cap" style="font-weight:600;color:var(--ink);">목표 중량</span>
+        <input type="number" step="2.5" value="${plateCalcTargetKg}" onchange="plateCalcTargetKg=Math.max(0,Number(this.value)||0);renderPlateCalcSheet();"
+          class="num-in" style="width:110px;text-align:center;" />
+        <span class="cap">kg</span>
+      </div>
+      <div class="seg" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px;">
+        ${[20, 15, 10].map(b => `<button type="button" class="seg-b ${plateCalcBarKg===b?'active':''}" onclick="plateCalcBarKg=${b};renderPlateCalcSheet();">${b===20?'20kg 표준바':(b===15?'15kg 바':'10kg 스미스')}</button>`).join('')}
+      </div>
+      <div class="plate-bar-viz">
+        <div style="width:36px;height:10px;border-radius:4px 0 0 4px;background:#64748b;"></div>
+        <div style="width:8px;height:20px;border-radius:2px;background:#94a3b8;"></div>
+        ${sideHtml}
+        <div style="width:18px;height:8px;border-radius:0 3px 3px 0;background:#64748b;"></div>
+      </div>
+      <div style="text-align:center;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:14px;">
+        한쪽당 <span style="color:var(--volt-text);" class="num">${perSide}kg</span>
+        ${picked.length ? `(${picked.map(p => p.w + 'kg').join(' + ')})` : '(원판 없음)'}
+      </div>
+      <button type="button" class="btn-out" onclick="closeSheet()">닫기</button>
+    </div>
+  `);
+}
+
+function getFunVolumeComparison(totalKg) {
+  if (totalKg >= 11000) return `오늘 시내버스 ${(totalKg / 11000).toFixed(1)}대 무게를 번쩍 들어 올렸어요!`;
+  if (totalKg >= 4500) return `오늘 쏘나타 ${(totalKg / 1500).toFixed(1)}대 무게를 들어 올렸어요!`;
+  if (totalKg >= 1900) return `오늘 모닝(경차) ${(totalKg / 950).toFixed(1)}대 무게를 들어 올렸어요!`;
+  if (totalKg >= 400) return `오늘 20kg 쌀포대 ${Math.round(totalKg / 20)}포대를 옮긴 셈이에요!`;
+  if (totalKg > 0) return `오늘 2L 생수(6개입) ${Math.max(1, Math.round(totalKg / 12))}묶음 무게를 들어 올렸어요!`;
+  return `오늘도 꾸준히 한 걸음 더 강해졌어요!`;
+}
+
+function openWorkoutCelebrationSheet(savedW, newPrList, weekCompleted) {
+  const info = calcWorkoutVolume(savedW);
+  const cal = calcWorkoutCalories(savedW);
+  const funMsg = info.vol > 0 ? getFunVolumeComparison(info.vol) : '유산소 완주! 심폐 지구력이 한 단계 올라갔어요!';
+  const prHtml = newPrList.length
+    ? `<div class="card" style="background:var(--volt-soft);border-color:var(--volt-border);padding:11px 13px;margin-bottom:12px;text-align:left;">
+         <div style="font-size:12.5px;font-weight:700;color:var(--volt-text);margin-bottom:4px;">🏆 오늘 달성한 신기록 (PR)</div>
+         <div style="font-size:13px;color:var(--ink);line-height:1.55;">${newPrList.join(' · ')}</div>
+       </div>`
+    : '';
+  openSheet(`
+    <div style="text-align:center;">
+      <div style="font-size:34px;line-height:1;margin-bottom:8px;">🎉</div>
+      <h3 style="margin:0 0 4px;font-size:21px;font-weight:700;">오운완! 기록 저장 완료</h3>
+      <p class="sub" style="margin:0 0 14px;color:var(--volt-text);font-weight:600;">${funMsg}</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;">
+        <div class="card" style="padding:12px 6px;margin:0;"><div style="font-size:17px;font-weight:700;" class="num">${info.vol.toLocaleString()}</div><div class="cap">총 볼륨(kg)</div></div>
+        <div class="card" style="padding:12px 6px;margin:0;"><div style="font-size:17px;font-weight:700;color:var(--volt-text);" class="num">${info.effSets}</div><div class="cap">완료 세트</div></div>
+        <div class="card" style="padding:12px 6px;margin:0;"><div style="font-size:17px;font-weight:700;color:var(--teal-text);" class="num">~${cal.total}</div><div class="cap">소모 kcal</div></div>
+      </div>
+      ${prHtml}
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        ${weekCompleted ? `<button type="button" class="btn-volt" onclick="closeSheet();switchTab('today');setTimeout(()=>openNextWeekOptimizerSheet(),220);">이번 주 완주! 다음 주 루틴 자동 세팅 →</button>` : ''}
+        <button type="button" class="${weekCompleted ? 'btn-out' : 'btn-volt'}" onclick="closeSheet();uiState.reportSub='calendar';switchTab('report');">운동 분석 · 달력 보기</button>
+      </div>
+    </div>
+  `);
+}
+
 function openExercisePreviewSheet(exName) {
   const info = getMuscleInfo(exName);
   const rirRec = getRirRecommendation(exName);
   const sci = getExerciseScienceMeta(exName);
   openSheet(`
     <div style="display:flex;flex-direction:column;align-items:center;text-align:center;">
-      <div style="width:192px;height:192px;border-radius:24px;background:var(--thumb-bg);border:1.5px solid var(--border-strong);display:flex;align-items:center;justify-content:center;margin-bottom:12px;">
-        ${safeIllust(exName, 174)}
+      <div class="motion-canvas-box" style="width:100%;max-height:205px;margin-bottom:10px;">
+        <canvas id="sheet-motion-canvas"></canvas>
+        <div class="motion-phase-pill">
+          <span id="sheet-motion-canvas-dot" class="motion-phase-dot"></span>
+          <span id="sheet-motion-canvas-phase">▲ 수축 · 힘주기</span>
+        </div>
+        <div class="motion-ctrl-bar">
+          <button type="button" class="motion-ctrl-btn js-motion-speed-btn" onclick="toggleMotionSpeed()">${motionState.speed === 0.7 ? '0.7x 천천히' : '1.0x'}</button>
+          <button type="button" class="motion-ctrl-btn js-motion-pause-btn" onclick="toggleMotionPause()">${motionState.paused ? '▶ 재생' : '⏸ 일시정지'}</button>
+        </div>
       </div>
       <div class="sci-legend">
         <span><i class="sci-dot" style="background:#ef4444;"></i>주동근</span>
@@ -5906,6 +6968,7 @@ function openExercisePreviewSheet(exName) {
       <button class="btn-out" onclick="closeSheet()">닫기</button>
     </div>
   `);
+  setTimeout(() => startMotionCanvas('sheet-motion-canvas', exName, 'sheet'), 30);
 }
 
 /* =========================================================================
@@ -6036,12 +7099,12 @@ function renderAnatomySvgHtml(loadMap) {
   const ln = '#475569', fib = '#64748b', hair = '#334155';
 
   const makeDefs = (p) => `<defs>
-    <linearGradient id="${p}0" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#9ca8b8"/>
-      <stop offset="28%" stop-color="#e8edf4"/>
-      <stop offset="52%" stop-color="#f8fafc"/>
-      <stop offset="78%" stop-color="#cfd9e5"/>
-      <stop offset="100%" stop-color="#8b98aa"/>
+    <linearGradient id="${p}0" x1="0%" y1="0%" x2="100%" y2="8%">
+      <stop offset="0%" stop-color="#b4c0cf"/>
+      <stop offset="26%" stop-color="#eef2f7"/>
+      <stop offset="52%" stop-color="#ffffff"/>
+      <stop offset="78%" stop-color="#d7e0eb"/>
+      <stop offset="100%" stop-color="#9aa8ba"/>
     </linearGradient>
     <radialGradient id="${p}hd" cx="46%" cy="34%" r="62%">
       <stop offset="0%" stop-color="#ffffff"/>
@@ -6211,8 +7274,14 @@ function renderAnatomySvgHtml(loadMap) {
     </svg>`;
 
   return `
-    <div style="text-align:center;">${frontSvg}<div class="cap" style="margin-top:2px;">전면</div></div>
-    <div style="text-align:center;">${backSvg}<div class="cap" style="margin-top:2px;">후면</div></div>`;
+    <div class="anatomy-card-col">
+      <div class="anatomy-view-lbl">전면 · FRONT</div>
+      ${frontSvg}
+    </div>
+    <div class="anatomy-card-col">
+      <div class="anatomy-view-lbl">후면 · BACK</div>
+      ${backSvg}
+    </div>`;
 }
 
 /* =========================================================================
@@ -6437,7 +7506,7 @@ let state = {
   dailyLogs: {},
   inbody: JSON.parse(JSON.stringify(DEFAULT_INBODY)),
   lastOptimizedWeek: null,
-  prefs: { defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', accent: 'teal', accentMigratedV09: true, ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5 }
+  prefs: { defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'light', accent: 'teal', accentMigratedV09: true, ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5 }
 };
 
 let uiState = {
@@ -6530,10 +7599,12 @@ function loadState() {
       state.lastOptimizedWeek = p.lastOptimizedWeek || null;
       state.lastBlockRotation = p.lastBlockRotation || null;
       state.pro = Object.assign({ active: false, plan: null, trialEndsAt: null, trialUsed: false }, p.pro || {});
-      state.prefs = Object.assign({ defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', accent: 'teal', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto' }, p.prefs || {});
-      if (!state.prefs.accentMigratedV09) {
+      state.prefs = Object.assign({ defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'light', accent: 'teal', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto' }, p.prefs || {});
+      if (!state.prefs.themeMigratedV11) {
+        state.prefs.theme = 'light';
         state.prefs.accent = 'teal';
         state.prefs.accentMigratedV09 = true;
+        state.prefs.themeMigratedV11 = true;
       }
       state.workouts = (state.workouts || []).filter(w => w && typeof w === 'object' && w.date).map(w => {
         if (w.memo && (w.memo.includes('반스') || w.memo.includes('르무통'))) w.memo = '';
@@ -6568,7 +7639,7 @@ function loadState() {
     lastOptimizedWeek: null,
     lastBlockRotation: null,
     pro: { active: false, plan: null, trialEndsAt: null, trialUsed: false },
-    prefs: { defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', accent: 'teal', accentMigratedV09: true, ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto' }
+    prefs: { defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'light', accent: 'teal', accentMigratedV09: true, ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto' }
   };
   saveState();
 }
@@ -8236,6 +9307,7 @@ function scrollToCurrentWorkoutExercise(smooth = false) {
 }
 
 function switchTab(tab) {
+  if (tab !== 'train') stopMotionLoop('live');
   // Save train scroll position before leaving train tab
   if (uiState.currentTab === 'train' && activeSession) {
     uiState.lastTrainScrollY = window.scrollY || 0;
@@ -8345,11 +9417,12 @@ function renderToday() {
   const circ = 2 * Math.PI * 28;
   const arc = document.getElementById('ring-arc');
   arc.setAttribute('stroke-dashoffset', (circ * (1 - rdy.score / 100)).toFixed(1));
-  arc.setAttribute('stroke', rdy.score >= 80 ? 'var(--volt)' : rdy.score >= 70 ? 'var(--teal-text)' : 'var(--warn)');
+  arc.setAttribute('stroke', rdy.score >= 80 ? 'var(--volt)' : rdy.score >= 65 ? 'var(--teal-text)' : 'var(--warn)');
   document.getElementById('ring-score').textContent = rdy.score + '%';
   document.getElementById('ring-lbl').textContent = rdy.shortLbl;
 
   document.getElementById('pill-tired').classList.toggle('on', uiState.tiredMode);
+  try { const rt = document.getElementById('home-rir-tip'); if (rt) rt.style.display = localStorage.getItem('setarc_rir_tip_dismissed') ? 'none' : 'flex'; } catch (e) {}
 
   const { start, end, mon } = getWeekBounds(0);
   const weekW = state.workouts.filter(w => w.date >= start && w.date <= end);
@@ -8839,8 +9912,12 @@ function renderSessionStudio() {
   document.getElementById('live-ex-rail').innerHTML = activeSession.exercises.map((ex, i) => {
     const work = ex.sets.filter(s => !s.warm), fin = work.length > 0 && work.every(s => s.done);
     const isCur = curPendingForRail && curPendingForRail.ei === i;
-    return `<button id="ex-pill-${i}" class="ex-pill ${fin?'done':(isCur?'current':'')}" onclick="uiState.lastActiveExIdx=${i};document.getElementById('ex-card-${i}').scrollIntoView({behavior:'smooth',block:'start'})">${i+1}. ${ex.name}${fin?' ✓':(isCur?' · 진행':'')}</button>`;
+    return `<button id="ex-pill-${i}" class="ex-pill ${fin?'done':(isCur?'current':'')}" onclick="focusLiveMotionExercise(${i});document.getElementById('ex-card-${i}').scrollIntoView({behavior:'smooth',block:'start'})">${i+1}. ${ex.name}${fin?' ✓':(isCur?' · 진행':'')}</button>`;
   }).join('');
+  const focusIdx = (curPendingForRail && activeSession.exercises[curPendingForRail.ei])
+    ? curPendingForRail.ei
+    : (activeSession.exercises[uiState.lastActiveExIdx] ? uiState.lastActiveExIdx : 0);
+  renderLiveMotionStage(activeSession.exercises[focusIdx] ? activeSession.exercises[focusIdx].name : null, focusIdx);
 
   const nextPending = started ? findNextPendingSet() : null, totalEx = activeSession.exercises.length;
   const sessionMuscleCount = {};
@@ -8856,21 +9933,26 @@ function renderSessionStudio() {
     const exVol = ex.sets.reduce((s, x) => s + (!x.warm && x.done ? (Number(x.w)||0)*(Number(x.r)||0) : 0), 0);
     const plannedVol = ex.sets.reduce((s, x) => s + (!x.warm ? (Number(x.w)||0)*(Number(x.r)||0) : 0), 0);
     const curBestE1 = work.length ? Math.round(Math.max(...work.map(s => (Number(s.w)||0)*(1+(Number(s.r)||0)/30)))*10)/10 : 0;
+    const prevBestE1 = (prev && prev.sets && prev.sets.length) ? Math.round(Math.max(...prev.sets.map(s => (Number(s.w)||0)*(1+(Number(s.r)||0)/30)))*10)/10 : 0;
+    const isNewPr = started && doneC > 0 && prevBestE1 > 0 && curBestE1 > prevBestE1;
+    const isBarbellType = /바벨|스미스|스쿼트|벤치 프레스|데드리프트|오버헤드 프레스|티바|굿모닝/.test(ex.name) && !/덤벨|머신|고블릿|불가리안|핵 스쿼트/.test(ex.name);
+    const firstWorkW = (work[0] && work[0].w > 0) ? work[0].w : 60;
     const muscles = (getMuscleInfo(ex.name).primary || []).join('·');
 
     return `
       <div class="ex-card ${allDone?'all-done':''}" id="ex-card-${ei}">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-          <div class="ex-thumb" onclick="openExercisePreviewSheet('${escJs(ex.name)}')" title="자세 크게 보기">${safeIllust(ex.name, 60)}</div>
-          <div style="min-width:0;flex:1;">
-            <div style="font-size:15.5px;font-weight:700;line-height:1.25;">${ei+1}. ${ex.name}</div>
+          <div class="ex-thumb" onclick="focusLiveMotionExercise(${ei});openExercisePreviewSheet('${escJs(ex.name)}')" title="운동 영상 크게 보기">${safeIllust(ex.name, 60)}</div>
+          <div style="min-width:0;flex:1;" onclick="focusLiveMotionExercise(${ei})">
+            <div style="font-size:15.5px;font-weight:700;line-height:1.25;display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span>${ei+1}. ${ex.name}</span>${isNewPr ? '<span class="pr-trophy-badge">🏆 PR</span>' : ''}</div>
             <div style="display:flex;align-items:center;gap:5px;margin-top:5px;flex-wrap:wrap;">
               <span class="badge b-muted" style="font-size:10.5px;">${muscles}</span>
               <span class="badge ${allDone ? 'b-solid-volt' : 'b-teal'}">${doneC}/${work.length}</span>
               ${(() => {
                 const rp = calcSmartRestPlan(ex.name);
-                return `<button type="button" class="rest-info-pill" onclick="openExercisePreviewSheet('${escJs(ex.name)}')" title="맞춤 휴식시간 근거 보기">⏱ ${formatRestKor(rp.sec)}</button>`;
+                return `<button type="button" class="rest-info-pill" onclick="event.stopPropagation();openExercisePreviewSheet('${escJs(ex.name)}')" title="맞춤 휴식시간 근거 보기">⏱ ${formatRestKor(rp.sec)}</button>`;
               })()}
+              ${isBarbellType ? `<button type="button" class="badge b-muted" style="font-size:10.5px;padding:3px 7px;" onclick="event.stopPropagation();openPlateCalcSheet(${firstWorkW}, ${ex.name.includes('스미스')?10:20})">원판 계산</button>` : ''}
               ${ex.postureTag ? `<span class="badge b-warn" style="font-size:10px;" title="${ex.postureReason || '라운드숄더 교정·보강 추천 종목'}">${ex.postureTag}</span>` : ''}
             </div>
           </div>
@@ -8891,7 +9973,7 @@ function renderSessionStudio() {
         <div class="rir-banner">
           <div class="rir-top">
             <div style="min-width:0;flex:1;cursor:pointer;" onclick="toggleRirBanner(${ei})">
-              <div style="font-size:12.5px;font-weight:600;color:var(--volt-text);">RIR 제안 · ${rirRec.label}</div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span style="font-size:12.5px;font-weight:600;color:var(--volt-text);">RIR 제안 · ${rirRec.label}</span><button type="button" class="rir-help-chip" onclick="event.stopPropagation();openRirExplainSheet()">RIR이란?</button></div>
               <div class="rir-reason ${ex.rirOpen ? 'open' : ''}">${rirRec.reason}</div>
               <button type="button" class="rir-toggle-btn">${ex.rirOpen ? '접기 ▴' : '전체 보기 ▾'}</button>
             </div>
@@ -8906,10 +9988,11 @@ function renderSessionStudio() {
           ` : ''}
         </div>
 
-        <div class="set-head"><span>세트</span><span>무게(kg)</span><span>횟수</span><span>RIR</span><span>완료 체크</span><span></span></div>
+        <div class="set-head"><span>세트</span><span>무게(kg)</span><span>횟수</span><span><button type="button" class="rir-help-chip" onclick="openRirExplainSheet()">RIR ?</button></span><span>완료 체크</span><span></span></div>
         ${ex.sets.map((s, si) => {
           const wIdx = ex.sets.slice(0, si + 1).filter(x => !x.warm).length;
           const isNextRow = nextPending && nextPending.ei === ei && nextPending.si === si;
+          const prevSet = (!s.warm && prev && prev.sets && prev.sets[wIdx - 1]) ? prev.sets[wIdx - 1] : null;
           return `
             <div class="set-row ${s.done ? 'is-done' : isNextRow ? 'is-next' : ''}">
               <button class="set-idx ${s.warm?'warm':''}" onclick="toggleWarm(${ei},${si})">${s.warm ? 'W' : wIdx}</button>
@@ -8921,7 +10004,7 @@ function renderSessionStudio() {
                 <span>${s.done ? '완료' : '체크'}</span>
               </button>
               <button onclick="removeSet(${ei},${si})" style="color:var(--ink-3);font-size:13px;">✕</button>
-            </div>`;
+            </div>${prevSet ? `<div class="prev-set-hint"><span>직전 기록: <b class="num">${prevSet.w}kg × ${prevSet.r}회</b>${typeof prevSet.rir==='number' ? ` · R${prevSet.rir}` : ''}</span></div>` : ''}`;
         }).join('')}
 
         <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
@@ -9153,7 +10236,7 @@ function applyProgressionChoice(ei, w, r, lbl) {
 function applyRecommendedWeight(ei, w) { applyProgressionChoice(ei, w, null, w + 'kg'); }
 function moveLiveEx(ei, d) { const ni = ei + d; if (ni < 0 || ni >= activeSession.exercises.length) return; const a = activeSession.exercises; [a[ei], a[ni]] = [a[ni], a[ei]]; renderSessionStudio(); updateStickyActionBar(); }
 function toggleWarm(ei, si) { activeSession.exercises[ei].sets[si].warm = !activeSession.exercises[ei].sets[si].warm; renderSessionStudio(); updateStickyActionBar(); }
-function stepRir(ei, si, d) { const s = activeSession.exercises[ei].sets[si]; s.rir = Math.max(0, Math.min(4, (typeof s.rir === 'number' ? s.rir : 2) + d)); renderSessionStudio(); updateStickyActionBar(); }
+function stepRir(ei, si, d) { const s = activeSession.exercises[ei].sets[si]; s.rir = Math.max(0, Math.min(4, (typeof s.rir === 'number' ? s.rir : 2) + d)); renderSessionStudio(); updateStickyActionBar(); showToast(getRirShortMeaning(s.rir)); }
 function addSet(ei) { const a = activeSession.exercises[ei].sets, l = a[a.length - 1] || { w: 20, r: 10, rir: 2 }; a.push({ w: l.w, r: l.r, warm: false, rir: l.rir, done: false }); renderSessionStudio(); updateStickyActionBar(); }
 function addWarmupSet(ei) { const a = activeSession.exercises[ei].sets, bw = a[0]?.w ? Math.max(10, Math.round((a[0].w*0.5)/2.5)*2.5) : 20; a.unshift({ w: bw, r: 10, warm: true, rir: 4, done: false }); renderSessionStudio(); updateStickyActionBar(); }
 function removeSet(ei, si) { const a = activeSession.exercises[ei].sets; if (a.length > 1) { a.splice(si, 1); renderSessionStudio(); updateStickyActionBar(); } }
@@ -9191,16 +10274,27 @@ function saveFinishedSession() {
   const cObj = hasCardio ? { name: cName, min: Number(activeSession.cardioMin), speed: Number(activeSession.cardioSpeed)||0, incline: Number(activeSession.cardioIncline)||0, kcal: estimateCardioKcal(cName, activeSession.cardioMin, activeSession.cardioSpeed, activeSession.cardioIncline) } : null;
   const dur = Math.max(1, Math.round(elapsedSec / 60), hasCardio && !finalExs.length ? Number(activeSession.cardioMin) : 0);
 
-  state.workouts.push({ id: 'rp-' + Date.now(), date: activeSession.date || todayISO(), title: activeSession.title, durationMin: dur, weightKg: Number(state.inbody?.weight) || 75.4, memo: activeSession.memo, cardio: cObj, exercises: finalExs });
-  saveState(); uiState.selectedCalDate = activeSession.date || todayISO();
+  const newPrList = [];
+  finalExs.forEach(ex => {
+    const prevRec = getLastExerciseRecord(ex.name);
+    const workSets = (ex.sets || []).filter(s => !s.warm && (Number(s.w) || 0) > 0);
+    if (!workSets.length) return;
+    const curE1 = Math.max(...workSets.map(s => (Number(s.w)||0)*(1+(Number(s.r)||0)/30)));
+    const prevE1 = (prevRec && prevRec.sets && prevRec.sets.length)
+      ? Math.max(...prevRec.sets.map(s => (Number(s.w)||0)*(1+(Number(s.r)||0)/30)))
+      : 0;
+    if (prevE1 > 0 && curE1 > prevE1 + 0.4) {
+      newPrList.push(`${ex.name} (1RM ${Math.round(curE1 * 10) / 10}kg)`);
+    }
+  });
+
+  const savedWorkout = { id: 'rp-' + Date.now(), date: activeSession.date || todayISO(), title: activeSession.title, durationMin: dur, weightKg: Number(state.inbody?.weight) || 75.4, memo: activeSession.memo, cardio: cObj, exercises: finalExs };
+  state.workouts.push(savedWorkout);
+  saveState(); uiState.selectedCalDate = savedWorkout.date;
   clearSession(); closeSheet();
 
-  if (Object.values(getWeeklySplitStatus()).filter(Boolean).length >= Math.min(4, state.routines.length)) {
-    showToast('이번 주 루틴 완주! 다음 주 루틴을 세팅해 보세요'); switchTab('today');
-    setTimeout(() => openNextWeekOptimizerSheet(), 380);
-  } else {
-    showToast('운동 기록 저장 완료!'); uiState.reportSub = 'calendar'; switchTab('report');
-  }
+  const weekCompleted = Object.values(getWeeklySplitStatus()).filter(Boolean).length >= Math.min(4, state.routines.length);
+  setTimeout(() => openWorkoutCelebrationSheet(savedWorkout, newPrList, weekCompleted), 180);
 }
 function discardSession() { clearSession(); closeSheet(); showToast('운동을 취소했습니다'); switchTab('today'); }
 function clearSession() { clearInterval(elapsedTimer); stopRest(); releaseWakeLock(); activeSession = null; elapsedSec = 0; sessionAccumSec = 0; sessionResumedAt = 0; isPaused = false; saveActiveSession(); document.getElementById('dock-live-dot').classList.remove('show'); updateStickyActionBar(); }
@@ -9345,9 +10439,9 @@ function stopRest() {
 /* =========================================================================
    14. EXERCISE PICKER (SUPPORTS SESSION ADD / SWAP & ROUTINE EDITOR ADD)
    ========================================================================= */
-let pMode = 'add', pSwapIdx = -1, pFilter = '추천';
+let pMode = 'add', pSwapIdx = -1, pFilter = '추천', pEquip = 'all';
 function openExercisePickerSheet(mode, idx = -1) {
-  pMode = mode; pSwapIdx = idx;
+  pMode = mode; pSwapIdx = idx; pEquip = 'all';
   const cur = (mode === 'swap' && activeSession) ? activeSession.exercises[idx] : null;
   pFilter = cur ? '추천' : '전체';
   const filters = cur ? ['추천','전체','라운드숄더','가슴','등','하체','어깨','팔','복근'] : ['전체','라운드숄더','가슴','등','하체','어깨','팔','복근'];
@@ -9357,6 +10451,7 @@ function openExercisePickerSheet(mode, idx = -1) {
     <input id="p-search" placeholder="종목 검색 또는 직접 입력..." oninput="renderPickerList()"
       style="width:100%;height:42px;padding:0 12px;border-radius:12px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink);font-size:14px;margin-bottom:10px;"/>
     <div class="chip-row">${filters.map(f => `<button class="chip ${f===pFilter?'active':''}" onclick="setPFilter('${f}', this)">${f==='추천'?'같은 부위 추천':f}</button>`).join('')}</div>
+    <div class="equip-chip-row">${[['all','전체 기구'],['machine','머신'],['dumbbell','덤벨'],['barbell','바벨'],['cable','케이블'],['bodyweight','맨몸']].map(([k,lbl]) => `<button type="button" class="equip-chip ${k===pEquip?'active':''}" onclick="setPEquip('${k}', this)">${lbl}</button>`).join('')}</div>
     <div id="p-list" style="max-height:44vh;overflow-y:auto;background:var(--surface);border-radius:14px;border:1px solid var(--border);padding:0 12px;"></div>
     <div style="display:flex;gap:8px;margin-top:10px;">
       ${mode==='routine_add' ? `<button class="btn-out" style="width:92px;" onclick="renderRoutineEditorSheet()">뒤로</button>` : ''}
@@ -9366,6 +10461,7 @@ function openExercisePickerSheet(mode, idx = -1) {
   renderPickerList();
 }
 function setPFilter(f, btn) { pFilter = f; btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active')); btn.classList.add('active'); renderPickerList(); }
+function setPEquip(eq, btn) { pEquip = eq; btn.parentElement.querySelectorAll('.equip-chip').forEach(c => c.classList.remove('active')); btn.classList.add('active'); renderPickerList(); }
 function matchesFilter(name, f, tm) {
   const i = EXERCISE_DB[name]; if (!i) return false;
   const targetMuscles = Array.isArray(tm) ? tm : [];
@@ -9600,6 +10696,7 @@ function renderPickerList() {
 
   let list = Object.keys(EXERCISE_DB).filter(n => {
     if (cur && n === cur.name) return false;
+    if (pEquip !== 'all' && getExerciseEquipType(n) !== pEquip) return false;
     if (q) {
       const enName = (typeof EX_EN !== 'undefined' && EX_EN[n]) ? EX_EN[n].toLowerCase() : '';
       return n.toLowerCase().includes(q) || enName.includes(q) || EXERCISE_DB[n].primary.join(' ').includes(q);
@@ -10226,7 +11323,7 @@ function normalizeAccent(a) {
   return ACCENT_THEMES[a] ? a : 'teal';
 }
 function applyTheme(mode, accent) {
-  const isLight = mode === 'light';
+  const isLight = mode !== 'dark';
   const acc = normalizeAccent(accent || (state && state.prefs && state.prefs.accent) || 'teal');
   document.body.classList.toggle('theme-light', isLight);
   ['lavender', 'pink', 'amber', 'cobalt'].forEach(k => {
@@ -10248,7 +11345,7 @@ function setAccentTheme(accent) {
   state.prefs.accent = acc;
   state.prefs.accentMigratedV09 = true;
   saveState();
-  applyTheme(state.prefs.theme || 'dark', acc);
+  applyTheme(state.prefs.theme || 'light', acc);
   syncSetupUI();
   renderToday();
   showToast(`${ACCENT_THEMES[acc].label} 테마가 적용되었습니다`);
@@ -10273,7 +11370,7 @@ function setFocusArea(area) {
 }
 function syncSetupUI() {
   const rest = state.prefs.defaultRest || 90, rir = state.prefs.targetRir || 2, autoR = state.prefs.autoNextReps !== false;
-  const theme = state.prefs.theme === 'light' ? 'light' : 'dark';
+  const theme = state.prefs.theme === 'dark' ? 'dark' : 'light';
   const ecgSafe = state.prefs.ecgZone2Safe !== false;
   const accent = normalizeAccent(state.prefs.accent || 'teal');
   applyTheme(theme, accent);
@@ -10360,7 +11457,7 @@ function importBackup(e) {
     try {
       const p = JSON.parse(r.result);
       if (Array.isArray(p.workouts) && Array.isArray(p.routines)) {
-        const mergedPrefs = Object.assign({ defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', accent: 'teal', accentMigratedV09: true, ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: true }, p.prefs || {});
+        const mergedPrefs = Object.assign({ defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'light', accent: 'teal', accentMigratedV09: true, ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: true }, p.prefs || {});
         mergedPrefs.onboardingDone = true;
         state = Object.assign({ dailyLogs: {}, inbody: JSON.parse(JSON.stringify(CLEAN_DEFAULT_INBODY)), lastOptimizedWeek: null, lastBlockRotation: null }, p, { prefs: mergedPrefs });
         saveState();
@@ -11008,7 +12105,7 @@ function renderOnboardingSlide() {
 }
 
 function openSheet(html) { document.getElementById('sheet-content').innerHTML = html; document.getElementById('sheet-bg').classList.add('open'); }
-function closeSheet() { document.getElementById('sheet-bg').classList.remove('open'); }
+function closeSheet() { stopMotionLoop('sheet'); document.getElementById('sheet-bg').classList.remove('open'); }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 
 function openGuideSheet() {
@@ -11373,8 +12470,24 @@ const PHRASE_EN = [
 
   // Bottom Dock
   ['홈', 'Home'],
-  ['루틴', 'Train'],
-  ['달력', 'Calendar'],
+  ['운동', 'Workout'],
+  ['분석', 'Analytics'],
+  ['운동 분석 · 달력', 'Workout Analytics'],
+  ['라이트 모드 (기본)', 'Light Mode (Default)'],
+  ['다크 모드', 'Dark Mode'],
+  ['RIR 10초 가이드', '10s RIR Guide'],
+  ['RIR이 뭔가요?', 'What is RIR?'],
+  ['RIR이란?', 'What is RIR?'],
+  ['원판 계산', 'Plates'],
+  ['원판 계산기', 'Plate Calculator'],
+  ['영상 접기 ▴', 'Hide Video ▴'],
+  ['영상 펼치기 ▾', 'Show Video ▾'],
+  ['전체 기구', 'All Equip'],
+  ['머신', 'Machine'],
+  ['덤벨', 'Dumbbell'],
+  ['바벨', 'Barbell'],
+  ['케이블', 'Cable'],
+  ['맨몸', 'Bodyweight'],
   ['체성분', 'Body'],
   ['설정', 'Setup'],
 

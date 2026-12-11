@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "1.0.0",
-  "versionCode": 10,
+  "version": "1.1.0",
+  "versionCode": 11,
   "private": true,
-  "description": "SETARC v1.0 100% Free Android App (Unified Color Names + Smart Biomechanical Exercise Swap Ranking with Today-Session Overlap Demotion)",
+  "description": "SETARC v1.1 100% Free Android App (Top 60fps Exercise Motion Player + Light Mode Teal Default & Icon + 5-Theme Harmonized Companion Colors + Inline RIR Guide + Plate Calculator + Korean-Style Workout Celebration)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
