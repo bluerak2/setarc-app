@@ -100,8 +100,8 @@ if (fs.existsSync(srcKeystore)) {
 const appGradlePath = path.join(root, 'android', 'app', 'build.gradle');
 if (fs.existsSync(appGradlePath)) {
   let gradle = fs.readFileSync(appGradlePath, 'utf-8');
-  gradle = gradle.replace(/versionCode\s+\d+/, 'versionCode 2');
-  gradle = gradle.replace(/versionName\s+"[^"]+"/, 'versionName "0.2"');
+  gradle = gradle.replace(/versionCode\s+\d+/, 'versionCode 3');
+  gradle = gradle.replace(/versionName\s+"[^"]+"/, 'versionName "0.3"');
 
   if (!gradle.includes('repup-dev.jks') && fs.existsSync(dstKeystore)) {
     const signingBlock = `
@@ -117,7 +117,7 @@ if (fs.existsSync(appGradlePath)) {
     gradle = gradle.replace('    buildTypes {', signingBlock);
   }
   fs.writeFileSync(appGradlePath, gradle, 'utf-8');
-  console.log('Updated app/build.gradle to v0.2 (versionCode 2) with persistent signing keystore');
+  console.log('Updated app/build.gradle to v0.3 (versionCode 3) with persistent signing keystore');
 }
 
-console.log('Android native v0.2 patch complete!');
+console.log('Android native v0.3 patch complete!');

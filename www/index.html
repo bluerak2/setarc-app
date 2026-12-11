@@ -12,7 +12,7 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/png" href="/icon-192-v14.png" />
   <link rel="apple-touch-icon" href="/icon-192-v14.png" />
-  <title>REPUP v0.2</title>
+  <title>REPUP v0.3</title>
   <style>
     /* =======================================================================
        REPUP v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
@@ -1261,6 +1261,38 @@
       background: var(--volt); color: var(--on-brand);
     }
 
+    /* REPUP v0.3 Pro & Science Styling */
+    .pro-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.3px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: #ffffff;
+    }
+    .pro-lock-blur {
+      filter: blur(5px); opacity: 0.42; pointer-events: none; user-select: none;
+    }
+    .pro-plan-card {
+      border: 1.5px solid var(--border-strong); border-radius: 14px;
+      padding: 12px 14px; background: var(--surface-2); text-align: left;
+      transition: transform 0.16s var(--ease), border-color 0.16s;
+    }
+    .pro-plan-card.best {
+      border-color: var(--volt); background: var(--volt-soft);
+    }
+    .sci-legend {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      font-size: 11px; color: var(--ink-2); margin: -4px 0 12px;
+    }
+    .sci-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle;
+    }
+    .vol-cap-warn {
+      background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--ink); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
+      font-size: 12px; line-height: 1.5;
+    }
+
   </style>
 </head>
 <body>
@@ -1800,7 +1832,20 @@
         <div class="eyebrow">PREFERENCES</div>
         <h1 class="h1">설정</h1>
       </div>
-      <span class="badge b-volt num" id="setup-ver-pill">v0.2</span>
+      <span class="badge b-volt num" id="setup-ver-pill">v0.3</span>
+    </div>
+
+    <div id="setup-pro-card" class="card" style="display:none;background:var(--cockpit-bg);border-color:var(--volt-border);">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+        <div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="h2">REPUP Pro 멤버십</span>
+            <span class="pro-pill" id="setup-pro-badge">FREE</span>
+          </div>
+          <div class="cap" style="margin-top:2px;" id="setup-pro-sub">스마트 코칭 · 근육 히트맵 · 1RM 분석 · 자동 휴식</div>
+        </div>
+      </div>
+      <div id="setup-pro-actions" style="display:flex;flex-direction:column;gap:8px;margin-top:10px;"></div>
     </div>
 
     <div class="card">
@@ -1809,14 +1854,14 @@
           <div class="h2">앱 정보 · 현재 버전</div>
           <div class="cap" style="margin-top:2px;">현재 설치된 앱 버전</div>
         </div>
-        <span class="badge b-solid-volt num" id="setup-ver-badge">v0.2</span>
+        <span class="badge b-solid-volt num" id="setup-ver-badge">v0.3</span>
       </div>
       <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:11px;padding:10px 12px;font-size:12px;color:var(--ink-2);line-height:1.6;">
         <div style="display:flex;justify-content:space-between;"><span>앱 이름</span><b style="color:var(--ink);">REPUP</b></div>
-        <div style="display:flex;justify-content:space-between;"><span>현재 버전</span><b style="color:var(--volt-text);" id="setup-ver-text">v0.2 (얼리 액세스)</b></div>
+        <div style="display:flex;justify-content:space-between;"><span>현재 버전</span><b style="color:var(--volt-text);" id="setup-ver-text">v0.3</b></div>
         <div style="display:flex;justify-content:space-between;"><span>빌드 일자</span><b style="color:var(--ink);" id="setup-build-date">2026.12.11</b></div>
         <div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border);font-size:11.5px;color:var(--ink-3);">
-          한국어·English 자동 언어 · 텍스트 다이어트 & 마이크로 인터랙션 · 인바디 선택 입력 연동 · 어댑티브 아이콘 개선
+          ACSM 2026 · 주 2회 분할 최적화 · S티어 6종 추가 · 종아리 제외 · 고해상도 해부학/템포 일러스트 업그레이드
         </div>
       </div>
       <button class="btn-out" style="margin-top:10px;min-height:40px;font-size:12.5px;" onclick="forceRefreshAppCache()">
@@ -2029,8 +2074,157 @@
     </nav>
   </div>
 <script>
-const APP_VERSION = '0.2';
+const APP_VERSION = '0.3';
 const APP_BUILD_DATE = '2026.12.11';
+const APP_EDITION = 'personal_free'; // 'store' (Play Store Free/Pro) | 'personal_free' (All Features Unlocked)
+
+function isStoreEdition() { return APP_EDITION === 'store'; }
+function isProUser() {
+  if (APP_EDITION === 'personal_free') return true;
+  const pro = state && state.pro;
+  if (!pro) return false;
+  if (pro.active) return true;
+  if (pro.trialEndsAt && Number(pro.trialEndsAt) > Date.now()) return true;
+  return false;
+}
+function getProStatusLabel() {
+  if (APP_EDITION === 'personal_free') return '전면 무료 · 개인용';
+  const pro = state && state.pro;
+  if (pro && pro.active) return pro.plan === 'yearly' ? 'PRO (연간 구독)' : pro.plan === 'monthly' ? 'PRO (월간 구독)' : 'PRO 활성화';
+  if (pro && pro.trialEndsAt && Number(pro.trialEndsAt) > Date.now()) {
+    const daysLeft = Math.max(1, Math.ceil((Number(pro.trialEndsAt) - Date.now()) / 86400000));
+    return `PRO 무료 체험 (${daysLeft}일 남음)`;
+  }
+  return 'FREE 플랜';
+}
+function requirePro(featureKey, featureTitle, featureDesc) {
+  if (isProUser()) return true;
+  openProPaywallSheet(featureTitle, featureDesc, featureKey);
+  return false;
+}
+function startProTrial7Days() {
+  if (!state.pro) state.pro = { active: false, plan: null, trialEndsAt: null, trialUsed: false };
+  if (state.pro.trialUsed) {
+    showToast('이미 7일 무료 체험을 사용하셨습니다. 구독 플랜을 선택해 주세요.');
+    return;
+  }
+  state.pro.trialEndsAt = Date.now() + 7 * 86400000;
+  state.pro.trialUsed = true;
+  saveState();
+  closeSheet();
+  refreshAllViewsAfterProChange();
+  showToast('REPUP Pro 7일 무료 체험이 시작되었습니다!');
+}
+async function purchaseProPlan(planId) {
+  try {
+    if (window.RepupBilling && typeof window.RepupBilling.purchase === 'function') {
+      const ok = await window.RepupBilling.purchase(planId);
+      if (!ok) return;
+    }
+  } catch (e) {
+    showToast('결제 연결에 실패했습니다. 잠시 후 다시 시도해 주세요.');
+    return;
+  }
+  if (!state.pro) state.pro = {};
+  state.pro.active = true;
+  state.pro.plan = planId === 'repup_pro_yearly' ? 'yearly' : 'monthly';
+  state.pro.updatedAt = Date.now();
+  saveState();
+  closeSheet();
+  refreshAllViewsAfterProChange();
+  showToast(planId === 'repup_pro_yearly' ? 'REPUP Pro 연간 구독이 활성화되었습니다!' : 'REPUP Pro 월간 구독이 활성화되었습니다!');
+}
+async function restoreProPurchases() {
+  try {
+    if (window.RepupBilling && typeof window.RepupBilling.restore === 'function') {
+      const ok = await window.RepupBilling.restore();
+      if (ok) {
+        state.pro = { ...(state.pro || {}), active: true, plan: 'restored', updatedAt: Date.now() };
+        saveState();
+        refreshAllViewsAfterProChange();
+        showToast('구독 내역을 복원했습니다!');
+        return;
+      }
+    }
+  } catch (e) {}
+  showToast(isProUser() ? '현재 REPUP Pro가 이미 활성화되어 있습니다.' : 'Google Play 계정에서 복원할 활성 구독을 찾지 못했습니다.');
+}
+function toggleStoreDemoProMode() {
+  if (!isStoreEdition()) return;
+  if (!state.pro) state.pro = { active: false, plan: null, trialEndsAt: null, trialUsed: false };
+  const next = !isProUser();
+  state.pro.active = next;
+  state.pro.plan = next ? 'yearly' : null;
+  state.pro.trialEndsAt = null;
+  if (!next) {
+    state.prefs.autoRest = false;
+    state.prefs.duckAudio = false;
+    state.prefs.preWarn10 = false;
+    state.prefs.roundShoulderCare = false;
+  } else {
+    state.prefs.autoRest = true;
+    state.prefs.duckAudio = true;
+    state.prefs.preWarn10 = true;
+    state.prefs.roundShoulderCare = true;
+  }
+  saveState();
+  refreshAllViewsAfterProChange();
+  showToast(next ? 'QA 테스트: REPUP Pro 모드로 전환했습니다' : 'QA 테스트: 무료(Free) 모드로 전환했습니다');
+}
+function refreshAllViewsAfterProChange() {
+  syncSetupUI();
+  renderToday();
+  renderTrainTab();
+  renderReportTab();
+  renderBodyTab();
+  if (activeSession) renderSessionStudio();
+}
+function openProPaywallSheet(featureTitle = 'REPUP Pro 업그레이드', featureDesc = '과학적 루틴 자동 코칭과 근육 분석 기능을 모두 잠금 해제하세요.', featureKey = '') {
+  if (!isStoreEdition()) return;
+  const trialAvailable = !(state.pro && state.pro.trialUsed);
+  openSheet(`
+    <div style="text-align:center;margin-bottom:12px;">
+      <span class="pro-pill" style="padding:4px 10px;font-size:11px;margin-bottom:8px;">REPUP PRO</span>
+      <h3 style="margin:6px 0 4px;font-size:20px;font-weight:700;">${featureTitle}</h3>
+      <p class="sub" style="margin:0;font-size:12.5px;line-height:1.5;">${featureDesc}</p>
+    </div>
+    <div class="card" style="padding:12px 14px;margin-bottom:12px;background:var(--surface-2);">
+      <div class="cap" style="color:var(--volt-text);margin-bottom:8px;font-weight:700;">무료(Free) vs 유료(REPUP Pro) 비교</div>
+      <div style="display:flex;flex-direction:column;gap:7px;font-size:12.5px;color:var(--ink);">
+        <div>✓ <b>다음 주 루틴 자동 세팅</b> · ACSM 2026 & RIR 자동 증량</div>
+        <div>✓ <b>실시간 근육 회복 히트맵</b> · 부위별 MAV/MRV 정밀 추적</div>
+        <div>✓ <b>3대 중량 · 종목별 1RM 성장 그래프</b> · 4주 보조종목 교체</div>
+        <div>✓ <b>스마트 자동 휴식 · 음악 볼륨 덕킹</b> · 10초 전 알림</div>
+        <div>✓ <b>무제한 커스텀 루틴</b> · 인바디 정밀 연동 · CSV 내보내기</div>
+      </div>
+      <div class="cap" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:11px;">
+        무료 플랜에서도 무제한 운동 기록 · 루틴 3개 · 운동 달력 · 상세 일러스트 · 고정 휴식 타이머 · JSON 백업은 평생 무료입니다.
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+      <button type="button" class="pro-plan-card best" onclick="purchaseProPlan('repup_pro_yearly')">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <b style="font-size:13.5px;color:var(--ink);">연간 구독</b>
+          <span class="badge b-solid-volt" style="font-size:10px;">38% 할인</span>
+        </div>
+        <div style="font-size:17px;font-weight:700;color:var(--volt-text);" class="num">₩29,000<span style="font-size:11px;font-weight:500;color:var(--ink-2);">/년</span></div>
+        <div class="cap" style="font-size:10.5px;margin-top:2px;">월 약 2,417원</div>
+      </button>
+      <button type="button" class="pro-plan-card" onclick="purchaseProPlan('repup_pro_monthly')">
+        <div style="margin-bottom:4px;"><b style="font-size:13.5px;color:var(--ink);">월간 구독</b></div>
+        <div style="font-size:17px;font-weight:700;color:var(--ink);" class="num">₩3,900<span style="font-size:11px;font-weight:500;color:var(--ink-2);">/월</span></div>
+        <div class="cap" style="font-size:10.5px;margin-top:2px;">언제든 해지 가능</div>
+      </button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      ${trialAvailable ? `<button type="button" class="btn-volt" onclick="startProTrial7Days()">7일 무료 체험 시작하기</button>` : ''}
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn-out" style="flex:1;font-size:12.5px;" onclick="restoreProPurchases()">구매 내역 복원</button>
+        <button type="button" class="btn-out" style="flex:1;font-size:12.5px;" onclick="closeSheet()">나중에 하기</button>
+      </div>
+    </div>
+  `);
+}
 
 function escJs(str) {
   return String(str == null ? '' : str)
@@ -2191,7 +2385,7 @@ const FOCUS_AREAS = {
   balanced: { label: '균형 (기본)', short: '균형', muscles: [] },
   upper:    { label: '상체 (가슴·등)', short: '상체', muscles: ['가슴', '광배', '승모'] },
   arms:     { label: '팔·어깨', short: '팔·어깨', muscles: ['이두', '삼두', '어깨', '전완'] },
-  lower:    { label: '하체 (대퇴·둔근)', short: '하체', muscles: ['대퇴사두', '햄스트링', '엉덩이', '종아리'] }
+  lower:    { label: '하체 (대퇴·둔근)', short: '하체', muscles: ['대퇴사두', '햄스트링', '엉덩이'] }
 };
 
 function getFocusAreaInfo() {
@@ -2359,7 +2553,7 @@ function calcSmartRestPlan(exName, opts = {}) {
   const isTransition = !!opts.isTransition;
   const nextExName = opts.nextExName || '';
 
-  if (state.prefs.autoRest === false) {
+  if (state.prefs.autoRest === false || !isProUser()) {
     const fixed = Number(state.prefs.defaultRest) || 90;
     return {
       sec: fixed,
@@ -2611,23 +2805,26 @@ function getCardioRecommendations(routineTitle = '', isCardioOnly = false) {
   const detail = [
     strat.hasInbody
       ? (strat.tier === 'cut'
-        ? `체지방률 ${bfp}%(감량 구간) 기준으로 경사 걷기 ${postWalkMin}분(단독 ${soloWalkMin}분)을 제안합니다.`
+        ? `체지방률 ${bfp}%(감량 구간) 기준 웨이트 후 ${postWalkMin}분(유산소 단독 ${soloWalkMin}분)을 제안합니다.`
         : strat.tier === 'maintain'
-          ? `체지방률 ${bfp}%(균형 구간)에 맞춰 웨이트 후 ${postWalkMin}분(단독 ${soloWalkMin}분)으로 조정했습니다.`
+          ? `체지방률 ${bfp}%(균형 구간)에 맞춰 웨이트 후 ${postWalkMin}분(유산소 단독 ${soloWalkMin}분)으로 조정했습니다.`
           : `체지방률 ${bfp}%(린매스 구간) 기준으로 ${postWalkMin}분 회복 유산소를 제안합니다.`)
       : `신체 프로필(BMI ${strat.bmi})과 목표에 맞춰 웨이트 후 ${postWalkMin}분(단독 ${soloWalkMin}분)을 제안합니다.`,
+    '간섭 효과 최소화: 웨이트 전 유산소는 중추신경계 피로를 유발하므로 반드시 웨이트 후 수행하거나 가능하면 별도 날(24시간 분리)을 권장합니다.',
     strat.mode === 'protect' ? `최근 인바디에서 근손실 방어가 필요해 유산소 시간을 5분 단축했습니다.` : '',
-    ecgSafe ? `지속 가능성과 피로 관리를 위해 Zone 2 중심의 점진적 강도로 구성했습니다.` : `컨디션에 맞춰 속도와 경사를 점진적으로 올려보세요.`,
-    tired ? `컨디션 저하 모드가 켜져 있어 시간과 충격을 줄인 옵션을 우선 배치했습니다.` : `선호하시는 런닝머신(트레드밀)을 1~2순위로 두고, 대안 종목도 자유롭게 선택할 수 있습니다.`
+    ecgSafe ? `심폐 지구력이 올라가면 세트 간 회복 속도도 빨라집니다(Zone 2 중심).` : `컨디션에 맞춰 속도와 경사를 점진적으로 올려보세요.`,
+    tired ? `컨디션 저하 모드가 켜져 있어 시간과 충격을 줄인 옵션을 우선 배치했습니다.` : `시간 대비 효율 1순위 스텝밀(천국의 계단)과 트레드밀 경사 걷기를 우선 추천합니다.`
   ].filter(Boolean).join(' ');
 
+  const stepSoloMin = Math.max(15, Math.round(soloWalkMin * 0.7));
+  const stepPostMin = Math.max(10, Math.round(postWalkMin * 0.75));
   let presets = [];
   if (isCardioOnly) {
     presets = [
+      { label: `★ 스텝밀 (천국의 계단) ${stepSoloMin}분`, name: '스텝밀 (천국의 계단)', min: stepSoloMin, m1: 5, m2: stepSoloMin * 3 },
       { label: `★ 트레드밀 경사 걷기 ${soloWalkMin}분`, name: '트레드밀 (런닝머신) 경사 걷기', min: soloWalkMin, m1: 5.5, m2: inc },
       { label: `트레드밀 걷기·조깅 ${soloIntMin}분`, name: '트레드밀 (런닝머신) 걷기·조깅 인터벌', min: soloIntMin, m1: 6.8, m2: 2.0 },
-      { label: `무동력 트레드밀 ${Math.max(15, soloWalkMin - 15)}분`, name: '무동력 트레드밀 (커브 트레드밀)', min: Math.max(15, soloWalkMin - 15), m1: 6.0, m2: 2 },
-      { label: `야외 러닝 ${soloIntMin}분`, name: '야외 러닝 (조깅)', min: soloIntMin, m1: 7.2, m2: Math.round((soloIntMin * 0.12) * 10) / 10 }
+      { label: `실내 사이클 ${soloWalkMin}분`, name: '실내 사이클 (입식/스핀)', min: soloWalkMin, m1: 6, m2: 75 }
     ];
   } else if (isLegDay) {
     presets = [
@@ -2637,9 +2834,9 @@ function getCardioRecommendations(routineTitle = '', isCardioOnly = false) {
     ];
   } else {
     presets = [
+      { label: `★ 스텝밀 (천국의 계단) ${stepPostMin}분`, name: '스텝밀 (천국의 계단)', min: stepPostMin, m1: 5, m2: stepPostMin * 3 },
       { label: `★ 트레드밀 경사 걷기 ${postWalkMin}분`, name: '트레드밀 (런닝머신) 경사 걷기', min: postWalkMin, m1: 5.5, m2: inc },
       { label: `트레드밀 Zone2 조깅 ${postJogMin}분`, name: '트레드밀 (런닝머신) 조깅', min: postJogMin, m1: 7.2, m2: 1.5 },
-      { label: `무동력 트레드밀 ${postJogMin}분`, name: '무동력 트레드밀 (커브 트레드밀)', min: postJogMin, m1: 6.0, m2: 2 },
       { label: `실내 사이클 ${postWalkMin}분`, name: '실내 사이클 (입식/스핀)', min: postWalkMin, m1: 6, m2: 75 }
     ];
   }
@@ -2657,7 +2854,6 @@ const MUSCLE_GUIDE = {
   '대퇴사두': { mev: 8, mav: [9, 21], mrv: 22 },
   '햄스트링': { mev: 6, mav: [7, 15], mrv: 16 },
   '엉덩이':   { mev: 6, mav: [7, 19], mrv: 20 },
-  '종아리':   { mev: 8, mav: [9, 25], mrv: 26 },
   '이두':     { mev: 6, mav: [7, 19], mrv: 20 },
   '삼두':     { mev: 6, mav: [7, 19], mrv: 20 },
   '전완':     { mev: 4, mav: [5, 17], mrv: 18 },
@@ -2677,8 +2873,8 @@ const EXERCISE_DB = {
   '체스트 프레스 머신': { primary: ['가슴'], secondary: ['삼두', '어깨'], step: 2.5, fig: 'chest_press_m', cue: '손잡이가 가슴 중앙 높이에 오도록 시트를 맞추고 어깨가 말리지 않게 밀어줍니다.' },
   '인클라인 체스트 프레스 머신': { primary: ['가슴'], secondary: ['어깨', '삼두'], step: 2.5, fig: 'inc_chest_m', cue: '등받이에 상체를 밀착하고 윗가슴에 집중해 사선 위로 밀어냅니다.' },
   '펙 플라이 머신': { primary: ['가슴'], secondary: [], step: 2.5, fig: 'pec_fly_m', cue: '팔꿈치를 살짝 굽힌 상태로 큰 나무를 안듯 가슴 안쪽을 강하게 수축합니다.' },
-  '덤벨 플라이': { primary: ['가슴'], secondary: [], step: 1, fig: 'db_fly', cue: '팔꿈치 각도를 고정하고 가슴이 시원하게 늘어나는 지점까지 벌렸다 모아줍니다.' },
-  '인클라인 덤벨 플라이': { primary: ['가슴'], secondary: ['어깨'], step: 1, fig: 'incline_fly', cue: '30도 벤치에서 윗가슴 바깥쪽부터 안쪽까지 길게 늘렸다 조여줍니다.' },
+  '덤벨 플라이': { primary: ['가슴'], secondary: [], step: 1, fig: 'db_fly', cue: '이완 하단에서 팔꿈치를 살짝 굽혀 이두·어깨 부담을 줄이고, 모을 때 펴며 가슴 최대 신장·수축을 노립니다. (이완 3초)' },
+  '인클라인 덤벨 플라이': { primary: ['가슴'], secondary: ['어깨'], step: 1, fig: 'incline_fly', cue: '30도 경사에서 하단 팔꿈치를 살짝 굽혀 윗가슴을 끝까지 늘리고 2~3초 버티며 내려갑니다.' },
   '케이블 크로스오버': { primary: ['가슴'], secondary: [], step: 2.5, fig: 'cable_cross', cue: '상체를 살짝 숙여 케이블을 가슴 앞에서 모아주며 1초간 수축합니다.' },
   '로우 케이블 플라이': { primary: ['가슴'], secondary: ['어깨'], step: 1.25, fig: 'low_cable_fly', cue: '하단 케이블을 아래에서 쇄골 앞쪽으로 쓸어 올리며 윗가슴을 수축합니다.' },
   '딥스': { primary: ['가슴', '삼두'], secondary: ['어깨'], step: 2.5, fig: 'dips', cue: '상체를 살짝 앞으로 기울여 팔꿈치가 90도가 될 때까지 천천히 내려갑니다.' },
@@ -2696,6 +2892,9 @@ const EXERCISE_DB = {
   '랫 풀다운': { primary: ['광배'], secondary: ['이두', '승모'], step: 2.5, fig: 'pulldown_wide', cue: '가슴을 열고 팔꿈치를 골반 쪽으로 수직으로 찍어 누르듯 광배로 당깁니다.' },
   '언더그립 랫 풀다운': { primary: ['광배'], secondary: ['이두'], step: 2.5, fig: 'pulldown_under', cue: '어깨 너비 언더그립으로 팔꿈치를 몸통 가까이 붙여 하부 광배를 수축합니다.' },
   '맥그립 랫 풀다운': { primary: ['광배', '승모'], secondary: ['이두'], step: 2.5, fig: 'pulldown_mag', cue: '전완 개입을 줄이는 맥그립으로 광배 중앙~하부를 끝까지 조여줍니다.' },
+  '원암 랫 풀다운': { primary: ['광배'], secondary: ['이두', '승모'], step: 2.5, fig: 'onearm_pulldown', cue: '팔을 올릴 때 몸통을 반대쪽으로 살짝 기울여 광배 하부까지 끝까지 늘리고, 당길 때 같은 쪽으로 약간 접어 수축합니다. (이완 2~3초)' },
+  '와이드 그립 케이블 로우': { primary: ['승모', '광배'], secondary: ['어깨', '이두'], step: 2.5, fig: 'wide_cable_row', cue: '넓은 그립으로 가슴 위~명치 방향으로 수평 외전하며 등 상부와 견갑의 쫀쫀한 수축·신장을 느낍니다.' },
+  '켈소 슈러그': { primary: ['승모'], secondary: ['광배'], step: 5, fig: 'kelso_shrug', cue: '체스트 서포티드 패드에 가슴을 대고 팔꿈치를 편 채 날개뼈(견갑)만 척추 쪽으로 모아 1초 정지합니다. (이완 3초)' },
   '시티드 케이블 로우': { primary: ['광배', '승모'], secondary: ['이두', '척추기립근'], step: 2.5, fig: 'seated_cable_row', cue: '허리를 곧게 세우고 그립을 배꼽 쪽으로 당기며 등 중앙을 조여줍니다.' },
   '시티드 로우 머신': { primary: ['광배', '승모'], secondary: ['이두'], step: 2.5, fig: 'seated_row_m', cue: '가슴 패드에 상체를 고정하고 팔꿈치를 뒤로 깊게 빼며 광배를 수축합니다.' },
   '하이 로우 머신': { primary: ['광배', '승모'], secondary: ['이두'], step: 5, fig: 'high_row_m', cue: '위에서 사선 아래로 당기며 광배 상부와 등 중앙의 수축감을 느낍니다.' },
@@ -2727,6 +2926,7 @@ const EXERCISE_DB = {
   '펙 덱 리어 델트': { primary: ['어깨'], secondary: ['승모'], step: 2.5, fig: 'rev_pec2', cue: '손목을 곧게 펴고 후면 삼각근의 긴장을 유지하며 천천히 되돌아옵니다.' },
   '벤트오버 덤벨 리어 델트 레이즈': { primary: ['어깨'], secondary: ['승모'], step: 1, fig: 'bent_rear', cue: '상체를 깊게 숙이고 팔을 옆뒤로 벌려 후면 삼각근만 고립해 수축합니다.' },
   '리버스 케이블 플라이': { primary: ['어깨'], secondary: ['승모'], step: 1.25, fig: 'rev_cable', cue: '상단 케이블을 교차해 잡고 대각선 뒤로 벌리며 후면 어깨를 자극합니다.' },
+  '원암 케이블 리버스 플라이': { primary: ['어깨'], secondary: ['승모'], step: 1.25, fig: 'onearm_rev_fly', cue: '한 팔씩 몸통 앞을 가로질러 후면 삼각근을 최대 신장한 뒤, 승모 개입 전까지만 뒤로 벌려줍니다. (좌우 교대 휴식 단축)' },
   '페이스 풀': { primary: ['어깨', '승모'], secondary: [], step: 2.5, fig: 'face_pull', cue: '로프를 이마 쪽으로 당기며 팔꿈치를 높게 벌려 후면 삼각근과 회전근개를 자극합니다.' },
   '바벨 업라이트 로우': { primary: ['어깨', '승모'], secondary: ['이두'], step: 5, fig: 'upright_bb', cue: '어깨 너비로 바를 잡고 팔꿈치가 손목보다 높게 올라가도록 가슴 위까지 당깁니다.' },
   '케이블 업라이트 로우': { primary: ['어깨', '승모'], secondary: [], step: 2.5, fig: 'upright_cable', cue: '하단 케이블 바를 몸에 붙인 채 팔꿈치를 옆으로 벌리며 측면 어깨를 자극합니다.' },
@@ -2735,13 +2935,13 @@ const EXERCISE_DB = {
   '바벨 스쿼트': { primary: ['대퇴사두', '엉덩이'], secondary: ['햄스트링', '척추기립근', '복근'], step: 5, fig: 'barbell_squat', cue: '발 중앙에 중심을 두고 복압을 채운 뒤 허벅지가 바닥과 평행 이하까지 앉았다 일어납니다.' },
   '프론트 스쿼트': { primary: ['대퇴사두'], secondary: ['엉덩이', '복근', '척추기립근'], step: 5, fig: 'front_squat', cue: '바벨을 전면 어깨에 얹고 상체를 최대한 세운 채 대퇴사두 위주로 깊게 앉습니다.' },
   '고블릿 스쿼트': { primary: ['대퇴사두', '엉덩이'], secondary: ['복근'], step: 2, fig: 'goblet_squat', cue: '가슴 앞에 덤벨을 세로로 안고 무릎을 벌리며 깊게 앉았다 일어납니다.' },
-  '스미스 스쿼트': { primary: ['대퇴사두', '엉덩이'], secondary: ['햄스트링'], step: 5, fig: 'smith_squat', cue: '발을 바보다 반 보 앞에 두고 대퇴사두와 둔근의 신전을 느끼며 앉아줍니다.' },
+  '스미스 스쿼트': { primary: ['대퇴사두', '엉덩이'], secondary: ['햄스트링'], step: 5, fig: 'smith_squat', cue: '대퇴사두 집중 시 발뒤꿈치에 작은 원판을 깔고 상체를 세워 무릎을 깊게 접어줍니다. (이완 3초)' },
   '핵 스쿼트': { primary: ['대퇴사두'], secondary: ['엉덩이'], step: 5, fig: 'hack_squat', cue: '등과 골반을 패드에 완전히 밀착하고 무릎이 발끝 방향으로 향하게 깊게 내려갑니다.' },
   '핵 스쿼트 머신': { primary: ['대퇴사두'], secondary: ['엉덩이'], step: 5, fig: 'hack_squat', cue: '발을 발판 중간~하단에 두면 앞허벅지(대퇴사두)에 집중 자극이 들어갑니다.' },
   'V스쿼트 머신': { primary: ['대퇴사두', '엉덩이'], secondary: ['햄스트링'], step: 5, fig: 'vsquat', cue: '어깨 패드에 몸을 고정하고 허리가 말리지 않는 깊이까지 컨트롤해 내려갑니다.' },
   '펜듈럼 스쿼트': { primary: ['대퇴사두'], secondary: ['엉덩이'], step: 5, fig: 'pendulum_squat', cue: '호 궤적을 따라 무릎을 충분히 앞으로 보내며 대퇴사두를 극한까지 늘려줍니다.' },
   '레그 프레스': { primary: ['대퇴사두', '엉덩이'], secondary: ['햄스트링'], step: 5, fig: 'leg_press', cue: '허리가 뜨지 않는 깊이까지만 내리고 상단에서 무릎을 완전히 잠그지 마세요.' },
-  '불가리안 스플릿 스쿼트': { primary: ['대퇴사두', '엉덩이'], secondary: ['햄스트링'], step: 2, fig: 'bulgarian', cue: '앞발 뒤꿈치로 바닥을 밀어내며 둔근과 대퇴사두에 체중을 실어줍니다.' },
+  '불가리안 스플릿 스쿼트': { primary: ['대퇴사두', '엉덩이'], secondary: ['햄스트링'], step: 2, fig: 'bulgarian', cue: '둔근 집중은 상체를 숙이고 발을 멀리, 대퇴사두 집중은 발을 가깝게 세팅하세요. 스미스 머신 활용 시 안정적입니다.' },
   '덤벨 런지': { primary: ['대퇴사두', '엉덩이'], secondary: ['햄스트링'], step: 2, fig: 'db_lunge', cue: '양손에 덤벨을 들고 한 발씩 앞으로 내디뎌 양 무릎이 90도가 되게 앉습니다.' },
   '워킹 런지': { primary: ['대퇴사두', '엉덩이'], secondary: ['햄스트링'], step: 2, fig: 'walk_lunge', cue: '상체를 세우고 앞발 뒤꿈치로 바닥을 밀어내며 앞으로 걸어 나갑니다.' },
   '스텝 업': { primary: ['엉덩이', '대퇴사두'], secondary: ['햄스트링'], step: 2, fig: 'step_up', cue: '박스 위에 한 발을 올리고 뒷발 반동 없이 앞다리 둔근 힘으로 올라섭니다.' },
@@ -2753,15 +2953,16 @@ const EXERCISE_DB = {
   '바벨 루마니안 데드리프트': { primary: ['햄스트링', '엉덩이'], secondary: ['척추기립근', '전완'], step: 5, fig: 'rdl_bb', cue: '바벨을 허벅지·정강이에 스치듯 붙이고 엉덩이를 뒤로 밀어 햄스트링을 길게 늘립니다.' },
   '루마니안 데드리프트': { primary: ['햄스트링', '엉덩이'], secondary: ['척추기립근', '전완'], step: 5, fig: 'rdl_bb', cue: '허리가 말리지 않는 범위(무릎 아래)까지 내려갔다 엉덩이를 조이며 올라옵니다.' },
   '덤벨 루마니안 데드리프트': { primary: ['햄스트링', '엉덩이'], secondary: ['척추기립근'], step: 2, fig: 'rdl_db', cue: '덤벨을 허벅지 옆~앞으로 스치듯 내리며 햄스트링의 깊은 신전을 느낍니다.' },
-  '굿모닝': { primary: ['햄스트링', '척추기립근'], secondary: ['엉덩이'], step: 5, fig: 'goodmorning', cue: '바벨을 등에 메고 무릎을 살짝 굽힌 채 고관절을 접어 상체를 숙였다 일어납니다.' },
-  '머신 시티드 레그 컬': { primary: ['햄스트링'], secondary: ['종아리'], step: 2.5, fig: 'seated_curl', cue: '허벅지 고정 패드를 꽉 누르고 뒤꿈치를 의자 밑으로 끝까지 감아올립니다.' },
-  '시티드 레그 컬': { primary: ['햄스트링'], secondary: ['종아리'], step: 2.5, fig: 'seated_curl', cue: '천천히 저항을 느끼며 펴고, 당길 때 햄스트링을 강하게 수축합니다.' },
-  '라잉 레그 컬': { primary: ['햄스트링'], secondary: ['종아리'], step: 2.5, fig: 'lying_curl', cue: '골반이 패드에서 들리지 않도록 눌러준 채 발목 패드를 엉덩이 쪽으로 당깁니다.' },
-  '스탠딩 레그 컬': { primary: ['햄스트링'], secondary: ['종아리'], step: 2.5, fig: 'standing_curl', cue: '한 다리씩 서서 골반을 고정하고 뒤꿈치를 엉덩이 쪽으로 끝까지 감아올립니다.' },
+  '굿모닝': { primary: ['햄스트링', '척추기립근'], secondary: ['엉덩이'], step: 5, fig: 'goodmorning', cue: '바벨을 등에 메고 가슴을 연 채 고관절을 접어 햄스트링의 깊은 신장 저항을 느낍니다.' },
+  '글루트 햄 레이즈': { primary: ['햄스트링', '엉덩이'], secondary: ['척추기립근'], step: 0, fig: 'ghr', cue: '상체를 일직선으로 유지하며 햄스트링으로 3초간 버티며 내려갔다 뒤꿈치로 패드를 밀며 올라옵니다.' },
+  '머신 시티드 레그 컬': { primary: ['햄스트링'], secondary: [], step: 2.5, fig: 'seated_curl', cue: '고관절이 접힌 앉은 자세로 햄스트링 최대 신장! 허벅지 패드를 꽉 누르고 2~3초 버티며 펴줍니다.' },
+  '시티드 레그 컬': { primary: ['햄스트링'], secondary: [], step: 2.5, fig: 'seated_curl', cue: '앉은 자세에서 햄스트링 최대 신장을 유지하며 2~3초 천천히 펴고 강하게 감아올립니다.' },
+  '라잉 레그 컬': { primary: ['햄스트링'], secondary: [], step: 2.5, fig: 'lying_curl', cue: '골반 반동 없이 패드에 꽉 누르고 당겨 수축합니다. RDL과 같은 날 배치하기 좋습니다.' },
+  '스탠딩 레그 컬': { primary: ['햄스트링'], secondary: [], step: 2.5, fig: 'standing_curl', cue: '한 다리씩 골반을 고정하고 반동 없이 뒤꿈치를 엉덩이 쪽으로 감아올립니다.' },
   '힙 쓰러스트': { primary: ['엉덩이'], secondary: ['햄스트링'], step: 5, fig: 'hip_thrust_bb', cue: '턱을 당긴 채 뒤꿈치로 밀어 골반을 수평까지 들어 올리며 둔근을 강하게 수축합니다.' },
   '힙 쓰러스트 머신': { primary: ['엉덩이'], secondary: ['햄스트링'], step: 5, fig: 'hip_thrust_m', cue: '벨트를 골반에 고정하고 상단에서 1초간 둔근을 강하게 쥐어짜줍니다.' },
   '케이블 킥백': { primary: ['엉덩이'], secondary: ['햄스트링'], step: 2.5, fig: 'cable_kickback', cue: '발목 스트랩을 차고 허리가 꺾이지 않게 주의하며 다리를 뒤로 밀어 둔근을 수축합니다.' },
-  '힙 어브덕션 머신 (아웃타이)': { primary: ['엉덩이'], secondary: [], step: 5, fig: 'hip_abduction', cue: '상체를 살짝 앞으로 숙이고 무릎 바깥쪽으로 패드를 밀어 중둔근을 자극합니다.' },
+  '힙 어브덕션 머신 (아웃타이)': { primary: ['엉덩이'], secondary: [], step: 5, fig: 'hip_abduction', cue: '과도한 중량·가동범위는 외측 피로를 유발하므로 가벼운 워밍업이나 마무리 보조 운동으로 정확히 수행하세요.' },
   '힙 어덕션 머신 (이너타이)': { primary: ['대퇴사두'], secondary: ['엉덩이'], step: 5, fig: 'hip_adduction', cue: '허벅지 안쪽(내전근) 힘으로 패드를 천천히 모아 정점에서 1초 버팁니다.' },
   '카프 레이즈': { primary: ['종아리'], secondary: [], step: 5, fig: 'calf_block', cue: '발뒤꿈치를 최대한 깊게 내렸다가 엄지발가락 볼로 끝까지 밀어 올립니다.' },
   '스탠딩 카프 레이즈': { primary: ['종아리'], secondary: [], step: 5, fig: 'standing_calf_m', cue: '무릎을 편 상태로 비복근을 끝까지 늘렸다 최고점에서 1초 정지합니다.' },
@@ -2771,7 +2972,7 @@ const EXERCISE_DB = {
   '바벨 컬': { primary: ['이두'], secondary: ['전완'], step: 5, fig: 'bb_curl', cue: '팔꿈치를 옆구리에 고정하고 상체 반동 없이 바벨을 가슴 앞까지 감아올립니다.' },
   '바벨 컬 (이지바)': { primary: ['이두'], secondary: ['전완'], step: 5, fig: 'ez_curl', cue: '손목 부담이 적은 이지바로 팔꿈치가 뒤로 빠지지 않게 유지하며 수축합니다.' },
   '덤벨 바이셉 컬': { primary: ['이두'], secondary: ['전완'], step: 1, fig: 'db_curl', cue: '팔꿈치를 옆구리에 고정하고 새끼손가락을 살짝 바깥으로 돌리며 수축합니다.' },
-  '인클라인 덤벨 컬': { primary: ['이두'], secondary: ['전완'], step: 1, fig: 'incline_curl', cue: '45도 벤치에 기대 팔을 뒤로 늘어뜨린 상태에서 이두 장두를 깊게 늘렸다 수축합니다.' },
+  '인클라인 덤벨 컬': { primary: ['이두'], secondary: ['전완'], step: 1, fig: 'incline_curl', cue: '팔을 몸통 뒤로 두고 팔꿈치 뒤 패드에 가볍게 기대면 신장 구간 저항이 극대화됩니다. (이완 3초)' },
   '프리처 컬 머신': { primary: ['이두'], secondary: ['전완'], step: 2.5, fig: 'preacher_m', cue: '겨드랑이를 패드 상단에 밀착하고 반동 없이 이두근으로만 끝까지 접어줍니다.' },
   '이지바 프리처 컬': { primary: ['이두'], secondary: ['전완'], step: 5, fig: 'preacher_ez', cue: '프리처 벤치에 팔을 고정해 이두 하부~중앙의 팽팽한 긴장을 유지합니다.' },
   '컨센트레이션 컬': { primary: ['이두'], secondary: [], step: 1, fig: 'concentration', cue: '팔꿈치를 허벅지 안쪽에 대고 완전히 고립한 채 이두 봉우리를 짜냅니다.' },
@@ -2787,10 +2988,11 @@ const EXERCISE_DB = {
   // ===== 팔 - 삼두 (Triceps) =====
   '케이블 트라이셉 푸쉬다운': { primary: ['삼두'], secondary: [], step: 2.5, fig: 'tri_push_bar', cue: '팔꿈치를 옆구리에 고정하고 아래로 쭉 펴며 삼두 바깥쪽을 강하게 조입니다.' },
   '케이블 로프 푸쉬다운': { primary: ['삼두'], secondary: [], step: 2.5, fig: 'tri_push_rope', cue: '하단에서 로프를 양옆으로 바깥쪽으로 벌리며 삼두 외측두를 끝까지 짜냅니다.' },
-  '오버헤드 케이블 트라이셉 익스텐션 I': { primary: ['삼두'], secondary: [], step: 2.5, fig: 'tri_ovh_cable', cue: '팔꿈치를 머리 옆에 고정하고 뒤쪽 삼두 장두가 충분히 늘어나도록 접었다 폅니다.' },
+  '오버헤드 케이블 트라이셉 익스텐션 I': { primary: ['삼두'], secondary: [], step: 2.5, fig: 'tri_ovh_cable', cue: '프레스에서 덜 쓰이는 삼두 장두 필수 종목! 팔꿈치를 머리 옆에 고정하고 끝까지 늘렸다 폅니다. (이완 3초)' },
+  '원암 케이블 오버헤드 익스텐션': { primary: ['삼두'], secondary: [], step: 1.25, fig: 'onearm_tri_ovh', cue: '팔꿈치를 케이블 랙이나 벽에 가볍게 고정해 흔들림 없이 삼두 장두를 끝까지 늘렸다 펴줍니다. (이완 3초)' },
   '케이블 로프 트라이셉 익스텐션': { primary: ['삼두'], secondary: [], step: 2.5, fig: 'tri_ovh_rope', cue: '상단에서 로프를 양옆으로 벌리며 삼두 장두의 수축을 극대화합니다.' },
   '덤벨 오버헤드 트라이셉 익스텐션': { primary: ['삼두'], secondary: [], step: 2, fig: 'tri_ovh_db', cue: '덤벨을 머리 뒤로 깊게 내렸다가 팔꿈치가 벌어지지 않게 수직으로 펴줍니다.' },
-  '라잉 트라이셉 익스텐션 (스컬 크러셔)': { primary: ['삼두'], secondary: [], step: 5, fig: 'skullcrusher', cue: '이마~정수리 뒤쪽으로 바를 천천히 내렸다가 팔꿈치를 고정한 채 펴줍니다.' },
+  '라잉 트라이셉 익스텐션 (스컬 크러셔)': { primary: ['삼두'], secondary: [], step: 5, fig: 'skullcrusher', cue: '삼두 장두 신장 효과가 크지만 팔꿈치 피로 누적 주의! 다음 세션은 케이블 익스텐션과 번갈아 수행하세요.' },
   '라잉 트라이셉 익스텐션': { primary: ['삼두'], secondary: [], step: 5, fig: 'lying_tri', cue: '이마~정수리 뒤쪽으로 바를 천천히 내렸다가 팔꿈치를 고정한 채 펴줍니다.' },
   '클로즈그립 벤치 프레스': { primary: ['삼두', '가슴'], secondary: ['어깨'], step: 5, fig: 'close_bench', cue: '어깨 너비로 좁게 잡고 팔꿈치를 몸통에 붙여 삼두 힘으로 강하게 밀어냅니다.' },
   '덤벨 킥백': { primary: ['삼두'], secondary: [], step: 1, fig: 'db_kickback', cue: '상체를 숙여 팔꿈치를 등 높이에 고정하고 팔을 뒤로 끝까지 펴 1초 정지합니다.' },
@@ -2823,6 +3025,9 @@ function getMuscleInfo(exName) {
   if (n.includes('펙 플라이') || n.includes('크로스오버')) return { primary: ['가슴'], secondary: [], step: 2.5, fig: 'pec_fly_m', cue: '가슴 안쪽을 모아주며 1초간 수축합니다.' };
   if (n.includes('딥스')) return { primary: ['가슴','삼두'], secondary: ['어깨'], step: 2.5, fig: 'dips', cue: '어깨가 솟지 않게 유지하며 천천히 내려갔다 밀어 올립니다.' };
   if (n.includes('하이 로우')) return { primary: ['광배','승모'], secondary: ['이두'], step: 5, fig: 'high_row_m', cue: '사선 아래로 팔꿈치를 당겨 광배를 수축합니다.' };
+  if (n.includes('원암') && n.includes('풀다운')) return { primary: ['광배'], secondary: ['이두', '승모'], step: 2.5, fig: 'onearm_pulldown', cue: '몸통을 살짝 기울여 광배 하부를 최대로 늘렸다 당깁니다.' };
+  if (n.includes('켈소')) return { primary: ['승모'], secondary: ['광배'], step: 5, fig: 'kelso_shrug', cue: '팔을 편 채 견갑만 척추 쪽으로 모아 중부 승모를 고립합니다.' };
+  if (n.includes('글루트 햄')) return { primary: ['햄스트링', '엉덩이'], secondary: ['척추기립근'], step: 0, fig: 'ghr', cue: '햄스트링 원심성 수축으로 3초 버티며 내려갔다 올라옵니다.' };
   if (n.includes('풀다운')) return { primary: ['광배'], secondary: ['이두'], step: 2.5, fig: 'pulldown_wide', cue: '팔꿈치를 수직으로 찍어 누르듯 광배로 당깁니다.' };
   if (n.includes('풀 업') || n.includes('풀업')) return { primary: ['광배'], secondary: ['이두'], step: 2.5, fig: 'pullup', cue: '가슴을 바에 붙인다는 느낌으로 당겨 올라갑니다.' };
   if (n.includes('덤벨 로우')) return { primary: ['광배'], secondary: ['승모','이두'], step: 2, fig: 'seal_row', cue: '덤벨을 골반 포켓 방향으로 당겨 광배를 수축합니다.' };
@@ -2850,6 +3055,31 @@ function getMuscleInfo(exName) {
    2. ANATOMICAL STUDIO EXERCISE ILLUSTRATION ENGINE (120x120 · 132 EXERCISES)
       Sculpted anatomical limbs/muscles · Vivid crimson target highlight · Realistic equipment
    ========================================================================= */
+function getExerciseScienceMeta(exName) {
+  const n = String(exName || '');
+  const info = getMuscleInfo(n);
+  const tier = getExerciseRestTier(n);
+  let tempo = '이완 2~3초 · 수축 1~2초';
+  let stimulus = '전 가동범위 균형 자극';
+  let warmup = tier.key === 'heavy_compound'
+    ? '동적 워밍업 권장: 본세트 기준 45%×5 → 65%×3 → 85%×2 (정적 스트레칭은 운동 후)'
+    : tier.key === 'moderate_compound'
+      ? '동적 워밍업 1~2세트(50~70%)로 관절·신경계 활성화 후 본세트 진입'
+      : '첫 1세트 가벼운 활성화 또는 바로 본세트 진입 (RIR 1~2 목표)';
+  if (/플라이|인클라인 덤벨 컬|프리처|오버헤드|시티드 레그 컬|루마니안|불가리안|스미스 스쿼트|핵 스쿼트|원암 랫 풀다운|켈소|글루트 햄/.test(n)) {
+    stimulus = '최대 신장(스트레치) 과부하';
+    tempo = '이완 3초 버티기 · 최저점 0.5초 · 수축 1초';
+  } else if (/체스트 프레스|푸쉬다운|라잉 레그 컬|레그 익스텐션|와이드 그립|페이스 풀|레터럴/.test(n)) {
+    stimulus = '수축 지점 집중 · 관절 안정성↑';
+    tempo = '이완 2~3초 컨트롤 · 정점 1초 수축';
+  } else if (/스쿼트|벤치|데드리프트|풀업|로우|숄더 프레스/.test(n)) {
+    stimulus = '복합 다관절 · 점진적 과부하 핵심';
+    tempo = '이완 2~3초 통제 · 구심성 폭발적 1초';
+  }
+  const acsmNote = 'ACSM 2026: 주당 부위별 10~20세트 & 원심성(내리는 구간) 통제가 근비대 핵심입니다. 매 세트 완전 실패 대신 RIR 1~2를 유지하세요.';
+  return { tempo, stimulus, warmup, acsmNote, primary: info.primary || [], secondary: info.secondary || [] };
+}
+
 function renderExerciseIllustration(exName, size = 60) {
   const info = getMuscleInfo(exName);
   const fig = info.fig || 'barbell_bench';
@@ -2861,35 +3091,50 @@ function renderExerciseIllustration(exName, size = 60) {
   const BODY = `url(#${gid}b)`;
   const BODY2 = '#94a3b8';
   const RED = `url(#${gid}r)`;
+  const SEC = `url(#${gid}s)`;
   const RED2 = '#fb7185';
   const FIBER = '#7f1d1d';
-  const STEEL = '#64748b';
+  const STEEL = `url(#${gid}m)`;
   const STEEL_LT = '#cbd5e1';
   const STEEL_DK = '#334155';
   const PAD = `url(#${gid}p)`;
   const PLATE = '#1e293b';
   const CABLE = '#94a3b8';
   const ARR = '#38bdf8';
+  const ECC = '#f59e0b';
 
   const defs = `<defs>
     <linearGradient id="${gid}b" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f8fafc"/>
-      <stop offset="48%" stop-color="#d5dde8"/>
-      <stop offset="100%" stop-color="#7c8aa0"/>
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="42%" stop-color="#d8e1ec"/>
+      <stop offset="82%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#64748b"/>
     </linearGradient>
-    <radialGradient id="${gid}h" cx="42%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#f8fafc"/>
-      <stop offset="60%" stop-color="#d2dbe6"/>
+    <radialGradient id="${gid}h" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="56%" stop-color="#d5dfe9"/>
       <stop offset="100%" stop-color="#7c8aa0"/>
     </radialGradient>
     <linearGradient id="${gid}r" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fda4af"/>
-      <stop offset="42%" stop-color="#ef4444"/>
-      <stop offset="100%" stop-color="#991b1b"/>
+      <stop offset="0%" stop-color="#fecdd3"/>
+      <stop offset="35%" stop-color="#f43f5e"/>
+      <stop offset="75%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#881337"/>
+    </linearGradient>
+    <linearGradient id="${gid}s" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="55%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#c2410c"/>
+    </linearGradient>
+    <linearGradient id="${gid}m" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#334155"/>
     </linearGradient>
     <linearGradient id="${gid}p" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#475569"/>
-      <stop offset="100%" stop-color="#1e293b"/>
+      <stop offset="45%" stop-color="#293548"/>
+      <stop offset="100%" stop-color="#111827"/>
     </linearGradient>
   </defs>`;
 
@@ -2916,20 +3161,33 @@ function renderExerciseIllustration(exName, size = 60) {
     const end2x = x2 + ux * cap2, end2y = y2 + uy * cap2;
     const end1x = x1 - ux * cap1, end1y = y1 - uy * cap1;
 
-    const fill = hi ? RED : BODY;
-    let out = `<path d="M${ax1.toFixed(1)} ${ay1.toFixed(1)} Q${cax.toFixed(1)} ${cay.toFixed(1)} ${ax2.toFixed(1)} ${ay2.toFixed(1)} Q${end2x.toFixed(1)} ${end2y.toFixed(1)} ${bx2.toFixed(1)} ${by2.toFixed(1)} Q${cbx.toFixed(1)} ${cby.toFixed(1)} ${bx1.toFixed(1)} ${by1.toFixed(1)} Q${end1x.toFixed(1)} ${end1y.toFixed(1)} ${ax1.toFixed(1)} ${ay1.toFixed(1)} Z" fill="${fill}" stroke="${INK}" stroke-width="1.15" stroke-linejoin="round"/>`;
-    // Subtle anatomical specular sheen / muscle fiber curve
-    const sx1 = x1 + dx * 0.16 + nx * (w1 * 0.28), sy1 = y1 + dy * 0.16 + ny * (w1 * 0.28);
-    const smx = bx + nx * (mw * 0.34), smy = by + ny * (mw * 0.34);
-    const sx2 = x2 - dx * 0.18 + nx * (w2 * 0.24), sy2 = y2 - dy * 0.18 + ny * (w2 * 0.24);
-    if (hi) {
-      out += `<path d="M${sx1.toFixed(1)} ${sy1.toFixed(1)} Q${smx.toFixed(1)} ${smy.toFixed(1)} ${sx2.toFixed(1)} ${sy2.toFixed(1)}" fill="none" stroke="${FIBER}" stroke-width="0.9" stroke-opacity="0.48" stroke-linecap="round"/>`;
-      out += `<path d="M${(x1+dx*0.2-nx*w1*0.22).toFixed(1)} ${(y1+dy*0.2-ny*w1*0.22).toFixed(1)} Q${(bx-nx*mw*0.24).toFixed(1)} ${(by-ny*mw*0.24).toFixed(1)} ${(x2-dx*0.22-nx*w2*0.2).toFixed(1)} ${(y2-dy*0.22-ny*w2*0.2).toFixed(1)}" fill="none" stroke="#ffe4e6" stroke-width="0.75" stroke-opacity="0.45" stroke-linecap="round"/>`;
+    const isSec = hi === 'sec';
+    const isPri = hi === true;
+    const fill = isPri ? RED : (isSec ? SEC : BODY);
+    let out = '';
+    if (isPri) {
+      out += `<path d="M${ax1.toFixed(1)} ${ay1.toFixed(1)} Q${cax.toFixed(1)} ${cay.toFixed(1)} ${ax2.toFixed(1)} ${ay2.toFixed(1)} Q${end2x.toFixed(1)} ${end2y.toFixed(1)} ${bx2.toFixed(1)} ${by2.toFixed(1)} Q${cbx.toFixed(1)} ${cby.toFixed(1)} ${bx1.toFixed(1)} ${by1.toFixed(1)} Q${end1x.toFixed(1)} ${end1y.toFixed(1)} ${ax1.toFixed(1)} ${ay1.toFixed(1)} Z" fill="none" stroke="#f43f5e" stroke-width="2.6" stroke-opacity="0.28" stroke-linejoin="round"/>`;
+    }
+    out += `<path d="M${ax1.toFixed(1)} ${ay1.toFixed(1)} Q${cax.toFixed(1)} ${cay.toFixed(1)} ${ax2.toFixed(1)} ${ay2.toFixed(1)} Q${end2x.toFixed(1)} ${end2y.toFixed(1)} ${bx2.toFixed(1)} ${by2.toFixed(1)} Q${cbx.toFixed(1)} ${cby.toFixed(1)} ${bx1.toFixed(1)} ${by1.toFixed(1)} Q${end1x.toFixed(1)} ${end1y.toFixed(1)} ${ax1.toFixed(1)} ${ay1.toFixed(1)} Z" fill="${fill}" stroke="${INK}" stroke-width="1.15" stroke-linejoin="round"/>`;
+    const sx1 = x1 + dx * 0.14 + nx * (w1 * 0.30), sy1 = y1 + dy * 0.14 + ny * (w1 * 0.30);
+    const smx = bx + nx * (mw * 0.36), smy = by + ny * (mw * 0.36);
+    const sx2 = x2 - dx * 0.16 + nx * (w2 * 0.26), sy2 = y2 - dy * 0.16 + ny * (w2 * 0.26);
+    if (isPri) {
+      out += `<path d="M${sx1.toFixed(1)} ${sy1.toFixed(1)} Q${smx.toFixed(1)} ${smy.toFixed(1)} ${sx2.toFixed(1)} ${sy2.toFixed(1)}" fill="none" stroke="${FIBER}" stroke-width="0.95" stroke-opacity="0.58" stroke-linecap="round"/>`;
+      out += `<path d="M${(x1+dx*0.18).toFixed(1)} ${(y1+dy*0.18).toFixed(1)} Q${bx.toFixed(1)} ${by.toFixed(1)} ${(x2-dx*0.18).toFixed(1)} ${(y2-dy*0.18).toFixed(1)}" fill="none" stroke="${FIBER}" stroke-width="0.75" stroke-opacity="0.45" stroke-linecap="round"/>`;
+      out += `<path d="M${(x1+dx*0.2-nx*w1*0.24).toFixed(1)} ${(y1+dy*0.2-ny*w1*0.24).toFixed(1)} Q${(bx-nx*mw*0.28).toFixed(1)} ${(by-ny*mw*0.28).toFixed(1)} ${(x2-dx*0.22-nx*w2*0.2).toFixed(1)} ${(y2-dy*0.22-ny*w2*0.2).toFixed(1)}" fill="none" stroke="#ffe4e6" stroke-width="0.85" stroke-opacity="0.55" stroke-linecap="round"/>`;
+    } else if (isSec) {
+      out += `<path d="M${sx1.toFixed(1)} ${sy1.toFixed(1)} Q${smx.toFixed(1)} ${smy.toFixed(1)} ${sx2.toFixed(1)} ${sy2.toFixed(1)}" fill="none" stroke="#9a3412" stroke-width="0.8" stroke-opacity="0.45" stroke-linecap="round"/>`;
+      out += `<path d="M${(x1+dx*0.2-nx*w1*0.22).toFixed(1)} ${(y1+dy*0.2-ny*w1*0.22).toFixed(1)} Q${(bx-nx*mw*0.24).toFixed(1)} ${(by-ny*mw*0.24).toFixed(1)} ${(x2-dx*0.22-nx*w2*0.2).toFixed(1)} ${(y2-dy*0.22-ny*w2*0.2).toFixed(1)}" fill="none" stroke="#fef3c7" stroke-width="0.7" stroke-opacity="0.5" stroke-linecap="round"/>`;
     } else {
-      out += `<path d="M${sx1.toFixed(1)} ${sy1.toFixed(1)} Q${smx.toFixed(1)} ${smy.toFixed(1)} ${sx2.toFixed(1)} ${sy2.toFixed(1)}" fill="none" stroke="#ffffff" stroke-width="0.8" stroke-opacity="0.45" stroke-linecap="round"/>`;
+      out += `<path d="M${sx1.toFixed(1)} ${sy1.toFixed(1)} Q${smx.toFixed(1)} ${smy.toFixed(1)} ${sx2.toFixed(1)} ${sy2.toFixed(1)}" fill="none" stroke="#ffffff" stroke-width="0.85" stroke-opacity="0.52" stroke-linecap="round"/>`;
       if (isTorso) {
-        out += `<path d="M${(x1+dx*0.25).toFixed(1)} ${(y1+dy*0.25).toFixed(1)} L${(x2-dx*0.22).toFixed(1)} ${(y2-dy*0.22).toFixed(1)}" fill="none" stroke="#64748b" stroke-width="0.75" stroke-opacity="0.38" stroke-linecap="round"/>`;
+        out += `<path d="M${(x1+dx*0.22).toFixed(1)} ${(y1+dy*0.22).toFixed(1)} L${(x2-dx*0.20).toFixed(1)} ${(y2-dy*0.20).toFixed(1)}" fill="none" stroke="#475569" stroke-width="0.8" stroke-opacity="0.42" stroke-linecap="round"/>`;
+        out += `<path d="M${(bx-nx*mw*0.42).toFixed(1)} ${(by-ny*mw*0.42).toFixed(1)} Q${bx.toFixed(1)} ${by.toFixed(1)} ${(bx+nx*mw*0.42).toFixed(1)} ${(by+ny*mw*0.42).toFixed(1)}" fill="none" stroke="#64748b" stroke-width="0.65" stroke-opacity="0.30" stroke-linecap="round"/>`;
       }
+    }
+    if (!isTorso && len >= 14) {
+      out += `<circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="${Math.min(1.6, w1*0.28).toFixed(1)}" fill="#ffffff" fill-opacity="0.45" stroke="${INK}" stroke-width="0.45" stroke-opacity="0.4"/>`;
     }
     return out;
   };
@@ -2969,7 +3227,7 @@ function renderExerciseIllustration(exName, size = 60) {
 
   // Sculpted Olympic weight plate
   const plate = (cx, cy, r = 9.5) =>
-    `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${PLATE}" stroke="${STEEL_LT}" stroke-width="1.15"/><circle cx="${cx}" cy="${cy}" r="${(r*0.58).toFixed(1)}" fill="none" stroke="${STEEL}" stroke-width="1.1"/><circle cx="${cx}" cy="${cy}" r="${(r*0.22).toFixed(1)}" fill="${STEEL_LT}"/>`;
+    `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${PLATE}" stroke="${STEEL_LT}" stroke-width="1.25"/><circle cx="${cx}" cy="${cy}" r="${(r*0.76).toFixed(1)}" fill="none" stroke="#475569" stroke-width="0.8" stroke-dasharray="3,2"/><circle cx="${cx}" cy="${cy}" r="${(r*0.50).toFixed(1)}" fill="none" stroke="${STEEL_LT}" stroke-width="1.0" stroke-opacity="0.65"/><circle cx="${cx}" cy="${cy}" r="${(r*0.22).toFixed(1)}" fill="${STEEL_LT}" stroke="${INK}" stroke-width="0.7"/>`;
 
   // Realistic dumbbell
   const db = (cx, cy, ang = 0, s = 1) =>
@@ -3017,11 +3275,11 @@ function renderExerciseIllustration(exName, size = 60) {
     <line x1="${x+10}" y1="${stackY+21}" x2="${x+21}" y2="${stackY+21}" stroke="${STEEL_LT}" stroke-width="0.9"/>
     <line x1="${x+10}" y1="${stackY+28}" x2="${x+21}" y2="${stackY+28}" stroke="${STEEL_LT}" stroke-width="0.9"/>`;
 
-  // Motion arrow
-  const arr = (path) => `<path d="${path}" fill="none" stroke="${ARR}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
-
-  // Sculpted anatomical muscle target patch
-  const patch = (d) => `<path d="${d}" fill="${RED}" stroke="${INK}" stroke-width="1.05" stroke-linejoin="round"/>`;
+  const arr = (path) => `<path d="${path}" fill="none" stroke="${ARR}" stroke-width="3.6" stroke-opacity="0.22" stroke-linecap="round" stroke-linejoin="round"/><path d="${path}" fill="none" stroke="${ARR}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const eccArr = (path) => `<path d="${path}" fill="none" stroke="${ECC}" stroke-width="1.75" stroke-dasharray="3,2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const spineGuide = (x1, y1, x2, y2) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#38bdf8" stroke-width="1.1" stroke-dasharray="2.5,2.5" stroke-opacity="0.55"/>`;
+  const patch = (d) => `<path d="${d}" fill="none" stroke="#f43f5e" stroke-width="2.4" stroke-opacity="0.30" stroke-linejoin="round"/><path d="${d}" fill="${RED}" stroke="${INK}" stroke-width="1.05" stroke-linejoin="round"/>`;
+  const secPatch = (d) => `<path d="${d}" fill="${SEC}" stroke="${INK}" stroke-width="0.95" stroke-linejoin="round" fill-opacity="0.88"/>`;
 
   // Helper: Bench Press family (flat / smith / dumbbell / incline / decline / closegrip / pullover / skullcrusher)
   const drawBenchFamily = (mode) => {
@@ -3060,12 +3318,13 @@ function renderExerciseIllustration(exName, size = 60) {
       s += seg(41, 49, 64, 74, 7.2, 6.2, false, 0.16);
       s += patch(`M42 48 L56 60 L50 67 L38 56 Z`); // upper pecs highlighted
       s += seg(64, 74, 86, 77, 6.2, 4.6, false) + seg(86, 77, 92, 104, 4.6, 3.4, false) + shoe(92, 104, 1);
+      s += `<text x="19" y="76" font-size="7.5" font-weight="700" fill="${ARR}" opacity="0.85">30°</text>`;
       if (mode === 'incline_fly') {
-        // Wide outstretched fly arms
-        s += seg(47, 53, 66, 42, 4.2, 3.2, false) + seg(66, 42, 82, 32, 3.2, 2.6, false);
-        s += db(83, 30, -35, 0.9);
-        s += seg(44, 51, 30, 34, 3.8, 2.8, false) + db(28, 32, 35, 0.85);
-        s += arr(`M76 22 Q56 14 38 22`);
+        s += seg(47, 53, 66, 42, 4.2, 3.2, 'sec') + seg(66, 42, 82, 34, 3.2, 2.6, false);
+        s += db(83, 32, -32, 0.9);
+        s += seg(44, 51, 30, 35, 3.8, 2.8, 'sec') + db(28, 33, 32, 0.85);
+        s += arr(`M76 22 Q56 13 38 22`);
+        s += eccArr(`M42 26 Q58 34 74 27`);
       } else if (mode === 'incline_db') {
         s += seg(47, 54, 54, 30, 4.4, 3.4, false);
         s += db(54, 26, -12, 1.0);
@@ -3210,6 +3469,24 @@ function renderExerciseIllustration(exName, size = 60) {
   // Helper: Lat Pulldown variations
   const drawPulldown = (mode) => {
     let s = floor(108) + tower(10, 22);
+    if (mode === 'onearm') {
+      s += `<path d="M14 12 H76 V17 H14 Z" fill="${STEEL}" stroke="${INK}" stroke-width="1.1"/>`;
+      s += `<circle cx="70" cy="17" r="3.6" fill="${STEEL_LT}" stroke="${INK}" stroke-width="1"/>`;
+      s += `<line x1="70" y1="20" x2="77" y2="33" stroke="${CABLE}" stroke-width="1.8"/>`;
+      s += `<path d="M72 33 H82 L80 39 H74 Z" fill="none" stroke="${STEEL_DK}" stroke-width="2.2" stroke-linejoin="round"/>`;
+      s += `<rect x="50" y="76" width="36" height="7" rx="2.5" fill="${PAD}" stroke="${INK}" stroke-width="1.1"/>`;
+      s += `<rect x="65" y="83" width="6" height="25" fill="${STEEL}" stroke="${INK}" stroke-width="1"/>`;
+      s += `<rect x="44" y="64" width="15" height="6" rx="3" fill="${PAD}" stroke="${INK}" stroke-width="1.1"/>`;
+      s += hd(65, 42, 6, 0);
+      s += seg(66, 50, 69, 76, 11.5, 8.5, false, 0.08);
+      s += patch(`M77 51 L69 58 L71 75 L82 65 Z`);
+      s += seg(77, 36, 86, 48, 3.4, 4.2, 'sec') + seg(86, 48, 76, 53, 4.2, 3.8, 'sec');
+      s += seg(58, 53, 52, 65, 3.8, 3.0, false);
+      s += seg(62, 76, 56, 104, 5.2, 3.6, false) + seg(75, 76, 82, 104, 5.2, 3.6, false);
+      s += arr(`M97 34 Q102 48 93 60 M91 55 L93 60 L98 58`);
+      s += eccArr(`M89 50 Q94 38 89 28`);
+      return s;
+    }
     s += `<path d="M14 12 H76 V17 H14 Z" fill="${STEEL}" stroke="${INK}" stroke-width="1.1"/>`;
     s += `<circle cx="70" cy="17" r="3.5" fill="${STEEL_LT}" stroke="${INK}" stroke-width="1"/>`;
     s += `<line x1="70" y1="20" x2="70" y2="33" stroke="${CABLE}" stroke-width="1.8"/>`;
@@ -3337,6 +3614,8 @@ function renderExerciseIllustration(exName, size = 60) {
       s += `<rect x="88" y="10" width="4.5" height="98" fill="${STEEL}" stroke="${INK}" stroke-width="1.1"/>`;
       s += `<rect x="26" y="10" width="66.5" height="4.5" fill="${STEEL_DK}"/>`;
       s += `<line x1="52" y1="14" x2="52" y2="104" stroke="${STEEL_LT}" stroke-width="2" stroke-dasharray="4,2"/>`;
+      s += `<rect x="52" y="104" width="16" height="4" rx="1.2" fill="${PLATE}" stroke="${ARR}" stroke-width="0.9"/>`;
+      s += eccArr(`M96 36 V60 M92 56 L96 60 L100 56`);
     } else if (mode === 'barbell_squat') {
       s += `<line x1="22" y1="14" x2="22" y2="108" stroke="${STEEL}" stroke-width="3.5"/><line x1="98" y1="14" x2="98" y2="108" stroke="${STEEL}" stroke-width="3.5"/>`;
     }
@@ -3378,6 +3657,23 @@ function renderExerciseIllustration(exName, size = 60) {
   // Helper: Deadlift / Hinge family (conventional / sumo / trapbar / rdl_bb / rdl_db / goodmorning / back_ext)
   const drawHinge = (mode) => {
     let s = floor(108);
+    if (mode === 'ghr') {
+      s += `<rect x="20" y="98" width="76" height="6" rx="2" fill="${STEEL_DK}" stroke="${INK}" stroke-width="1"/>`;
+      s += `<rect x="26" y="66" width="6" height="36" fill="${STEEL}" stroke="${INK}" stroke-width="1"/>`;
+      s += `<rect x="64" y="64" width="7" height="38" fill="${STEEL}" stroke="${INK}" stroke-width="1"/>`;
+      s += `<ellipse cx="66" cy="64" rx="12" ry="9" fill="${PAD}" stroke="${INK}" stroke-width="1.2"/>`;
+      s += `<circle cx="30" cy="68" r="5" fill="${PAD}" stroke="${INK}" stroke-width="1.1"/>`;
+      s += `<rect x="20" y="64" width="5" height="18" rx="1.5" fill="${STEEL_LT}" stroke="${INK}" stroke-width="1"/>`;
+      s += seg(30, 72, 60, 64, 4.6, 3.8, false);
+      s += seg(60, 64, 78, 48, 6.8, 5.4, true, 0.28);
+      s += seg(78, 48, 96, 30, 7.0, 6.0, false);
+      s += secPatch(`M70 48 L82 44 L83 56 L72 57 Z`);
+      s += hd(101, 24, 5.6, 1);
+      s += seg(90, 36, 98, 44, 3.6, 2.8, false);
+      s += arr(`M82 22 Q70 20 62 30 M62 25 L62 30 L67 29`);
+      s += eccArr(`M96 42 Q104 52 104 64`);
+      return s;
+    }
     if (mode === 'sumo') {
       // FRONT VIEW wide sumo stance, hands INSIDE knees!
       s += hd(60, 26, 6.2, 0);
@@ -3606,6 +3902,39 @@ function renderExerciseIllustration(exName, size = 60) {
   // Helper: Rows & Back Isolation (seated cable / machine / high / low / tbar / chest tbar / seal / bb row / pendlay / straight arm / shrugs)
   const drawBackRows = (mode) => {
     let s = floor(108);
+    if (mode === 'kelso_shrug') {
+      s += `<line x1="20" y1="108" x2="98" y2="108" stroke="${STEEL_DK}" stroke-width="3.5" stroke-linecap="round"/>`;
+      s += `<path d="M52 108 L68 58 L84 42" fill="none" stroke="${STEEL}" stroke-width="4.5" stroke-linecap="round"/>`;
+      s += `<path d="M56 72 L78 44" stroke="${PAD}" stroke-width="9" stroke-linecap="round"/>`;
+      s += `<line x1="22" y1="104" x2="74" y2="76" stroke="${STEEL}" stroke-width="4" stroke-linecap="round"/>`;
+      s += plate(38, 96, 11);
+      s += hd(84, 34, 5.8, -1);
+      s += seg(76, 44, 48, 72, 7.6, 6.4, false);
+      s += patch(`M60 44 L78 41 L74 55 L56 56 Z`);
+      s += seg(48, 72, 36, 98, 5.4, 3.8, false) + shoe(36, 103, -1);
+      s += seg(72, 46, 72, 75, 4.0, 3.2, false);
+      s += arr(`M88 52 L98 44 M92 43 L98 44 L97 50`);
+      s += eccArr(`M94 58 L84 66`);
+      return s;
+    }
+    if (mode === 'wide_cable_row') {
+      s += tower(10, 26);
+      s += `<line x1="19" y1="54" x2="62" y2="54" stroke="${CABLE}" stroke-width="1.8"/>`;
+      s += `<line x1="60" y1="43" x2="60" y2="65" stroke="${STEEL_DK}" stroke-width="3.2" stroke-linecap="round"/>`;
+      s += `<rect x="64" y="76" width="34" height="7" rx="2.5" fill="${PAD}" stroke="${INK}" stroke-width="1.1"/>`;
+      s += `<rect x="78" y="83" width="6" height="25" fill="${STEEL}" stroke="${INK}" stroke-width="1"/>`;
+      s += `<line x1="36" y1="78" x2="46" y2="108" stroke="${STEEL}" stroke-width="4"/>`;
+      s += spineGuide(84, 38, 82, 74);
+      s += hd(82, 31, 6, -1);
+      s += seg(81, 41, 80, 74, 7.8, 6.6, false);
+      s += patch(`M76 41 L88 43 L87 58 L75 56 Z`);
+      s += secPatch(`M74 56 L86 58 L84 71 L74 68 Z`);
+      s += seg(79, 45, 92, 50, 4.3, 3.5, 'sec') + seg(92, 50, 62, 54, 3.5, 2.8, false);
+      s += seg(80, 74, 58, 78, 6.2, 4.8, false) + seg(58, 78, 42, 86, 4.6, 3.5, false) + shoe(42, 86, -1);
+      s += arr(`M62 34 H82 M77 30 L82 34 L77 38`);
+      s += eccArr(`M80 40 H64`);
+      return s;
+    }
     if (mode === 'shrug_bb' || mode === 'shrug_db') {
       // Standing upright shrugging shoulders UP — RED UPPER TRAPS!
       s += hd(60, 24, 6.4, 0);
@@ -3746,6 +4075,21 @@ function renderExerciseIllustration(exName, size = 60) {
   // Helper: Shoulder Press / Lateral / Front / Rear / Facepull / Upright Row
   const drawShoulders = (mode) => {
     let s = floor(108);
+    if (mode === 'onearm_rev_fly') {
+      s += tower(10, 26);
+      s += `<circle cx="19" cy="40" r="3.2" fill="${STEEL_LT}" stroke="${INK}" stroke-width="0.9"/>`;
+      s += `<line x1="19" y1="40" x2="88" y2="44" stroke="${CABLE}" stroke-width="1.8"/>`;
+      s += hd(60, 24, 6.1, 0);
+      s += seg(60, 34, 60, 68, 11.5, 8.6, false);
+      s += `<circle cx="72" cy="39" r="6.0" fill="${RED}" stroke="${INK}" stroke-width="1.2"/>`;
+      s += secPatch(`M64 34 L72 36 L68 45 L61 42 Z`);
+      s += seg(48, 38, 22, 46, 3.8, 3.0, false);
+      s += seg(72, 39, 94, 44, 4.2, 3.2, false);
+      s += seg(54, 68, 50, 104, 5.4, 3.8, false) + seg(66, 68, 70, 104, 5.4, 3.8, false);
+      s += arr(`M56 54 Q78 58 96 48 M91 46 L96 48 L93 53`);
+      s += eccArr(`M88 32 Q66 28 48 36`);
+      return s;
+    }
     if (mode === 'bb_ohp' || mode === 'smith_ohp_stand') {
       // Front standing view (like 7682.png!)
       if (mode === 'smith_ohp_stand') {
@@ -3914,6 +4258,20 @@ function renderExerciseIllustration(exName, size = 60) {
   // Helper: Arms (Biceps / Forearms / Triceps)
   const drawArms = (mode) => {
     let s = floor(108);
+    if (mode === 'onearm_tri_ovh') {
+      s += tower(10, 30);
+      s += `<rect x="46" y="14" width="5" height="94" rx="1.5" fill="${STEEL_DK}" stroke="${INK}" stroke-width="1"/>`;
+      s += `<line x1="19" y1="78" x2="62" y2="28" stroke="${CABLE}" stroke-width="1.8"/>`;
+      s += hd(68, 32, 6, 1);
+      s += seg(65, 42, 62, 72, 7.6, 6.4, false);
+      s += seg(62, 72, 58, 104, 5.4, 3.8, false) + seg(64, 72, 74, 104, 5.2, 3.6, false);
+      s += seg(62, 44, 54, 24, 5.0, 4.1, true, 0.30);
+      s += seg(54, 24, 78, 16, 3.6, 2.8, false);
+      s += `<circle cx="53" cy="24" r="3.2" fill="none" stroke="${ARR}" stroke-width="1.4"/>`;
+      s += arr(`M68 12 Q80 12 88 22 M84 22 L88 22 L87 17`);
+      s += eccArr(`M76 28 Q64 30 56 38`);
+      return s;
+    }
     if (mode === 'preacher_m' || mode === 'preacher_ez') {
       if (mode === 'preacher_m') s += tower(92, 26);
       // Preacher bench & angled pad
@@ -4271,6 +4629,9 @@ function renderExerciseIllustration(exName, size = 60) {
     pulldown_wide:   () => drawPulldown('wide'),
     pulldown_under:  () => drawPulldown('under'),
     pulldown_mag:    () => drawPulldown('mag'),
+    onearm_pulldown: () => drawPulldown('onearm'),
+    wide_cable_row:  () => drawBackRows('wide_cable_row'),
+    kelso_shrug:     () => drawBackRows('kelso_shrug'),
     seated_cable_row:() => drawBackRows('seated_cable'),
     seated_row_m:    () => drawBackRows('seated_row_m'),
     high_row_m:      () => drawBackRows('high_row'),
@@ -4302,6 +4663,7 @@ function renderExerciseIllustration(exName, size = 60) {
     rev_pec2:        () => drawShoulders('rev_pec2'),
     bent_rear:       () => drawShoulders('bent_rear'),
     rev_cable:       () => drawShoulders('rev_cable'),
+    onearm_rev_fly:  () => drawShoulders('onearm_rev_fly'),
     face_pull:       () => drawShoulders('face_pull'),
     upright_bb:      () => drawShoulders('upright_bb'),
     upright_cable:   () => drawShoulders('upright_cable'),
@@ -4326,6 +4688,7 @@ function renderExerciseIllustration(exName, size = 60) {
     rdl_bb:          () => drawHinge('rdl_bb'),
     rdl_db:          () => drawHinge('rdl_db'),
     goodmorning:     () => drawHinge('goodmorning'),
+    ghr:             () => drawHinge('ghr'),
     seated_curl:     () => drawGluteLegMachine('seated_curl'),
     lying_curl:      () => drawGluteLegMachine('lying_curl'),
     standing_curl:   () => drawGluteLegMachine('standing_curl'),
@@ -4359,6 +4722,7 @@ function renderExerciseIllustration(exName, size = 60) {
     tri_push_bar:    () => drawArms('tri_push_bar'),
     tri_push_rope:   () => drawArms('tri_push_rope'),
     tri_ovh_cable:   () => drawArms('tri_ovh_cable'),
+    onearm_tri_ovh:  () => drawArms('onearm_tri_ovh'),
     tri_ovh_rope:    () => drawArms('tri_ovh_rope'),
     tri_ovh_db:      () => drawArms('tri_ovh_db'),
     skullcrusher:    () => drawBenchFamily('skullcrusher'),
@@ -4391,19 +4755,32 @@ function renderExerciseIllustration(exName, size = 60) {
 function openExercisePreviewSheet(exName) {
   const info = getMuscleInfo(exName);
   const rirRec = getRirRecommendation(exName);
+  const sci = getExerciseScienceMeta(exName);
   openSheet(`
     <div style="display:flex;flex-direction:column;align-items:center;text-align:center;">
-      <div style="width:168px;height:168px;border-radius:24px;background:var(--thumb-bg);border:1.5px solid var(--border-strong);display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
-        ${safeIllust(exName, 148)}
+      <div style="width:192px;height:192px;border-radius:24px;background:var(--thumb-bg);border:1.5px solid var(--border-strong);display:flex;align-items:center;justify-content:center;margin-bottom:12px;">
+        ${safeIllust(exName, 174)}
+      </div>
+      <div class="sci-legend">
+        <span><i class="sci-dot" style="background:#ef4444;"></i>주동근</span>
+        <span><i class="sci-dot" style="background:#fb923c;"></i>협응근</span>
+        <span><i class="sci-dot" style="background:#38bdf8;"></i>수축 방향</span>
+        <span><i class="sci-dot" style="background:#f59e0b;"></i>이완 통제(2~3초)</span>
       </div>
       <h3 style="margin:0 0 6px;font-size:20px;font-weight:700;">${exName}</h3>
       <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:12px;">
         ${(info.primary||[]).map(m => `<span class="badge b-teal">주동근 · ${m}</span>`).join('')}
         ${(info.secondary||[]).map(m => `<span class="badge b-muted">협응근 · ${m}</span>`).join('')}
+        <span class="badge b-volt">${sci.stimulus}</span>
       </div>
-      <div class="card" style="width:100%;text-align:left;margin-bottom:12px;">
-        <div class="cap" style="color:var(--volt-text);margin-bottom:4px;">수행 포인트</div>
+      <div class="card" style="width:100%;text-align:left;margin-bottom:10px;">
+        <div class="cap" style="color:var(--volt-text);margin-bottom:4px;">수행 포인트 · 해부학 팁</div>
         <div style="font-size:13.5px;color:var(--ink);line-height:1.55;">${info.cue}</div>
+      </div>
+      <div class="card" style="width:100%;text-align:left;margin-bottom:10px;background:var(--surface-2);">
+        <div class="cap" style="color:var(--teal-text);margin-bottom:3px;">권장 템포 · 워밍업 (ACSM 2026)</div>
+        <div style="font-size:13.5px;font-weight:600;color:var(--ink);">${sci.tempo}</div>
+        <div class="cap" style="margin-top:3px;line-height:1.45;">${sci.warmup}</div>
       </div>
       <div class="card" style="width:100%;text-align:left;margin-bottom:12px;background:var(--surface-2);">
         <div class="cap" style="color:var(--volt-text);margin-bottom:3px;">내 기록 기반 RIR 추천</div>
@@ -4656,9 +5033,9 @@ function renderAnatomySvgHtml(loadMap) {
       <path d="M81 288 C88 284, 98 285, 103 290 C104 298, 101 306, 95 308 C88 309, 81 305, 80 297 Z" fill="url(#${pf}0)" stroke="${ln}" stroke-width="1.1"/>
       <path d="M159 288 C152 284, 142 285, 137 290 C136 298, 139 306, 145 308 C152 309, 159 305, 160 297 Z" fill="url(#${pf}0)" stroke="${ln}" stroke-width="1.1"/>
 
-      <!-- Lower Legs / Calves (종아리) -->
-      <path class="anatomy-hit" data-muscle="종아리" onclick=\"inspectAnatomyMuscle('종아리')\" d="M81 304 C88 308, 96 308, 101 304 C103 324, 98 356, 90 388 L79 388 C72 360, 71 328, 81 304 Z" fill="${cf('종아리')}" stroke="${ln}" stroke-width="1.2"/>
-      <path class="anatomy-hit" data-muscle="종아리" onclick=\"inspectAnatomyMuscle('종아리')\" d="M159 304 C152 308, 144 308, 139 304 C137 324, 142 356, 150 388 L161 388 C168 360, 169 328, 159 304 Z" fill="${cf('종아리')}" stroke="${ln}" stroke-width="1.2"/>
+      <!-- Lower Legs (neutral silhouette) -->
+      <path d="M81 304 C88 308, 96 308, 101 304 C103 324, 98 356, 90 388 L79 388 C72 360, 71 328, 81 304 Z" fill="url(#${pf}0)" stroke="${ln}" stroke-width="1.15"/>
+      <path d="M159 304 C152 308, 144 308, 139 304 C137 324, 142 356, 150 388 L161 388 C168 360, 169 328, 159 304 Z" fill="url(#${pf}0)" stroke="${ln}" stroke-width="1.15"/>
       <path d="M88 312 Q85 346 85 382 M152 312 Q155 346 155 382" fill="none" stroke="${ln}" stroke-opacity="0.34" stroke-width="0.95"/>
 
       <!-- Sculpted Ankles & Feet -->
@@ -4716,9 +5093,9 @@ function renderAnatomySvgHtml(loadMap) {
       <path d="M81 291 C87 295, 96 296, 103 293 L101 306 C95 309, 87 309, 81 305 Z" fill="url(#${pb}0)" stroke="${ln}" stroke-width="1"/>
       <path d="M159 291 C153 295, 144 296, 137 293 L139 306 C145 309, 153 309, 159 305 Z" fill="url(#${pb}0)" stroke="${ln}" stroke-width="1"/>
 
-      <!-- Twin-Headed Gastrocnemius & Achilles (종아리 후면) -->
-      <path class="anatomy-hit" data-muscle="종아리" onclick=\"inspectAnatomyMuscle('종아리')\" d="M81 304 C87 308, 95 308, 101 305 C105 324, 101 345, 93 358 L90 388 L79 388 L79 358 C71 342, 72 320, 81 304 Z" fill="${cb('종아리')}" stroke="${ln}" stroke-width="1.2"/>
-      <path class="anatomy-hit" data-muscle="종아리" onclick=\"inspectAnatomyMuscle('종아리')\" d="M159 304 C153 308, 145 308, 139 305 C135 324, 139 345, 147 358 L150 388 L161 388 L161 358 C169 342, 168 320, 159 304 Z" fill="${cb('종아리')}" stroke="${ln}" stroke-width="1.2"/>
+      <!-- Lower Legs Back (neutral silhouette) -->
+      <path d="M81 304 C87 308, 95 308, 101 305 C105 324, 101 345, 93 358 L90 388 L79 388 L79 358 C71 342, 72 320, 81 304 Z" fill="url(#${pb}0)" stroke="${ln}" stroke-width="1.15"/>
+      <path d="M159 304 C153 308, 145 308, 139 305 C135 324, 139 345, 147 358 L150 388 L161 388 L161 358 C169 342, 168 320, 159 304 Z" fill="url(#${pb}0)" stroke="${ln}" stroke-width="1.15"/>
       <path d="M90 308 L88 344 M83 344 Q88 352 93 344 M150 308 L152 344 M157 344 Q152 352 147 344" fill="none" stroke="${ln}" stroke-opacity="0.45" stroke-width="1.05"/>
 
       <!-- Heels & Feet -->
@@ -4736,46 +5113,45 @@ function renderAnatomySvgHtml(loadMap) {
    ========================================================================= */
 const DEFAULT_ROUTINES = [
   {
-    id: 'rt-chest', name: '가슴, 삼두', short: '가슴·삼두', dayTag: '월',
+    id: 'rt-upper-a', name: '상체 A (가슴·광배·어깨·팔)', short: '상체 A', dayTag: '월',
     exercises: [
-      { name: '스미스 머신 벤치 프레스', sets: [{w:20,r:10,warm:true,rir:3},{w:30,r:10,rir:2},{w:30,r:10,rir:2},{w:30,r:10,rir:2},{w:30,r:10,rir:1}] },
-      { name: '인클라인 벤치 프레스', sets: [{w:30,r:10,rir:2},{w:30,r:10,rir:2},{w:30,r:10,rir:2},{w:30,r:10,rir:1}] },
-      { name: '체스트 프레스 머신', sets: [{w:40,r:10,rir:2},{w:40,r:10,rir:2},{w:40,r:10,rir:1}] },
-      { name: '펙 플라이 머신', sets: [{w:35,r:12,rir:2},{w:35,r:12,rir:2},{w:35,r:12,rir:1}] },
-      { name: '케이블 트라이셉 푸쉬다운', sets: [{w:25,r:12,rir:2},{w:25,r:12,rir:2},{w:25,r:12,rir:2},{w:25,r:12,rir:1}] },
-      { name: '오버헤드 케이블 트라이셉 익스텐션 I', sets: [{w:15,r:12,rir:2},{w:15,r:12,rir:2},{w:15,r:12,rir:2},{w:15,r:12,rir:1}] }
+      { name: '체스트 프레스 머신', sets: [{w:20,r:10,warm:true,rir:4},{w:40,r:10,rir:2},{w:40,r:10,rir:2},{w:40,r:10,rir:1}] },
+      { name: '인클라인 덤벨 플라이', sets: [{w:10,r:12,rir:2},{w:10,r:12,rir:2},{w:10,r:12,rir:1}] },
+      { name: '원암 랫 풀다운', sets: [{w:25,r:10,rir:2},{w:25,r:10,rir:2},{w:25,r:10,rir:1}] },
+      { name: '스미스 숄더 프레스', sets: [{w:15,r:10,warm:true,rir:4},{w:25,r:10,rir:2},{w:25,r:10,rir:2},{w:25,r:10,rir:1}] },
+      { name: '케이블 레터럴 레이즈', sets: [{w:7.5,r:14,rir:2},{w:7.5,r:14,rir:2},{w:7.5,r:14,rir:1}] },
+      { name: '원암 케이블 오버헤드 익스텐션', sets: [{w:10,r:12,rir:2},{w:10,r:12,rir:2},{w:10,r:12,rir:1}] }
     ]
   },
   {
-    id: 'rt-legs', name: '하체', short: '하체', dayTag: '수',
+    id: 'rt-lower-a', name: '하체 A (대퇴사두·둔근·코어)', short: '하체 A', dayTag: '화',
     exercises: [
-      { name: '머신 시티드 레그 컬', sets: [{w:25,r:12,warm:true,rir:3},{w:45,r:12,rir:2},{w:45,r:12,rir:2},{w:45,r:12,rir:2}] },
-      { name: '바벨 스쿼트', sets: [{w:20,r:10,warm:true,rir:4},{w:35,r:6,warm:true,rir:3},{w:50,r:10,rir:2},{w:50,r:10,rir:2},{w:50,r:10,rir:2},{w:50,r:10,rir:1}] },
-      { name: '바벨 루마니안 데드리프트', sets: [{w:30,r:8,warm:true,rir:3},{w:45,r:10,rir:2},{w:45,r:10,rir:2},{w:45,r:10,rir:2}] },
-      { name: '머신 레그 익스텐션', sets: [{w:60,r:12,rir:2},{w:60,r:12,rir:2},{w:60,r:12,rir:1}] },
-      { name: '버티컬 레그 레이즈', sets: [{w:0,r:10,rir:2},{w:0,r:10,rir:2},{w:0,r:10,rir:1}] }
+      { name: '머신 시티드 레그 컬', sets: [{w:25,r:12,warm:true,rir:4},{w:45,r:12,rir:2},{w:45,r:12,rir:2},{w:45,r:12,rir:1}] },
+      { name: '핵 스쿼트', sets: [{w:40,r:10,warm:true,rir:4},{w:70,r:10,rir:2},{w:70,r:10,rir:2},{w:70,r:10,rir:2},{w:70,r:10,rir:1}] },
+      { name: '불가리안 스플릿 스쿼트', sets: [{w:10,r:10,rir:2},{w:10,r:10,rir:2},{w:10,r:10,rir:1}] },
+      { name: '머신 레그 익스텐션', sets: [{w:55,r:12,rir:2},{w:55,r:12,rir:2},{w:55,r:12,rir:1}] },
+      { name: '버티컬 레그 레이즈', sets: [{w:0,r:12,rir:2},{w:0,r:12,rir:2},{w:0,r:12,rir:1}] }
     ]
   },
   {
-    id: 'rt-back', name: '등, 이두', short: '등·이두', dayTag: '목',
+    id: 'rt-upper-b', name: '상체 B (등상부·가슴·후면·팔)', short: '상체 B', dayTag: '목',
     exercises: [
-      { name: '랫 풀다운', sets: [{w:25,r:10,warm:true,rir:4},{w:50,r:10,rir:2},{w:50,r:10,rir:2},{w:50,r:10,rir:2},{w:50,r:10,rir:1}] },
-      { name: '시티드 케이블 로우', sets: [{w:45,r:10,rir:2},{w:45,r:10,rir:2},{w:45,r:10,rir:2},{w:45,r:10,rir:1}] },
-      { name: '하이 로우 머신', sets: [{w:20,r:12,warm:true,rir:4},{w:40,r:12,rir:2},{w:40,r:12,rir:2},{w:40,r:12,rir:1}] },
-      { name: '어시스트 풀 업', sets: [{w:40,r:10,rir:2},{w:40,r:8,rir:2},{w:40,r:8,rir:1}] },
-      { name: '프리처 컬 머신', sets: [{w:25,r:10,rir:2},{w:25,r:10,rir:2},{w:25,r:10,rir:1}] },
-      { name: '덤벨 바이셉 컬', sets: [{w:9,r:12,rir:2},{w:9,r:12,rir:2},{w:9,r:10,rir:1}] },
-      { name: '바벨 리스트 컬', sets: [{w:20,r:15,rir:2},{w:20,r:12,rir:2},{w:20,r:12,rir:1}] }
+      { name: '체스트 서포티드 티바 로우', sets: [{w:20,r:10,warm:true,rir:4},{w:40,r:10,rir:2},{w:40,r:10,rir:2},{w:40,r:10,rir:1}] },
+      { name: '켈소 슈러그', sets: [{w:40,r:12,rir:2},{w:40,r:12,rir:2},{w:40,r:12,rir:1}] },
+      { name: '인클라인 덤벨 프레스', sets: [{w:14,r:10,rir:2},{w:14,r:10,rir:2},{w:14,r:10,rir:1}] },
+      { name: '원암 케이블 리버스 플라이', sets: [{w:7.5,r:15,rir:2},{w:7.5,r:15,rir:2},{w:7.5,r:15,rir:1}] },
+      { name: '인클라인 덤벨 컬', sets: [{w:9,r:12,rir:2},{w:9,r:12,rir:2},{w:9,r:12,rir:1}] },
+      { name: '케이블 트라이셉 푸쉬다운', sets: [{w:22.5,r:12,rir:2},{w:22.5,r:12,rir:2},{w:22.5,r:12,rir:1}] }
     ]
   },
   {
-    id: 'rt-shoulder', name: '어깨, 하체', short: '어깨·하체', dayTag: '금',
+    id: 'rt-lower-b', name: '하체 B (햄스트링·스쿼트·코어)', short: '하체 B', dayTag: '금',
     exercises: [
-      { name: '스미스 숄더 프레스', sets: [{w:10,r:12,warm:true,rir:4},{w:20,r:6,warm:true,rir:3},{w:25,r:10,rir:2},{w:25,r:10,rir:2},{w:25,r:10,rir:2},{w:25,r:10,rir:1}] },
-      { name: '머신 레터럴 레이즈', sets: [{w:10,r:15,rir:2},{w:10,r:15,rir:2},{w:10,r:15,rir:2},{w:10,r:15,rir:1}] },
-      { name: '리버스 펙 덱 플라이', sets: [{w:35,r:15,rir:2},{w:35,r:15,rir:2},{w:35,r:15,rir:1}] },
-      { name: '핵 스쿼트', sets: [{w:40,r:10,warm:true,rir:4},{w:70,r:12,rir:2},{w:70,r:12,rir:2},{w:70,r:12,rir:1}] },
-      { name: '크런치', sets: [{w:0,r:12,rir:2},{w:0,r:12,rir:1}] }
+      { name: '바벨 루마니안 데드리프트', sets: [{w:30,r:8,warm:true,rir:4},{w:50,r:10,rir:2},{w:50,r:10,rir:2},{w:50,r:10,rir:1}] },
+      { name: '스미스 스쿼트', sets: [{w:30,r:8,warm:true,rir:4},{w:50,r:10,rir:2},{w:50,r:10,rir:2},{w:50,r:10,rir:1}] },
+      { name: '라잉 레그 컬', sets: [{w:40,r:12,rir:2},{w:40,r:12,rir:2},{w:40,r:12,rir:1}] },
+      { name: '레그 프레스', sets: [{w:90,r:12,rir:2},{w:90,r:12,rir:2},{w:90,r:12,rir:1}] },
+      { name: '크런치', sets: [{w:0,r:15,rir:2},{w:0,r:15,rir:1}] }
     ]
   }
 ];
@@ -5046,6 +5422,7 @@ function loadState() {
       }
       state.lastOptimizedWeek = p.lastOptimizedWeek || null;
       state.lastBlockRotation = p.lastBlockRotation || null;
+      state.pro = Object.assign({ active: false, plan: null, trialEndsAt: null, trialUsed: false }, p.pro || {});
       state.prefs = Object.assign({ defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto' }, p.prefs || {});
       state.workouts = (state.workouts || []).filter(w => w && typeof w === 'object' && w.date).map(w => {
         if (w.memo && (w.memo.includes('반스') || w.memo.includes('르무통'))) w.memo = '';
@@ -5059,7 +5436,7 @@ function loadState() {
       });
       state.routines = (state.routines || []).filter(r => r && typeof r === 'object').map(r => {
         const cleanEx = sanitizeExercisesList(r.exercises)
-          .filter(e => !/(어브\s*휠|롤아웃|케틀벨|트라이셉\s*익스텐션\s*머신|원\s*암|원\s*레그)/i.test(e.name || ''))
+          .filter(e => !/(어브\s*휠|롤아웃|케틀벨|트라이셉\s*익스텐션\s*머신|원\s*레그)/i.test(e.name || ''))
           .map(e => {
             delete e.machine;
             if (e.name.includes('해머 스트렝스')) e.name = '머신 레터럴 레이즈';
@@ -5079,7 +5456,8 @@ function loadState() {
     inbody: JSON.parse(JSON.stringify(CLEAN_DEFAULT_INBODY)),
     lastOptimizedWeek: null,
     lastBlockRotation: null,
-    prefs: { defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto' }
+    pro: { active: false, plan: null, trialEndsAt: null, trialUsed: false },
+    prefs: { defaultRest: 90, autoRest: APP_EDITION === 'personal_free', trainingGoal: 'auto', roundShoulderCare: APP_EDITION === 'personal_free', alertMode: 'both', duckAudio: APP_EDITION === 'personal_free', preWarn10: APP_EDITION === 'personal_free', targetRir: 2, autoNextReps: true, theme: 'dark', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto' }
   };
   saveState();
 }
@@ -5378,6 +5756,7 @@ function saveInbodyProfile() {
   state.inbody.history = state.inbody.history || [];
 
   if (smm !== null || bfp !== null) {
+    if (!requirePro('inbody_pro', '인바디 체성분 정밀 연동 (PRO)', '키·체중 기반 수분·단백질 계산은 무료입니다. 골격근량·체지방률 추이 연동(근손실 방어·맞춤 유산소)은 REPUP Pro 기능입니다.')) return;
     const existing = state.inbody.history.find(x => x.date === dt);
     if (existing) { existing.weight = w; existing.smm = smm ?? existing.smm; existing.bfp = bfp ?? existing.bfp; }
     else state.inbody.history.push({ date: dt, weight: w, smm: smm || 0, bfp: bfp || 0 });
@@ -5448,6 +5827,10 @@ function openRoutineEditor(rtId) {
 }
 
 function openNewRoutineSheet() {
+  if (!isProUser() && (state.routines || []).length >= 3) {
+    requirePro('unlimited_routines', '무제한 커스텀 루틴 (PRO)', '무료 플랜에서는 기본 루틴을 최대 3개까지 저장할 수 있습니다. REPUP Pro에서 무제한 분할과 커스텀 템플릿을 사용해 보세요.');
+    return;
+  }
   editRtDraft = {
     id: 'rt-' + Date.now(),
     isNew: true,
@@ -5965,6 +6348,7 @@ function buildNextWeekOptimization() {
 }
 
 function openNextWeekOptimizerSheet() {
+  if (!requirePro('next_week_opt', '다음 주 최적 루틴 자동 세팅 (PRO)', 'ACSM 2026 가이드라인과 최근 RIR 기록을 분석해 다음 주 증량(+2.5/+5kg)과 세트 수를 자동으로 세팅합니다.')) return;
   pendingNextWeekPlan = buildNextWeekOptimization();
   const p = pendingNextWeekPlan;
   const ib = p.ibStrat;
@@ -6041,16 +6425,21 @@ const ACCESSORY_SWAPS = {
   '펙 플라이 머신': ['케이블 크로스오버', '덤벨 플라이', '인클라인 덤벨 플라이'],
   '케이블 크로스오버': ['펙 플라이 머신', '덤벨 플라이'],
   '체스트 프레스 머신': ['덤벨 벤치 프레스', '인클라인 체스트 프레스 머신', '스미스 인클라인 벤치 프레스'],
-  '오버헤드 케이블 트라이셉 익스텐션 I': ['덤벨 오버헤드 트라이셉 익스텐션', '케이블 로프 트라이셉 익스텐션'],
+  '오버헤드 케이블 트라이셉 익스텐션 I': ['원암 케이블 오버헤드 익스텐션', '덤벨 오버헤드 트라이셉 익스텐션', '케이블 로프 트라이셉 익스텐션'],
+  '원암 케이블 오버헤드 익스텐션': ['오버헤드 케이블 트라이셉 익스텐션 I', '덤벨 오버헤드 트라이셉 익스텐션'],
   '케이블 트라이셉 푸쉬다운': ['케이블 로프 푸쉬다운', '덤벨 오버헤드 트라이셉 익스텐션'],
-  '하이 로우 머신': ['로우 로우 머신', '인클라인 덤벨 로우 (씰 로우)', '체스트 서포티드 티바 로우'],
+  '하이 로우 머신': ['와이드 그립 케이블 로우', '체스트 서포티드 티바 로우', '켈소 슈러그'],
+  '원암 랫 풀다운': ['맥그립 랫 풀다운', '랫 풀다운', '뉴트럴그립 풀업'],
+  '체스트 서포티드 티바 로우': ['켈소 슈러그', '와이드 그립 케이블 로우', '시티드 로우 머신'],
+  '켈소 슈러그': ['체스트 서포티드 티바 로우', '와이드 그립 케이블 로우'],
   '어시스트 풀 업': ['뉴트럴그립 풀업', '맥그립 랫 풀다운', '언더그립 랫 풀다운'],
   '덤벨 바이셉 컬': ['인클라인 덤벨 컬', '케이블 바이셉 컬', '컨센트레이션 컬'],
   '바벨 리스트 컬': ['리버스 바벨 컬', '케이블 로프 해머 컬', '파머스 워크'],
   '머신 레그 익스텐션': ['고블릿 스쿼트', '불가리안 스플릿 스쿼트', '레그 프레스'],
   '머신 시티드 레그 컬': ['라잉 레그 컬', '스탠딩 레그 컬', '덤벨 루마니안 데드리프트'],
   '버티컬 레그 레이즈': ['행잉 니 레이즈', '케이블 크런치', '라잉 레그 레이즈'],
-  '리버스 펙 덱 플라이': ['페이스 풀', '리버스 케이블 플라이', '벤트오버 덤벨 리어 델트 레이즈'],
+  '리버스 펙 덱 플라이': ['원암 케이블 리버스 플라이', '페이스 풀', '리버스 케이블 플라이'],
+  '원암 케이블 리버스 플라이': ['리버스 펙 덱 플라이', '페이스 풀', '리버스 케이블 플라이'],
   '페이스 풀': ['리버스 펙 덱 플라이', '리버스 케이블 플라이', '벤트오버 덤벨 리어 델트 레이즈'],
   '리버스 케이블 플라이': ['페이스 풀', '리버스 펙 덱 플라이', '벤트오버 덤벨 리어 델트 레이즈'],
   '벤트오버 덤벨 리어 델트 레이즈': ['페이스 풀', '리버스 펙 덱 플라이', '리버스 케이블 플라이'],
@@ -6140,6 +6529,7 @@ function renderBlockRotationCard() {
 }
 
 function openBlockRotationSheet() {
+  if (!requirePro('block_rotation', '4주 주기 보조 종목 자동 로테이션 (PRO)', '핵심 주력 종목은 유지하면서 4주마다 S티어 보조 종목을 교체해 정체기와 지루함을 방지합니다.')) return;
   const info = buildAccessoryRotationProposal();
   pendingBlockRotation = info;
   openSheet(`
@@ -7259,6 +7649,12 @@ function renderSessionStudio() {
   }).join('');
 
   const nextPending = started ? findNextPendingSet() : null, totalEx = activeSession.exercises.length;
+  const sessionMuscleCount = {};
+  activeSession.exercises.forEach(ex => {
+    const wc = ex.sets.filter(s => !s.warm).length;
+    (getMuscleInfo(ex.name).primary || []).forEach(m => { sessionMuscleCount[m] = (sessionMuscleCount[m] || 0) + wc; });
+  });
+  const over11Muscles = Object.entries(sessionMuscleCount).filter(([, c]) => c > 11).map(([m, c]) => `${m}(${c}세트)`);
   const exCardsHtml = activeSession.exercises.map((ex, ei) => {
     try {
     const prev = getLastExerciseRecord(ex.name), rirRec = getRirRecommendation(ex.name);
@@ -7348,7 +7744,10 @@ function renderSessionStudio() {
   }).join('');
   let cardioCardHtml = '';
   try { cardioCardHtml = renderSessionCardioCard(); } catch (e) { cardioCardHtml = ''; }
-  document.getElementById('live-ex-cards').innerHTML = exCardsHtml + `
+  const capWarnHtml = over11Muscles.length
+    ? `<div class="vol-cap-warn"><b>1세션 볼륨 가이드 (11세트 초과):</b> ${over11Muscles.join(', ')} — 메타분석 기준 한 세션에 같은 부위 11세트를 넘기면 피로로 자극 효율이 떨어집니다. 주 2회 분할로 나누는 것을 권장합니다.</div>`
+    : '';
+  document.getElementById('live-ex-cards').innerHTML = capWarnHtml + exCardsHtml + `
     <div style="margin-bottom:12px;"><button class="btn-out" onclick="openExercisePickerSheet('add')">+ 웨이트 종목 추가하기</button></div>
     ${cardioCardHtml}
     <div class="card">
@@ -8085,6 +8484,24 @@ function renderVolumeView() {
   }
   const maxW = Math.max(5000, ...wData.map(x => x.v));
   const yTicks = `<div style="display:flex;flex-direction:column;justify-content:space-between;height:100%;padding-bottom:20px;font-size:10.5px;color:var(--ink-3);text-align:right;min-width:30px;font-variant-numeric:tabular-nums;"><span>${(maxW/1000).toFixed(0)}t</span><span>${(maxW/2000).toFixed(1)}t</span><span>0</span></div>`;
+  const repVolEl = document.getElementById('rep-volume');
+  if (repVolEl) {
+    let lockBanner = document.getElementById('pro-vol-lock');
+    if (isStoreEdition() && !isProUser()) {
+      if (!lockBanner) {
+        lockBanner = document.createElement('div');
+        lockBanner.id = 'pro-vol-lock';
+        lockBanner.className = 'card';
+        lockBanner.style.cssText = 'border-color:var(--volt-border);background:var(--cockpit-bg);text-align:center;margin-bottom:12px;';
+        repVolEl.prepend(lockBanner);
+      }
+      lockBanner.innerHTML = `<span class="pro-pill" style="margin-bottom:6px;">REPUP PRO</span><div class="h2" style="margin-bottom:4px;">실시간 근육 회복 히트맵 · 적정 세트(MAV)</div><p class="cap" style="margin:0 0 10px;">부위별 회복률 추적과 주간 10~20세트 최적화 코칭은 REPUP Pro 기능입니다. (운동 달력은 평생 무료)</p><button type="button" class="btn-volt" style="min-height:40px;font-size:13px;" onclick="openProPaywallSheet('근육 회복 히트맵 · MAV 분석 (PRO)', '전면·후면 근육 피로도 히트맵과 ACSM 2026 기준 부위별 적정 세트를 실시간으로 확인하세요.')">7일 무료 체험으로 잠금 해제</button>`;
+      Array.from(repVolEl.children).forEach(ch => { if (ch.id !== 'pro-vol-lock') ch.classList.add('pro-lock-blur'); });
+    } else {
+      if (lockBanner) lockBanner.remove();
+      Array.from(repVolEl.children).forEach(ch => ch.classList.remove('pro-lock-blur'));
+    }
+  }
   document.getElementById('vol-4w-bars').innerHTML = yTicks + wData.map(x => {
     const h = x.v > 0 ? Math.max(14, Math.round((x.v / maxW) * 100)) : 6;
     return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;"><div class="cap num" style="font-size:11px;color:${x.cur?'var(--volt-text)':'var(--ink-2)'};margin-bottom:5px;">${x.v > 0 ? (x.v/1000).toFixed(1)+'t' : ''}</div><div style="width:100%;height:${h}%;border-radius:10px 10px 4px 4px;background:${x.cur?'var(--volt)':'var(--surface-3)'};"></div><div class="cap" style="margin-top:6px;">${x.lbl}</div></div>`;
@@ -8274,6 +8691,24 @@ function renderTrendView() {
   else if (orderedValues.length) sel.value = orderedValues[0];
 
   renderTrendChart();
+  const repTrendEl = document.getElementById('rep-trend');
+  if (repTrendEl) {
+    let tLock = document.getElementById('pro-trend-lock');
+    if (isStoreEdition() && !isProUser()) {
+      if (!tLock) {
+        tLock = document.createElement('div');
+        tLock.id = 'pro-trend-lock';
+        tLock.className = 'card';
+        tLock.style.cssText = 'border-color:var(--volt-border);background:var(--cockpit-bg);text-align:center;margin-bottom:12px;';
+        repTrendEl.prepend(tLock);
+      }
+      tLock.innerHTML = `<span class="pro-pill" style="margin-bottom:6px;">REPUP PRO</span><div class="h2" style="margin-bottom:4px;">3대 중량 · 종목별 추정 1RM 성장 그래프</div><p class="cap" style="margin:0 0 10px;">종목별 RIR 분석과 1RM 추세 그래프를 REPUP Pro에서 확인하세요.</p><button type="button" class="btn-volt" style="min-height:40px;font-size:13px;" onclick="openProPaywallSheet('3대 중량 · 1RM 성장 그래프 (PRO)', '모든 운동 종목의 추정 1RM 변화와 RIR 기반 증량 시점을 한눈에 추적합니다.')">7일 무료 체험으로 잠금 해제</button>`;
+      Array.from(repTrendEl.children).forEach(ch => { if (ch.id !== 'pro-trend-lock') ch.classList.add('pro-lock-blur'); });
+    } else {
+      if (tLock) tLock.remove();
+      Array.from(repTrendEl.children).forEach(ch => ch.classList.remove('pro-lock-blur'));
+    }
+  }
 }
 
 function renderTrendChart() {
@@ -8347,6 +8782,7 @@ function renderTrendChart() {
 
 function setDefaultRest(sec) { state.prefs.defaultRest = sec; state.prefs.autoRest = false; saveState(); syncSetupUI(); if (activeSession) renderSessionStudio(); showToast(`고정 휴식: ${formatRestKor(sec)}`); }
 function setAutoRestMode(on) {
+  if (on && !requirePro('auto_rest', '스마트 자동 휴식 계산 (PRO)', '종목 유형(복합·고립), RIR, 누적 피로도에 맞춰 최적 휴식 시간을 자동으로 계산합니다. 무료 플랜은 고정 시간 타이머를 이용할 수 있습니다.')) return;
   state.prefs.autoRest = !!on;
   saveState();
   syncSetupUI();
@@ -8364,6 +8800,7 @@ function setTrainingGoal(goal) {
   showToast(`운동 목적: ${resolveTrainingGoal().label}`);
 }
 function setRoundShoulderCare(on) {
+  if (on && !requirePro('round_shoulder', '라운드숄더 보강 자동 포함 (PRO)', '상체 루틴 추천에 후면 삼각근·승모 보강 종목을 자동으로 배정하고 주간 목표를 추적합니다.')) return;
   state.prefs.roundShoulderCare = !!on;
   saveState();
   syncSetupUI();
@@ -8372,6 +8809,7 @@ function setRoundShoulderCare(on) {
   showToast(on ? '라운드숄더 보강 자동 포함 ON (웨이트 종목만)' : '라운드숄더 보강 자동 포함 OFF');
 }
 function setDuckAudio(on) {
+  if (on && !requirePro('audio_duck', '음악 볼륨 자동 덕킹 (PRO)', '휴식 종료 알림 순간에만 배경 음악 소리를 부드럽게 줄이고 즉시 원래 볼륨으로 복귀합니다.')) return;
   unlockAudio();
   state.prefs.duckAudio = !!on;
   saveState();
@@ -8379,6 +8817,7 @@ function setDuckAudio(on) {
   showToast(on ? '알림 시 배경 음악 줄이기(덕킹) ON' : '배경 음악과 함께 섞기(덕킹 OFF)');
 }
 function setPreWarn10(on) {
+  if (on && !requirePro('pre_warn_10', '휴식 종료 10초 전 사전 알림 (PRO)', '다음 세트를 미리 준비할 수 있도록 종료 10초 전에 가벼운 단발 알림을 보냅니다.')) return;
   unlockAudio();
   state.prefs.preWarn10 = !!on;
   saveState();
@@ -8422,10 +8861,34 @@ function syncSetupUI() {
   applyTheme(theme);
   const vPill = document.getElementById('setup-ver-pill'); if (vPill) vPill.textContent = 'v' + APP_VERSION;
   const vBadge = document.getElementById('setup-ver-badge'); if (vBadge) vBadge.textContent = 'v' + APP_VERSION;
-  const vTxt = document.getElementById('setup-ver-text'); if (vTxt) vTxt.textContent = getNativeRestPlugin() ? `v${APP_VERSION} (안드로이드 네이티브 앱)` : `v${APP_VERSION} (웹 · PWA)`;
+  const vTxt = document.getElementById('setup-ver-text');
+  if (vTxt) {
+    const edLbl = APP_EDITION === 'personal_free' ? '개인용 전면 무료' : '스토어 에디션 · Free/Pro';
+    vTxt.textContent = `v${APP_VERSION} (${edLbl})`;
+  }
+  const proCard = document.getElementById('setup-pro-card');
+  if (proCard) {
+    if (isStoreEdition()) {
+      proCard.style.display = 'block';
+      const pb = document.getElementById('setup-pro-badge');
+      const ps = document.getElementById('setup-pro-sub');
+      const pa = document.getElementById('setup-pro-actions');
+      if (pb) pb.textContent = getProStatusLabel();
+      if (ps) ps.textContent = isProUser()
+        ? '모든 코칭 · 근육 히트맵 · 1RM 분석 · 스마트 휴식 기능이 활성화되었습니다.'
+        : '무료 플랜 사용 중 · Pro 업그레이드 시 코칭/히트맵/1RM/자동 휴식이 열립니다.';
+      if (pa) {
+        pa.innerHTML = isProUser()
+          ? `<div style="display:flex;gap:8px;"><button type="button" class="btn-out" style="flex:1;min-height:38px;font-size:12px;" onclick="restoreProPurchases()">구독 상태 새로고침</button><button type="button" class="btn-out" style="flex:1;min-height:38px;font-size:12px;" onclick="toggleStoreDemoProMode()">QA: 무료 모드 테스트</button></div>`
+          : `<button type="button" class="btn-volt" style="min-height:42px;font-size:13.5px;" onclick="openProPaywallSheet()">REPUP Pro 시작하기 (7일 무료 체험)</button><div style="display:flex;gap:8px;"><button type="button" class="btn-out" style="flex:1;min-height:36px;font-size:11.5px;" onclick="restoreProPurchases()">구매 복원</button><button type="button" class="btn-out" style="flex:1;min-height:36px;font-size:11.5px;" onclick="toggleStoreDemoProMode()">QA: Pro 미리보기</button></div>`;
+      }
+    } else {
+      proCard.style.display = 'none';
+    }
+  }
   const vDt = document.getElementById('setup-build-date'); if (vDt) vDt.textContent = APP_BUILD_DATE;
   document.querySelectorAll('#set-theme-seg .seg-b').forEach(b => b.classList.toggle('active', b.dataset.theme === theme));
-  const autoRestOn = state.prefs.autoRest !== false;
+  const autoRestOn = state.prefs.autoRest !== false && isProUser();
   const gPref = state.prefs.trainingGoal || 'auto';
   document.querySelectorAll('#set-autorest-seg .seg-b').forEach(b => b.classList.toggle('active', (b.dataset.autorest === '1') === autoRestOn));
   document.querySelectorAll('#set-goal-seg .seg-b').forEach(b => b.classList.toggle('active', b.dataset.goal === gPref));
@@ -8435,12 +8898,12 @@ function syncSetupUI() {
   if (fxWrap) fxWrap.style.display = autoRestOn ? 'none' : 'block';
   const rsEl = document.getElementById('set-rest-summary');
   if (rsEl) rsEl.innerHTML = getSmartRestSummaryLine();
-  const rsCareOn = state.prefs.roundShoulderCare !== false;
+  const rsCareOn = state.prefs.roundShoulderCare !== false && isProUser();
   document.querySelectorAll('#set-posture-seg .seg-b').forEach(b => b.classList.toggle('active', (b.dataset.posture === '1') === rsCareOn));
   const spEl = document.getElementById('set-posture-summary');
   if (spEl) spEl.innerHTML = getRoundShoulderSummaryLine();
-  const duckOn = state.prefs.duckAudio !== false;
-  const pre10On = state.prefs.preWarn10 !== false;
+  const duckOn = state.prefs.duckAudio !== false && isProUser();
+  const pre10On = state.prefs.preWarn10 !== false && isProUser();
   document.querySelectorAll('#set-duck-seg .seg-b').forEach(b => b.classList.toggle('active', (b.dataset.duck === '1') === duckOn));
   document.querySelectorAll('#set-pre10-seg .seg-b').forEach(b => b.classList.toggle('active', (b.dataset.pre10 === '1') === pre10On));
   document.querySelectorAll('#set-rest-seg .seg-b').forEach(b => b.classList.toggle('active', Number(b.dataset.sec) === rest));
@@ -8475,6 +8938,7 @@ async function saveExportedTextFile(filename, mimeType, textContent, successLabe
 }
 
 function exportCSV() {
+  if (!requirePro('csv_export', 'CSV(엑셀) 상세 내보내기 (PRO)', 'JSON 백업·복원은 무료입니다. 날짜·종목·세트·RIR·칼로리가 정리된 CSV 엑셀 내보내기는 REPUP Pro에서 지원합니다.')) return;
   const rows = [['날짜','루틴','소요시간(분)','세션추정칼로리(kcal)','종목','세트','워밍업','무게(kg)','횟수','RIR','세트볼륨(kg)','메모']];
   [...state.workouts].sort((a,b) => a.date.localeCompare(b.date)).forEach(w => {
     const cal = calcWorkoutCalories(w);
@@ -8604,6 +9068,7 @@ function generateRecommendedPlan(draft) {
   const goal = draft.goal || 'hypertrophy';
   const isFemale = draft.gender === 'F';
   const isSenior = (Number(draft.age) || 28) >= 50;
+  const armFocus = (draft.armFocus === true) || (state.prefs?.focusArea === 'arms');
 
   const repCfg = goal === 'strength'
     ? { comp: 6, iso: 10, setsComp: 4, setsIso: 3, goalName: '근력·증량', prefGoal: 'strength', protAct: 1.6 }
@@ -8611,7 +9076,7 @@ function generateRecommendedPlan(draft) {
       ? { comp: 12, iso: 15, setsComp: 3, setsIso: 3, goalName: '체지방 감량', prefGoal: 'cut', protAct: 1.8 }
       : goal === 'balanced'
         ? { comp: 10, iso: 12, setsComp: 3, setsIso: 2, goalName: '체력·균형', prefGoal: 'hypertrophy', protAct: 1.6 }
-        : { comp: 10, iso: 12, setsComp: 4, setsIso: 3, goalName: '근비대·몸만들기', prefGoal: 'hypertrophy', protAct: 1.6 };
+        : { comp: 10, iso: 12, setsComp: 3, setsIso: 3, goalName: '근비대·몸만들기', prefGoal: 'hypertrophy', protAct: 1.6 };
 
   const mkEx = (name, baseW, isCompound = false, hasWarm = false) => {
     const info = getMuscleInfo(name);
@@ -8622,7 +9087,7 @@ function generateRecommendedPlan(draft) {
     const sets = [];
     if (hasWarm && w > 0) {
       const ww = Math.max(step, Math.round((w * 0.55) / step) * step);
-      sets.push({ w: ww, r: 10, warm: true, rir: 4 });
+      sets.push({ w: ww, r: 8, warm: true, rir: 4 });
     }
     for (let i = 0; i < cnt; i++) {
       sets.push({ w, r: reps, warm: false, rir: i === cnt - 1 ? 1 : 2 });
@@ -8633,245 +9098,299 @@ function generateRecommendedPlan(draft) {
   let splitTitle = '', splitReason = '', routines = [];
 
   if (days === 2) {
-    splitTitle = '전신 2분할 (전신 A · 전신 B)';
-    splitReason = `주 2회 일정에서는 매 세션 전신을 고르게 자극해 근육별 주 2회 빈도를 확보하는 것이 ${repCfg.goalName}에 가장 효율적입니다.`;
+    splitTitle = '전신 무분할 A · B (주 2회 전 부위 자극)';
+    splitReason = `주 2회 기준 매 세션 전신을 고르게 자극해 부위별 주 2회 빈도를 확보하고, 수축·신장 S티어 종목을 균형 배치했습니다. (ACSM 2026 원심성 통제 · RIR 1~2)`;
     routines = [
       {
-        id: 'rt-rec-a', name: '전신 A (스쿼트·밀기 중심)', short: '전신 A', dayTag: '화',
+        id: 'rt-rec-a', name: '전신 A (핵스쿼트·가슴·광배)', short: '전신 A', dayTag: '화',
         exercises: [
-          mkEx(isSenior ? '레그 프레스' : '바벨 스쿼트', isSenior ? 70 : 50, true, true),
+          mkEx('머신 시티드 레그 컬', 40, false, true),
+          mkEx(isSenior ? '레그 프레스' : '핵 스쿼트', isSenior ? 70 : 65, true, true),
           mkEx('체스트 프레스 머신', 40, true, true),
-          mkEx('랫 풀다운', 45, true, false),
-          mkEx('덤벨 숄더 프레스', 10, true, false),
-          mkEx('페이스 풀', 15, false, false),
-          mkEx('플랭크', 0, false, false)
+          mkEx('원암 랫 풀다운', 25, true, false),
+          mkEx('케이블 레터럴 레이즈', 7.5, false, false),
+          mkEx('원암 케이블 오버헤드 익스텐션', 10, false, false)
         ]
       },
       {
-        id: 'rt-rec-b', name: '전신 B (힙힌지·당기기 중심)', short: '전신 B', dayTag: '금',
+        id: 'rt-rec-b', name: '전신 B (힙힌지·인클라인·등상부)', short: '전신 B', dayTag: '금',
         exercises: [
           mkEx('바벨 루마니안 데드리프트', 45, true, true),
-          mkEx('인클라인 덤벨 프레스', 12, true, false),
-          mkEx('시티드 케이블 로우', 40, true, false),
-          mkEx('머신 레터럴 레이즈', 10, false, false),
-          mkEx(isFemale ? '힙 쓰러스트 머신' : '덤벨 바이셉 컬', isFemale ? 50 : 8, false, false),
+          mkEx('인클라인 덤벨 프레스', 14, true, false),
+          mkEx('체스트 서포티드 티바 로우', 35, true, false),
+          mkEx('원암 케이블 리버스 플라이', 7.5, false, false),
+          mkEx(isFemale ? '불가리안 스플릿 스쿼트' : '인클라인 덤벨 컬', isFemale ? 8 : 8, false, false),
           mkEx('버티컬 레그 레이즈', 0, false, false)
         ]
       }
     ];
   } else if (days === 3) {
-    splitTitle = isFemale ? '3분할 (하체·둔근 / 상체 / 전신 밸런스)' : '3분할 PPL (밀기 · 당기기 · 하체)';
-    splitReason = isFemale
-      ? `주 3회 기준 하체·둔근 자극을 주 2회 확보하면서 상체 라인과 코어를 균형 있게 채우는 구성입니다.`
-      : `주 3회 일정에서 가장 검증된 밀기·당기기·하체(PPL) 3분할로, 근육 회복과 ${repCfg.goalName} 효율을 동시에 잡습니다.`;
+    splitTitle = isFemale
+      ? '상체 · 하체 · 전신 3분할 (둔근·밸런스 주 2회)'
+      : '상체 · 하체 · 전신 3분할 (전 부위 주 2회 빈도)';
+    splitReason = `기존 주 1회 PPL 대신 상체·하체·전신(UL+FB)으로 구성해 주 3회로도 모든 주요 근육을 주 2회 자극하고, 1세션 11세트 이하의 고품질 볼륨을 유지합니다.`;
     routines = isFemale ? [
       {
-        id: 'rt-rec-1', name: '하체 · 둔근 A', short: '하체·둔근', dayTag: '월',
+        id: 'rt-rec-1', name: '하체 · 둔근 A', short: '하체 A', dayTag: '월',
         exercises: [
+          mkEx('머신 시티드 레그 컬', 35, false, true),
           mkEx('힙 쓰러스트 머신', 60, true, true),
-          mkEx('레그 프레스', 70, true, true),
-          mkEx('머신 시티드 레그 컬', 35, false, false),
-          mkEx('힙 어브덕션 머신 (아웃타이)', 40, false, false),
-          mkEx('크런치', 0, false, false)
+          mkEx('불가리안 스플릿 스쿼트', 8, true, false),
+          mkEx('핵 스쿼트', 55, true, false),
+          mkEx('버티컬 레그 레이즈', 0, false, false)
         ]
       },
       {
-        id: 'rt-rec-2', name: '상체 · 자세 보강', short: '상체', dayTag: '수',
+        id: 'rt-rec-2', name: '상체 (광배·가슴·후면·팔)', short: '상체', dayTag: '수',
         exercises: [
-          mkEx('랫 풀다운', 40, true, true),
+          mkEx('원암 랫 풀다운', 22.5, true, true),
           mkEx('체스트 프레스 머신', 35, true, false),
-          mkEx('시티드 케이블 로우', 35, true, false),
-          mkEx('머신 레터럴 레이즈', 10, false, false),
-          mkEx('페이스 풀', 15, false, false)
+          mkEx('와이드 그립 케이블 로우', 32.5, true, false),
+          mkEx('원암 케이블 리버스 플라이', 6, false, false),
+          mkEx('원암 케이블 오버헤드 익스텐션', 7.5, false, false)
         ]
       },
       {
         id: 'rt-rec-3', name: '전신 · 하체 보강 B', short: '전신', dayTag: '금',
         exercises: [
-          mkEx('고블릿 스쿼트', 16, true, true),
-          mkEx('덤벨 루마니안 데드리프트', 14, true, false),
-          mkEx('어시스트 풀 업', 40, true, false),
-          mkEx('케이블 트라이셉 푸쉬다운', 20, false, false),
-          mkEx('버티컬 레그 레이즈', 0, false, false)
+          mkEx('덤벨 루마니안 데드리프트', 14, true, true),
+          mkEx('레그 프레스', 70, true, false),
+          mkEx('인클라인 덤벨 플라이', 6, false, false),
+          mkEx('켈소 슈러그', 30, false, false),
+          mkEx('케이블 레터럴 레이즈', 5, false, false)
         ]
       }
     ] : [
       {
-        id: 'rt-rec-push', name: '밀기 (가슴·어깨·삼두)', short: '밀기', dayTag: '월',
+        id: 'rt-rec-upper', name: '상체 (가슴·등·어깨·삼두)', short: '상체', dayTag: '월',
         exercises: [
-          mkEx('스미스 머신 벤치 프레스', 35, true, true),
-          mkEx('인클라인 덤벨 프레스', 14, true, false),
-          mkEx('숄더 프레스 머신', 35, true, false),
-          mkEx('머신 레터럴 레이즈', 10, false, false),
-          mkEx('케이블 트라이셉 푸쉬다운', 22.5, false, false)
+          mkEx('체스트 프레스 머신', 40, true, true),
+          mkEx('인클라인 덤벨 플라이', 10, false, false),
+          mkEx('원암 랫 풀다운', 25, true, false),
+          mkEx('체스트 서포티드 티바 로우', 35, true, false),
+          mkEx('덤벨 숄더 프레스', 12, true, false),
+          mkEx('원암 케이블 오버헤드 익스텐션', 10, false, false)
         ]
       },
       {
-        id: 'rt-rec-pull', name: '당기기 (등·후면·이두)', short: '당기기', dayTag: '수',
+        id: 'rt-rec-lower', name: '하체 (사두·햄스트링·둔근)', short: '하체', dayTag: '수',
         exercises: [
-          mkEx('랫 풀다운', 45, true, true),
-          mkEx('시티드 케이블 로우', 45, true, false),
-          mkEx('하이 로우 머신', 40, true, false),
-          mkEx('페이스 풀', 15, false, false),
-          mkEx('덤벨 바이셉 컬', 9, false, false)
-        ]
-      },
-      {
-        id: 'rt-rec-legs', name: '하체 · 코어', short: '하체', dayTag: '금',
-        exercises: [
-          mkEx(isSenior ? '핵 스쿼트' : '바벨 스쿼트', isSenior ? 65 : 50, true, true),
+          mkEx('머신 시티드 레그 컬', 45, false, true),
+          mkEx(isSenior ? '레그 프레스' : '핵 스쿼트', isSenior ? 80 : 65, true, true),
           mkEx('바벨 루마니안 데드리프트', 45, true, true),
+          mkEx('불가리안 스플릿 스쿼트', 10, true, false),
           mkEx('머신 레그 익스텐션', 55, false, false),
-          mkEx('머신 시티드 레그 컬', 40, false, false),
           mkEx('버티컬 레그 레이즈', 0, false, false)
+        ]
+      },
+      {
+        id: 'rt-rec-full', name: '전신 B (신장·수축 페어링)', short: '전신 B', dayTag: '금',
+        exercises: [
+          mkEx(isSenior ? '레그 프레스' : '스미스 스쿼트', isSenior ? 80 : 50, true, true),
+          mkEx('인클라인 덤벨 프레스', 14, true, false),
+          mkEx('와이드 그립 케이블 로우', 40, true, false),
+          mkEx('원암 케이블 리버스 플라이', 7.5, false, false),
+          mkEx('인클라인 덤벨 컬', 9, false, false),
+          mkEx('케이블 트라이셉 푸쉬다운', 22.5, false, false)
         ]
       }
     ];
   } else if (days === 4) {
-    splitTitle = isFemale ? '4분할 (하체·둔근 2회 + 상체 2회)' : '4분할 (가슴·삼두 / 하체 / 등·이두 / 어깨·하체)';
-    splitReason = isFemale
-      ? `주 4회 기준 하체·둔근을 주 2회, 상체 밀기·당기기를 주 2회 나눠 회복과 탄력 라인을 극대화하는 구성입니다.`
-      : `주 4회 일정에서 부위별 적정 세트(MAV)를 가장 안정적으로 채우는 정석 4분할입니다.`;
+    splitTitle = armFocus
+      ? '상·하체 2분할 (팔·어깨 우선 배치형 ULUL)'
+      : '상·하체 2분할 (수축+신장 페어링 ULUL)';
+    splitReason = armFocus
+      ? `상·하체 2분할에서 피로가 적은 팔(이두·삼두)을 하체 세션 초반 생생할 때 배치해 팔 발달과 주 2회 빈도를 동시에 잡았습니다.`
+      : `주 4회 기준 워라밸·회복·근비대 효율이 가장 높은 상·하체 2분할입니다. 가슴(프레스+30° 플라이), 등(원암 풀다운+티바/켈소), 하체(핵스쿼트+불가리안+시티드컬 / RDL+라잉컬)로 신장·수축을 페어링했습니다.`;
     routines = isFemale ? [
       {
-        id: 'rt-chest', name: '하체 · 둔근 A', short: '하체 A', dayTag: '월',
+        id: 'rt-upper-a', name: '상체 A (광배·가슴·어깨)', short: '상체 A', dayTag: '월',
         exercises: [
+          mkEx('원암 랫 풀다운', 22.5, true, true),
+          mkEx('체스트 프레스 머신', 35, true, false),
+          mkEx('덤벨 숄더 프레스', 8, true, false),
+          mkEx('케이블 레터럴 레이즈', 5, false, false),
+          mkEx('원암 케이블 오버헤드 익스텐션', 7.5, false, false)
+        ]
+      },
+      {
+        id: 'rt-lower-a', name: '하체 · 둔근 A', short: '하체 A', dayTag: '화',
+        exercises: [
+          mkEx('머신 시티드 레그 컬', 35, false, true),
           mkEx('힙 쓰러스트 머신', 60, true, true),
-          mkEx('레그 프레스', 70, true, true),
+          mkEx('핵 스쿼트', 55, true, true),
           mkEx('불가리안 스플릿 스쿼트', 8, true, false),
-          mkEx('힙 어브덕션 머신 (아웃타이)', 40, false, false),
           mkEx('버티컬 레그 레이즈', 0, false, false)
         ]
       },
       {
-        id: 'rt-back', name: '상체 당기기 · 등·이두', short: '상체 당김', dayTag: '화',
+        id: 'rt-upper-b', name: '상체 B (등상부·후면·팔)', short: '상체 B', dayTag: '목',
         exercises: [
-          mkEx('랫 풀다운', 40, true, true),
-          mkEx('시티드 케이블 로우', 35, true, false),
-          mkEx('페이스 풀', 15, false, false),
-          mkEx('덤벨 바이셉 컬', 6, false, false)
+          mkEx('체스트 서포티드 티바 로우', 30, true, true),
+          mkEx('인클라인 덤벨 플라이', 6, false, false),
+          mkEx('원암 케이블 리버스 플라이', 6, false, false),
+          mkEx('프리처 컬 머신', 17.5, false, false),
+          mkEx('케이블 트라이셉 푸쉬다운', 17.5, false, false)
         ]
       },
       {
-        id: 'rt-legs', name: '하체 · 햄스트링 B', short: '하체 B', dayTag: '목',
+        id: 'rt-lower-b', name: '하체 · 햄스트링 B', short: '하체 B', dayTag: '금',
         exercises: [
           mkEx('덤벨 루마니안 데드리프트', 14, true, true),
-          mkEx('핵 스쿼트', 55, true, true),
-          mkEx('머신 시티드 레그 컬', 35, false, false),
+          mkEx('라잉 레그 컬', 30, false, false),
+          mkEx('레그 프레스', 70, true, true),
           mkEx('케이블 킥백', 12.5, false, false),
           mkEx('크런치', 0, false, false)
         ]
+      }
+    ] : (armFocus ? [
+      {
+        id: 'rt-upper-a', name: '상체 A (가슴·광배·어깨)', short: '상체 A', dayTag: '월',
+        exercises: [
+          mkEx('체스트 프레스 머신', 40, true, true),
+          mkEx('인클라인 덤벨 플라이', 10, false, false),
+          mkEx('원암 랫 풀다운', 25, true, false),
+          mkEx('체스트 서포티드 티바 로우', 35, true, false),
+          mkEx('스미스 숄더 프레스', 25, true, false),
+          mkEx('케이블 레터럴 레이즈', 7.5, false, false)
+        ]
       },
       {
-        id: 'rt-shoulder', name: '상체 밀기 · 어깨·팔', short: '상체 밀기', dayTag: '금',
+        id: 'rt-lower-a', name: '하체 A + 팔 선배치', short: '팔·하체 A', dayTag: '화',
         exercises: [
-          mkEx('체스트 프레스 머신', 35, true, true),
-          mkEx('숄더 프레스 머신', 30, true, false),
-          mkEx('머신 레터럴 레이즈', 10, false, false),
-          mkEx('리버스 펙 덱 플라이', 25, false, false),
-          mkEx('케이블 트라이셉 푸쉬다운', 20, false, false)
+          mkEx('인클라인 덤벨 컬', 9, false, false),
+          mkEx('원암 케이블 오버헤드 익스텐션', 10, false, false),
+          mkEx('머신 시티드 레그 컬', 45, false, true),
+          mkEx(isSenior ? '레그 프레스' : '핵 스쿼트', isSenior ? 80 : 70, true, true),
+          mkEx('불가리안 스플릿 스쿼트', 10, true, false),
+          mkEx('머신 레그 익스텐션', 55, false, false)
+        ]
+      },
+      {
+        id: 'rt-upper-b', name: '상체 B (등상부·인클라인·후면)', short: '상체 B', dayTag: '목',
+        exercises: [
+          mkEx('와이드 그립 케이블 로우', 40, true, true),
+          mkEx('켈소 슈러그', 40, false, false),
+          mkEx('인클라인 덤벨 프레스', 14, true, false),
+          mkEx('펙 플라이 머신', 35, false, false),
+          mkEx('원암 케이블 리버스 플라이', 7.5, false, false),
+          mkEx('덤벨 레터럴 레이즈', 8, false, false)
+        ]
+      },
+      {
+        id: 'rt-lower-b', name: '하체 B + 팔 선배치', short: '팔·하체 B', dayTag: '금',
+        exercises: [
+          mkEx('프리처 컬 머신', 25, false, false),
+          mkEx('케이블 트라이셉 푸쉬다운', 22.5, false, false),
+          mkEx('바벨 루마니안 데드리프트', 50, true, true),
+          mkEx('라잉 레그 컬', 40, false, false),
+          mkEx('스미스 스쿼트', 50, true, true),
+          mkEx('버티컬 레그 레이즈', 0, false, false)
         ]
       }
     ] : [
       {
-        id: 'rt-chest', name: '가슴, 삼두', short: '가슴·삼두', dayTag: '월',
+        id: 'rt-upper-a', name: '상체 A (가슴·광배·어깨·삼두)', short: '상체 A', dayTag: '월',
         exercises: [
-          mkEx('스미스 머신 벤치 프레스', 35, true, true),
-          mkEx('인클라인 벤치 프레스', 30, true, false),
-          mkEx('체스트 프레스 머신', 40, true, false),
-          mkEx('펙 플라이 머신', 35, false, false),
-          mkEx('케이블 트라이셉 푸쉬다운', 25, false, false),
-          mkEx('오버헤드 케이블 트라이셉 익스텐션 I', 15, false, false)
+          mkEx('체스트 프레스 머신', 40, true, true),
+          mkEx('인클라인 덤벨 플라이', 10, false, false),
+          mkEx('원암 랫 풀다운', 25, true, false),
+          mkEx('스미스 숄더 프레스', 25, true, true),
+          mkEx('케이블 레터럴 레이즈', 7.5, false, false),
+          mkEx('원암 케이블 오버헤드 익스텐션', 10, false, false)
         ]
       },
       {
-        id: 'rt-legs', name: '하체', short: '하체', dayTag: '수',
+        id: 'rt-lower-a', name: '하체 A (사두·둔근·시티드컬)', short: '하체 A', dayTag: '화',
         exercises: [
           mkEx('머신 시티드 레그 컬', 45, false, true),
-          mkEx(isSenior ? '레그 프레스' : '바벨 스쿼트', isSenior ? 80 : 50, true, true),
-          mkEx('바벨 루마니안 데드리프트', 45, true, true),
-          mkEx('머신 레그 익스텐션', 60, false, false),
+          mkEx(isSenior ? '레그 프레스' : '핵 스쿼트', isSenior ? 80 : 70, true, true),
+          mkEx('불가리안 스플릿 스쿼트', 10, true, false),
+          mkEx('머신 레그 익스텐션', 55, false, false),
           mkEx('버티컬 레그 레이즈', 0, false, false)
         ]
       },
       {
-        id: 'rt-back', name: '등, 이두', short: '등·이두', dayTag: '목',
+        id: 'rt-upper-b', name: '상체 B (등상부·인클라인·후면·팔)', short: '상체 B', dayTag: '목',
         exercises: [
-          mkEx('랫 풀다운', 50, true, true),
-          mkEx('시티드 케이블 로우', 45, true, false),
-          mkEx('하이 로우 머신', 40, true, false),
-          mkEx('페이스 풀', 15, false, false),
-          mkEx('프리처 컬 머신', 25, false, false),
-          mkEx('덤벨 바이셉 컬', 9, false, false)
+          mkEx('체스트 서포티드 티바 로우', 40, true, true),
+          mkEx('켈소 슈러그', 40, false, false),
+          mkEx('인클라인 덤벨 프레스', 14, true, false),
+          mkEx('원암 케이블 리버스 플라이', 7.5, false, false),
+          mkEx('인클라인 덤벨 컬', 9, false, false),
+          mkEx('케이블 트라이셉 푸쉬다운', 22.5, false, false)
         ]
       },
       {
-        id: 'rt-shoulder', name: '어깨, 하체', short: '어깨·하체', dayTag: '금',
+        id: 'rt-lower-b', name: '하체 B (RDL·스미스스쿼트·라잉컬)', short: '하체 B', dayTag: '금',
         exercises: [
-          mkEx('스미스 숄더 프레스', 25, true, true),
-          mkEx('머신 레터럴 레이즈', 10, false, false),
-          mkEx('리버스 펙 덱 플라이', 35, false, false),
-          mkEx('핵 스쿼트', 70, true, true),
+          mkEx('바벨 루마니안 데드리프트', 50, true, true),
+          mkEx(isSenior ? '레그 프레스' : '스미스 스쿼트', isSenior ? 85 : 50, true, true),
+          mkEx('라잉 레그 컬', 40, false, false),
+          mkEx('레그 프레스', 85, true, false),
           mkEx('크런치', 0, false, false)
         ]
       }
-    ];
+    ]);
   } else {
-    splitTitle = '5분할 (가슴·삼두 / 등·이두 / 하체 / 어깨·후면 / 약점 보강)';
-    splitReason = `주 5회 충분한 빈도를 활용해 대근육 집중도를 높이고, 5일차에 부족한 부위와 코어를 보강하는 상급자형 분할입니다.`;
+    splitTitle = '5분할 (몸통 · 말단 · 하체 변형 3분할 + 상·하체 보강)';
+    splitReason = `몸통(가슴·등)과 말단(어깨·팔)을 분리해 앞선 종목의 피로 간섭을 없애고, 말단 날을 사이에 두어 등 피로가 하체 스쿼트·RDL을 방해하지 않도록 설계했습니다. (종아리 제외 · 주 2회 자극)`;
     routines = [
       {
-        id: 'rt-chest', name: '가슴, 삼두', short: '가슴·삼두', dayTag: '월',
+        id: 'rt-torso-a', name: '몸통 A (가슴·광배·등상부)', short: '몸통 A', dayTag: '월',
         exercises: [
-          mkEx('바벨 벤치 프레스', 45, true, true),
-          mkEx('인클라인 덤벨 프레스', 14, true, false),
-          mkEx('펙 플라이 머신', 35, false, false),
-          mkEx('케이블 트라이셉 푸쉬다운', 25, false, false),
-          mkEx('오버헤드 케이블 트라이셉 익스텐션 I', 15, false, false)
+          mkEx('체스트 프레스 머신', 40, true, true),
+          mkEx('인클라인 덤벨 플라이', 10, false, false),
+          mkEx('원암 랫 풀다운', 25, true, false),
+          mkEx('체스트 서포티드 티바 로우', 40, true, false),
+          mkEx('켈소 슈러그', 40, false, false)
         ]
       },
       {
-        id: 'rt-back', name: '등, 이두', short: '등·이두', dayTag: '화',
-        exercises: [
-          mkEx('랫 풀다운', 50, true, true),
-          mkEx('시티드 케이블 로우', 45, true, false),
-          mkEx('하이 로우 머신', 40, true, false),
-          mkEx('프리처 컬 머신', 25, false, false),
-          mkEx('덤벨 해머 컬', 9, false, false)
-        ]
-      },
-      {
-        id: 'rt-legs', name: '하체', short: '하체', dayTag: '수',
-        exercises: [
-          mkEx('바벨 스쿼트', 50, true, true),
-          mkEx('바벨 루마니안 데드리프트', 45, true, true),
-          mkEx('머신 레그 익스텐션', 60, false, false),
-          mkEx('머신 시티드 레그 컬', 45, false, false),
-          mkEx('스탠딩 카프 레이즈', 40, false, false)
-        ]
-      },
-      {
-        id: 'rt-shoulder', name: '어깨 · 후면 보강', short: '어깨', dayTag: '금',
+        id: 'rt-limbs-a', name: '말단 A (어깨·이두·삼두)', short: '말단 A', dayTag: '화',
         exercises: [
           mkEx('스미스 숄더 프레스', 25, true, true),
-          mkEx('머신 레터럴 레이즈', 10, false, false),
-          mkEx('페이스 풀', 15, false, false),
-          mkEx('리버스 펙 덱 플라이', 35, false, false),
+          mkEx('케이블 레터럴 레이즈', 7.5, false, false),
+          mkEx('원암 케이블 리버스 플라이', 7.5, false, false),
+          mkEx('인클라인 덤벨 컬', 9, false, false),
+          mkEx('원암 케이블 오버헤드 익스텐션', 10, false, false),
+          mkEx('바벨 리스트 컬', 20, false, false)
+        ]
+      },
+      {
+        id: 'rt-legs-a', name: '하체 A (사두·둔근·시티드컬)', short: '하체 A', dayTag: '수',
+        exercises: [
+          mkEx('머신 시티드 레그 컬', 45, false, true),
+          mkEx(isSenior ? '레그 프레스' : '핵 스쿼트', isSenior ? 80 : 70, true, true),
+          mkEx('불가리안 스플릿 스쿼트', 10, true, false),
+          mkEx('머신 레그 익스텐션', 60, false, false),
           mkEx('버티컬 레그 레이즈', 0, false, false)
         ]
       },
       {
-        id: 'rt-bonus', name: isFemale ? '둔근 · 코어 집중' : '상·하체 보강', short: '보강', dayTag: '토',
+        id: 'rt-torso-b', name: '몸통 · 말단 B (상체 보강)', short: '상체 B', dayTag: '금',
+        exercises: [
+          mkEx('인클라인 덤벨 프레스', 14, true, true),
+          mkEx('펙 플라이 머신', 35, false, false),
+          mkEx('와이드 그립 케이블 로우', 40, true, false),
+          mkEx('랫 풀다운', 45, true, false),
+          mkEx('프리처 컬 머신', 25, false, false),
+          mkEx('케이블 트라이셉 푸쉬다운', 22.5, false, false)
+        ]
+      },
+      {
+        id: 'rt-legs-b', name: isFemale ? '하체 · 둔근 보강 B' : '하체 · 후면 보강 B', short: '하체 B', dayTag: '토',
         exercises: isFemale ? [
           mkEx('힙 쓰러스트 머신', 60, true, true),
-          mkEx('불가리안 스플릿 스쿼트', 8, true, false),
-          mkEx('힙 어브덕션 머신 (아웃타이)', 40, false, false),
+          mkEx('덤벨 루마니안 데드리프트', 14, true, false),
+          mkEx('라잉 레그 컬', 35, false, false),
+          mkEx('스미스 스쿼트', 40, true, false),
           mkEx('크런치', 0, false, false)
         ] : [
-          mkEx('체스트 프레스 머신', 40, true, true),
-          mkEx('어시스트 풀 업', 40, true, false),
-          mkEx('핵 스쿼트', 70, true, true),
-          mkEx('덤벨 바이셉 컬', 9, false, false),
+          mkEx('바벨 루마니안 데드리프트', 50, true, true),
+          mkEx('라잉 레그 컬', 40, false, false),
+          mkEx('스미스 스쿼트', 50, true, true),
+          mkEx('덤벨 레터럴 레이즈', 8, false, false),
           mkEx('크런치', 0, false, false)
         ]
       }
@@ -9020,6 +9539,11 @@ function renderOnboardingSlide() {
       <div class="ob-freq-row">
         ${[2,3,4,5].map(n => `<button class="ob-freq-btn ${Number(obDraft.weeklyDays)===n?'on':''}" onclick="setObField('weeklyDays',${n},true)">주 ${n}회</button>`).join('')}
       </div>
+      ${Number(obDraft.weeklyDays) === 4 ? `
+      <label class="ob-toggle-row" style="margin-top:-4px;margin-bottom:12px;">
+        <span style="font-size:12px;">팔·어깨 집중 보강 (하체 날 초반 팔 선배치)</span>
+        <input type="checkbox" ${obDraft.armFocus ? 'checked' : ''} onchange="setObField('armFocus', this.checked, true)" style="width:17px;height:17px;accent-color:var(--volt);" />
+      </label>` : ''}
       <div class="ob-foot">
         <button class="btn-out" style="flex:0.35;" onclick="openOnboardingTutorial(1)">이전</button>
         <button class="btn-volt" style="flex:1;" onclick="openOnboardingTutorial(3)">내 맞춤 분할 추천 보기 →</button>
@@ -9198,6 +9722,12 @@ const EX_EN = {
   '랫 풀다운': 'Lat Pulldown',
   '언더그립 랫 풀다운': 'Underhand Lat Pulldown',
   '맥그립 랫 풀다운': 'MAG-Grip Lat Pulldown',
+  '원암 랫 풀다운': 'Single-Arm Lat Pulldown',
+  '와이드 그립 케이블 로우': 'Wide-Grip Cable Row',
+  '켈소 슈러그': 'Kelso Shrug',
+  '원암 케이블 리버스 플라이': 'Single-Arm Cable Reverse Fly',
+  '원암 케이블 오버헤드 익스텐션': 'Single-Arm Cable Overhead Extension',
+  '글루트 햄 레이즈': 'Glute-Ham Raise',
   '시티드 케이블 로우': 'Seated Cable Row',
   '시티드 로우 머신': 'Seated Row Machine',
   '하이 로우 머신': 'High Row Machine',
@@ -9612,7 +10142,20 @@ const PHRASE_EN = [
   ['시작', 'Start'],
   ['미수행', 'None'],
   ['적정', 'Optimal'],
-  ['초과 주의', 'High']
+  ['초과 주의', 'High'],
+  ['개인용 전면 무료', 'Personal All-Free'],
+  ['스토어 에디션 · Free/Pro', 'Store Edition · Free/Pro'],
+  ['권장 템포 · 워밍업 (ACSM 2026)', 'Tempo & Warm-Up (ACSM 2026)'],
+  ['수행 포인트 · 해부학 팁', 'Form Cue & Anatomy Tip'],
+  ['수축 방향', 'Concentric'],
+  ['이완 통제(2~3초)', 'Eccentric (2-3s)'],
+  ['팔·어깨 집중 보강 (하체 날 초반 팔 선배치)', 'Arm Focus (Arms at Start of Lower Days)'],
+  ['REPUP Pro 멤버십', 'REPUP Pro Membership'],
+  ['7일 무료 체험 시작하기', 'Start 7-Day Free Trial'],
+  ['연간 구독', 'Yearly Plan'],
+  ['월간 구독', 'Monthly Plan'],
+  ['구매 내역 복원', 'Restore Purchases'],
+  ['나중에 하기', 'Maybe Later']
 ];
 
 const _SORTED_EX_ENTRIES = Object.entries({ ...CARDIO_EN, ...EX_EN }).sort((a, b) => b[0].length - a[0].length);
