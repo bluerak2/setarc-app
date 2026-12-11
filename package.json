@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "0.5.0",
-  "versionCode": 5,
+  "version": "0.6.0",
+  "versionCode": 6,
   "private": true,
-  "description": "SETARC v0.5 100% Free Android App (Warm Amber Default + Cobalt Blue Option + Simplified UX/UI + Doze-Proof AlarmManager Rest Timer)",
+  "description": "SETARC v0.6 100% Free Android App (Exact 15s Native Rest Timer Fix + Realistic Muscle-Normalized Calendar Intensity + Non-Overlapping Bottom Dock + Calmer UI)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"

@@ -40,6 +40,7 @@ public class RestTimerService extends Service {
     public static final String ACTION_STOP = "app.setarc.workout.ACTION_STOP";
 
     public static final String EXTRA_END_TIME = "endTimeMs";
+    public static final String EXTRA_DURATION_MS = "durationMs";
     public static final String EXTRA_TOTAL_SEC = "totalSec";
     public static final String EXTRA_TITLE = "title";
     public static final String EXTRA_REASON = "reason";
@@ -147,8 +148,9 @@ public class RestTimerService extends Service {
         if (ACTION_START.equals(action)) {
             long nowWall = System.currentTimeMillis();
             long nowElapsed = SystemClock.elapsedRealtime();
+            long explicitDurMs = intent.getLongExtra(EXTRA_DURATION_MS, -1L);
             long targetWall = intent.getLongExtra(EXTRA_END_TIME, nowWall + 90000L);
-            long remMs = Math.max(1000L, targetWall - nowWall);
+            long remMs = explicitDurMs > 0L ? Math.max(1000L, explicitDurMs) : Math.max(1000L, targetWall - nowWall);
             int totalSec = intent.getIntExtra(EXTRA_TOTAL_SEC, (int) Math.ceil(remMs / 1000.0));
             String t = intent.getStringExtra(EXTRA_TITLE);
             String r = intent.getStringExtra(EXTRA_REASON);
@@ -186,8 +188,9 @@ public class RestTimerService extends Service {
         if (ACTION_UPDATE.equals(action)) {
             long nowWall = System.currentTimeMillis();
             long nowElapsed = SystemClock.elapsedRealtime();
+            long explicitDurMs = intent.getLongExtra(EXTRA_DURATION_MS, -1L);
             long targetWall = intent.getLongExtra(EXTRA_END_TIME, currentEndTimeMs > nowWall ? currentEndTimeMs : (nowWall + 30000L));
-            long remMs = Math.max(1000L, targetWall - nowWall);
+            long remMs = explicitDurMs > 0L ? Math.max(1000L, explicitDurMs) : Math.max(1000L, targetWall - nowWall);
             int totalSec = intent.getIntExtra(EXTRA_TOTAL_SEC, currentTotalSec);
             String am = intent.getStringExtra(EXTRA_ALERT_MODE);
             boolean duck = intent.getBooleanExtra(EXTRA_DUCK_AUDIO, sDuckAudio);

@@ -206,11 +206,27 @@ public class SetarcRestPlugin extends Plugin {
         call.resolve(ret);
     }
 
+    private long readLong(PluginCall call, String key, long defaultVal) {
+        try {
+            Object raw = call.getData().opt(key);
+            if (raw instanceof Number) return ((Number) raw).longValue();
+            if (raw instanceof String) return Long.parseLong(((String) raw).trim());
+        } catch (Exception ignored) {}
+        return defaultVal;
+    }
+
     @PluginMethod
     public void startRest(PluginCall call) {
-        Double endVal = call.getDouble("endTimeMs", (double) (System.currentTimeMillis() + 90000L));
-        long endTimeMs = endVal != null ? endVal.longValue() : (System.currentTimeMillis() + 90000L);
+        long now = System.currentTimeMillis();
+        long durationMs = readLong(call, "durationMs", -1L);
         int totalSec = call.getInt("totalSec", 90);
+        long endTimeMs;
+        if (durationMs > 0L) {
+            endTimeMs = now + durationMs;
+        } else {
+            endTimeMs = readLong(call, "endTimeMs", now + (Math.max(1, totalSec) * 1000L));
+            durationMs = Math.max(1000L, endTimeMs - now);
+        }
         String title = call.getString("title", "휴식 중");
         String reason = call.getString("reason", "다음 세트 준비");
         String nextLabel = call.getString("nextLabel", "다음 세트");
@@ -222,6 +238,7 @@ public class SetarcRestPlugin extends Plugin {
         Intent intent = new Intent(ctx, RestTimerService.class);
         intent.setAction(RestTimerService.ACTION_START);
         intent.putExtra(RestTimerService.EXTRA_END_TIME, endTimeMs);
+        intent.putExtra(RestTimerService.EXTRA_DURATION_MS, durationMs);
         intent.putExtra(RestTimerService.EXTRA_TOTAL_SEC, totalSec);
         intent.putExtra(RestTimerService.EXTRA_TITLE, title);
         intent.putExtra(RestTimerService.EXTRA_REASON, reason);
@@ -240,9 +257,16 @@ public class SetarcRestPlugin extends Plugin {
 
     @PluginMethod
     public void adjustRest(PluginCall call) {
-        Double endVal = call.getDouble("endTimeMs", (double) (System.currentTimeMillis() + 30000L));
-        long endTimeMs = endVal != null ? endVal.longValue() : (System.currentTimeMillis() + 30000L);
+        long now = System.currentTimeMillis();
+        long durationMs = readLong(call, "durationMs", -1L);
         int totalSec = call.getInt("totalSec", 90);
+        long endTimeMs;
+        if (durationMs > 0L) {
+            endTimeMs = now + durationMs;
+        } else {
+            endTimeMs = readLong(call, "endTimeMs", now + 30000L);
+            durationMs = Math.max(1000L, endTimeMs - now);
+        }
         String alertMode = call.getString("alertMode", "both");
         boolean duckAudio = Boolean.TRUE.equals(call.getBoolean("duckAudio", true));
         boolean preWarn10 = Boolean.TRUE.equals(call.getBoolean("preWarn10", true));
@@ -251,6 +275,7 @@ public class SetarcRestPlugin extends Plugin {
         Intent intent = new Intent(ctx, RestTimerService.class);
         intent.setAction(RestTimerService.ACTION_UPDATE);
         intent.putExtra(RestTimerService.EXTRA_END_TIME, endTimeMs);
+        intent.putExtra(RestTimerService.EXTRA_DURATION_MS, durationMs);
         intent.putExtra(RestTimerService.EXTRA_TOTAL_SEC, totalSec);
         intent.putExtra(RestTimerService.EXTRA_ALERT_MODE, alertMode);
         intent.putExtra(RestTimerService.EXTRA_DUCK_AUDIO, duckAudio);
