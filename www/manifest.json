@@ -2,8 +2,8 @@
   "id": "./",
   "name": "SETARC",
   "short_name": "SETARC",
-  "version": "2.3",
-  "description": "간결해진 '운동 시작 / 루틴 시작' 버튼 · 종목 먼저 구성 후 타이머 시작 (SETARC v2.3)",
+  "version": "2.4",
+  "description": "다크 모드 기본 · 블루 테마 · 다크 상단 상태바 · '인바디'→'체성분' · 내 루틴 바로가기 · 프리미엄 운동 일러스트 (SETARC v2.4)",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -12,8 +12,8 @@
     "fullscreen"
   ],
   "orientation": "portrait",
-  "background_color": "#eff6f5",
-  "theme_color": "#eff6f5",
+  "background_color": "#000000",
+  "theme_color": "#101318",
   "lang": "ko",
   "icons": [
     {
