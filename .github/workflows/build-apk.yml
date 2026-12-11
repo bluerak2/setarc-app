@@ -26,7 +26,7 @@ jobs:
       - name: Install Capacitor dependencies
         run: npm install
 
-      - name: Generate Android project & apply REPUP v0.1 native plugin & persistent keystore
+      - name: Generate Android project & apply REPUP v0.2 native plugin & persistent keystore
         run: |
           npx cap add android
           node scripts/patch-android.mjs
@@ -39,11 +39,11 @@ jobs:
           ./gradlew assembleDebug
 
       - name: Rename APK output
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk REPUP-v0.1-android.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk REPUP-v0.2-android.apk
 
       - name: Upload REPUP APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: REPUP-v0.1-APK
-          path: REPUP-v0.1-android.apk
+          name: REPUP-v0.2-APK
+          path: REPUP-v0.2-android.apk
           retention-days: 30
