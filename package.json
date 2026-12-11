@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "2.4.0",
-  "versionCode": 24,
+  "version": "2.5.0",
+  "versionCode": 25,
   "private": true,
-  "description": "SETARC v2.4 Free Android App (Dark mode default + Blue theme, dark status bar, '인바디'→'체성분', routine shortcut, premium exercise art)",
+  "description": "SETARC v2.5 Free Android App (Dark default + Blue(Cobalt) accent, whole-library premium static exercise illustrations, no stick-figure animation, '인바디'→'체성분', routine shortcut)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
