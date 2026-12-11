@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "2.6.0",
-  "versionCode": 26,
+  "version": "2.7.0",
+  "versionCode": 27,
   "private": true,
-  "description": "SETARC v2.6 (recommended workout tab, target-muscle red highlight illustrations, anatomical recovery heatmap, uncropped detail art)",
+  "description": "SETARC v2.7 (dark-silhouette exercise illustrations with accurate target-muscle highlight, dark anatomical recovery heatmap, recommended workout tab)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
