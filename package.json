@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "2.3.0",
-  "versionCode": 23,
+  "version": "2.4.0",
+  "versionCode": 24,
   "private": true,
-  "description": "SETARC v2.3 100% Free Android App (Concise '운동 시작' & '루틴 시작' Labels + Compose Exercises First Before Timer Starts)",
+  "description": "SETARC v2.4 Free Android App (Dark mode default + Blue theme, dark status bar, '인바디'→'체성분', routine shortcut, premium exercise art)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
