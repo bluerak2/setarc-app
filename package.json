@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "1.6.0",
-  "versionCode": 16,
+  "version": "1.7.0",
+  "versionCode": 17,
   "private": true,
-  "description": "SETARC v1.6 100% Free Android App (Korean keep-all Typography + 2-Row Spacious Exercise Card Header Layout)",
+  "description": "SETARC v1.7 100% Free Android App (Auto-Saving Protein Factor + Target-Weight/FFM Realistic Protein Target + 1.4g/kg & Custom Grams Input)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"

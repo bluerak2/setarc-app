@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192-v14.png?v=13" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=13" />
-  <title>SETARC v1.6</title>
+  <title>SETARC v1.7</title>
   <style>
     /* =======================================================================
        SETARC v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
@@ -3447,12 +3447,21 @@
           <input type="number" step="0.1" id="ib-target-w" value="" placeholder="선택 입력" oninput="previewInbodyCalc()" />
         </div>
         <div class="ib-field">
-          <label>단백질 계수 (g/kg)</label>
-          <select id="ib-act" onchange="previewInbodyCalc()" style="width:100%;background:transparent;border:none;color:var(--ink);font-size:14px;font-weight:600;outline:none;padding-top:3px;">
-            <option value="1.6">1.6g/kg (표준 근비대·리컴프)</option>
-            <option value="1.8">1.8g/kg (고강도·감량기 방어)</option>
-            <option value="1.3">1.3g/kg (휴식기·가벼운 운동)</option>
+          <label>단백질 목표 기준</label>
+          <select id="ib-act" onchange="onProteinFactorChange()" style="width:100%;background:transparent;border:none;color:var(--ink);font-size:13.5px;font-weight:600;outline:none;padding-top:3px;">
+            <option value="1.4">1.4g/kg (일상 근비대)</option>
+            <option value="1.6">1.6g/kg (표준·감량)</option>
+            <option value="1.8">1.8g/kg (고강도 방어)</option>
+            <option value="1.3">1.3g/kg (휴식·가벼움)</option>
+            <option value="custom">직접 입력 (g)</option>
           </select>
+        </div>
+        <div class="ib-field" id="ib-custom-prot-wrap" style="grid-column:span 2;display:none;">
+          <label>하루 단백질 목표 직접 입력 (g)</label>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <input type="number" step="5" min="30" max="300" id="ib-custom-prot" value="" placeholder="예: 105" oninput="onCustomProteinInput(this.value)" style="flex:1;" />
+            <span class="cap" style="font-weight:700;color:var(--volt-text);white-space:nowrap;">g / 일 (자동 저장)</span>
+          </div>
         </div>
       </div>
       <button class="btn-volt" style="margin-top:14px;" onclick="saveInbodyProfile()">기록 저장 & 수분·단백질 목표 반영</button>
@@ -3479,7 +3488,7 @@
         <div class="eyebrow">PREFERENCES</div>
         <h1 class="h1">설정</h1>
       </div>
-      <span class="badge b-muted num" id="setup-ver-pill">v1.6</span>
+      <span class="badge b-muted num" id="setup-ver-pill">v1.7</span>
     </div>
 
     <!-- 1. 휴식 타이머 · 백그라운드 알림 (최우선) -->
@@ -3653,11 +3662,11 @@
           <div class="h2">앱 정보 · 법적 고지</div>
           <div class="cap" style="margin-top:2px;">완전 무료 · 광고 없음 · 기기 내 안전 보관</div>
         </div>
-        <span class="badge b-solid-volt num" id="setup-ver-badge">v1.6</span>
+        <span class="badge b-solid-volt num" id="setup-ver-badge">v1.7</span>
       </div>
       <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:13px 14px;font-size:13px;color:var(--ink-2);line-height:1.7;">
         <div style="display:flex;justify-content:space-between;"><span>앱 이름</span><b style="color:var(--ink);">SETARC</b></div>
-        <div style="display:flex;justify-content:space-between;"><span>현재 버전</span><b style="color:var(--ink);" id="setup-ver-text">v1.6 (완전 무료)</b></div>
+        <div style="display:flex;justify-content:space-between;"><span>현재 버전</span><b style="color:var(--ink);" id="setup-ver-text">v1.7 (완전 무료)</b></div>
         <div style="display:flex;justify-content:space-between;"><span>빌드 일자</span><b style="color:var(--ink);" id="setup-build-date">2026.12.11</b></div>
         <div style="display:flex;justify-content:space-between;"><span>오픈소스 라이선스</span><b style="color:var(--ink);">Capacitor (MIT)</b></div>
         <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:12px;color:var(--ink-3);text-align:left;line-height:1.55;">
@@ -3748,7 +3757,7 @@
     </nav>
   </div>
 <script>
-const APP_VERSION = '1.6';
+const APP_VERSION = '1.7';
 const APP_BUILD_DATE = '2026.12.11';
 const APP_EDITION = 'free_store'; // 100% Free · Play Store Submission Ready (No Ads, No IAP)
 const LEGAL_URLS = {
@@ -3784,7 +3793,7 @@ function openLegalDocumentSheet(kind) {
         <div class="card" style="background:var(--surface-2);padding:13px 14px;font-size:12.5px;line-height:1.65;color:var(--ink-2);">
           <div><b style="color:var(--ink);">1. 일반 피트니스 참고 목적 (비의료 고지)</b><br/>본 앱에서 제공하는 운동 루틴, 중량·RIR 추천, 체성분 연동 가이드, 수분·단백질 및 유산소 제안은 <b>일반 피트니스 참고용이며 의학적 진단·치료·처방을 대체하지 않습니다.</b></div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">2. 안전 및 책임</b><br/>관절 통증, 어지러움, 심혈관·근골격계 기저질환이 있는 경우 운동을 중단하고 전문 의료진과 상담하세요. 모든 운동 수행의 최종 중량·강도 선택은 사용자 본인의 책임하에 안전하게 진행해야 합니다.</div>
-          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v1.6은 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
+          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v1.7은 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">4. 데이터 백업</b><br/>모든 기록은 기기 내부에만 저장되므로 기기 변경·초기화 전 설정의 JSON 백업 기능을 이용해 직접 보관해 주세요.</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
@@ -7784,6 +7793,7 @@ const CLEAN_DEFAULT_INBODY = {
   bfp: null,
   targetWeight: null,
   activity: 1.6,
+  customProtGoal: null,
   history: []
 };
 
@@ -7856,26 +7866,61 @@ function getWeekBounds(offset = 0) {
 function calcBodyTargets(ib = state.inbody) {
   const w = Number(ib?.weight) || 70.0;
   const h = Number(ib?.height) || 175.0;
+  const gender = ib?.gender || 'M';
   const hasBfp = ib && ib.bfp !== null && ib.bfp !== '' && Number(ib.bfp) > 0;
   const bfp = hasBfp ? Number(ib.bfp) : null;
+  const rawTw = ib && ib.targetWeight !== null && ib.targetWeight !== '' && Number(ib.targetWeight) > 0 ? Number(ib.targetWeight) : null;
+  const customProt = ib && ib.customProtGoal !== null && ib.customProtGoal !== '' && Number(ib.customProtGoal) >= 30
+    ? Math.min(300, Math.round(Number(ib.customProtGoal)))
+    : null;
+
   let act = Number(ib?.activity) || 1.6;
   if (act === 1.5) act = 1.6;
 
   const waterGoal = Math.round((w * 32) / 50) * 50;
-  const rawProt = w * act;
+  const leanMass = hasBfp ? (w * (1 - bfp / 100)) : null;
 
-  if (hasBfp) {
-    const leanMass = w * (1 - bfp / 100);
-    const ffmCap = leanMass * (act * 1.38);
-    const protGoal = Math.round(bfp > 30 ? Math.min(rawProt, ffmCap) : rawProt);
-    const perFfm = leanMass > 0 ? (protGoal / leanMass).toFixed(2) : '2.0';
-    return { waterGoal, protGoal, act, leanMass: Math.round(leanMass * 10) / 10, perFfm, hasInbody: true };
+  if (customProt !== null) {
+    const perFfm = (leanMass && leanMass > 0) ? (customProt / leanMass).toFixed(2) : null;
+    return {
+      waterGoal, protGoal: customProt, act,
+      leanMass: leanMass ? Math.round(leanMass * 10) / 10 : null,
+      perFfm, hasInbody: hasBfp, isCustom: true, refWeight: null, refKind: 'custom'
+    };
   }
-  // Body-profile-only calculation (height, weight, gender, age — no fake BFP!)
-  const bmi = w / Math.pow(h / 100, 2);
-  const refW = bmi > 29 ? (26 * Math.pow(h / 100, 2)) : w;
+
+  let refW = w;
+  let refKind = 'weight';
+  const highBfpCut = gender === 'F' ? 30 : 22;
+  const healthyBfp = gender === 'F' ? 0.25 : 0.18;
+
+  if (rawTw !== null && rawTw < w) {
+    const minSafeW = leanMass ? (leanMass / (1 - (gender === 'F' ? 0.18 : 0.12))) : (w * 0.75);
+    refW = Math.min(w, Math.max(minSafeW, rawTw));
+    refKind = 'target';
+  } else if (hasBfp && bfp > highBfpCut && leanMass) {
+    const ffmRefW = leanMass / (1 - healthyBfp);
+    if (ffmRefW < w) {
+      refW = ffmRefW;
+      refKind = 'ffm';
+    }
+  } else if (!hasBfp) {
+    const bmi = w / Math.pow(h / 100, 2);
+    if (bmi > 26.5) {
+      refW = 24.5 * Math.pow(h / 100, 2);
+      refKind = 'bmi';
+    }
+  }
+
+  const refWeightRounded = Math.round(refW * 10) / 10;
   const protGoal = Math.round(refW * act);
-  return { waterGoal, protGoal, act, leanMass: null, perFfm: null, hasInbody: false };
+  const perFfm = (leanMass && leanMass > 0) ? (protGoal / leanMass).toFixed(2) : null;
+  return {
+    waterGoal, protGoal, act,
+    leanMass: leanMass ? Math.round(leanMass * 10) / 10 : null,
+    perFfm, hasInbody: hasBfp, isCustom: false,
+    refWeight: refWeightRounded, refKind
+  };
 }
 
 function getTodayNutrition() {
@@ -8166,7 +8211,16 @@ function renderBodyTab() {
   document.getElementById('ib-smm').value = (ib.smm !== null && ib.smm !== undefined && Number(ib.smm) > 0) ? ib.smm : '';
   document.getElementById('ib-bfp').value = (ib.bfp !== null && ib.bfp !== undefined && Number(ib.bfp) > 0) ? ib.bfp : '';
   document.getElementById('ib-target-w').value = (ib.targetWeight !== null && ib.targetWeight !== undefined && Number(ib.targetWeight) > 0) ? ib.targetWeight : '';
-  document.getElementById('ib-act').value = String(ib.activity || 1.6);
+  const isCustomProt = ib.customProtGoal !== null && ib.customProtGoal !== undefined && Number(ib.customProtGoal) >= 30;
+  const actSel = document.getElementById('ib-act');
+  if (actSel) {
+    actSel.value = isCustomProt ? 'custom' : String(ib.activity || 1.6);
+    if (!actSel.value) actSel.value = '1.6';
+  }
+  const cWrap = document.getElementById('ib-custom-prot-wrap');
+  const cIn = document.getElementById('ib-custom-prot');
+  if (cWrap) cWrap.style.display = isCustomProt ? 'block' : 'none';
+  if (cIn) cIn.value = isCustomProt ? String(Math.round(Number(ib.customProtGoal))) : '';
   previewInbodyCalc();
   const cwEl = document.getElementById('ib-cardio-week-badge');
   if (cwEl) cwEl.textContent = `이번 주 유산소 ${getWeeklyCardioMinutes()}분`;
@@ -8227,14 +8281,57 @@ function renderBodyTab() {
   `).join('') : '<div class="sub">기록된 체성분 내역이 없습니다.</div>';
 }
 
+function onProteinFactorChange() {
+  const selVal = document.getElementById('ib-act')?.value || '1.6';
+  const cWrap = document.getElementById('ib-custom-prot-wrap');
+  const cIn = document.getElementById('ib-custom-prot');
+  if (selVal === 'custom') {
+    if (cWrap) cWrap.style.display = 'block';
+    const fallbackG = Math.round(calcBodyTargets({ ...state.inbody, customProtGoal: null }).protGoal);
+    const curVal = Number(cIn?.value) >= 30 ? Math.round(Number(cIn.value)) : fallbackG;
+    if (cIn) { cIn.value = String(curVal); setTimeout(() => cIn.focus(), 40); }
+    state.inbody.customProtGoal = curVal;
+    saveState();
+    previewInbodyCalc();
+    renderNutritionCard();
+    showToast(`단백질 목표 직접 입력(${curVal}g) 적용됨`);
+  } else {
+    if (cWrap) cWrap.style.display = 'none';
+    const numAct = Number(selVal) || 1.6;
+    state.inbody.activity = numAct;
+    state.inbody.customProtGoal = null;
+    saveState();
+    previewInbodyCalc();
+    renderNutritionCard();
+    const t = calcBodyTargets();
+    showToast(`단백질 계수 ${numAct}g/kg 자동 저장 · 목표 ${t.protGoal}g`);
+  }
+}
+
+function onCustomProteinInput(rawVal) {
+  const n = Math.round(Number(rawVal) || 0);
+  if (n >= 30 && n <= 300) {
+    state.inbody.customProtGoal = n;
+    saveState();
+    previewInbodyCalc();
+    renderNutritionCard();
+  }
+}
+
 function previewInbodyCalc() {
   const h = Number(document.getElementById('ib-height').value) || 175.0;
   const w = Number(document.getElementById('ib-weight').value) || 70.0;
+  const gender = document.getElementById('ib-gender')?.value || state.inbody?.gender || 'M';
   const rawSmm = document.getElementById('ib-smm').value;
   const rawBfp = document.getElementById('ib-bfp').value;
+  const rawTw = document.getElementById('ib-target-w')?.value || '';
   const smm = rawSmm !== '' && Number(rawSmm) > 0 ? Number(rawSmm) : null;
   const bfp = rawBfp !== '' && Number(rawBfp) > 0 ? Number(rawBfp) : null;
-  const act = Number(document.getElementById('ib-act').value) || 1.6;
+  const targetWeight = rawTw !== '' && Number(rawTw) > 0 ? Number(rawTw) : null;
+  const actRaw = document.getElementById('ib-act')?.value || String(state.inbody?.activity || 1.6);
+  const isCustomSel = actRaw === 'custom';
+  const customProtGoal = isCustomSel ? (Number(document.getElementById('ib-custom-prot')?.value) || state.inbody?.customProtGoal || null) : null;
+  const act = isCustomSel ? (Number(state.inbody?.activity) || 1.6) : (Number(actRaw) || 1.6);
 
   const bmi = Math.round((w / Math.pow(h / 100, 2)) * 10) / 10;
   document.getElementById('ib-bmi-txt').textContent = `BMI ${bmi}`;
@@ -8245,12 +8342,22 @@ function previewInbodyCalc() {
       : (bmi >= 25 ? '체지방 감량 추천' : '신체 기반 균형 관리');
   }
 
-  const t = calcBodyTargets({ height: h, weight: w, smm, bfp, activity: act });
+  const t = calcBodyTargets({ height: h, weight: w, gender, smm, bfp, targetWeight, activity: act, customProtGoal });
   document.getElementById('ib-calc-water').textContent = t.waterGoal.toLocaleString();
   document.getElementById('ib-calc-prot').textContent = t.protGoal;
-  document.getElementById('ib-prot-formula').textContent = t.hasInbody
-    ? `체중×${t.act}g (제지방 ${t.perFfm}g/kg)`
-    : `신체 기준 · 체중×${t.act}g`;
+  let formulaTxt = '';
+  if (t.isCustom) {
+    formulaTxt = t.perFfm ? `직접 설정 · 제지방 ${t.perFfm}g/kg` : '직접 설정 목표';
+  } else if (t.refKind === 'target') {
+    formulaTxt = t.perFfm ? `목표체중 ${t.refWeight}kg×${t.act}g (제지방 ${t.perFfm}g/kg)` : `목표체중 ${t.refWeight}kg×${t.act}g`;
+  } else if (t.refKind === 'ffm') {
+    formulaTxt = `제지방 보정 ${t.refWeight}kg×${t.act}g (제지방 ${t.perFfm}g/kg)`;
+  } else if (t.refKind === 'bmi') {
+    formulaTxt = `적정체중 보정 ${t.refWeight}kg×${t.act}g`;
+  } else {
+    formulaTxt = t.perFfm ? `체중×${t.act}g (제지방 ${t.perFfm}g/kg)` : `신체 기준 · 체중×${t.act}g`;
+  }
+  document.getElementById('ib-prot-formula').textContent = formulaTxt;
   const srcBadge = document.getElementById('ib-source-badge');
   if (srcBadge) {
     srcBadge.textContent = t.hasInbody ? '체성분 정밀 연동' : '기본 신체 기준';
@@ -8268,7 +8375,7 @@ function saveInbodyProfile() {
   const smm = rawSmm !== '' && Number(rawSmm) > 0 ? Number(rawSmm) : null;
   const bfp = rawBfp !== '' && Number(rawBfp) > 0 ? Number(rawBfp) : null;
   const tw = rawTw !== '' && Number(rawTw) > 0 ? Number(rawTw) : null;
-  const act = Number(document.getElementById('ib-act').value) || 1.6;
+  const actRaw = document.getElementById('ib-act').value;
 
   state.inbody.age = Number(document.getElementById('ib-age')?.value) || state.inbody.age || 28;
   state.inbody.gender = document.getElementById('ib-gender')?.value || state.inbody.gender || 'M';
@@ -8277,7 +8384,13 @@ function saveInbodyProfile() {
   state.inbody.smm = smm;
   state.inbody.bfp = bfp;
   state.inbody.targetWeight = tw;
-  state.inbody.activity = act;
+  if (actRaw === 'custom') {
+    const cg = Math.round(Number(document.getElementById('ib-custom-prot')?.value) || 0);
+    state.inbody.customProtGoal = (cg >= 30 && cg <= 300) ? cg : (state.inbody.customProtGoal || 110);
+  } else {
+    state.inbody.activity = Number(actRaw) || 1.6;
+    state.inbody.customProtGoal = null;
+  }
   state.inbody.history = state.inbody.history || [];
 
   if (smm !== null || bfp !== null) {
@@ -9056,6 +9169,7 @@ function openNextWeekOptimizerSheet() {
 
 function applyProteinFactor18() {
   state.inbody.activity = 1.8;
+  state.inbody.customProtGoal = null;
   saveState();
   renderBodyTab();
   renderNutritionCard();
@@ -12303,9 +12417,9 @@ function generateRecommendedPlan(draft) {
   const repCfg = goal === 'strength'
     ? { comp: 6, iso: 10, setsComp: 4, setsIso: 3, goalName: '근력·증량', prefGoal: 'strength', protAct: 1.6 }
     : goal === 'cut'
-      ? { comp: 12, iso: 15, setsComp: 3, setsIso: 3, goalName: '체지방 감량', prefGoal: 'cut', protAct: 1.8 }
+      ? { comp: 12, iso: 15, setsComp: 3, setsIso: 3, goalName: '체지방 감량', prefGoal: 'cut', protAct: 1.6 }
       : goal === 'balanced'
-        ? { comp: 10, iso: 12, setsComp: 3, setsIso: 2, goalName: '체력·균형', prefGoal: 'hypertrophy', protAct: 1.6 }
+        ? { comp: 10, iso: 12, setsComp: 3, setsIso: 2, goalName: '체력·균형', prefGoal: 'hypertrophy', protAct: 1.4 }
         : { comp: 10, iso: 12, setsComp: 3, setsIso: 3, goalName: '근비대·몸만들기', prefGoal: 'hypertrophy', protAct: 1.6 };
 
   // Experienced users who entered benchmark lifts get their benchmark compound directly placed in primary slots!
@@ -13503,9 +13617,13 @@ const PHRASE_EN = [
   ['체지방률 (%)', 'Body Fat (%)'],
   ['목표 체중 (kg)', 'Target Weight (kg)'],
   ['단백질 계수 (g/kg)', 'Protein Factor (g/kg)'],
-  ['1.6g/kg (표준 근비대·리컴프)', '1.6 g/kg (Standard)'],
-  ['1.8g/kg (고강도·감량기 방어)', '1.8 g/kg (High / Cut)'],
-  ['1.3g/kg (휴식기·가벼운 운동)', '1.3 g/kg (Light)'],
+  ['단백질 목표 기준', 'Protein Target'],
+  ['1.4g/kg (일상 근비대)', '1.4 g/kg (Daily)'],
+  ['1.6g/kg (표준·감량)', '1.6 g/kg (Standard)'],
+  ['1.8g/kg (고강도 방어)', '1.8 g/kg (High)'],
+  ['1.3g/kg (휴식·가벼움)', '1.3 g/kg (Light)'],
+  ['직접 입력 (g)', 'Custom (g)'],
+  ['하루 단백질 목표 직접 입력 (g)', 'Custom Daily Protein Goal (g)'],
   ['기록 저장 & 수분·단백질 목표 반영', 'Save & Update Daily Targets'],
   ['체성분 변화 기록', 'Body Composition History'],
   ['항목 터치로 날짜·수치 수정', 'Tap an entry to edit'],
