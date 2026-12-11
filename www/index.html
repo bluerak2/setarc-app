@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192-v14.png?v=13" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=13" />
-  <title>SETARC v1.8</title>
+  <title>SETARC v2.0</title>
   <style>
     /* =======================================================================
        SETARC v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
@@ -2943,6 +2943,123 @@
       overflow-wrap: break-word;
     }
 
+
+    /* SETARC v1.9 Weight-Only & Full InBody Entry Mode */
+    .ib-mode-note {
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.48;
+      color: var(--ink-2);
+      margin-bottom: 10px;
+    }
+    .ib-hist-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+
+
+    /* SETARC v2.0 Clean 5-Option Strategy Grid & Sample Picker Cards */
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .goal-card-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 2px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      text-align: left;
+      min-height: 52px;
+      transition: border-color 160ms ease, background-color 160ms ease, transform 120ms ease;
+    }
+    .goal-card-btn.span-2 {
+      grid-column: span 2;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+      padding: 9px 12px;
+    }
+    .goal-card-btn b {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .goal-card-btn span {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-3);
+      line-height: 1.25;
+    }
+    .goal-card-btn.active {
+      background: var(--volt-soft);
+      border-color: var(--volt);
+    }
+    .goal-card-btn.active b {
+      color: var(--volt-text);
+    }
+    .goal-card-btn.active span {
+      color: var(--ink-2);
+    }
+    .cockpit-sub-btn.fatloss-hi {
+      background: var(--volt-soft);
+      border-color: var(--volt-border);
+      color: var(--volt-text);
+    }
+    .sample-pick-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 15px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      text-align: left;
+      margin-bottom: 9px;
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+    .sample-pick-card.active {
+      background: var(--volt-soft);
+      border-color: var(--volt);
+    }
+    .sample-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--volt-text);
+      flex-shrink: 0;
+    }
+    .sample-pick-card.active .sample-avatar {
+      background: var(--volt);
+      color: var(--on-brand);
+      border-color: var(--volt);
+    }
+
   </style>
 </head>
 <body>
@@ -3027,7 +3144,7 @@
           <svg class="ico-xs" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           <span>자유 운동</span>
         </button>
-        <button class="cockpit-sub-btn" onclick="startCardioOnlySession()">
+        <button id="cockpit-cardio-btn" class="cockpit-sub-btn" onclick="startCardioOnlySession()">
           <svg class="ico-xs" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
           <span>유산소만 하기</span>
         </button>
@@ -3365,12 +3482,13 @@
         <button class="seg-b" data-focus="arms" onclick="setFocusArea('arms')">팔·어깨</button>
         <button class="seg-b" data-focus="lower" onclick="setFocusArea('lower')">하체</button>
       </div>
-      <div class="cap" style="margin-bottom:6px;color:var(--ink);">운동 목적</div>
-      <div class="seg" style="grid-template-columns:repeat(4,1fr);margin-bottom:8px;" id="ib-goal-seg">
-        <button class="seg-b" data-goal="auto" onclick="setTrainingGoal('auto')">체성분 자동</button>
-        <button class="seg-b" data-goal="cut" onclick="setTrainingGoal('cut')">감량·밀도</button>
-        <button class="seg-b" data-goal="hypertrophy" onclick="setTrainingGoal('hypertrophy')">근비대</button>
-        <button class="seg-b" data-goal="strength" onclick="setTrainingGoal('strength')">근력·증량</button>
+      <div class="cap" style="margin-bottom:6px;color:var(--ink);">운동 전략</div>
+      <div class="goal-grid" id="ib-goal-seg">
+        <button type="button" class="goal-card-btn span-2" data-goal="auto" onclick="setTrainingGoal('auto')"><b>체성분 자동</b><span>체중·체성분 추세에 맞춰 자동 연동</span></button>
+        <button type="button" class="goal-card-btn" data-goal="fatloss" onclick="setTrainingGoal('fatloss')"><b>체지방 감량 집중</b><span>유산소 중심 · 가벼운 전신</span></button>
+        <button type="button" class="goal-card-btn" data-goal="cut" onclick="setTrainingGoal('cut')"><b>감량 · 근보존</b><span>웨이트 + 유산소 병행</span></button>
+        <button type="button" class="goal-card-btn" data-goal="hypertrophy" onclick="setTrainingGoal('hypertrophy')"><b>근비대</b><span>근육량 · 라인 중심</span></button>
+        <button type="button" class="goal-card-btn" data-goal="strength" onclick="setTrainingGoal('strength')"><b>근력 · 증량</b><span>고중량 스트렝스</span></button>
       </div>
       <div id="ib-rest-preview" class="z2-note" style="margin-top:0;margin-bottom:10px;"></div>
       <div class="cap" style="margin-bottom:6px;color:var(--ink);">라운드숄더 보강 자동 포함</div>
@@ -3409,6 +3527,11 @@
         <span class="cap" id="ib-bmi-txt">BMI 23.6</span>
       </div>
       <div id="ib-next-rec-box" class="ib-rec-strip"></div>
+      <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:10px;" id="ib-entry-mode-seg">
+        <button type="button" class="seg-b active" data-ibmode="weight" onclick="setIbEntryMode('weight')">체중만 빠르게 기록</button>
+        <button type="button" class="seg-b" data-ibmode="inbody" onclick="setIbEntryMode('inbody')">인바디 전체 기록</button>
+      </div>
+      <div id="ib-mode-note" class="ib-mode-note"></div>
       <div style="display:grid;grid-template-columns:1.15fr 0.75fr 0.8fr;gap:8px;margin-bottom:10px;">
         <div class="ib-field" style="padding:8px 10px;">
           <label>측정 날짜</label>
@@ -3420,7 +3543,7 @@
         </div>
         <div class="ib-field" style="padding:8px 10px;">
           <label>성별</label>
-          <select id="ib-gender" style="width:100%;background:transparent;border:none;color:var(--ink);font-size:14px;font-weight:600;outline:none;padding-top:2px;">
+          <select id="ib-gender" onchange="previewInbodyCalc()" style="width:100%;background:transparent;border:none;color:var(--ink);font-size:14px;font-weight:600;outline:none;padding-top:2px;">
             <option value="M">남성</option>
             <option value="F">여성</option>
           </select>
@@ -3429,17 +3552,17 @@
       <div class="ib-grid">
         <div class="ib-field">
           <label>신장 (cm)</label>
-          <input type="number" step="0.1" id="ib-height" value="178.7" oninput="previewInbodyCalc()" />
+          <input type="number" step="0.1" id="ib-height" value="174.0" oninput="previewInbodyCalc()" />
         </div>
         <div class="ib-field">
           <label>현재 체중 (kg)</label>
-          <input type="number" step="0.1" id="ib-weight" value="75.4" oninput="previewInbodyCalc()" />
+          <input type="number" step="0.1" id="ib-weight" value="70.0" oninput="previewInbodyCalc()" />
         </div>
-        <div class="ib-field">
+        <div class="ib-field" id="ib-smm-wrap" style="display:none;">
           <label>골격근량 (kg)</label>
           <input type="number" step="0.1" id="ib-smm" value="" placeholder="미입력 (선택)" oninput="previewInbodyCalc()" />
         </div>
-        <div class="ib-field">
+        <div class="ib-field" id="ib-bfp-wrap" style="display:none;">
           <label>체지방률 (%)</label>
           <input type="number" step="0.1" id="ib-bfp" value="" placeholder="미입력 (선택)" oninput="previewInbodyCalc()" />
         </div>
@@ -3465,13 +3588,13 @@
           </div>
         </div>
       </div>
-      <button class="btn-volt" style="margin-top:14px;" onclick="saveInbodyProfile()">기록 저장 & 수분·단백질 목표 반영</button>
+      <button id="ib-save-btn" class="btn-volt" style="margin-top:14px;" onclick="saveInbodyProfile()">오늘 체중 저장 & 목표·루틴 반영</button>
     </div>
 
-    <!-- Editable Body Composition History Log -->
+    <!-- Editable Body Composition & Weight History Log -->
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-        <div class="h2">체성분 변화 기록</div>
+        <div class="h2">체중 · 체성분 변화 기록</div>
         <span class="cap" style="color:var(--ink-3);">항목 터치로 날짜·수치 수정</span>
       </div>
       <div id="ib-history-list"></div>
@@ -3489,7 +3612,7 @@
         <div class="eyebrow">PREFERENCES</div>
         <h1 class="h1">설정</h1>
       </div>
-      <span class="badge b-muted num" id="setup-ver-pill">v1.8</span>
+      <span class="badge b-muted num" id="setup-ver-pill">v2.0</span>
     </div>
 
     <!-- 1. 휴식 타이머 · 백그라운드 알림 (최우선) -->
@@ -3511,12 +3634,13 @@
         <button class="seg-b" data-autorest="0" onclick="setAutoRestMode(false)">고정 시간 사용</button>
       </div>
       <div id="set-autorest-panel" style="margin-bottom:12px;">
-        <div class="cap" style="margin-bottom:6px;color:var(--ink);font-weight:600;">운동 목적 기준</div>
-        <div class="seg" style="grid-template-columns:repeat(4,1fr);margin-bottom:8px;" id="set-goal-seg">
-          <button class="seg-b" data-goal="auto" onclick="setTrainingGoal('auto')">체성분 자동</button>
-          <button class="seg-b" data-goal="cut" onclick="setTrainingGoal('cut')">감량</button>
-          <button class="seg-b" data-goal="hypertrophy" onclick="setTrainingGoal('hypertrophy')">근비대</button>
-          <button class="seg-b" data-goal="strength" onclick="setTrainingGoal('strength')">근력</button>
+        <div class="cap" style="margin-bottom:6px;color:var(--ink);font-weight:600;">운동 전략 기준</div>
+        <div class="goal-grid" id="set-goal-seg">
+          <button type="button" class="goal-card-btn span-2" data-goal="auto" onclick="setTrainingGoal('auto')"><b>체성분 자동</b><span>체중·체성분 추세 자동 연동</span></button>
+          <button type="button" class="goal-card-btn" data-goal="fatloss" onclick="setTrainingGoal('fatloss')"><b>체지방 감량 집중</b><span>유산소 중심 · 짧은 휴식</span></button>
+          <button type="button" class="goal-card-btn" data-goal="cut" onclick="setTrainingGoal('cut')"><b>감량 · 근보존</b><span>웨이트 + 유산소 병행</span></button>
+          <button type="button" class="goal-card-btn" data-goal="hypertrophy" onclick="setTrainingGoal('hypertrophy')"><b>근비대</b><span>표준 회복 시간</span></button>
+          <button type="button" class="goal-card-btn" data-goal="strength" onclick="setTrainingGoal('strength')"><b>근력 · 증량</b><span>충분한 중량 회복</span></button>
         </div>
         <div id="set-rest-summary" class="z2-note" style="margin-top:0;"></div>
       </div>
@@ -3650,7 +3774,7 @@
           <span>앱 사용법 튜토리얼 다시 보기</span>
         </button>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <button class="btn-out" style="font-size:13px;" onclick="loadSampleData()">샘플 기록 불러오기</button>
+          <button class="btn-out" style="font-size:13px;" onclick="openSamplePickerSheet()">샘플 기록 불러오기 (남/여)</button>
           <button class="btn-danger" style="font-size:13px;" onclick="resetFreshUserData()">기록 전체 초기화</button>
         </div>
       </div>
@@ -3663,11 +3787,11 @@
           <div class="h2">앱 정보 · 법적 고지</div>
           <div class="cap" style="margin-top:2px;">완전 무료 · 광고 없음 · 기기 내 안전 보관</div>
         </div>
-        <span class="badge b-solid-volt num" id="setup-ver-badge">v1.8</span>
+        <span class="badge b-solid-volt num" id="setup-ver-badge">v2.0</span>
       </div>
       <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:13px 14px;font-size:13px;color:var(--ink-2);line-height:1.7;">
         <div style="display:flex;justify-content:space-between;"><span>앱 이름</span><b style="color:var(--ink);">SETARC</b></div>
-        <div style="display:flex;justify-content:space-between;"><span>현재 버전</span><b style="color:var(--ink);" id="setup-ver-text">v1.8 (완전 무료)</b></div>
+        <div style="display:flex;justify-content:space-between;"><span>현재 버전</span><b style="color:var(--ink);" id="setup-ver-text">v2.0 (완전 무료)</b></div>
         <div style="display:flex;justify-content:space-between;"><span>빌드 일자</span><b style="color:var(--ink);" id="setup-build-date">2026.12.11</b></div>
         <div style="display:flex;justify-content:space-between;"><span>오픈소스 라이선스</span><b style="color:var(--ink);">Capacitor (MIT)</b></div>
         <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:12px;color:var(--ink-3);text-align:left;line-height:1.55;">
@@ -3758,7 +3882,7 @@
     </nav>
   </div>
 <script>
-const APP_VERSION = '1.8';
+const APP_VERSION = '2.0';
 const APP_BUILD_DATE = '2026.12.11';
 const APP_EDITION = 'free_store'; // 100% Free · Play Store Submission Ready (No Ads, No IAP)
 const LEGAL_URLS = {
@@ -3794,7 +3918,7 @@ function openLegalDocumentSheet(kind) {
         <div class="card" style="background:var(--surface-2);padding:13px 14px;font-size:12.5px;line-height:1.65;color:var(--ink-2);">
           <div><b style="color:var(--ink);">1. 일반 피트니스 참고 목적 (비의료 고지)</b><br/>본 앱에서 제공하는 운동 루틴, 중량·RIR 추천, 체성분 연동 가이드, 수분·단백질 및 유산소 제안은 <b>일반 피트니스 참고용이며 의학적 진단·치료·처방을 대체하지 않습니다.</b></div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">2. 안전 및 책임</b><br/>관절 통증, 어지러움, 심혈관·근골격계 기저질환이 있는 경우 운동을 중단하고 전문 의료진과 상담하세요. 모든 운동 수행의 최종 중량·강도 선택은 사용자 본인의 책임하에 안전하게 진행해야 합니다.</div>
-          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v1.8은 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
+          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v2.0은 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">4. 데이터 백업</b><br/>모든 기록은 기기 내부에만 저장되므로 기기 변경·초기화 전 설정의 JSON 백업 기능을 이용해 직접 보관해 주세요.</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
@@ -3930,7 +4054,7 @@ function getCardioMeta(name) {
 function estimateCardioKcal(name, min, speed = null, incline = null, weightOverride = null) {
   const m = Number(min) || 0;
   if (m <= 0) return 0;
-  const w = Number(weightOverride || state.inbody?.weight) || 75.4;
+  const w = Number(weightOverride || state.inbody?.weight) || 70.0;
   let met = getCardioMeta(name).met || 6.0;
   // Use ACSM metabolic equation when motorized treadmill speed is provided
   const sp = Number(speed);
@@ -3944,7 +4068,7 @@ function estimateCardioKcal(name, min, speed = null, incline = null, weightOverr
 }
 
 function calcWorkoutCalories(w) {
-  const weight = Number(w.weightKg || state.inbody?.weight) || 75.4;
+  const weight = Number(w.weightKg || state.inbody?.weight) || 70.0;
   const info = calcWorkoutVolume(w);
   const cardioMin = (w.cardio && Number(w.cardio.min) > 0) ? Number(w.cardio.min) : 0;
   const cardioKcal = cardioMin > 0
@@ -3988,6 +4112,24 @@ function getFocusAreaInfo() {
   return { key, ...(FOCUS_AREAS[key] || FOCUS_AREAS.balanced) };
 }
 
+function calcRecentWeightTrend(weightHist) {
+  if (!Array.isArray(weightHist) || weightHist.length < 2) return null;
+  const curr = weightHist[weightHist.length - 1];
+  const currDt = parseDate(curr.date);
+  // Prefer a reference entry 5~28 days prior for stable trend, else immediately previous entry
+  let prev = weightHist[weightHist.length - 2];
+  for (let i = weightHist.length - 2; i >= 0; i--) {
+    const d = Math.round((currDt - parseDate(weightHist[i].date)) / 86400000);
+    if (d >= 5 && d <= 28) { prev = weightHist[i]; break; }
+  }
+  const spanDays = Math.max(1, Math.round((currDt - parseDate(prev.date)) / 86400000));
+  const dW = Math.round((Number(curr.weight) - Number(prev.weight)) * 10) / 10;
+  const weeklyKg = Math.round(((dW / Math.max(4, spanDays)) * 7) * 100) / 100;
+  const baseW = Math.max(35, Number(prev.weight) || 70);
+  const weeklyPct = Math.round(((weeklyKg / baseW) * 100) * 100) / 100;
+  return { prev, curr, spanDays, dW, weeklyKg, weeklyPct };
+}
+
 function analyzeInbodyStrategy() {
   const ib = state.inbody || CLEAN_DEFAULT_INBODY;
   const hasIb = hasInbodyData(ib);
@@ -3996,52 +4138,124 @@ function analyzeInbodyStrategy() {
   const age = Number(ib.age) || 28;
   const gender = ib.gender || 'M';
   const bmi = Math.round((w / Math.pow(h / 100, 2)) * 10) / 10;
+  const targetW = (ib.targetWeight !== null && ib.targetWeight !== '' && Number(ib.targetWeight) > 0) ? Number(ib.targetWeight) : null;
   const focus = getFocusAreaInfo();
+  const goalPref = state.prefs?.trainingGoal || 'auto';
+  const fmt = n => (n > 0 ? `+${n}` : `${n}`);
 
+  const allHist = [...(ib.history || [])].filter(x => x && x.date && Number(x.weight) > 0).sort((a, b) => a.date.localeCompare(b.date));
+  const fullHist = allHist.filter(isFullInbodyEntry);
+  const wtTrend = calcRecentWeightTrend(allHist);
+
+  // Case A: Weight-Only / Body Profile User (no InBody measurements yet)
   if (!hasIb) {
-    const goalPref = state.prefs?.trainingGoal || 'auto';
+    const wantsFatloss = goalPref === 'fatloss';
+    const wantsCut = wantsFatloss || goalPref === 'cut' || (goalPref === 'auto' && (bmi >= 25.0 || (targetW !== null && (w - targetW) >= 1.5)));
+    const wantsLean = !wantsFatloss && (goalPref === 'strength' || (goalPref === 'auto' && (bmi < 20.0 || (targetW !== null && (targetW - w) >= 1.5))));
     let tier = 'maintain', tierLabel = '균형 관리', postMin = 15, legMin = 12, soloMin = 25, jogMin = 12, walkIncline = 4.5;
-    if (goalPref === 'cut' || (goalPref === 'auto' && bmi >= 25.0)) {
-      tier = 'cut'; tierLabel = '체지방 감량'; postMin = 20; legMin = 15; soloMin = 30; jogMin = 15; walkIncline = 5.5;
-    } else if (goalPref === 'strength' || (goalPref === 'auto' && bmi < 20.0)) {
+    if (wantsFatloss) {
+      tier = 'fatloss'; tierLabel = '체지방 감량 집중'; postMin = 30; legMin = 25; soloMin = 40; jogMin = 25; walkIncline = 6.5;
+    } else if (wantsCut) {
+      tier = 'cut'; tierLabel = '감량 · 근보존'; postMin = 20; legMin = 15; soloMin = 30; jogMin = 15; walkIncline = 5.5;
+    } else if (wantsLean) {
       tier = 'lean'; tierLabel = '린매스 · 근력'; postMin = 10; legMin = 10; soloMin = 20; jogMin = 10; walkIncline = 3.0;
     }
-    const gTxt = gender === 'F' ? '여성' : '남성';
-    const trendText = `신체 프로필(${gTxt} · ${age}세 · ${h}cm · ${w}kg · BMI ${bmi}) 기반 추천입니다. 체성분을 입력하면 체지방·골격근 변화까지 정밀 연동됩니다.`;
+
+    let mode = 'profile', modeLabel = `${tierLabel} (체중 기준)`, trendText = '', suggestProt18 = false, dW = 0;
+
+    if (wtTrend) {
+      dW = wtTrend.dW;
+      const wDeltaStr = `최근 체중 변화(${wtTrend.prev.date.slice(5)}→${wtTrend.curr.date.slice(5)}): ${wtTrend.prev.weight}kg → ${wtTrend.curr.weight}kg (${fmt(dW)}kg)`;
+      const isRapidLoss = (wtTrend.weeklyPct <= -1.0 && dW <= -0.8) || (wtTrend.spanDays <= 14 && dW <= -1.5);
+
+      if (isRapidLoss) {
+        mode = 'protect';
+        modeLabel = '체중 급감 · 근손실 방어';
+        postMin = Math.max(10, postMin - 5);
+        legMin = Math.max(10, legMin - 5);
+        soloMin = Math.max(20, soloMin - 5);
+        jogMin = Math.max(10, jogMin - 3);
+        suggestProt18 = (Number(ib.activity) || 1.6) < 1.8 && !ib.customProtGoal;
+        trendText = `${wDeltaStr} — 체중이 빠르게 빠지고 있어 근손실 방어를 위해 유산소를 5분 줄이고, 다음 주 루틴은 중량 유지·보조 볼륨 보호로 자동 조절합니다.`;
+      } else if (wantsCut && dW <= -0.3) {
+        mode = 'boost';
+        modeLabel = '체중 순항 감량';
+        trendText = `${wDeltaStr} — 이상적인 감량 페이스입니다. 현재 유산소와 점진적 과부하·근력 유지 루틴을 그대로 이어가세요.`;
+      } else if (wantsCut && dW >= 0.5) {
+        mode = 'steady';
+        modeLabel = '감량 밀도 보강';
+        postMin = Math.min(30, postMin + 5);
+        soloMin = Math.min(45, soloMin + 5);
+        walkIncline = Math.min(8.0, Math.round((walkIncline + 0.5) * 10) / 10);
+        trendText = `${wDeltaStr} — 감량 목표 대비 체중이 소폭 올라 웨이트 후 유산소를 +5분 보강했습니다. 식단·수분 관리와 병행해 보세요.`;
+      } else if (wantsLean && dW >= 0.2 && wtTrend.weeklyPct <= 0.8) {
+        mode = 'boost';
+        modeLabel = '순항 증량 · 과부하 적극';
+        trendText = `${wDeltaStr} — 안정적인 증량 추세입니다. 다음 주 루틴에서 여유 종목 점진적 증량과 주력 세트 보강을 적극 제안합니다.`;
+      } else {
+        mode = 'steady';
+        modeLabel = `${tierLabel} · 체중 안정`;
+        trendText = `${wDeltaStr} — 체중이 안정적으로 유지되고 있습니다. 현재 체중(${w}kg · BMI ${bmi}) 기준으로 수분·단백질·루틴 강도를 연동 중입니다.`;
+      }
+    } else {
+      const gTxt = gender === 'F' ? '여성' : '남성';
+      const gapTxt = targetW !== null && Math.abs(w - targetW) >= 0.5
+        ? ` · 목표 체중 ${targetW}kg(${fmt(Math.round((targetW - w) * 10) / 10)}kg)`
+        : '';
+      trendText = `신체 프로필(${gTxt} · ${age}세 · ${h}cm · ${w}kg · BMI ${bmi}${gapTxt}) 기반 추천입니다. 체중만 꾸준히 기록해도 추세에 맞춰 루틴·유산소가 자동 조절됩니다.`;
+    }
+
     return {
-      hasInbody: false, bfp: null, w, smm: null, bmi, tier, tierLabel,
-      mode: 'profile', modeLabel: `${tierLabel} (신체 기준)`, trendText, suggestProt18: false,
-      dW: 0, dSmm: 0, dBfp: 0, focus,
+      hasInbody: false, hasWeightTrend: !!wtTrend, bfp: null, w, smm: null, bmi, tier, tierLabel,
+      mode, modeLabel, trendText, suggestProt18,
+      dW, dSmm: 0, dBfp: 0, focus,
       cardioPlan: { postMin, legMin, soloMin, jogMin, walkIncline }
     };
   }
 
+  // Case B: User has InBody history (and possibly newer weight-only check-ins after the last InBody!)
   const bfp = Number(ib.bfp) || (gender === 'F' ? 25.0 : 20.0);
   const smm = Number(ib.smm) || 0;
-  const targetW = Number(ib.targetWeight) || w;
+  const effTargetW = targetW || w;
 
   // 1. BFP Tier -> Cardio duration & incline preset parameters (gender-aware cutoffs)
   const leanCut = gender === 'F' ? 22 : 18;
   const midCut = gender === 'F' ? 28 : 22;
   let tier = 'cut', tierLabel = '체지방 감량', postMin = 20, legMin = 15, soloMin = 35, jogMin = 15, walkIncline = 6.0;
-  if (bfp < leanCut) {
+  if (goalPref === 'fatloss') {
+    tier = 'fatloss'; tierLabel = '체지방 감량 집중'; postMin = 30; legMin = 25; soloMin = 40; jogMin = 25; walkIncline = 6.5;
+  } else if (bfp < leanCut) {
     tier = 'lean'; tierLabel = '린매스 · 회복'; postMin = 10; legMin = 10; soloMin = 20; jogMin = 10; walkIncline = 3.0;
   } else if (bfp < midCut) {
     tier = 'maintain'; tierLabel = '균형 관리'; postMin = 15; legMin = 12; soloMin = 25; jogMin = 12; walkIncline = 4.5;
   }
 
-  // 2. Compare latest 2 BodyComp entries for trend-based lifting & cardio strategy
-  const hist = [...(ib.history || [])].sort((a, b) => a.date.localeCompare(b.date));
+  // Check if user logged newer weight-only entries AFTER the latest full InBody!
+  const latestFull = fullHist.length ? fullHist[fullHist.length - 1] : null;
+  const latestAny = allHist.length ? allHist[allHist.length - 1] : null;
+  const hasNewerWeight = !!(latestFull && latestAny && latestAny.date > latestFull.date && !isFullInbodyEntry(latestAny));
+  let postDw = 0, postSpanDays = 0, postWeeklyPct = 0;
+  if (hasNewerWeight) {
+    postDw = Math.round((Number(latestAny.weight) - Number(latestFull.weight)) * 10) / 10;
+    postSpanDays = Math.max(1, Math.round((parseDate(latestAny.date) - parseDate(latestFull.date)) / 86400000));
+    postWeeklyPct = Math.round((((postDw / Math.max(4, postSpanDays)) * 7) / Math.max(35, Number(latestFull.weight) || 70) * 100) * 100) / 100;
+    // If user already reached targetWeight since last InBody during a cut, ease tier gently from cut -> maintain
+    if (tier === 'cut' && targetW !== null && w <= targetW && postDw <= -1.0) {
+      tier = 'maintain'; tierLabel = '목표 체중 도달 · 균형';
+      postMin = 15; legMin = 12; soloMin = 25; jogMin = 12; walkIncline = 4.5;
+    }
+  }
+
+  // 2. Compare latest 2 full InBody entries + apply any newer post-InBody weight delta!
   let mode = 'baseline', modeLabel = tierLabel, trendText = '', suggestProt18 = false;
   let dW = 0, dSmm = 0, dBfp = 0;
 
-  if (hist.length >= 2) {
-    const prev = hist[hist.length - 2], curr = hist[hist.length - 1];
+  if (fullHist.length >= 2) {
+    const prev = fullHist[fullHist.length - 2], curr = fullHist[fullHist.length - 1];
     dW = Math.round((Number(curr.weight) - Number(prev.weight)) * 10) / 10;
-    dSmm = Math.round((Number(curr.smm) - Number(prev.smm)) * 10) / 10;
-    dBfp = Math.round((Number(curr.bfp) - Number(prev.bfp)) * 10) / 10;
-    const fmt = n => (n > 0 ? `+${n}` : `${n}`);
-    const deltaStr = `최근 변화(${prev.date.slice(5)}→${curr.date.slice(5)}): 체중 ${fmt(dW)}kg · 골격근 ${fmt(dSmm)}kg · 체지방 ${fmt(dBfp)}%`;
+    dSmm = Math.round((Number(curr.smm || 0) - Number(prev.smm || 0)) * 10) / 10;
+    dBfp = Math.round((Number(curr.bfp || 0) - Number(prev.bfp || 0)) * 10) / 10;
+    const deltaStr = `최근 인바디(${prev.date.slice(5)}→${curr.date.slice(5)}): 체중 ${fmt(dW)}kg · 골격근 ${fmt(dSmm)}kg · 체지방 ${fmt(dBfp)}%`;
 
     if (dSmm <= -0.3 && (dW <= -0.2 || dSmm <= -0.4)) {
       mode = 'protect';
@@ -4050,7 +4264,7 @@ function analyzeInbodyStrategy() {
       legMin = Math.max(10, legMin - 5);
       soloMin = Math.max(20, soloMin - 5);
       jogMin = Math.max(10, jogMin - 3);
-      suggestProt18 = (Number(ib.activity) || 1.6) < 1.8;
+      suggestProt18 = (Number(ib.activity) || 1.6) < 1.8 && !ib.customProtGoal;
       trendText = `${deltaStr} — 근손실이 감지되어 다음 주 과도한 세트 추가와 유산소 시간을 줄이고 중량 유지·RIR 1~2 집중 모드로 전환합니다.`;
     } else if ((dBfp <= -0.3 && dSmm >= -0.1) || dSmm >= 0.2) {
       mode = 'boost';
@@ -4062,12 +4276,40 @@ function analyzeInbodyStrategy() {
       trendText = `${deltaStr} — 안정적인 흐름입니다. 현재 체지방 구간(${tierLabel})에 맞춰 유산소와 점진적 과부하를 이어갑니다.`;
     }
   } else {
-    const gap = Math.round((w - targetW) * 10) / 10;
-    trendText = `현재 체지방률 ${bfp}%(${tierLabel} 구간${gap > 0 ? `, 목표 체중까지 -${gap}kg` : ''}) 기준으로 웨이트 후 ${postMin}분·단독 ${soloMin}분 유산소를 제안합니다. 체성분 기록이 2회 이상 쌓이면 근손실 방어·증량 강도까지 자동 조절됩니다.`;
+    const gap = Math.round((w - effTargetW) * 10) / 10;
+    trendText = `최근 인바디 체지방률 ${bfp}%(${tierLabel} 구간${gap > 0 ? `, 목표 체중까지 -${gap}kg` : ''}) 기준으로 웨이트 후 ${postMin}분·단독 ${soloMin}분 유산소를 제안합니다.`;
+  }
+
+  // Layer newer weight-only update on top of InBody strategy!
+  if (hasNewerWeight) {
+    dW = postDw;
+    const postNote = `이후 체중(${latestFull.date.slice(5)}→${latestAny.date.slice(5)}): ${latestFull.weight}kg → ${latestAny.weight}kg (${fmt(postDw)}kg)`;
+    const isRapidPostLoss = (postWeeklyPct <= -1.0 && postDw <= -0.8) || (postSpanDays <= 14 && postDw <= -1.5);
+    if (isRapidPostLoss) {
+      mode = 'protect';
+      modeLabel = '체중 급감 · 근손실 방어';
+      postMin = Math.max(10, postMin - 5);
+      legMin = Math.max(10, legMin - 5);
+      soloMin = Math.max(20, soloMin - 5);
+      jogMin = Math.max(10, jogMin - 3);
+      suggestProt18 = (Number(ib.activity) || 1.6) < 1.8 && !ib.customProtGoal;
+      trendText = `${postNote} — 인바디 이후 체중이 빠르게 줄어 근손실 방어 모드로 전환합니다. 유산소를 줄이고 다음 주 루틴은 중량 유지·보조 볼륨 보호로 조절합니다.`;
+    } else if (tier === 'cut' && postDw >= 0.8) {
+      postMin = Math.min(30, postMin + 5);
+      soloMin = Math.min(45, soloMin + 5);
+      walkIncline = Math.min(8.0, Math.round((walkIncline + 0.5) * 10) / 10);
+      trendText += ` · ${postNote} 반영(유산소 +5분 보강).`;
+    } else {
+      if (mode === 'baseline' && postDw <= -0.3 && tier === 'cut') {
+        mode = 'boost';
+        modeLabel = '순항 감량 · 체중 반영';
+      }
+      trendText += ` · ${postNote} 반영 중.`;
+    }
   }
 
   return {
-    hasInbody: true, bfp, w, smm, bmi, tier, tierLabel, mode, modeLabel, trendText, suggestProt18,
+    hasInbody: true, hasWeightTrend: !!(hasNewerWeight || wtTrend), bfp, w, smm, bmi, tier, tierLabel, mode, modeLabel, trendText, suggestProt18,
     dW, dSmm, dBfp, focus,
     cardioPlan: { postMin, legMin, soloMin, jogMin, walkIncline }
   };
@@ -4124,9 +4366,10 @@ function getExerciseRestTier(exName) {
 function resolveTrainingGoal() {
   const pref = state.prefs?.trainingGoal || 'auto';
   const strat = analyzeInbodyStrategy();
-  if (pref === 'cut') return { pref, effective: 'cut', label: '체지방 감량·밀도', isAuto: false, strat };
+  if (pref === 'fatloss') return { pref, effective: 'fatloss', label: '체지방 감량 집중 (유산소 중심)', isAuto: false, strat };
+  if (pref === 'cut') return { pref, effective: 'cut', label: '감량 · 근보존', isAuto: false, strat };
   if (pref === 'hypertrophy') return { pref, effective: 'hypertrophy', label: '근비대 표준', isAuto: false, strat };
-  if (pref === 'strength') return { pref, effective: 'strength', label: '근력·스트렝스', isAuto: false, strat };
+  if (pref === 'strength') return { pref, effective: 'strength', label: '근력 · 증량', isAuto: false, strat };
   // Auto from BodyComp tier
   if (strat.tier === 'cut') return { pref: 'auto', effective: 'cut', label: '감량·밀도 (체성분 연동)', isAuto: true, strat };
   if (strat.tier === 'lean') return { pref: 'auto', effective: 'strength', label: '린매스·증량 (체성분 연동)', isAuto: true, strat };
@@ -4179,7 +4422,10 @@ function calcSmartRestPlan(exName, opts = {}) {
   let sec = tier.base;
 
   // 2. Training goal adjustment
-  if (goalInfo.effective === 'cut') {
+  if (goalInfo.effective === 'fatloss') {
+    sec -= 25;
+    tags.push('체지방 감량 대사 휴식 -25초');
+  } else if (goalInfo.effective === 'cut') {
     sec -= 15;
     tags.push(goalInfo.isAuto ? '체성분 감량 밀도 -15초' : '감량 밀도 -15초');
   } else if (goalInfo.effective === 'strength') {
@@ -4231,7 +4477,7 @@ function calcSmartRestPlan(exName, opts = {}) {
   }
 
   // Clamp & snap to 15s intervals
-  const minFloor = isTransition ? 90 : (tier.key === 'heavy_compound' ? 90 : tier.key === 'moderate_compound' ? 75 : 45);
+  const minFloor = goalInfo.effective === 'fatloss' ? (isTransition ? 60 : (tier.key === 'heavy_compound' ? 75 : tier.key === 'moderate_compound' ? 60 : 45)) : (isTransition ? 90 : (tier.key === 'heavy_compound' ? 90 : tier.key === 'moderate_compound' ? 75 : 45));
   const maxCeil = goalInfo.effective === 'strength' ? 210 : 180;
   sec = Math.max(minFloor, Math.min(maxCeil, Math.round(sec / 15) * 15));
 
@@ -4249,6 +4495,10 @@ function getSmartRestSummaryLine() {
   const i = calcSmartRestPlan('덤벨 바이셉 컬');
   const c = calcSmartRestPlan('크런치');
   const protectNote = goalInfo.strat.mode === 'protect' ? ' · 근손실 방어 반영' : '';
+  if (goalInfo.effective === 'fatloss') {
+    const cp = goalInfo.strat.cardioPlan;
+    return `<b style="color:var(--volt-text);">체지방 감량 집중 전략${protectNote}</b><br/>유산소 중심 <b>${cp.postMin}~${cp.soloMin}분</b> (Zone 2 지방 연소) · 가벼운 전신 12~15회 · 짧은 휴식 <b>${formatRestKor(c.sec)}~${formatRestKor(h.sec)}</b>로 심박·칼로리 소모를 유지합니다.`;
+  }
   return `<b style="color:var(--volt-text);">맞춤 휴식 (${goalInfo.label}${protectNote})</b><br/>대근육 복합 <b>${formatRestKor(h.sec)}</b> · 상체/머신 <b>${formatRestKor(m.sec)}</b> · 고립 <b>${formatRestKor(i.sec)}</b> · 코어 <b>${formatRestKor(c.sec)}</b> <span style="color:var(--ink-3);">(RIR 0~1·종목 전환 시 자동 +15~30초)</span>`;
 }
 
@@ -4399,15 +4649,17 @@ function getCardioRecommendations(routineTitle = '', isCardioOnly = false) {
       : strat.hasInbody ? `${strat.tierLabel}(체지방 ${bfp}%) · 웨이트 후 ${postWalkMin}분 (${hrGuide})` : `${strat.tierLabel} · 웨이트 후 ${postWalkMin}분 (${hrGuide})`;
 
   const detail = [
-    strat.hasInbody
+    strat.tier === 'fatloss'
+      ? `체지방 감량 집중 전략으로 유산소 단독 ${soloWalkMin}분(전신 병행 시 ${postWalkMin}분) Zone 2 지방 연소 세션을 우선 제안합니다.`
+      : (strat.hasInbody
       ? (strat.tier === 'cut'
         ? `체지방률 ${bfp}%(감량 구간) 기준 웨이트 후 ${postWalkMin}분(유산소 단독 ${soloWalkMin}분)을 제안합니다.`
         : strat.tier === 'maintain'
           ? `체지방률 ${bfp}%(균형 구간)에 맞춰 웨이트 후 ${postWalkMin}분(유산소 단독 ${soloWalkMin}분)으로 조정했습니다.`
           : `체지방률 ${bfp}%(린매스 구간) 기준으로 ${postWalkMin}분 회복 유산소를 제안합니다.`)
-      : `신체 프로필(BMI ${strat.bmi})과 목표에 맞춰 웨이트 후 ${postWalkMin}분(단독 ${soloWalkMin}분)을 제안합니다.`,
+      : `신체 프로필(BMI ${strat.bmi})과 목표에 맞춰 웨이트 후 ${postWalkMin}분(단독 ${soloWalkMin}분)을 제안합니다.`),
     '간섭 효과 최소화: 웨이트 전 유산소는 중추신경계 피로를 유발하므로 반드시 웨이트 후 수행하거나 가능하면 별도 날(24시간 분리)을 권장합니다.',
-    strat.mode === 'protect' ? `최근 체성분 추이에서 근손실 방어가 필요해 유산소 시간을 5분 단축했습니다.` : '',
+    strat.mode === 'protect' ? `최근 ${strat.hasInbody ? '체성분·체중' : '체중'} 추이에서 근손실 방어가 필요해 유산소 시간을 5분 단축했습니다.` : '',
     ecgSafe ? `심폐 지구력이 올라가면 세트 간 회복 속도도 빨라집니다(Zone 2 중심).` : `컨디션에 맞춰 속도와 경사를 점진적으로 올려보세요.`,
     tired ? `컨디션 저하 모드가 켜져 있어 시간과 충격을 줄인 옵션을 우선 배치했습니다.` : `시간 대비 효율 1순위 스텝밀(천국의 계단)과 트레드밀 경사 걷기를 우선 추천합니다.`
   ].filter(Boolean).join(' ');
@@ -7738,117 +7990,250 @@ const DEFAULT_ROUTINES = [
 
 function mkSets(arr) { return arr.map(([w, r, warm=false, rir=2]) => ({ w, r, warm, rir, done: true })); }
 
-const INITIAL_WORKOUTS = [
-  { id: 'log-2026-11-16', date: '2026-11-16', title: '등, 이두', durationMin: 55, memo: '', cardio: null,
-    exercises: [
-      { name: '랫 풀다운', sets: mkSets([[47,12],[47,12],[47,12],[47,12]]) },
-      { name: '시티드 케이블 로우', sets: mkSets([[45,8],[45,8],[45,8],[45,8]]) },
-      { name: '덤벨 바이셉 컬', sets: mkSets([[9,10],[9,10],[9,10],[9,10]]) },
-      { name: '덤벨 해머 컬', sets: mkSets([[9,10],[9,10],[9,10],[9,10]]) }
-    ]
-  },
-  { id: 'log-2026-11-18', date: '2026-11-18', title: '가슴, 삼두', durationMin: 55, memo: '', cardio: null,
-    exercises: [
-      { name: '체스트 프레스 머신', sets: mkSets([[45,12],[45,12],[45,12],[45,12]]) },
-      { name: '인클라인 벤치 프레스', sets: mkSets([[35,12],[35,10],[35,8],[35,6]]) },
-      { name: '펙 플라이 머신', sets: mkSets([[45,12],[45,10],[45,8],[45,8]]) },
-      { name: '케이블 트라이셉 푸쉬다운', sets: mkSets([[25,12],[25,12],[25,12],[25,12]]) }
-    ]
-  },
-  { id: 'log-2026-11-25', date: '2026-11-25', title: '하체, 어깨, 전완', durationMin: 60, memo: '', cardio: null,
-    exercises: [
-      { name: '핵 스쿼트 머신', sets: mkSets([[65,12],[65,12],[65,12],[65,12]]) },
-      { name: '레그 익스텐션', sets: mkSets([[60,8],[60,8],[60,8],[60,8]]) },
-      { name: '시티드 레그 컬', sets: mkSets([[50,8],[50,8],[50,8],[50,8]]) },
-      { name: '숄더 프레스 머신', sets: mkSets([[40,12],[40,12],[40,12],[40,8]]) },
-      { name: '바벨 리스트 컬', sets: mkSets([[15,20],[15,20],[15,20]]) },
-      { name: '리버스 바벨 리스트 컬', sets: mkSets([[15,6],[15,12]]) }
-    ]
-  },
-  { id: 'log-2026-11-26', date: '2026-11-26', title: '등, 이두, 하체후면', durationMin: 70, memo: '트레드밀 15분 포함',
-    cardio: { name: '트레드밀 러닝', min: 15, speed: 7.5, incline: 1 },
-    exercises: [
-      { name: '루마니안 데드리프트', sets: mkSets([[20,10,true],[45,10],[45,10],[45,10],[45,10]]) },
-      { name: '랫 풀다운', sets: mkSets([[20,8,true],[30,8,true],[55,8],[55,8],[55,8],[55,1]]) },
-      { name: '시티드 로우 머신', sets: mkSets([[35,10],[35,7],[35,7],[35,7]]) },
-      { name: '하이 로우 머신', sets: mkSets([[35,10],[35,10],[35,10],[35,10]]) },
-      { name: '덤벨 바이셉 컬', sets: mkSets([[9,12],[9,12],[9,8],[9,7]]) },
-      { name: '덤벨 해머 컬', sets: mkSets([[9,10],[9,10],[9,10]]) }
-    ]
-  },
-  { id: 'log-2026-11-27', date: '2026-11-27', title: '가슴, 삼두', durationMin: 65, memo: '', cardio: null,
-    exercises: [
-      { name: '인클라인 벤치 프레스', sets: mkSets([[30,13],[30,13],[30,10]]) },
-      { name: '스미스 머신 벤치 프레스', sets: mkSets([[35,10],[30,10],[30,8],[20,10]]) },
-      { name: '체스트 프레스 머신', sets: mkSets([[40,10],[40,10],[40,10],[40,8]]) },
-      { name: '펙 플라이 머신', sets: mkSets([[30,13],[30,13],[30,10]]) },
-      { name: '케이블 로프 트라이셉 익스텐션', sets: mkSets([[25,13],[25,13],[25,9],[25,5]]) },
-      { name: '원 암 케이블 트라이셉 익스텐션', sets: mkSets([[10,10],[10,10],[15,6],[15,6]]) }
-    ]
-  },
-  { id: 'log-2026-11-30', date: '2026-11-30', title: '가슴, 삼두', durationMin: 70, memo: '트레드밀 15분 포함',
-    cardio: { name: '트레드밀 러닝', min: 15, speed: 7.5, incline: 1.5 },
-    exercises: [
-      { name: '스미스 머신 벤치 프레스', sets: mkSets([[25,12],[25,12],[25,12]]) },
-      { name: '인클라인 벤치 프레스', sets: mkSets([[25,8],[25,8],[25,8]]) },
-      { name: '펙 플라이 머신', sets: mkSets([[30,8],[30,8],[30,8]]) },
-      { name: '체스트 프레스 머신', sets: mkSets([[35,12],[35,12],[35,12],[35,12]]) },
-      { name: '오버헤드 케이블 트라이셉 익스텐션 I', sets: mkSets([[20,8],[15,8],[10,12],[10,10]]) },
-      { name: '케이블 트라이셉 푸쉬다운', sets: mkSets([[25,5],[20,10],[20,9]]) }
-    ]
-  },
-  { id: 'log-2026-12-02', date: '2026-12-02', title: '하체, 복근', durationMin: 60, memo: '플랭크 50초×3 완료', cardio: null,
-    exercises: [
-      { name: '바벨 스쿼트', sets: mkSets([[45,10],[45,10],[45,10]]) },
-      { name: '핵 스쿼트 머신', sets: mkSets([[70,10],[70,8],[70,8]]) },
-      { name: '레그 익스텐션', sets: mkSets([[60,10],[60,10],[60,10]]) },
-      { name: '시티드 레그 컬', sets: mkSets([[40,10],[40,10],[40,10]]) },
-      { name: '캡틴스 체어 레그 레이즈', sets: mkSets([[0,10],[0,10],[0,10]]) },
-      { name: '크런치', sets: mkSets([[0,8]]) },
-      { name: '플랭크', sets: mkSets([[0,50],[0,50],[0,50]]) }
-    ]
-  },
-  { id: 'log-2026-12-03', date: '2026-12-03', title: '등, 이두, 전완', durationMin: 72, memo: '트레드밀 15분 포함',
-    cardio: { name: '트레드밀 러닝', min: 15, speed: 7.5, incline: 1.5 },
-    exercises: [
-      { name: '랫 풀다운', sets: mkSets([[50,8,false,2],[50,8,false,2],[50,8,false,2]]) },
-      { name: '시티드 케이블 로우', sets: mkSets([[45,10,false,2],[45,10,false,2],[45,10,false,2],[45,10,false,2]]) },
-      { name: '하이 로우 머신', sets: mkSets([[20,12,true,4],[40,12,false,2],[40,12,false,2],[40,12,false,2]]) },
-      { name: '어시스트 풀 업', sets: mkSets([[40,10,false,2],[40,8,false,1],[40,5,false,1]]) },
-      { name: '프리처 컬 머신', sets: mkSets([[25,10,false,2],[25,10,false,2],[25,10,false,2]]) },
-      { name: '덤벨 바이셉 컬', sets: mkSets([[8,12,false,3],[8,12,false,2],[8,10,false,2]]) },
-      { name: '바벨 리스트 컬', sets: mkSets([[20,15,false,2],[20,12,false,2],[20,8,false,1],[20,8,false,1]]) }
-    ]
-  },
-  { id: 'log-2026-12-04', date: '2026-12-04', title: '어깨', durationMin: 55, memo: '', cardio: null,
-    exercises: [
-      { name: '머신 레터럴 레이즈', sets: mkSets([[20,8],[10,10],[10,10],[10,10]]) },
-      { name: '스미스 머신 오버헤드 프레스', sets: mkSets([[25,8],[20,10],[20,10],[20,10]]) },
-      { name: '숄더 프레스 머신', sets: mkSets([[40,6],[30,10],[30,8],[30,6]]) },
-      { name: '이지바 프론트 레이즈', sets: mkSets([[15,8],[15,8],[15,8],[15,8]]) },
-      { name: '펙 덱 리어 델트', sets: mkSets([[35,12],[35,12],[35,8],[35,6]]) }
-    ]
-  },
-  { id: 'log-2026-12-07', date: '2026-12-07', title: '가슴, 삼두', durationMin: 58, memo: '가슴 14세트, 삼두 8세트', cardio: null,
-    exercises: [
-      { name: '스미스 머신 벤치 프레스', sets: mkSets([[30,10,false,2],[30,10,false,2],[30,10,false,2],[30,10,false,2]]) },
-      { name: '인클라인 벤치 프레스', sets: mkSets([[30,10,false,2],[30,10,false,2],[30,10,false,2],[30,10,false,1]]) },
-      { name: '체스트 프레스 머신', sets: mkSets([[40,10,false,2],[40,10,false,2],[40,10,false,2]]) },
-      { name: '펙 플라이 머신', sets: mkSets([[35,12,false,2],[35,12,false,2],[35,12,false,2]]) },
-      { name: '케이블 트라이셉 푸쉬다운', sets: mkSets([[25,12,false,2],[25,12,false,2],[25,12,false,2],[25,12,false,2]]) },
-      { name: '오버헤드 케이블 트라이셉 익스텐션 I', sets: mkSets([[15,12,false,2],[15,12,false,2],[15,12,false,2],[15,12,false,2]]) }
-    ]
-  },
-  { id: 'log-2026-12-09', date: '2026-12-09', title: '하체', durationMin: 55, memo: '', cardio: null,
-    exercises: [
-      { name: '머신 시티드 레그 컬', sets: mkSets([[25,12,true,4],[45,12,false,2],[45,12,false,2],[45,12,false,2]]) },
-      { name: '바벨 스쿼트', sets: mkSets([[20,10,true,4],[35,6,true,3],[50,10,false,2],[50,10,false,2],[50,10,false,2],[50,10,false,2]]) },
-      { name: '바벨 루마니안 데드리프트', sets: mkSets([[30,8,true,4],[45,10,false,2],[45,10,false,2],[45,10,false,2]]) },
-      { name: '머신 레그 익스텐션', sets: mkSets([[60,12,false,2],[60,12,false,2],[60,12,false,2]]) },
-      { name: '버티컬 레그 레이즈', sets: mkSets([[0,10,false,2],[0,10,false,2],[0,10,false,2]]) }
-    ]
+function shiftDateISO(daysDelta) {
+  const d = parseDate(todayISO());
+  d.setDate(d.getDate() + daysDelta);
+  return formatDate(d);
+}
+function shiftEndTs(daysDelta, hour = 19, min = 30) {
+  const d = parseDate(shiftDateISO(daysDelta));
+  d.setHours(hour, min, 0, 0);
+  return Math.min(Date.now() - 1800000, d.getTime());
+}
+
+function buildKoreanSampleProfile(gender = 'M') {
+  const isF = gender === 'F';
+  if (isF) {
+    const inbody = {
+      age: 28,
+      gender: 'F',
+      weeklyDays: 4,
+      height: 161.0,
+      weight: 55.5,
+      smm: 21.8,
+      bfp: 26.8,
+      targetWeight: 52.0,
+      activity: 1.4,
+      customProtGoal: null,
+      experience: 'beginner',
+      lifts: {},
+      history: [
+        { date: shiftDateISO(-21), weight: 56.4, smm: 21.6, bfp: 27.6, type: 'inbody' },
+        { date: shiftDateISO(-7),  weight: 55.9, smm: 21.8, bfp: 26.8, type: 'inbody' },
+        { date: shiftDateISO(-2),  weight: 55.5, smm: null, bfp: null, type: 'weight' }
+      ]
+    };
+    const routines = [
+      {
+        id: 'rt-sample-f1', name: '하체 · 둔근 A', short: '하체 A', dayTag: '월',
+        exercises: [
+          { name: '머신 시티드 레그 컬', sets: mkSets([[25,12,false,2],[25,12,false,2],[25,12,false,1]]) },
+          { name: '힙 쓰러스트 머신', sets: mkSets([[30,10,true,4],[50,12,false,2],[50,12,false,2],[50,12,false,1]]) },
+          { name: '불가리안 스플릿 스쿼트', sets: mkSets([[6,10,false,2],[6,10,false,2],[6,10,false,1]]) },
+          { name: '케이블 힙 어브덕션', sets: mkSets([[7.5,15,false,2],[7.5,15,false,2],[7.5,15,false,1]]) }
+        ]
+      },
+      {
+        id: 'rt-sample-f2', name: '상체 · 자세 교정', short: '상체', dayTag: '수',
+        exercises: [
+          { name: '뉴트럴 그립 랫 풀다운', sets: mkSets([[27.5,12,false,2],[27.5,12,false,2],[27.5,12,false,1]]) },
+          { name: '수렴형 머신 체스트 프레스', sets: mkSets([[22.5,12,false,2],[22.5,12,false,2],[22.5,12,false,1]]) },
+          { name: '시티드 케이블 로우', sets: mkSets([[25,12,false,2],[25,12,false,2],[25,12,false,1]]) },
+          { name: '리버스 펙 덱 플라이', sets: mkSets([[15,15,false,2],[15,15,false,2],[15,15,false,1]]) }
+        ]
+      },
+      {
+        id: 'rt-sample-f3', name: '유산소 · 코어 감량', short: '유산소', dayTag: '목',
+        exercises: [
+          { name: '머신 크런치', sets: mkSets([[15,15,false,2],[15,15,false,2],[15,15,false,1]]) },
+          { name: '데드버그', sets: mkSets([[0,12,false,2],[0,12,false,2]]) }
+        ]
+      },
+      {
+        id: 'rt-sample-f4', name: '전신 · 하체 보강 B', short: '전신 B', dayTag: '토',
+        exercises: [
+          { name: '덤벨 루마니안 데드리프트', sets: mkSets([[10,12,false,2],[10,12,false,2],[10,12,false,1]]) },
+          { name: '레그 프레스', sets: mkSets([[55,12,false,2],[55,12,false,2],[55,12,false,1]]) },
+          { name: '원암 케이블 레터럴 레이즈', sets: mkSets([[3.75,15,false,2],[3.75,15,false,2],[3.75,15,false,1]]) },
+          { name: '케이블 트라이셉 푸쉬다운', sets: mkSets([[12.5,12,false,2],[12.5,12,false,1]]) }
+        ]
+      }
+    ];
+    const workouts = [
+      { id: 'smpl-f1', date: shiftDateISO(-13), completedAt: shiftEndTs(-13, 19, 30), title: '하체 · 둔근 A', durationMin: 55, weightKg: 56.2, memo: '트레드밀 경사 걷기 20분 포함',
+        cardio: { name: '트레드밀 (런닝머신) 경사 걷기', min: 20, speed: 5.2, incline: 5.0 },
+        exercises: [
+          { name: '머신 시티드 레그 컬', sets: mkSets([[22.5,12,false,2],[22.5,12,false,2],[22.5,12,false,2]]) },
+          { name: '힙 쓰러스트 머신', sets: mkSets([[45,12,false,2],[45,12,false,2],[45,12,false,1]]) },
+          { name: '불가리안 스플릿 스쿼트', sets: mkSets([[5,10,false,2],[5,10,false,2],[5,10,false,1]]) }
+        ]
+      },
+      { id: 'smpl-f2', date: shiftDateISO(-11), completedAt: shiftEndTs(-11, 20, 0), title: '상체 · 자세 교정', durationMin: 50, weightKg: 56.1, memo: '',
+        cardio: { name: '실내 사이클 (입식/스핀)', min: 20, speed: 5, incline: 75 },
+        exercises: [
+          { name: '뉴트럴 그립 랫 풀다운', sets: mkSets([[25,12,false,2],[25,12,false,2],[25,12,false,2]]) },
+          { name: '수렴형 머신 체스트 프레스', sets: mkSets([[20,12,false,2],[20,12,false,2],[20,12,false,1]]) },
+          { name: '리버스 펙 덱 플라이', sets: mkSets([[12.5,15,false,2],[12.5,15,false,2],[12.5,15,false,1]]) }
+        ]
+      },
+      { id: 'smpl-f3', date: shiftDateISO(-9), completedAt: shiftEndTs(-9, 19, 15), title: '유산소 · 코어 감량', durationMin: 45, weightKg: 56.0, memo: '스텝밀 25분 집중',
+        cardio: { name: '스텝밀 (천국의 계단)', min: 25, speed: 4, incline: 70 },
+        exercises: [
+          { name: '머신 크런치', sets: mkSets([[15,15,false,2],[15,15,false,2]]) },
+          { name: '데드버그', sets: mkSets([[0,12,false,2],[0,12,false,2]]) }
+        ]
+      },
+      { id: 'smpl-f4', date: shiftDateISO(-6), completedAt: shiftEndTs(-6, 18, 45), title: '전신 · 하체 보강 B', durationMin: 55, weightKg: 55.9, memo: '',
+        cardio: { name: '트레드밀 (런닝머신) 경사 걷기', min: 20, speed: 5.3, incline: 5.5 },
+        exercises: [
+          { name: '덤벨 루마니안 데드리프트', sets: mkSets([[9,12,false,2],[9,12,false,2],[9,12,false,1]]) },
+          { name: '레그 프레스', sets: mkSets([[50,12,false,2],[50,12,false,2],[50,12,false,2]]) },
+          { name: '원암 케이블 레터럴 레이즈', sets: mkSets([[3.75,14,false,2],[3.75,14,false,2]]) }
+        ]
+      },
+      { id: 'smpl-f5', date: shiftDateISO(-3), completedAt: shiftEndTs(-3, 19, 30), title: '하체 · 둔근 A', durationMin: 60, weightKg: 55.6, memo: '힙 쓰러스트 +5kg 증량 성공',
+        cardio: { name: '트레드밀 (런닝머신) 경사 걷기', min: 20, speed: 5.4, incline: 5.5 },
+        exercises: [
+          { name: '머신 시티드 레그 컬', sets: mkSets([[25,12,false,2],[25,12,false,2],[25,12,false,1]]) },
+          { name: '힙 쓰러스트 머신', sets: mkSets([[50,12,false,2],[50,12,false,2],[50,12,false,1]]) },
+          { name: '불가리안 스플릿 스쿼트', sets: mkSets([[6,10,false,2],[6,10,false,2],[6,10,false,1]]) },
+          { name: '케이블 힙 어브덕션', sets: mkSets([[7.5,15,false,2],[7.5,15,false,1]]) }
+        ]
+      },
+      { id: 'smpl-f6', date: shiftDateISO(-1), completedAt: shiftEndTs(-1, 20, 10), title: '상체 · 자세 교정', durationMin: 52, weightKg: 55.5, memo: '',
+        cardio: { name: '스텝밀 (천국의 계단)', min: 20, speed: 4, incline: 55 },
+        exercises: [
+          { name: '뉴트럴 그립 랫 풀다운', sets: mkSets([[27.5,12,false,2],[27.5,12,false,2],[27.5,12,false,1]]) },
+          { name: '수렴형 머신 체스트 프레스', sets: mkSets([[22.5,12,false,2],[22.5,12,false,2],[22.5,12,false,1]]) },
+          { name: '시티드 케이블 로우', sets: mkSets([[25,12,false,2],[25,12,false,2],[25,12,false,1]]) },
+          { name: '리버스 펙 덱 플라이', sets: mkSets([[15,15,false,2],[15,15,false,1]]) }
+        ]
+      }
+    ];
+    return { inbody, routines, workouts, label: '한국 평균 여성 샘플 (161cm · 55.5kg)' };
   }
-];
+
+  const inbody = {
+    age: 29,
+    gender: 'M',
+    weeklyDays: 4,
+    height: 174.0,
+    weight: 72.5,
+    smm: 33.4,
+    bfp: 19.5,
+    targetWeight: 69.0,
+    activity: 1.6,
+    customProtGoal: null,
+    experience: 'experienced',
+    lifts: {
+      bench: { w: 60, r: 10, s: 4 },
+      lat:   { w: 50, r: 10, s: 4 },
+      squat: { w: 75, r: 10, s: 4 }
+    },
+    history: [
+      { date: shiftDateISO(-21), weight: 73.4, smm: 33.1, bfp: 20.4, type: 'inbody' },
+      { date: shiftDateISO(-7),  weight: 72.9, smm: 33.4, bfp: 19.5, type: 'inbody' },
+      { date: shiftDateISO(-2),  weight: 72.5, smm: null, bfp: null, type: 'weight' }
+    ]
+  };
+  const routines = [
+    {
+      id: 'rt-sample-m1', name: '상체 A (가슴·광배·어깨·삼두)', short: '상체 A', dayTag: '월',
+      exercises: [
+        { name: '바벨 벤치 프레스', sets: mkSets([[40,8,true,4],[60,10,false,2],[60,10,false,2],[60,10,false,1]]) },
+        { name: '시티드 케이블 체스트 플라이', sets: mkSets([[15,12,false,2],[15,12,false,2],[15,12,false,1]]) },
+        { name: '뉴트럴 그립 랫 풀다운', sets: mkSets([[50,10,false,2],[50,10,false,2],[50,10,false,1]]) },
+        { name: '원암 케이블 레터럴 레이즈', sets: mkSets([[7.5,14,false,2],[7.5,14,false,2],[7.5,14,false,1]]) },
+        { name: '오버헤드 케이블 트라이셉 익스텐션 I', sets: mkSets([[20,12,false,2],[20,12,false,1]]) }
+      ]
+    },
+    {
+      id: 'rt-sample-m2', name: '하체 A (스쿼트·대퇴사두·코어)', short: '하체 A', dayTag: '화',
+      exercises: [
+        { name: '머신 시티드 레그 컬', sets: mkSets([[40,12,false,2],[40,12,false,2],[40,12,false,1]]) },
+        { name: '바벨 스쿼트', sets: mkSets([[45,8,true,4],[75,10,false,2],[75,10,false,2],[75,10,false,1]]) },
+        { name: '머신 레그 익스텐션', sets: mkSets([[50,12,false,2],[50,12,false,2],[50,12,false,1]]) },
+        { name: '행잉 레그 레이즈', sets: mkSets([[0,12,false,2],[0,12,false,2],[0,12,false,1]]) }
+      ]
+    },
+    {
+      id: 'rt-sample-m3', name: '상체 B (등상부·인클라인·후면·팔)', short: '상체 B', dayTag: '목',
+      exercises: [
+        { name: '체스트 서포티드 티바 로우', sets: mkSets([[40,10,false,2],[40,10,false,2],[40,10,false,1]]) },
+        { name: '인클라인 덤벨 프레스', sets: mkSets([[18,10,false,2],[18,10,false,2],[18,10,false,1]]) },
+        { name: '리버스 케이블 크로스오버', sets: mkSets([[7.5,15,false,2],[7.5,15,false,2],[7.5,15,false,1]]) },
+        { name: '베이지안 케이블 컬', sets: mkSets([[10,12,false,2],[10,12,false,2],[10,12,false,1]]) },
+        { name: '케이블 트라이셉 푸쉬다운', sets: mkSets([[22.5,12,false,2],[22.5,12,false,1]]) }
+      ]
+    },
+    {
+      id: 'rt-sample-m4', name: '하체 B (RDL·핵스쿼트·복근)', short: '하체 B', dayTag: '금',
+      exercises: [
+        { name: '바벨 루마니안 데드리프트', sets: mkSets([[40,8,true,4],[60,10,false,2],[60,10,false,2],[60,10,false,1]]) },
+        { name: '핵 스쿼트', sets: mkSets([[65,10,false,2],[65,10,false,2],[65,10,false,1]]) },
+        { name: '라잉 레그 컬', sets: mkSets([[35,12,false,2],[35,12,false,2],[35,12,false,1]]) },
+        { name: '케이블 크런치', sets: mkSets([[25,15,false,2],[25,15,false,1]]) }
+      ]
+    }
+  ];
+  const workouts = [
+    { id: 'smpl-m1', date: shiftDateISO(-13), completedAt: shiftEndTs(-13, 19, 40), title: '상체 A (가슴·광배·어깨·삼두)', durationMin: 58, weightKg: 73.2, memo: '',
+      cardio: { name: '트레드밀 (런닝머신) 경사 걷기', min: 15, speed: 5.5, incline: 5.5 },
+      exercises: [
+        { name: '바벨 벤치 프레스', sets: mkSets([[55,10,false,2],[55,10,false,2],[55,10,false,2]]) },
+        { name: '시티드 케이블 체스트 플라이', sets: mkSets([[12.5,12,false,2],[12.5,12,false,2],[12.5,12,false,1]]) },
+        { name: '뉴트럴 그립 랫 풀다운', sets: mkSets([[47.5,10,false,2],[47.5,10,false,2],[47.5,10,false,1]]) },
+        { name: '원암 케이블 레터럴 레이즈', sets: mkSets([[7.5,12,false,2],[7.5,12,false,2]]) }
+      ]
+    },
+    { id: 'smpl-m2', date: shiftDateISO(-11), completedAt: shiftEndTs(-11, 20, 15), title: '하체 A (스쿼트·대퇴사두·코어)', durationMin: 55, weightKg: 73.1, memo: '',
+      cardio: null,
+      exercises: [
+        { name: '머신 시티드 레그 컬', sets: mkSets([[37.5,12,false,2],[37.5,12,false,2],[37.5,12,false,1]]) },
+        { name: '바벨 스쿼트', sets: mkSets([[70,10,false,2],[70,10,false,2],[70,10,false,2]]) },
+        { name: '머신 레그 익스텐션', sets: mkSets([[47.5,12,false,2],[47.5,12,false,2],[47.5,12,false,1]]) }
+      ]
+    },
+    { id: 'smpl-m3', date: shiftDateISO(-9), completedAt: shiftEndTs(-9, 19, 30), title: '상체 B (등상부·인클라인·후면·팔)', durationMin: 60, weightKg: 73.0, memo: '',
+      cardio: { name: '트레드밀 (런닝머신) 경사 걷기', min: 15, speed: 5.5, incline: 5.5 },
+      exercises: [
+        { name: '체스트 서포티드 티바 로우', sets: mkSets([[37.5,10,false,2],[37.5,10,false,2],[37.5,10,false,1]]) },
+        { name: '인클라인 덤벨 프레스', sets: mkSets([[16,10,false,2],[16,10,false,2],[16,10,false,1]]) },
+        { name: '리버스 케이블 크로스오버', sets: mkSets([[7.5,14,false,2],[7.5,14,false,2]]) },
+        { name: '베이지안 케이블 컬', sets: mkSets([[10,12,false,2],[10,12,false,1]]) }
+      ]
+    },
+    { id: 'smpl-m4', date: shiftDateISO(-6), completedAt: shiftEndTs(-6, 18, 50), title: '하체 B (RDL·핵스쿼트·복근)', durationMin: 58, weightKg: 72.9, memo: '',
+      cardio: { name: '실내 사이클 (입식/스핀)', min: 15, speed: 6, incline: 75 },
+      exercises: [
+        { name: '바벨 루마니안 데드리프트', sets: mkSets([[55,10,false,2],[55,10,false,2],[55,10,false,1]]) },
+        { name: '핵 스쿼트', sets: mkSets([[60,10,false,2],[60,10,false,2],[60,10,false,1]]) },
+        { name: '라잉 레그 컬', sets: mkSets([[35,12,false,2],[35,12,false,2]]) },
+        { name: '케이블 크런치', sets: mkSets([[25,14,false,2],[25,14,false,1]]) }
+      ]
+    },
+    { id: 'smpl-m5', date: shiftDateISO(-3), completedAt: shiftEndTs(-3, 19, 25), title: '상체 A (가슴·광배·어깨·삼두)', durationMin: 62, weightKg: 72.6, memo: '벤치 60kg 안착',
+      cardio: { name: '트레드밀 (런닝머신) 경사 걷기', min: 15, speed: 5.6, incline: 6.0 },
+      exercises: [
+        { name: '바벨 벤치 프레스', sets: mkSets([[60,10,false,2],[60,10,false,2],[60,10,false,1]]) },
+        { name: '시티드 케이블 체스트 플라이', sets: mkSets([[15,12,false,2],[15,12,false,2],[15,12,false,1]]) },
+        { name: '뉴트럴 그립 랫 풀다운', sets: mkSets([[50,10,false,2],[50,10,false,2],[50,10,false,1]]) },
+        { name: '원암 케이블 레터럴 레이즈', sets: mkSets([[7.5,14,false,2],[7.5,14,false,2],[7.5,14,false,1]]) },
+        { name: '오버헤드 케이블 트라이셉 익스텐션 I', sets: mkSets([[20,12,false,2],[20,12,false,1]]) }
+      ]
+    },
+    { id: 'smpl-m6', date: shiftDateISO(-1), completedAt: shiftEndTs(-1, 20, 5), title: '하체 A (스쿼트·대퇴사두·코어)', durationMin: 56, weightKg: 72.5, memo: '스쿼트 75kg 깔끔',
+      cardio: null,
+      exercises: [
+        { name: '머신 시티드 레그 컬', sets: mkSets([[40,12,false,2],[40,12,false,2],[40,12,false,1]]) },
+        { name: '바벨 스쿼트', sets: mkSets([[75,10,false,2],[75,10,false,2],[75,10,false,1]]) },
+        { name: '머신 레그 익스텐션', sets: mkSets([[50,12,false,2],[50,12,false,2],[50,12,false,1]]) },
+        { name: '행잉 레그 레이즈', sets: mkSets([[0,12,false,2],[0,12,false,2],[0,12,false,1]]) }
+      ]
+    }
+  ];
+  return { inbody, routines, workouts, label: '한국 평균 남성 샘플 (174cm · 72.5kg)' };
+}
 
 /* =========================================================================
    5. STATE, EVIDENCE-BASED NUTRITION (MORTON 2018 / ISSN), INBODY EDIT
@@ -7860,15 +8245,14 @@ const DEFAULT_INBODY = {
   age: 29,
   gender: 'M',
   weeklyDays: 4,
-  height: 178.7,
-  weight: 75.4,
-  smm: 31.2,
-  bfp: 25.9,
-  targetWeight: 70.2,
-  activity: 1.6, // Morton 2018 & ISSN resistance training standard (1.6 g/kg BW)
-  history: [
-    { date: '2026-09-17', weight: 75.4, smm: 31.2, bfp: 25.9 }
-  ]
+  height: 174.0,
+  weight: 72.5,
+  smm: 33.4,
+  bfp: 19.5,
+  targetWeight: 69.0,
+  activity: 1.6,
+  customProtGoal: null,
+  history: []
 };
 
 const CLEAN_DEFAULT_INBODY = {
@@ -7885,11 +8269,16 @@ const CLEAN_DEFAULT_INBODY = {
   history: []
 };
 
+function isFullInbodyEntry(h) {
+  return !!(h && ((h.smm !== null && h.smm !== undefined && h.smm !== '' && Number(h.smm) > 0) || (h.bfp !== null && h.bfp !== undefined && h.bfp !== '' && Number(h.bfp) > 0)));
+}
+
 function hasInbodyData(ib = state.inbody) {
   if (!ib) return false;
-  if (Array.isArray(ib.history) && ib.history.length > 0) return true;
   const bfp = Number(ib.bfp), smm = Number(ib.smm);
-  return (ib.bfp !== null && ib.bfp !== '' && bfp > 0) || (ib.smm !== null && ib.smm !== '' && smm > 0);
+  if ((ib.bfp !== null && ib.bfp !== '' && bfp > 0) || (ib.smm !== null && ib.smm !== '' && smm > 0)) return true;
+  if (Array.isArray(ib.history) && ib.history.some(isFullInbodyEntry)) return true;
+  return false;
 }
 
 const PROTEIN_FOODS = [
@@ -7924,7 +8313,8 @@ let uiState = {
   calViewMode: 'month',
   selectedCalDate: todayISO(),
   lastTrainScrollY: 0,
-  lastActiveExIdx: null
+  lastActiveExIdx: null,
+  ibEntryMode: 'weight'
 };
 
 (function syncSystemTodayOnBoot() {
@@ -7949,7 +8339,7 @@ function getWeekBounds(offset = 0) {
 /* Evidence-Based Target Calculation:
    - Morton et al. (2018, BJSM meta-analysis, 49 RCTs): optimal breakpoint = 1.62 g/kg/day (~1.6 g/kg)
    - ISSN Position Stand (Jäger et al. 2017 / 2026): 1.4-2.0 g/kg/day (recomp/deficit 1.6-2.4 g/kg or ~2.2 g/kg FFM)
-   - If BFP <= 30%: total body weight * factor (1.6 / 1.8 / 1.3) -> 75.4kg * 1.6 = 121g (= 2.16 g/kg FFM!)
+   - Target-weight & FFM-adjusted protein calculation (1.3 / 1.4 / 1.6 / 1.8 g/kg or custom g)
    - If BFP > 30%: FFM-capped to prevent overestimation of fat mass */
 function calcBodyTargets(ib = state.inbody) {
   const w = Number(ib?.weight) || 70.0;
@@ -8036,6 +8426,7 @@ function loadState() {
       if (state.inbody.activity === 1.5 || state.inbody.activity === 1.75) {
         state.inbody.activity = state.inbody.activity === 1.75 ? 1.8 : 1.6;
       }
+      if (Array.isArray(state.inbody.history) && state.inbody.history.length) { syncLatestInbodyFromHistory(); }
       state.lastOptimizedWeek = p.lastOptimizedWeek || null;
       state.lastBlockRotation = p.lastBlockRotation || null;
       state.pro = Object.assign({ active: false, plan: null, trialEndsAt: null, trialUsed: false }, p.pro || {});
@@ -8047,7 +8438,6 @@ function loadState() {
         state.prefs.themeMigratedV11 = true;
       }
       state.workouts = (state.workouts || []).filter(w => w && typeof w === 'object' && w.date).map(w => {
-        if (w.memo && (w.memo.includes('반스') || w.memo.includes('르무통'))) w.memo = '';
         const cleanEx = sanitizeExercisesList(w.exercises).map(e => {
           delete e.machine;
           if (e.name.includes('해머 스트렝스')) e.name = '머신 레터럴 레이즈';
@@ -8234,19 +8624,71 @@ function removeProteinItem(idx) {
    7. INBODY TAB & FULL HISTORY DATE/VALUE EDITING
    ========================================================================= */
 function syncLatestInbodyFromHistory() {
-  const hist = state.inbody.history || [];
+  const hist = (state.inbody.history || []).filter(h => h && h.date && Number(h.weight) > 0);
+  state.inbody.history = hist;
   if (!hist.length) return;
   hist.sort((a, b) => a.date.localeCompare(b.date));
-  const latest = hist[hist.length - 1];
-  state.inbody.weight = latest.weight;
-  state.inbody.smm = latest.smm;
-  state.inbody.bfp = latest.bfp;
+  const latestAny = hist[hist.length - 1];
+  state.inbody.weight = Number(latestAny.weight);
+  const fullHist = hist.filter(isFullInbodyEntry);
+  if (fullHist.length) {
+    const latestFull = fullHist[fullHist.length - 1];
+    state.inbody.smm = (latestFull.smm !== null && latestFull.smm !== '' && Number(latestFull.smm) > 0) ? Number(latestFull.smm) : null;
+    state.inbody.bfp = (latestFull.bfp !== null && latestFull.bfp !== '' && Number(latestFull.bfp) > 0) ? Number(latestFull.bfp) : null;
+    state.inbody.lastInbodyDate = latestFull.date;
+  } else {
+    state.inbody.smm = null;
+    state.inbody.bfp = null;
+    state.inbody.lastInbodyDate = null;
+  }
+}
+
+function setIbEntryMode(mode) {
+  uiState.ibEntryMode = mode === 'inbody' ? 'inbody' : 'weight';
+  updateIbEntryModeUI();
+  previewInbodyCalc();
+}
+
+function updateIbEntryModeUI() {
+  const isInbody = uiState.ibEntryMode === 'inbody';
+  document.querySelectorAll('#ib-entry-mode-seg .seg-b').forEach(b => {
+    b.classList.toggle('active', b.dataset.ibmode === uiState.ibEntryMode);
+  });
+  const smmWrap = document.getElementById('ib-smm-wrap');
+  const bfpWrap = document.getElementById('ib-bfp-wrap');
+  if (smmWrap) smmWrap.style.display = isInbody ? 'block' : 'none';
+  if (bfpWrap) bfpWrap.style.display = isInbody ? 'block' : 'none';
+
+  const saveBtn = document.getElementById('ib-save-btn');
+  if (saveBtn) {
+    saveBtn.textContent = isInbody ? '인바디 기록 저장 & 목표·루틴 반영' : '오늘 체중 저장 & 목표·루틴 반영';
+  }
+  const noteEl = document.getElementById('ib-mode-note');
+  if (noteEl) {
+    const ib = state.inbody || CLEAN_DEFAULT_INBODY;
+    const fullHist = (ib.history || []).filter(isFullInbodyEntry).sort((a, b) => a.date.localeCompare(b.date));
+    const lastFull = fullHist.length ? fullHist[fullHist.length - 1] : null;
+    if (!isInbody) {
+      if (lastFull || hasInbodyData(ib)) {
+        const dtLbl = lastFull ? `${lastFull.date.slice(5).replace('-', '.')} · ` : '';
+        const smmLbl = (ib.smm && Number(ib.smm) > 0) ? `골격근 ${ib.smm}kg` : '';
+        const bfpLbl = (ib.bfp && Number(ib.bfp) > 0) ? `체지방 ${ib.bfp}%` : '';
+        const detail = [smmLbl, bfpLbl].filter(Boolean).join(' · ');
+        noteEl.innerHTML = `최근 인바디(<b style="color:var(--ink);">${dtLbl}${detail}</b>)는 그대로 유지되고, 오늘 <b style="color:var(--volt-text);">체중만 새로 기록</b>해 수분·단백질·루틴 전략에 반영합니다.`;
+      } else {
+        noteEl.innerHTML = `인바디 없이 <b style="color:var(--volt-text);">체중만 꾸준히 기록</b>해도 체중 추세에 맞춰 수분·단백질·유산소·다음 주 루틴 추천이 자동 조절됩니다.`;
+      }
+    } else {
+      noteEl.innerHTML = `인바디 측정 시 <b style="color:var(--ink);">체중·골격근량·체지방률</b>을 함께 입력하면 근손실 방어와 체성분 변화까지 더 정밀하게 연동됩니다.`;
+    }
+  }
 }
 
 function getNextInbodyRecommendation() {
   const todayStr = todayISO();
   const todayDt = parseDate(todayStr);
-  const hist = [...(state.inbody?.history || [])].filter(h => h && h.date).sort((a, b) => a.date.localeCompare(b.date));
+  // Only count actual full InBody measurements (not weight-only check-ins!)
+  const hist = [...(state.inbody?.history || [])].filter(h => h && h.date && isFullInbodyEntry(h)).sort((a, b) => a.date.localeCompare(b.date));
 
   const fmtMD = (iso) => `${iso.slice(5,7)}.${iso.slice(8,10)} (${getDayKor(iso)})`;
 
@@ -8309,6 +8751,7 @@ function renderBodyTab() {
   const cIn = document.getElementById('ib-custom-prot');
   if (cWrap) cWrap.style.display = isCustomProt ? 'block' : 'none';
   if (cIn) cIn.value = isCustomProt ? String(Math.round(Number(ib.customProtGoal))) : '';
+  updateIbEntryModeUI();
   previewInbodyCalc();
   const cwEl = document.getElementById('ib-cardio-week-badge');
   if (cwEl) cwEl.textContent = `이번 주 유산소 ${getWeeklyCardioMinutes()}분`;
@@ -8333,7 +8776,7 @@ function renderBodyTab() {
   const fKey = strat.focus.key;
   document.querySelectorAll('#ib-focus-seg .seg-b').forEach(b => b.classList.toggle('active', b.dataset.focus === fKey));
   const gPref = state.prefs?.trainingGoal || 'auto';
-  document.querySelectorAll('#ib-goal-seg .seg-b').forEach(b => b.classList.toggle('active', b.dataset.goal === gPref));
+  document.querySelectorAll('#ib-goal-seg [data-goal]').forEach(b => b.classList.toggle('active', b.dataset.goal === gPref));
   const rpEl = document.getElementById('ib-rest-preview');
   if (rpEl) rpEl.innerHTML = state.prefs.autoRest === false
     ? `현재 <b>고정 휴식(${formatRestKor(state.prefs.defaultRest || 90)})</b> 사용 중 · 설정 탭에서 맞춤 자동 휴식을 켤 수 있습니다.`
@@ -8356,17 +8799,28 @@ function renderBodyTab() {
     `;
   }
   const hist = (ib.history || []).map((h, origIdx) => ({ ...h, origIdx })).sort((a, b) => b.date.localeCompare(a.date));
-  document.getElementById('ib-history-list').innerHTML = hist.length ? hist.map(h => `
+  document.getElementById('ib-history-list').innerHTML = hist.length ? hist.map((h, i) => {
+    const isFull = isFullInbodyEntry(h);
+    const prevEntry = hist[i + 1];
+    const dw = prevEntry && Number(prevEntry.weight) > 0 ? Math.round((Number(h.weight) - Number(prevEntry.weight)) * 10) / 10 : null;
+    const dwBadge = (dw !== null && dw !== 0)
+      ? ` <span style="color:${dw < 0 ? 'var(--teal-text)' : 'var(--ink-3)'};font-weight:600;">(${dw > 0 ? '+' + dw : dw}kg)</span>`
+      : '';
+    const typeTag = isFull
+      ? `<span class="ib-hist-tag" style="background:var(--volt-soft);color:var(--volt-text);">인바디</span>`
+      : `<span class="ib-hist-tag" style="background:var(--surface-2);color:var(--ink-2);">체중</span>`;
+    const metricsHtml = isFull
+      ? `체중 <b style="color:var(--ink);">${h.weight}kg</b>${dwBadge}${Number(h.smm) > 0 ? ` · 골격근 <b style="color:var(--volt-text);">${h.smm}kg</b>` : ''}${Number(h.bfp) > 0 ? ` · 체지방 <b style="color:var(--volt-text);">${h.bfp}%</b>` : ''}`
+      : `체중 <b style="color:var(--ink);">${h.weight}kg</b>${dwBadge} <span style="color:var(--ink-3);">· 체중만 기록</span>`;
+    return `
     <div onclick="openInbodyEditSheet(${h.origIdx})" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--border);font-size:13px;cursor:pointer;">
-      <div>
-        <div style="font-weight:600;color:var(--ink);">${h.date}</div>
-        <div class="num" style="color:var(--ink-2);font-size:12px;margin-top:2px;">
-          체중 <b style="color:var(--ink);">${h.weight}kg</b> · 골격근 <b style="color:var(--volt-text);">${h.smm}kg</b> · 체지방 <b style="color:var(--volt-text);">${h.bfp}%</b>
-        </div>
+      <div style="min-width:0;flex:1;">
+        <div style="font-weight:600;color:var(--ink);">${h.date}${typeTag}</div>
+        <div class="num" style="color:var(--ink-2);font-size:12px;margin-top:3px;">${metricsHtml}</div>
       </div>
-      <span class="badge b-muted" style="padding:5px 9px;">수정</span>
-    </div>
-  `).join('') : '<div class="sub">기록된 체성분 내역이 없습니다.</div>';
+      <span class="badge b-muted" style="padding:5px 9px;flex-shrink:0;">수정</span>
+    </div>`;
+  }).join('') : '<div class="sub">기록된 체중 · 체성분 내역이 없습니다.</div>';
 }
 
 function onProteinFactorChange() {
@@ -8410,11 +8864,16 @@ function previewInbodyCalc() {
   const h = Number(document.getElementById('ib-height').value) || 175.0;
   const w = Number(document.getElementById('ib-weight').value) || 70.0;
   const gender = document.getElementById('ib-gender')?.value || state.inbody?.gender || 'M';
-  const rawSmm = document.getElementById('ib-smm').value;
-  const rawBfp = document.getElementById('ib-bfp').value;
+  const isInbodyMode = uiState.ibEntryMode === 'inbody';
+  const rawSmm = document.getElementById('ib-smm')?.value || '';
+  const rawBfp = document.getElementById('ib-bfp')?.value || '';
   const rawTw = document.getElementById('ib-target-w')?.value || '';
-  const smm = rawSmm !== '' && Number(rawSmm) > 0 ? Number(rawSmm) : null;
-  const bfp = rawBfp !== '' && Number(rawBfp) > 0 ? Number(rawBfp) : null;
+
+  // In weight-only mode (or if InBody inputs are left blank), preserve existing latest InBody smm/bfp!
+  const storedSmm = (state.inbody?.smm !== null && state.inbody?.smm !== '' && Number(state.inbody?.smm) > 0) ? Number(state.inbody.smm) : null;
+  const storedBfp = (state.inbody?.bfp !== null && state.inbody?.bfp !== '' && Number(state.inbody?.bfp) > 0) ? Number(state.inbody.bfp) : null;
+  const smm = isInbodyMode ? (rawSmm !== '' && Number(rawSmm) > 0 ? Number(rawSmm) : storedSmm) : storedSmm;
+  const bfp = isInbodyMode ? (rawBfp !== '' && Number(rawBfp) > 0 ? Number(rawBfp) : storedBfp) : storedBfp;
   const targetWeight = rawTw !== '' && Number(rawTw) > 0 ? Number(rawTw) : null;
   const actRaw = document.getElementById('ib-act')?.value || String(state.inbody?.activity || 1.6);
   const isCustomSel = actRaw === 'custom';
@@ -8425,9 +8884,10 @@ function previewInbodyCalc() {
   document.getElementById('ib-bmi-txt').textContent = `BMI ${bmi}`;
   const gBadge = document.getElementById('ib-goal-badge');
   if (gBadge) {
+    const highCut = gender === 'F' ? 28 : 22;
     gBadge.textContent = bfp !== null
-      ? (bfp > 22 ? '체지방 감량 · 근보강' : '린매스 · 근비대')
-      : (bmi >= 25 ? '체지방 감량 추천' : '신체 기반 균형 관리');
+      ? (bfp > highCut ? '체지방 감량 · 근보강' : '린매스 · 근비대')
+      : ((bmi >= 25 || (targetWeight !== null && w - targetWeight >= 1.5)) ? '체지방 감량 추천' : '체중 기반 균형 관리');
   }
 
   const t = calcBodyTargets({ height: h, weight: w, gender, smm, bfp, targetWeight, activity: act, customProtGoal });
@@ -8443,25 +8903,29 @@ function previewInbodyCalc() {
   } else if (t.refKind === 'bmi') {
     formulaTxt = `적정체중 보정 ${t.refWeight}kg×${t.act}g`;
   } else {
-    formulaTxt = t.perFfm ? `체중×${t.act}g (제지방 ${t.perFfm}g/kg)` : `신체 기준 · 체중×${t.act}g`;
+    formulaTxt = t.perFfm ? `체중×${t.act}g (제지방 ${t.perFfm}g/kg)` : `체중 기준 · ${w}kg×${t.act}g`;
   }
   document.getElementById('ib-prot-formula').textContent = formulaTxt;
   const srcBadge = document.getElementById('ib-source-badge');
   if (srcBadge) {
-    srcBadge.textContent = t.hasInbody ? '체성분 정밀 연동' : '기본 신체 기준';
-    srcBadge.className = 'badge ' + (t.hasInbody ? 'b-teal' : 'b-muted');
+    const histCount = (state.inbody?.history || []).length;
+    srcBadge.textContent = t.hasInbody ? '체성분 정밀 연동' : (histCount > 0 ? '체중 추이 연동' : '기본 신체 기준');
+    srcBadge.className = 'badge ' + ((t.hasInbody || histCount > 0) ? 'b-teal' : 'b-muted');
   }
 }
 
 function saveInbodyProfile() {
   const dt = document.getElementById('ib-date').value || todayISO();
   const h = Number(document.getElementById('ib-height').value) || 175.0;
-  const w = Number(document.getElementById('ib-weight').value) || 70.0;
-  const rawSmm = document.getElementById('ib-smm').value;
-  const rawBfp = document.getElementById('ib-bfp').value;
-  const rawTw = document.getElementById('ib-target-w').value;
-  const smm = rawSmm !== '' && Number(rawSmm) > 0 ? Number(rawSmm) : null;
-  const bfp = rawBfp !== '' && Number(rawBfp) > 0 ? Number(rawBfp) : null;
+  const w = Number(document.getElementById('ib-weight').value);
+  if (!w || w < 20 || w > 250) { showToast('현재 체중(kg)을 정확히 입력해 주세요'); return; }
+
+  const isInbodyMode = uiState.ibEntryMode === 'inbody';
+  const rawSmm = document.getElementById('ib-smm')?.value || '';
+  const rawBfp = document.getElementById('ib-bfp')?.value || '';
+  const rawTw = document.getElementById('ib-target-w')?.value || '';
+  const smm = (isInbodyMode && rawSmm !== '' && Number(rawSmm) > 0) ? Number(rawSmm) : null;
+  const bfp = (isInbodyMode && rawBfp !== '' && Number(rawBfp) > 0) ? Number(rawBfp) : null;
   const tw = rawTw !== '' && Number(rawTw) > 0 ? Number(rawTw) : null;
   const actRaw = document.getElementById('ib-act').value;
 
@@ -8469,8 +8933,6 @@ function saveInbodyProfile() {
   state.inbody.gender = document.getElementById('ib-gender')?.value || state.inbody.gender || 'M';
   state.inbody.height = h;
   state.inbody.weight = w;
-  state.inbody.smm = smm;
-  state.inbody.bfp = bfp;
   state.inbody.targetWeight = tw;
   if (actRaw === 'custom') {
     const cg = Math.round(Number(document.getElementById('ib-custom-prot')?.value) || 0);
@@ -8481,34 +8943,50 @@ function saveInbodyProfile() {
   }
   state.inbody.history = state.inbody.history || [];
 
-  if (smm !== null || bfp !== null) {
-    const existing = state.inbody.history.find(x => x.date === dt);
-    if (existing) { existing.weight = w; existing.smm = smm ?? existing.smm; existing.bfp = bfp ?? existing.bfp; }
-    else state.inbody.history.push({ date: dt, weight: w, smm: smm || 0, bfp: bfp || 0 });
-    syncLatestInbodyFromHistory();
+  const isFullSave = (smm !== null || bfp !== null);
+  const existing = state.inbody.history.find(x => x.date === dt);
+  if (existing) {
+    existing.weight = w;
+    if (isFullSave) {
+      if (smm !== null) existing.smm = smm;
+      if (bfp !== null) existing.bfp = bfp;
+      existing.type = 'inbody';
+    }
+  } else {
+    state.inbody.history.push(
+      isFullSave
+        ? { date: dt, weight: w, smm: smm, bfp: bfp, type: 'inbody' }
+        : { date: dt, weight: w, smm: null, bfp: null, type: 'weight' }
+    );
   }
+  syncLatestInbodyFromHistory();
   saveState();
   renderBodyTab();
   renderNutritionCard();
+  renderToday();
+  if (activeSession) renderSessionStudio();
   const { waterGoal, protGoal } = calcBodyTargets();
-  showToast(smm !== null || bfp !== null
-    ? `${dt} 체성분 저장! 수분 ${waterGoal.toLocaleString()}ml · 단백질 ${protGoal}g`
-    : `신체 정보 저장! 수분 ${waterGoal.toLocaleString()}ml · 단백질 ${protGoal}g`);
+  showToast(isFullSave
+    ? `${dt} 인바디 저장! 수분 ${waterGoal.toLocaleString()}ml · 단백질 ${protGoal}g · 루틴 전략 반영`
+    : `${dt} 체중 ${w}kg 저장! 수분 ${waterGoal.toLocaleString()}ml · 단백질 ${protGoal}g · 루틴 전략 반영`);
 }
 
 function openInbodyEditSheet(idx) {
   const item = (state.inbody.history || [])[idx];
   if (!item) return;
+  const smmVal = (item.smm !== null && item.smm !== undefined && Number(item.smm) > 0) ? item.smm : '';
+  const bfpVal = (item.bfp !== null && item.bfp !== undefined && Number(item.bfp) > 0) ? item.bfp : '';
   openSheet(`
-    <h3 style="margin:0 0 12px;font-size:19px;font-weight:700;">체성분 기록 수정</h3>
+    <h3 style="margin:0 0 6px;font-size:19px;font-weight:700;">체중 · 체성분 기록 수정</h3>
+    <p class="sub" style="margin:0 0 12px;">체중만 기록하려면 골격근량·체지방률은 비워두고 저장하세요.</p>
     <div class="ib-field" style="margin-bottom:10px;">
       <label>측정 날짜</label>
       <input type="date" id="ibe-date" value="${item.date}" style="font-size:15px;" />
     </div>
     <div class="ib-grid" style="margin-bottom:14px;">
       <div class="ib-field"><label>체중 (kg)</label><input type="number" step="0.1" id="ibe-w" value="${item.weight}" /></div>
-      <div class="ib-field"><label>골격근량 (kg)</label><input type="number" step="0.1" id="ibe-smm" value="${item.smm}" /></div>
-      <div class="ib-field" style="grid-column:span 2;"><label>체지방률 (%)</label><input type="number" step="0.1" id="ibe-bfp" value="${item.bfp}" /></div>
+      <div class="ib-field"><label>골격근량 (kg · 선택)</label><input type="number" step="0.1" id="ibe-smm" value="${smmVal}" placeholder="미입력" /></div>
+      <div class="ib-field" style="grid-column:span 2;"><label>체지방률 (% · 선택)</label><input type="number" step="0.1" id="ibe-bfp" value="${bfpVal}" placeholder="미입력" /></div>
     </div>
     <div style="display:flex;flex-direction:column;gap:8px;">
       <button class="btn-volt" onclick="saveInbodyHistoryEdit(${idx})">수정 내용 저장</button>
@@ -8522,21 +9000,26 @@ function saveInbodyHistoryEdit(idx) {
   const item = (state.inbody.history || [])[idx]; if (!item) return;
   const nd = document.getElementById('ibe-date').value;
   const nw = Number(document.getElementById('ibe-w').value);
-  const ns = Number(document.getElementById('ibe-smm').value);
-  const nb = Number(document.getElementById('ibe-bfp').value);
+  const rawS = document.getElementById('ibe-smm').value;
+  const rawB = document.getElementById('ibe-bfp').value;
+  const ns = rawS !== '' && Number(rawS) > 0 ? Number(rawS) : null;
+  const nb = rawB !== '' && Number(rawB) > 0 ? Number(rawB) : null;
   if (!nd || !nw) { showToast('날짜와 체중을 정확히 입력해 주세요'); return; }
   item.date = nd; item.weight = nw; item.smm = ns; item.bfp = nb;
+  item.type = (ns !== null || nb !== null) ? 'inbody' : 'weight';
   syncLatestInbodyFromHistory();
-  saveState(); closeSheet(); renderBodyTab(); renderNutritionCard();
-  showToast('체성분 기록이 수정되었습니다');
+  saveState(); closeSheet(); renderBodyTab(); renderNutritionCard(); renderToday();
+  if (activeSession) renderSessionStudio();
+  showToast((ns !== null || nb !== null) ? '인바디 기록이 수정되었습니다' : '체중 기록이 수정되었습니다');
 }
 
 function deleteInbodyHistoryItem(idx) {
-  if (!confirm('이 체성분 기록을 삭제할까요?')) return;
+  if (!confirm('이 체중·체성분 기록을 삭제할까요?')) return;
   state.inbody.history.splice(idx, 1);
   syncLatestInbodyFromHistory();
-  saveState(); closeSheet(); renderBodyTab(); renderNutritionCard();
-  showToast('체성분 기록을 삭제했습니다');
+  saveState(); closeSheet(); renderBodyTab(); renderNutritionCard(); renderToday();
+  if (activeSession) renderSessionStudio();
+  showToast('기록을 삭제했습니다');
 }
 
 /* =========================================================================
@@ -8706,7 +9189,7 @@ function isAssistedPullup(exName) {
 
 function getEffectivePullupLoad(exName, assistWeight, bodyWeightOverride = null) {
   const aw = Math.max(0, Number(assistWeight) || 0);
-  const bw = Number(bodyWeightOverride || state.inbody?.weight) || 75.4;
+  const bw = Number(bodyWeightOverride || state.inbody?.weight) || 70.0;
   return Math.max(5, Math.round((bw - aw) * 10) / 10);
 }
 
@@ -9129,7 +9612,17 @@ function buildNextWeekOptimization() {
       let newCnt = curCnt;
       let tag = '유지';
 
-      if (ibStrat.mode === 'protect') {
+      if (resolveTrainingGoal().effective === 'fatloss') {
+        newW = curW;
+        newCnt = Math.min(3, curCnt);
+        if (rirRec.action === 'up' || rirRec.action === 'reps') {
+          newR = Math.min(15, curR + 1);
+          tag = newR > curR ? `감량 집중 (반복 ${newR}회)` : '감량 집중 (유지·유산소 중심)';
+        } else {
+          newR = curR;
+          tag = '감량 집중 (유지·유산소 중심)';
+        }
+      } else if (ibStrat.mode === 'protect') {
         // Muscle-loss protection: preserve load (no aggressive jump), cap auxiliary volume to avoid recovery debt
         newW = curW;
         newR = curR;
@@ -9205,8 +9698,8 @@ function openNextWeekOptimizerSheet() {
   const ib = p.ibStrat;
   const alreadyApplied = state.lastOptimizedWeek === p.weekKey;
   const notes = [];
-  if (ib.mode === 'protect') notes.push('체성분 근손실 방어 모드: 과도한 볼륨을 줄이고 중량 유지에 집중합니다.');
-  else if (ib.mode === 'boost') notes.push('체성분 순항 추세: 여유 종목 증량과 주력 볼륨을 적극 반영합니다.');
+  if (ib.mode === 'protect') notes.push(`${ib.hasInbody ? '체성분·체중' : '체중 추세'} 근손실 방어 모드: 과도한 볼륨을 줄이고 중량 유지에 집중합니다.`);
+  else if (ib.mode === 'boost') notes.push(`${ib.hasInbody ? '체성분·체중' : '체중 추세'} 순항 모드: 여유 종목 증량과 주력 볼륨을 적극 반영합니다.`);
   else notes.push(p.readiness.score <= 65 ? '누적 피로가 높아 회복 보호(-1세트)로 조절했습니다.' : `최근 평균 RIR ${p.readiness.avgRir} 기준, 여유 종목을 자동 증량합니다.`);
   if (ib.focus.key !== 'balanced') notes.push(`우선 보강 부위(${ib.focus.label}) 볼륨을 우선 반영했습니다.`);
   if (p.underMEV.length) notes.push(`부족 부위(${p.underMEV.slice(0,3).join(', ')}) +1세트 보강.`);
@@ -9219,7 +9712,7 @@ function openNextWeekOptimizerSheet() {
       <span class="badge ${p.completedCount>=4?'b-solid-volt':'b-teal'}">이번 주 ${p.completedCount}/${Math.min(4, state.routines.length)} 완료</span>
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-      <span class="badge ${ib.mode==='protect'?'b-warn':'b-volt'}">체성분 · ${ib.modeLabel}</span>
+      <span class="badge ${ib.mode==='protect'?'b-warn':'b-volt'}">${ib.hasInbody ? '체성분' : '체중 추이'} · ${ib.modeLabel}</span>
       ${ib.focus.key !== 'balanced' ? `<span class="badge b-teal">우선 부위 · ${ib.focus.short}</span>` : ''}
       ${p.postureAdded ? `<span class="badge b-warn">라운드숄더 · ${p.postureAdded.name}</span>` : (state.prefs.roundShoulderCare !== false ? `<span class="badge b-teal">라운드숄더 보강 ON</span>` : '')}
     </div>
@@ -9996,6 +10489,13 @@ function renderToday() {
   const rsMetaNote = rsAdd ? ` · +${rsAdd.name}(라운드숄더)` : '';
   document.getElementById('cockpit-meta').textContent = `${rec.exercises.length + (rsAdd ? 1 : 0)}종목 · 본세트 ${effSets}세트${rsMetaNote} · ${lastSame ? '마지막 ' + lastSame.date.slice(5).replace('-','/') : '첫 수행'}`;
 
+  const isFatlossNow = resolveTrainingGoal().effective === 'fatloss';
+  const cardioBtn = document.getElementById('cockpit-cardio-btn');
+  if (cardioBtn) {
+    cardioBtn.classList.toggle('fatloss-hi', isFatlossNow);
+    const sp = cardioBtn.querySelector('span');
+    if (sp) sp.textContent = isFatlossNow ? `유산소 집중 (${analyzeInbodyStrategy().cardioPlan.soloMin}분)` : '유산소만 하기';
+  }
   const ctaLbl = (activeSession && activeSession.started) ? `진행 중인 ${activeSession.title} 이어하기` : `오늘 운동 시작하기 · ${rec.name}`;
   document.getElementById('cockpit-open-btn').innerHTML = `<span>${ctaLbl}</span><svg class="ico-sm" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
 
@@ -10009,7 +10509,12 @@ function renderToday() {
   const qtIb = document.getElementById('qt-ib-sub');
   if (qtIb) {
     const hasIb = hasInbodyData();
-    qtIb.textContent = hasIb ? `${state.inbody.weight}kg · ${state.inbody.bfp}%` : `${state.inbody.weight || 70}kg · 선택 입력`;
+    const wHist = (state.inbody?.history || []).filter(x => x && Number(x.weight) > 0).sort((a, b) => a.date.localeCompare(b.date));
+    const dw = wHist.length >= 2 ? Math.round((Number(wHist[wHist.length - 1].weight) - Number(wHist[wHist.length - 2].weight)) * 10) / 10 : 0;
+    const dwStr = dw !== 0 ? ` (${dw > 0 ? '+' + dw : dw})` : '';
+    qtIb.textContent = hasIb
+      ? `${state.inbody.weight}kg${dwStr} · ${state.inbody.bfp}%`
+      : (wHist.length ? `${state.inbody.weight}kg${dwStr} · 체중 기록` : `${state.inbody.weight || 70}kg · 체중 기록`);
   }
   const streakPill = document.getElementById('cockpit-streak-pill');
   if (streakPill) {
@@ -10441,11 +10946,13 @@ function startCardioOnlySession(dateISO = null) {
 function loadSessionDraft(title, exTemplate, dateISO, memo, sourceRtId = null) {
   motionState.activeExIdx = 0;
   clearInterval(elapsedTimer); elapsedSec = 0; sessionAccumSec = 0; sessionResumedAt = 0; isPaused = false;
-  const cRec = getCardioRecommendations(title, false);
+  const isFatlossMode = resolveTrainingGoal().effective === 'fatloss' || /체지방|유산소 집중/.test(title || '');
+  const isCardioOnlyRt = !exTemplate || exTemplate.length === 0;
+  const cRec = getCardioRecommendations(title, isCardioOnlyRt);
   const topC = cRec.presets[0];
   activeSession = {
-    started: false, sourceRtId, isCardioOnly: false, title, date: dateISO || todayISO(), memo: memo || '',
-    cardioName: topC.name, cardioMin: topC.min, cardioSpeed: topC.m1, cardioIncline: topC.m2, cardioOpen: false,
+    started: false, sourceRtId, isCardioOnly: isCardioOnlyRt, cardioFirst: isFatlossMode || isCardioOnlyRt, title, date: dateISO || todayISO(), memo: memo || '',
+    cardioName: topC.name, cardioMin: topC.min, cardioSpeed: topC.m1, cardioIncline: topC.m2, cardioOpen: isFatlossMode || isCardioOnlyRt,
     exercises: exTemplate.map(ex => {
       const rirRec = getRirRecommendation(ex.name);
       const defW = rirRec.weight !== null ? rirRec.weight : (ex.sets?.[0]?.w ?? 20);
@@ -10681,9 +11188,10 @@ function renderSessionStudio() {
   const capWarnHtml = over11Muscles.length
     ? `<div class="vol-cap-warn"><b>1세션 볼륨 가이드 (11세트 초과):</b> ${over11Muscles.join(', ')} — 메타분석 기준 한 세션에 같은 부위 11세트를 넘기면 피로로 자극 효율이 떨어집니다. 주 2회 분할로 나누는 것을 권장합니다.</div>`
     : '';
-  document.getElementById('live-ex-cards').innerHTML = capWarnHtml + exCardsHtml + `
+  const putCardioFirst = !!(activeSession.isCardioOnly || activeSession.cardioFirst || resolveTrainingGoal().effective === 'fatloss');
+  document.getElementById('live-ex-cards').innerHTML = (putCardioFirst ? cardioCardHtml : '') + capWarnHtml + exCardsHtml + `
     <div style="margin-bottom:12px;"><button class="btn-out" onclick="openExercisePickerSheet('add')">+ 웨이트 종목 추가하기</button></div>
-    ${cardioCardHtml}
+    ${putCardioFirst ? '' : cardioCardHtml}
     <div class="card">
       <div class="h2" style="margin-bottom:8px;">세션 메모</div>
       <textarea rows="2" placeholder="컨디션, 펌핑감, 심박/호흡 느낌 등 메모..." oninput="activeSession.memo=this.value;saveActiveSession();"
@@ -10959,7 +11467,7 @@ function saveFinishedSession() {
 
   const wDate = activeSession.date || todayISO();
   const wEndTs = (wDate === todayISO()) ? Date.now() : (() => { const d = parseDate(wDate); d.setHours(19, 0, 0, 0); return d.getTime(); })();
-  const savedWorkout = { id: 'rp-' + Date.now(), date: wDate, completedAt: wEndTs, title: activeSession.title, durationMin: dur, weightKg: Number(state.inbody?.weight) || 75.4, memo: activeSession.memo, cardio: cObj, exercises: finalExs };
+  const savedWorkout = { id: 'rp-' + Date.now(), date: wDate, completedAt: wEndTs, title: activeSession.title, durationMin: dur, weightKg: Number(state.inbody?.weight) || 70.0, memo: activeSession.memo, cardio: cObj, exercises: finalExs };
   state.workouts.push(savedWorkout);
   saveState(); uiState.selectedCalDate = savedWorkout.date;
   clearSession(); closeSheet();
@@ -11697,7 +12205,7 @@ function renderCalendarView() {
   if (btnW) btnW.classList.toggle('on', isWeek);
 
   const leg = document.getElementById('cal-kcal-legend');
-  if (leg) leg.textContent = `체중 ${Number(state.inbody?.weight)||75.4}kg 기준 · 부위/kcal`;
+  if (leg) leg.textContent = `체중 ${Number(state.inbody?.weight)||70}kg 기준 · 부위/kcal`;
 
   const scoreMap = {}, kcalMap = {}, dayListMap = {};
   state.workouts.forEach(w => {
@@ -11954,7 +12462,7 @@ function calcBig3Summary() {
   });
 
   const total = Math.round(items.reduce((s, x) => s + x.e1rm, 0) * 10) / 10;
-  const bw = Number(state.inbody?.weight) || 75.4;
+  const bw = Number(state.inbody?.weight) || 70.0;
   const bwRatio = bw > 0 ? Math.round((total / bw) * 100) / 100 : 0;
   const hasFallback = items.some(x => x.e1rm > 0 && !x.isOfficial);
   return { items, total, bw, bwRatio, hasFallback };
@@ -12127,13 +12635,14 @@ function setAutoRestMode(on) {
   showToast(on ? '맞춤 자동 휴식 ON (종목·체성분·목적·RIR 연동)' : `고정 휴식 모드 (${formatRestKor(state.prefs.defaultRest || 90)})`);
 }
 function setTrainingGoal(goal) {
-  const valid = ['auto', 'cut', 'hypertrophy', 'strength'];
+  const valid = ['auto', 'fatloss', 'cut', 'hypertrophy', 'strength'];
   state.prefs.trainingGoal = valid.includes(goal) ? goal : 'auto';
   saveState();
   syncSetupUI();
   renderBodyTab();
+  renderToday();
   if (activeSession) renderSessionStudio();
-  showToast(`운동 목적: ${resolveTrainingGoal().label}`);
+  showToast(`운동 전략: ${resolveTrainingGoal().label}`);
 }
 function setRoundShoulderCare(on) {
   state.prefs.roundShoulderCare = !!on;
@@ -12232,7 +12741,7 @@ function syncSetupUI() {
   const autoRestOn = state.prefs.autoRest !== false;
   const gPref = state.prefs.trainingGoal || 'auto';
   document.querySelectorAll('#set-autorest-seg .seg-b').forEach(b => b.classList.toggle('active', (b.dataset.autorest === '1') === autoRestOn));
-  document.querySelectorAll('#set-goal-seg .seg-b').forEach(b => b.classList.toggle('active', b.dataset.goal === gPref));
+  document.querySelectorAll('#set-goal-seg [data-goal]').forEach(b => b.classList.toggle('active', b.dataset.goal === gPref));
   const arPanel = document.getElementById('set-autorest-panel');
   const fxWrap = document.getElementById('set-fixed-rest-wrap');
   if (arPanel) arPanel.style.display = autoRestOn ? 'block' : 'none';
@@ -12341,16 +12850,57 @@ function resetFreshUserData() {
   openOnboardingTutorial(0);
 }
 
-function loadSampleData() {
-  if (!confirm('기본 샘플 데이터(11~12월 운동 기록 + 샘플 체성분)를 불러올까요? 현재 기록을 덮어씁니다.')) return;
-  state.workouts = JSON.parse(JSON.stringify(INITIAL_WORKOUTS));
-  state.routines = JSON.parse(JSON.stringify(DEFAULT_ROUTINES));
-  state.inbody = JSON.parse(JSON.stringify(DEFAULT_INBODY));
+let samplePickGender = 'M';
+function openSamplePickerSheet() {
+  samplePickGender = (state.inbody && state.inbody.gender === 'F') ? 'F' : 'M';
+  renderSamplePickerSheet();
+}
+
+function renderSamplePickerSheet() {
+  openSheet(`
+    <div style="text-align:left;">
+      <h3 style="margin:0 0 5px;font-size:19px;font-weight:700;">샘플 기록 불러오기</h3>
+      <p class="sub" style="margin:0 0 14px;">앱 기능을 체험할 한국 성인 평균 기준 샘플을 선택하세요. 현재 기록을 덮어씁니다.</p>
+      <button type="button" class="sample-pick-card ${samplePickGender==='M'?'active':''}" onclick="samplePickGender='M';renderSamplePickerSheet();">
+        <div class="sample-avatar">남</div>
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:14.5px;font-weight:700;color:var(--ink);">한국 평균 남성 샘플</div>
+          <div class="cap" style="margin-top:2px;">29세 · 174cm · 72.5kg · 체지방 19.5%</div>
+          <div class="cap" style="margin-top:2px;color:var(--ink-3);">상·하체 4분할 + 유산소 · 최근 2주 기록 포함</div>
+        </div>
+      </button>
+      <button type="button" class="sample-pick-card ${samplePickGender==='F'?'active':''}" onclick="samplePickGender='F';renderSamplePickerSheet();">
+        <div class="sample-avatar">여</div>
+        <div style="min-width:0;flex:1;">
+          <div style="font-size:14.5px;font-weight:700;color:var(--ink);">한국 평균 여성 샘플</div>
+          <div class="cap" style="margin-top:2px;">28세 · 161cm · 55.5kg · 체지방 26.8%</div>
+          <div class="cap" style="margin-top:2px;color:var(--ink-3);">하체·둔근 + 상체 + 유산소 감량 · 최근 2주 기록</div>
+        </div>
+      </button>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
+        <button type="button" class="btn-volt" onclick="loadSampleData(samplePickGender)">${samplePickGender==='F' ? '한국 평균 여성 샘플 적용' : '한국 평균 남성 샘플 적용'}</button>
+        <button type="button" class="btn-out" onclick="closeSheet()">취소</button>
+      </div>
+    </div>
+  `);
+}
+
+function loadSampleData(gender = 'M') {
+  const sample = buildKoreanSampleProfile(gender);
+  state.workouts = JSON.parse(JSON.stringify(sample.workouts));
+  state.routines = JSON.parse(JSON.stringify(sample.routines));
+  state.inbody = JSON.parse(JSON.stringify(sample.inbody));
   state.prefs.onboardingDone = true;
+  state.prefs.trainingGoal = 'auto';
+  syncLatestInbodyFromHistory();
   saveState();
+  closeSheet();
   renderToday();
+  renderTrainTab();
+  renderBodyTab();
+  renderReportTab();
   syncSetupUI();
-  showToast('샘플 기록을 불러왔습니다');
+  showToast(`${sample.label}을 불러왔습니다`);
 }
 
 function resetAllData() { resetFreshUserData(); }
@@ -12391,7 +12941,7 @@ function initObDraft() {
   const ib = state.inbody || CLEAN_DEFAULT_INBODY;
   const hasHistory = (state.workouts && state.workouts.length > 0);
   const gPref = state.prefs?.trainingGoal || 'auto';
-  const defaultGoal = gPref === 'cut' ? 'cut' : (gPref === 'strength' ? 'strength' : (gPref === 'hypertrophy' ? 'hypertrophy' : 'cut'));
+  const defaultGoal = gPref === 'fatloss' ? 'fatloss' : (gPref === 'cut' ? 'cut' : (gPref === 'strength' ? 'strength' : (gPref === 'hypertrophy' ? 'hypertrophy' : 'cut')));
   const savedLifts = (ib.lifts && typeof ib.lifts === 'object') ? ib.lifts : {};
   obDraft = {
     gender: ib.gender || 'M',
@@ -12506,13 +13056,15 @@ function generateRecommendedPlan(draft) {
   const armFocus = (draft.armFocus === true) || (state.prefs?.focusArea === 'arms');
   const cal = computeOnboardingStrengthCalibration(draft);
 
-  const repCfg = goal === 'strength'
-    ? { comp: 6, iso: 10, setsComp: 4, setsIso: 3, goalName: '근력·증량', prefGoal: 'strength', protAct: 1.6 }
-    : goal === 'cut'
-      ? { comp: 12, iso: 15, setsComp: 3, setsIso: 3, goalName: '체지방 감량', prefGoal: 'cut', protAct: 1.6 }
-      : goal === 'balanced'
-        ? { comp: 10, iso: 12, setsComp: 3, setsIso: 2, goalName: '체력·균형', prefGoal: 'hypertrophy', protAct: 1.4 }
-        : { comp: 10, iso: 12, setsComp: 3, setsIso: 3, goalName: '근비대·몸만들기', prefGoal: 'hypertrophy', protAct: 1.6 };
+  const repCfg = goal === 'fatloss'
+    ? { comp: 15, iso: 15, setsComp: 3, setsIso: 2, goalName: '체지방 감량 집중', prefGoal: 'fatloss', protAct: 1.4 }
+    : goal === 'strength'
+      ? { comp: 6, iso: 10, setsComp: 4, setsIso: 3, goalName: '근력·증량', prefGoal: 'strength', protAct: 1.6 }
+      : goal === 'cut'
+        ? { comp: 12, iso: 15, setsComp: 3, setsIso: 3, goalName: '감량·근보존', prefGoal: 'cut', protAct: 1.6 }
+        : goal === 'balanced'
+          ? { comp: 10, iso: 12, setsComp: 3, setsIso: 2, goalName: '체력·균형', prefGoal: 'hypertrophy', protAct: 1.4 }
+          : { comp: 10, iso: 12, setsComp: 3, setsIso: 3, goalName: '근비대·몸만들기', prefGoal: 'hypertrophy', protAct: 1.6 };
 
   // Experienced users who entered benchmark lifts get their benchmark compound directly placed in primary slots!
   let usedBenchSwap = false, usedLatSwap = false, usedSquatSwap = false;
@@ -12565,6 +13117,56 @@ function generateRecommendedPlan(draft) {
   };
 
   let splitTitle = '', splitReason = '', routines = [];
+
+  if (goal === 'fatloss') {
+    splitTitle = `체지방 감량 집중 · 주 ${days}회 (유산소 중심 + 기초 전신)`;
+    splitReason = `무거운 웨이트 부담 없이 유산소(30~40분 Zone 2)로 체지방을 효율적으로 태우고, 대근육 머신·코어 3~4종목만 가볍게 병행해 기초대사량을 지키는 구성입니다.`;
+    const baseFatRoutines = [
+      {
+        id: 'rt-fat-a', name: '체지방 연소 A (유산소 35분 + 전신 기초)', short: '감량 A', dayTag: '월',
+        exercises: [
+          mkEx('레그 프레스', 65, true, false),
+          mkEx('수렴형 머신 체스트 프레스', 30, true, false),
+          mkEx('뉴트럴 그립 랫 풀다운', 32.5, true, false),
+          mkEx('머신 크런치', 20, false, false)
+        ]
+      },
+      {
+        id: 'rt-fat-c1', name: '유산소 집중 (경사 걷기 · 스텝밀 40분)', short: '유산소 A', dayTag: '수',
+        exercises: [
+          mkEx('플랭크', 0, false, false),
+          mkEx('버티컬 레그 레이즈', 0, false, false)
+        ]
+      },
+      {
+        id: 'rt-fat-b', name: '체지방 연소 B (유산소 35분 + 하체·등)', short: '감량 B', dayTag: '금',
+        exercises: [
+          mkEx(isFemale ? '힙 쓰러스트 머신' : '고블릿 스쿼트', isFemale ? 50 : 14, true, false),
+          mkEx('시티드 케이블 로우', 30, true, false),
+          mkEx('숄더 프레스 머신', 22.5, true, false),
+          mkEx('케이블 크런치', 20, false, false)
+        ]
+      },
+      {
+        id: 'rt-fat-c2', name: '유산소 · 코어 데이 (실내 사이클 · 러닝 40분)', short: '유산소 B', dayTag: '토',
+        exercises: [
+          mkEx('데드버그', 0, false, false),
+          mkEx('45도 백 익스텐션', 0, false, false)
+        ]
+      },
+      {
+        id: 'rt-fat-d', name: '체지방 연소 C (유산소 30분 + 전신 순환)', short: '감량 C', dayTag: '일',
+        exercises: [
+          mkEx('워킹 런지', 8, true, false),
+          mkEx('시티드 케이블 체스트 플라이', 12.5, false, false),
+          mkEx('페이스 풀', 15, false, false),
+          mkEx('바디쏘 플랭크', 0, false, false)
+        ]
+      }
+    ];
+    routines = days === 2 ? [baseFatRoutines[0], baseFatRoutines[2]] : baseFatRoutines.slice(0, Math.min(5, days));
+    return { splitTitle, splitReason, routines, repCfg, cal };
+  }
 
   if (days === 2) {
     splitTitle = '전신 무분할 A · B (주 2회 전 부위 자극)';
@@ -13013,20 +13615,21 @@ function renderOnboardingSlide() {
       </div>`;
   } else if (obStep === 2) {
     const goals = [
-      ['cut', '체지방 감량', '고밀도 12회 · 유산소 병행'],
-      ['hypertrophy', '근비대 · 몸만들기', '표준 10~12회 · 부위별 볼륨'],
-      ['strength', '근력 · 중량 향상', '복합관절 6~8회 · 스트렝스'],
-      ['balanced', '체력 · 건강 균형', '무리 없는 전신 균형 관리']
+      ['fatloss', '체지방 감량 집중 (유산소 중심)', '유산소 35~40분 + 가벼운 전신 · 웨이트 부담 없이 감량', true],
+      ['cut', '감량 · 근보존', '웨이트 + 유산소 병행', false],
+      ['hypertrophy', '근비대 · 몸만들기', '근육량 · 부위별 볼륨', false],
+      ['strength', '근력 · 중량 향상', '복합관절 6~8회 스트렝스', false],
+      ['balanced', '체력 · 건강 균형', '무리 없는 전신 균형 관리', false]
     ];
     bodyHtml = `
       <div class="ob-illus">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
       </div>
       <h3 class="ob-title">운동 목표와 주간 횟수는?</h3>
-      <p class="ob-desc">선택하신 목표와 주간 횟수에 맞춰 가장 효율적인 분할과 루틴을 설계합니다.</p>
+      <p class="ob-desc">선택하신 전략과 주간 횟수에 맞춰 가장 효율적인 루틴과 유산소를 설계합니다.</p>
       <div class="ob-choice-grid">
-        ${goals.map(([k, t, d]) => `
-          <button class="ob-choice ${obDraft.goal===k?'on':''}" onclick="setObField('goal','${k}',true)">
+        ${goals.map(([k, t, d, full]) => `
+          <button class="ob-choice ${obDraft.goal===k?'on':''}" ${full ? 'style="grid-column:span 2;"' : ''} onclick="setObField('goal','${k}',true)">
             <b>${t}</b><span>${d}</span>
           </button>`).join('')}
       </div>
@@ -13717,6 +14320,24 @@ const PHRASE_EN = [
   ['1.3g/kg (휴식·가벼움)', '1.3 g/kg (Light)'],
   ['직접 입력 (g)', 'Custom (g)'],
   ['하루 단백질 목표 직접 입력 (g)', 'Custom Daily Protein Goal (g)'],
+  ['체중만 빠르게 기록', 'Weight Only'],
+  ['인바디 전체 기록', 'Full Body Comp'],
+  ['오늘 체중 저장 & 목표·루틴 반영', 'Save Weight & Update Plan'],
+  ['인바디 기록 저장 & 목표·루틴 반영', 'Save Body Comp & Update Plan'],
+  ['체중 · 체성분 변화 기록', 'Weight & Body Comp History'],
+  ['체중 추이 연동', 'Weight Trend Sync'],
+  ['체중만 기록', 'Weight Only'],
+  ['운동 전략', 'Training Strategy'],
+  ['운동 전략 기준', 'Training Strategy'],
+  ['체지방 감량 집중', 'Fat Loss Focus'],
+  ['유산소 중심 · 가벼운 전신', 'Cardio-first · Light Full Body'],
+  ['감량 · 근보존', 'Cut · Muscle Retention'],
+  ['웨이트 + 유산소 병행', 'Weights + Cardio'],
+  ['근육량 · 라인 중심', 'Hypertrophy · Volume'],
+  ['고중량 스트렝스', 'Heavy Strength'],
+  ['샘플 기록 불러오기 (남/여)', 'Load Sample Data (M/F)'],
+  ['한국 평균 남성 샘플', 'Korean Average Male Sample'],
+  ['한국 평균 여성 샘플', 'Korean Average Female Sample'],
   ['기록 저장 & 수분·단백질 목표 반영', 'Save & Update Daily Targets'],
   ['체성분 변화 기록', 'Body Composition History'],
   ['항목 터치로 날짜·수치 수정', 'Tap an entry to edit'],

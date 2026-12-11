@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "1.8.0",
-  "versionCode": 18,
+  "version": "2.0.0",
+  "versionCode": 20,
   "private": true,
-  "description": "SETARC v1.8 100% Free Android App (Continuous Hourly Real-Time Muscle Recovery Heatmap + RIR Intensity Weighting + Live Session Updates + Estimated Recovery Time)",
+  "description": "SETARC v2.0 100% Free Android App (Korean Average M/F Sample Profiles + Cardio-First Fat Loss Focus Strategy + Clean 2-Column Strategy UI)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
