@@ -1,6 +1,7 @@
 package app.setarc.workout;
 
 import android.Manifest;
+import android.app.AlarmManager;
 import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
@@ -11,7 +12,9 @@ import android.os.Build;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.PowerManager;
 import android.provider.MediaStore;
+import android.provider.Settings;
 import androidx.core.content.ContextCompat;
 
 import com.getcapacitor.JSObject;
@@ -73,10 +76,32 @@ public class SetarcRestPlugin extends Plugin {
             == PackageManager.PERMISSION_GRANTED;
     }
 
+    private boolean isExactAlarmGranted() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return true;
+        try {
+            AlarmManager am = (AlarmManager) getContext().getSystemService(Context.ALARM_SERVICE);
+            return am != null && am.canScheduleExactAlarms();
+        } catch (Exception e) {
+            return true;
+        }
+    }
+
+    private boolean isBatteryUnrestricted() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return true;
+        try {
+            PowerManager pm = (PowerManager) getContext().getSystemService(Context.POWER_SERVICE);
+            return pm != null && pm.isIgnoringBatteryOptimizations(getContext().getPackageName());
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     @PluginMethod
     public void getNotifPermissionStatus(PluginCall call) {
         JSObject ret = new JSObject();
         ret.put("granted", isNotifGranted());
+        ret.put("exactAlarmGranted", isExactAlarmGranted());
+        ret.put("batteryUnrestricted", isBatteryUnrestricted());
         call.resolve(ret);
     }
 
@@ -85,6 +110,8 @@ public class SetarcRestPlugin extends Plugin {
         if (Build.VERSION.SDK_INT < 33 || isNotifGranted()) {
             JSObject ret = new JSObject();
             ret.put("granted", true);
+            ret.put("exactAlarmGranted", isExactAlarmGranted());
+            ret.put("batteryUnrestricted", isBatteryUnrestricted());
             call.resolve(ret);
             return;
         }
@@ -95,7 +122,42 @@ public class SetarcRestPlugin extends Plugin {
     private void notifPermCallback(PluginCall call) {
         JSObject ret = new JSObject();
         ret.put("granted", getPermissionState("notifications") == PermissionState.GRANTED || isNotifGranted());
+        ret.put("exactAlarmGranted", isExactAlarmGranted());
+        ret.put("batteryUnrestricted", isBatteryUnrestricted());
         call.resolve(ret);
+    }
+
+    @PluginMethod
+    public void openExactAlarmSettings(PluginCall call) {
+        Context ctx = getContext();
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                Intent i = new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM);
+                i.setData(Uri.parse("package:" + ctx.getPackageName()));
+                i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                ctx.startActivity(i);
+                call.resolve();
+                return;
+            }
+        } catch (Exception ignored) {}
+        openAppDetailsFallback(ctx);
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void openBatterySettings(PluginCall call) {
+        Context ctx = getContext();
+        openAppDetailsFallback(ctx);
+        call.resolve();
+    }
+
+    private void openAppDetailsFallback(Context ctx) {
+        try {
+            Intent i = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+            i.setData(Uri.parse("package:" + ctx.getPackageName()));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(i);
+        } catch (Exception ignored) {}
     }
 
     @PluginMethod

@@ -2,8 +2,8 @@
   "id": "/",
   "name": "SETARC",
   "short_name": "SETARC",
-  "version": "0.4",
-  "description": "ACSM 2026 · RIR 기반 개인 맞춤형 웨이트·유산소 트레이닝 및 체성분 연동 코치 (v0.4 완전 무료)",
+  "version": "0.5",
+  "description": "RIR 기반 점진적 과부하·체성분 연동·정밀 백그라운드 휴식 타이머 코치 (v0.5 완전 무료)",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -12,8 +12,8 @@
     "fullscreen"
   ],
   "orientation": "portrait",
-  "background_color": "#0f1116",
-  "theme_color": "#0f1116",
+  "background_color": "#14161b",
+  "theme_color": "#14161b",
   "lang": "ko",
   "icons": [
     {

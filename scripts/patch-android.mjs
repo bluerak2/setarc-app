@@ -3,8 +3,8 @@ import path from 'path';
 
 const root = process.cwd();
 const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf-8'));
-const appVersionName = String(pkg.version || '0.4.0').replace(/\.0$/, '');
-const appVersionCode = Number(pkg.versionCode) || 4;
+const appVersionName = String(pkg.version || '0.5.0').replace(/\.0$/, '');
+const appVersionCode = Number(pkg.versionCode) || 5;
 
 const androidMain = path.join(root, 'android', 'app', 'src', 'main');
 const pkgDir = path.join(androidMain, 'java', 'app', 'setarc', 'workout');
@@ -17,7 +17,7 @@ if (!fs.existsSync(androidMain)) {
 fs.mkdirSync(pkgDir, { recursive: true });
 
 // 1. Copy Native Java Plugin, Foreground Service, and MainActivity
-for (const file of ['MainActivity.java', 'SetarcRestPlugin.java', 'RestTimerService.java']) {
+for (const file of ['MainActivity.java', 'SetarcRestPlugin.java', 'RestTimerService.java', 'RestAlarmReceiver.java']) {
   const src = path.join(root, 'native-android', file);
   const dst = path.join(pkgDir, file);
   fs.copyFileSync(src, dst);
@@ -33,7 +33,8 @@ const neededPerms = [
   'android.permission.FOREGROUND_SERVICE',
   'android.permission.FOREGROUND_SERVICE_SPECIAL_USE',
   'android.permission.VIBRATE',
-  'android.permission.WAKE_LOCK'
+  'android.permission.WAKE_LOCK',
+  'android.permission.SCHEDULE_EXACT_ALARM'
 ];
 
 for (const perm of neededPerms) {
@@ -56,6 +57,10 @@ if (!manifest.includes('RestTimerService')) {
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Workout rest timer countdown in status bar with audio alerts" />
         </service>
+        <receiver
+            android:name=".RestAlarmReceiver"
+            android:enabled="true"
+            android:exported="false" />
     </application>`;
   manifest = manifest.replace('</application>', serviceBlock);
 }
@@ -88,7 +93,7 @@ const bgColorPath = path.join(resDir, 'values', 'ic_launcher_background.xml');
 if (fs.existsSync(bgColorPath)) {
   fs.writeFileSync(
     bgColorPath,
-    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#0f1116</color>\n</resources>\n',
+    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#14161b</color>\n</resources>\n',
     'utf-8'
   );
 }

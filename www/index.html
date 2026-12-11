@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0c0e13" id="meta-theme-color" />
+  <meta name="theme-color" content="#14161b" id="meta-theme-color" />
   <meta name="color-scheme" content="dark light" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -12,7 +12,7 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/png" href="/icon-192-v14.png" />
   <link rel="apple-touch-icon" href="/icon-192-v14.png" />
-  <title>SETARC v0.4</title>
+  <title>SETARC v0.5</title>
   <style>
     /* =======================================================================
        SETARC v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
@@ -1356,6 +1356,306 @@
       .page { padding: calc(18px + var(--safe-top)) 20px 32px; }
     }
 
+
+    /* =========================================================================
+       SETARC v0.5 DESIGN SYSTEM OVERHAUL
+       - Default Accent: Warm Amber (#FFB84E + #14161B ink, contrast ~11.5:1)
+       - Optional Accent: Cobalt Blue (body.accent-cobalt)
+       - 60-30-10 Matte Dark Palette (#14161B / #1D2029 / #252934), zero harsh shadows
+       - WCAG AA >= 4.5:1 text contrast, >= 12px min font, >= 44~54px touch targets
+       - Chunky 1-column Home rhythm, Active Dock top bar, Frosted 28px Bottom Sheet
+       ========================================================================= */
+    :root {
+      --bg: #14161b;
+      --bg-2: #181b22;
+      --surface: #1d2029;
+      --surface-grad: none;
+      --surface-2: #252934;
+      --surface-3: #2f3443;
+      --cockpit-bg: #1d2029;
+      --hud-bg: #1d2029;
+      --dock-bg: rgba(24, 27, 34, 0.92);
+
+      --ink: #f3f5f9;
+      --ink-2: #b6c0d2;
+      --ink-3: #8c98ae;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --border-hi: rgba(255, 255, 255, 0.09);
+
+      /* Default Warm Amber Accent */
+      --volt: #ffb84e;
+      --volt-hover: #f5a631;
+      --volt-text: #ffc56b;
+      --volt-soft: rgba(255, 184, 78, 0.14);
+      --volt-border: rgba(255, 184, 78, 0.36);
+      --on-brand: #14161b;
+
+      --teal: #1fa36e;
+      --teal-text: #5ee2ad;
+      --teal-soft: rgba(31, 163, 110, 0.15);
+      --teal-done: rgba(31, 163, 110, 0.12);
+      --teal-border: rgba(94, 226, 173, 0.30);
+
+      --cal-v1: rgba(255, 184, 78, 0.20);
+      --cal-v2: rgba(255, 184, 78, 0.42);
+      --cal-v3: rgba(255, 184, 78, 0.72);
+      --cal-v4: #ffb84e;
+
+      --r-xl: 22px;
+      --r-lg: 20px;
+      --r-md: 14px;
+      --r-sm: 10px;
+
+      --shadow-card: none;
+      --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.48);
+    }
+
+    /* Selectable Cobalt Blue Accent (Dark Mode) */
+    body.accent-cobalt {
+      --volt: #3b76f6;
+      --volt-hover: #2962e0;
+      --volt-text: #7db0ff;
+      --volt-soft: rgba(59, 118, 246, 0.15);
+      --volt-border: rgba(125, 176, 255, 0.34);
+      --on-brand: #ffffff;
+      --cal-v1: rgba(59, 118, 246, 0.20);
+      --cal-v2: rgba(59, 118, 246, 0.42);
+      --cal-v3: rgba(59, 118, 246, 0.72);
+      --cal-v4: #3b76f6;
+    }
+
+    /* Light Mode + Warm Amber (Default Accent) */
+    body.theme-light {
+      --bg: #f3f4f7;
+      --bg-2: #ffffff;
+      --surface: #ffffff;
+      --surface-grad: none;
+      --surface-2: #eef0f5;
+      --surface-3: #e2e6ef;
+      --cockpit-bg: #ffffff;
+      --hud-bg: #ffffff;
+      --dock-bg: rgba(255, 255, 255, 0.94);
+
+      --ink: #14161b;
+      --ink-2: #475061;
+      --ink-3: #647085;
+      --border: rgba(20, 22, 27, 0.08);
+      --border-strong: rgba(20, 22, 27, 0.15);
+      --border-hi: rgba(20, 22, 27, 0.08);
+
+      --volt: #d97706;
+      --volt-hover: #b45309;
+      --volt-text: #b45309;
+      --volt-soft: rgba(217, 119, 6, 0.11);
+      --volt-border: rgba(217, 119, 6, 0.32);
+      --on-brand: #ffffff;
+
+      --cal-v1: rgba(217, 119, 6, 0.15);
+      --cal-v2: rgba(217, 119, 6, 0.35);
+      --cal-v3: rgba(217, 119, 6, 0.65);
+      --cal-v4: #d97706;
+
+      --shadow-card: 0 1px 2px rgba(20, 22, 27, 0.04);
+      --shadow-float: 0 10px 28px rgba(20, 22, 27, 0.12);
+    }
+
+    /* Light Mode + Cobalt Blue */
+    body.theme-light.accent-cobalt {
+      --volt: #2563eb;
+      --volt-hover: #1d4ed8;
+      --volt-text: #1d4ed8;
+      --volt-soft: rgba(37, 99, 235, 0.10);
+      --volt-border: rgba(37, 99, 235, 0.28);
+      --on-brand: #ffffff;
+      --cal-v1: rgba(37, 99, 235, 0.14);
+      --cal-v2: rgba(37, 99, 235, 0.34);
+      --cal-v3: rgba(37, 99, 235, 0.65);
+      --cal-v4: #2563eb;
+    }
+
+    /* Global Breathing Room & Unified Radii */
+    .page {
+      padding: calc(16px + var(--safe-top)) 20px 36px;
+    }
+    .top-bar {
+      min-height: 46px;
+      margin-bottom: 18px;
+    }
+    .icon-sq {
+      width: 44px; height: 44px; border-radius: 12px;
+    }
+    .ico, .ico-sm, .ico-xs { stroke-width: 2; }
+
+    /* Typography — Minimum 12px, Clean 3-Weight Hierarchy (400 / 600 / 700) */
+    .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; color: var(--ink-3); }
+    .h1 { font-size: 24px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.28; }
+    .h2 { font-size: 16.5px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.38; }
+    .sub { font-size: 14px; font-weight: 400; line-height: 1.56; color: var(--ink-2); }
+    .cap { font-size: 12.5px; font-weight: 400; line-height: 1.48; color: var(--ink-2); }
+    .badge { font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 9px; }
+    .ex-m-lbl, .set-head, .cycle-pill { font-size: 12px; }
+
+    /* Matte Elevated Cards & Generous Spacing */
+    .card {
+      border-radius: var(--r-lg);
+      padding: 18px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+    }
+    .cockpit {
+      border-radius: var(--r-xl);
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Primary 54px CTA & Comfortable 46~48px Touch Targets (Fitts's Law) */
+    .volt-cta {
+      min-height: 54px;
+      border-radius: 16px;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: none;
+    }
+    .cockpit-sub-row { gap: 10px; margin-top: 10px; }
+    .cockpit-sub-btn {
+      min-height: 46px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .btn-volt { min-height: 50px; border-radius: 14px; font-size: 15px; font-weight: 700; }
+    .btn-teal, .btn-out, .btn-danger { min-height: 46px; border-radius: 14px; font-size: 14px; font-weight: 600; }
+    .seg { border-radius: 14px; padding: 4px; background: var(--surface-2); }
+    .seg-b { min-height: 42px; border-radius: 10px; font-size: 13px; font-weight: 600; }
+    .seg-b.active { background: var(--volt); color: var(--on-brand); box-shadow: none; }
+
+    /* Chunky 1-Column Home Summary Cards */
+    .home-stack { display: flex; flex-direction: column; gap: 14px; margin-bottom: 16px; }
+    .home-metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 18px;
+    }
+    .home-pace-row {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+    }
+    .home-pace-bars {
+      display: flex; align-items: flex-end; gap: 6px; height: 54px; width: 156px; flex-shrink: 0;
+    }
+    .mini-b.hit { background: var(--volt); }
+    .mini-b.today { outline: 2px solid var(--volt-text); outline-offset: 1px; }
+    .mini-b-lbl { font-size: 12px; color: var(--ink-3); font-weight: 600; }
+
+    .cup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .cup-btn {
+      min-height: 48px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    }
+    .cup-btn b { font-size: 13px; font-weight: 700; color: var(--ink); }
+    .cup-btn span { font-size: 12px; font-weight: 400; color: var(--ink-3); }
+    .prot-open-btn {
+      width: 100%; min-height: 46px; margin-top: 10px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--ink); font-size: 13.5px; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+
+    /* Routine Items — Clean 42px Touch Buttons */
+    .rt-vitem {
+      border-radius: 16px; padding: 14px 15px;
+      border: 1px solid var(--border); background: var(--surface);
+    }
+    .rt-vitem.active-rec { border-color: var(--volt-border); }
+    .rt-act-edit, .rt-act-go { min-height: 42px; padding: 8px 13px; border-radius: 11px; font-size: 13px; }
+
+    /* Live Workout Studio — Crisp Active Set vs Calm Completed Set */
+    .set-row { padding: 7px 5px; border-radius: 12px; margin-bottom: 4px; }
+    .set-row.is-next {
+      background: var(--surface-2);
+      border: 1.5px solid var(--volt-border);
+    }
+    .set-row.done { opacity: 0.72; }
+    .set-idx, .num-in, .rir-box { height: 44px; border-radius: 11px; font-size: 14.5px; }
+    .chk-pill {
+      height: 44px; min-width: 46px; border-radius: 11px; font-size: 13px; font-weight: 700;
+    }
+    .chk-pill.on { background: var(--teal); border-color: var(--teal); color: #ffffff; }
+
+    /* Accessible Bottom Navigation Dock with Top Active Indicator Bar */
+    .dock {
+      border-radius: 24px;
+      padding: 6px;
+      border: 1px solid var(--border-strong);
+    }
+    .dock-btn {
+      position: relative;
+      height: 54px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-3);
+    }
+    .dock-btn.active::before {
+      content: "";
+      position: absolute;
+      top: 4px; left: 50%; transform: translateX(-50%);
+      width: 22px; height: 3px; border-radius: 99px;
+      background: var(--volt);
+    }
+    .dock-btn.active {
+      background: var(--volt-soft);
+      color: var(--volt-text);
+    }
+    .dock-btn.active svg { color: var(--volt-text); stroke: var(--volt-text); }
+
+    /* Frosted 28px Bottom Sheet & Clean Accent Swatch */
+    .sheet-bg { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .sheet { border-radius: 28px 28px 0 0; padding: 14px 20px calc(28px + var(--safe-bottom)); }
+    .swatch-dot {
+      display: inline-block; width: 11px; height: 11px; border-radius: 50%;
+      margin-right: 6px; vertical-align: -1px;
+    }
+
+    /* Background Reliability Status Strip (Settings) */
+    .bg-status-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;
+    }
+    .bg-stat-tile {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 8px; text-align: center;
+    }
+    .bg-stat-tile .lbl { font-size: 12px; color: var(--ink-3); font-weight: 600; }
+    .bg-stat-tile .val { font-size: 12.5px; font-weight: 700; margin-top: 3px; color: var(--ink); }
+    .bg-stat-tile.ok { border-color: var(--teal-border); }
+    .bg-stat-tile.ok .val { color: var(--teal-text); }
+    .bg-stat-tile.warn { border-color: var(--volt-border); }
+    .bg-stat-tile.warn .val { color: var(--volt-text); }
+
+    /* Collapsible Advanced Settings Panel (Progressive Disclosure) */
+    .adv-panel {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--r-lg); margin-bottom: 16px; overflow: hidden;
+    }
+    .adv-head {
+      width: 100%; padding: 16px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      text-align: left; min-height: 60px;
+    }
+    .adv-chev { transition: transform 220ms var(--ease); color: var(--ink-2); }
+    .adv-panel.open .adv-chev { transform: rotate(180deg); }
+    .adv-body { display: none; padding: 0 18px 18px; border-top: 1px solid var(--border); }
+    .adv-panel.open .adv-body { display: block; }
+    .adv-group { padding-top: 16px; }
+    .adv-group + .adv-group { margin-top: 16px; border-top: 1px solid var(--border); }
+
   </style>
 </head>
 <body>
@@ -1374,23 +1674,20 @@
       <div class="brand-mark">
         <div class="brand-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <polyline points="7 10 12 5 17 10" stroke="#7daeff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polyline points="7 10 12 5 17 10" stroke="var(--volt-text)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
             <line x1="4" y1="17" x2="20" y2="17" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
-            <rect x="6" y="13.5" width="2.4" height="7" rx="1" fill="#346ce0"/>
-            <rect x="15.6" y="13.5" width="2.4" height="7" rx="1" fill="#346ce0"/>
+            <rect x="6" y="13.5" width="2.4" height="7" rx="1" fill="var(--volt)"/>
+            <rect x="15.6" y="13.5" width="2.4" height="7" rx="1" fill="var(--volt)"/>
             <rect x="3.5" y="14.7" width="1.8" height="4.6" rx="0.8" fill="var(--ink)"/>
             <rect x="18.7" y="14.7" width="1.8" height="4.6" rx="0.8" fill="var(--ink)"/>
           </svg>
         </div>
         <span class="brand-word">SET<span>ARC</span></span>
       </div>
-      <div style="display:flex;align-items:center;gap:6px;">
-        <span class="date-pill" id="today-date-pill">12.10 목</span>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span class="date-pill" id="today-date-pill">12.11 금</span>
         <button class="icon-sq" onclick="openHelpHubSheet()" aria-label="사용법 가이드">
           <svg class="ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        </button>
-        <button class="icon-sq" onclick="switchTab('setup')" aria-label="설정">
-          <svg class="ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
     </header>
@@ -1412,12 +1709,12 @@
         <button class="readiness-ring-btn" onclick="openReadinessSheet()" aria-label="훈련 준비도 상세">
           <svg width="76" height="76" viewBox="0 0 76 76" style="transform:rotate(-90deg);">
             <circle cx="38" cy="38" r="31" fill="none" stroke="var(--surface-3)" stroke-width="6"/>
-            <circle id="ring-arc" cx="38" cy="38" r="31" fill="none" stroke="#7daeff" stroke-width="6" stroke-linecap="round"
+            <circle id="ring-arc" cx="38" cy="38" r="31" fill="none" stroke="var(--volt)" stroke-width="6" stroke-linecap="round"
               stroke-dasharray="194.8" stroke-dashoffset="24" style="transition:stroke-dashoffset 600ms var(--ease);"/>
           </svg>
           <div class="ring-center">
             <span id="ring-score" class="num" style="font-size:16px;font-weight:700;color:var(--ink);line-height:1;">92%</span>
-            <span id="ring-lbl" style="font-size:10px;font-weight:700;color:var(--ink-2);margin-top:2px;">증량 가능</span>
+            <span id="ring-lbl" style="font-size:12px;font-weight:600;color:var(--ink-2);margin-top:2px;">준비됨</span>
           </div>
         </button>
       </div>
@@ -1438,37 +1735,6 @@
       </div>
     </section>
 
-    <!-- 2. 3대 핵심 기능 빠른 바로가기 (루틴 짜기 · 운동 달력 · 체성분 연동) -->
-    <section class="quick-3">
-      <button class="quick-tile tap-card" onclick="switchTab('train')">
-        <div class="quick-tile-ico">
-          <svg class="ico-sm" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
-        </div>
-        <div>
-          <div class="quick-tile-title">루틴 짜기</div>
-          <div class="quick-tile-sub" id="qt-rt-sub">4개 루틴 편집</div>
-        </div>
-      </button>
-      <button class="quick-tile tap-card" onclick="jumpToLatestRecord()">
-        <div class="quick-tile-ico">
-          <svg class="ico-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        </div>
-        <div>
-          <div class="quick-tile-title">운동 달력</div>
-          <div class="quick-tile-sub" id="qt-cal-sub">이번 달 0회</div>
-        </div>
-      </button>
-      <button class="quick-tile tap-card" onclick="switchTab('body')">
-        <div class="quick-tile-ico">
-          <svg class="ico-sm" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        </div>
-        <div>
-          <div class="quick-tile-title">체성분 연동</div>
-          <div class="quick-tile-sub" id="qt-ib-sub">체성분·목표</div>
-        </div>
-      </button>
-    </section>
-
     <!-- 3. 내 루틴 바로 시작 · 편집 -->
     <div class="carousel-head" style="margin-top:8px;">
       <h2 class="h2">내 운동 루틴</h2>
@@ -1479,45 +1745,48 @@
     </div>
     <div class="rt-vlist" id="today-routine-carousel"></div>
 
-    <!-- 4. 이번 주 운동 페이스 & 오늘 수분·단백질 -->
-    <section class="bento-2">
-      <div class="bento-tile tap-card" onclick="switchTab('report'); setReportSub('volume')" style="cursor:pointer;">
-        <div>
-          <div style="display:flex;align-items:center;justify-content:space-between;">
-            <span class="cap">이번 주 운동</span>
-            <span id="bento-week-cnt" class="badge b-teal">0회</span>
+    <!-- 4. 이번 주 운동 페이스 & 오늘 수분·단백질 (큼직한 1열 카드) -->
+    <section class="home-stack">
+      <div class="home-metric-card tap-card" onclick="switchTab('report'); setReportSub('volume')" style="cursor:pointer;">
+        <div class="home-pace-row">
+          <div style="min-width:0;flex:1;">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+              <span class="h2">이번 주 운동</span>
+              <span id="bento-week-cnt" class="badge b-teal">0회</span>
+            </div>
+            <div style="font-size:26px;font-weight:700;letter-spacing:-0.6px;line-height:1.1;" class="num">
+              <span id="bento-week-sets">0</span><span style="font-size:14px;font-weight:600;color:var(--ink-2);margin-left:4px;">세트</span>
+            </div>
+            <div id="bento-mav-note" class="cap" style="color:var(--ink-3);margin-top:5px;"></div>
           </div>
-          <div style="font-size:21px;font-weight:700;margin-top:4px;letter-spacing:-0.5px;" class="num">
-            <span id="bento-week-sets">0</span><span style="font-size:12.5px;font-weight:700;color:var(--ink-2);margin-left:3px;">세트</span>
-          </div>
-          <div id="bento-mav-note" class="cap" style="font-size:11.5px;color:var(--ink-3);margin-top:1px;"></div>
+          <div class="home-pace-bars" id="bento-mini-bars"></div>
         </div>
-        <div class="mini-bars" id="bento-mini-bars"></div>
       </div>
 
-      <div class="bento-tile">
+      <div class="home-metric-card">
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="cap">오늘 수분</span>
-            <button onclick="undoWater()" class="cap" style="color:var(--ink-2);font-size:12px;padding:2px 5px;" title="직전 취소">↺</button>
+            <span class="h2">오늘 수분 · 단백질</span>
+            <button onclick="undoWater()" class="cap" style="color:var(--ink-2);padding:6px 10px;border-radius:9px;background:var(--surface-2);font-weight:600;" title="직전 수분 취소">↺ 취소</button>
           </div>
-          <div style="font-size:15px;font-weight:700;margin-top:2px;" class="num">
-            <span id="w-cur" style="color:var(--volt-text);">0</span><span class="cap"> / <span id="w-goal">2,400</span>ml</span>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:10px;">
+            <span class="cap">수분 섭취</span>
+            <span style="font-size:17px;font-weight:700;" class="num"><span id="w-cur" style="color:var(--volt-text);">0</span><span class="cap"> / <span id="w-goal">2,400</span>ml</span></span>
           </div>
           <div class="cup-grid">
-            <button class="cup-btn" onclick="addWater(170)"><b>+170</b><span>반 컵</span></button>
-            <button class="cup-btn" onclick="addWater(250)"><b>+250</b><span>한 컵</span></button>
-            <button class="cup-btn" onclick="addWater(500)"><b>+500</b><span>두 컵</span></button>
+            <button class="cup-btn" onclick="addWater(170)"><b>+170ml</b><span>반 컵</span></button>
+            <button class="cup-btn" onclick="addWater(250)"><b>+250ml</b><span>한 컵</span></button>
+            <button class="cup-btn" onclick="addWater(500)"><b>+500ml</b><span>두 컵</span></button>
           </div>
         </div>
 
-        <div style="border-top:1px solid var(--border);padding-top:8px;margin-top:6px;">
+        <div style="border-top:1px solid var(--border);padding-top:14px;margin-top:14px;">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="cap">단백질</span>
-            <span class="cap num" style="color:var(--ink);font-weight:600;"><span id="p-cur" style="color:var(--volt-text);">0</span> / <span id="p-goal">121</span>g</span>
+            <span class="cap">단백질 섭취</span>
+            <span style="font-size:17px;font-weight:700;" class="num"><span id="p-cur" style="color:var(--volt-text);">0</span><span class="cap"> / <span id="p-goal">121</span>g</span></span>
           </div>
           <button class="prot-open-btn" onclick="openProteinSheet()">
-            <svg class="ico-xs" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <svg class="ico-sm" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             <span>음식별 단백질 추가</span>
           </button>
         </div>
@@ -1899,77 +2168,39 @@
         <div class="eyebrow">PREFERENCES</div>
         <h1 class="h1">설정</h1>
       </div>
-      <span class="badge b-muted num" id="setup-ver-pill">v0.4</span>
+      <span class="badge b-muted num" id="setup-ver-pill">v0.5</span>
     </div>
 
+    <!-- 1. 휴식 타이머 · 백그라운드 알림 (최우선) -->
     <div class="card">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-        <div>
-          <div class="h2">앱 정보 · 법적 고지</div>
-          <div class="cap" style="margin-top:2px;">완전 무료 · 광고 없음 · 기기 내 안전 보관</div>
-        </div>
-        <span class="badge b-solid-volt num" id="setup-ver-badge">v0.4</span>
-      </div>
-      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:12.5px;color:var(--ink-2);line-height:1.65;">
-        <div style="display:flex;justify-content:space-between;"><span>앱 이름</span><b style="color:var(--ink);">SETARC</b></div>
-        <div style="display:flex;justify-content:space-between;"><span>현재 버전</span><b style="color:var(--ink);" id="setup-ver-text">v0.4 (완전 무료)</b></div>
-        <div style="display:flex;justify-content:space-between;"><span>빌드 일자</span><b style="color:var(--ink);" id="setup-build-date">2026.12.11</b></div>
-        <div style="display:flex;justify-content:space-between;"><span>오픈소스 라이선스</span><b style="color:var(--ink);">Capacitor (MIT)</b></div>
-        <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:12px;color:var(--ink-3);text-align:left;line-height:1.55;">
-          본 앱의 운동·체성분·영양 정보는 일반 피트니스 참고용이며 의학적 진단·치료를 대체하지 않습니다.
-        </div>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
-        <button type="button" class="btn-out" style="min-height:42px;font-size:12.5px;" onclick="openLegalDocumentSheet('privacy')">개인정보처리방침</button>
-        <button type="button" class="btn-out" style="min-height:42px;font-size:12.5px;" onclick="openLegalDocumentSheet('terms')">이용약관 · 면책</button>
-      </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
-        <button type="button" class="btn-out" style="min-height:42px;font-size:12.5px;" onclick="openLegalDocumentSheet('oss')">오픈소스 라이선스</button>
-        <button type="button" class="btn-out" style="min-height:42px;font-size:12.5px;" onclick="forceRefreshAppCache()">화면 캐시 새로고침</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="h2" style="margin-bottom:3px;">언어 · Language</div>
-      <div class="cap" style="margin-bottom:10px;">시스템 언어 자동 감지 또는 직접 선택</div>
-      <div class="seg" style="grid-template-columns:repeat(3,1fr);margin-bottom:0;" id="set-lang-seg">
-        <button class="seg-b" data-lang="auto" onclick="setAppLang('auto')">자동 (System)</button>
-        <button class="seg-b" data-lang="ko" onclick="setAppLang('ko')">한국어</button>
-        <button class="seg-b" data-lang="en" onclick="setAppLang('en')">English</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="h2" style="margin-bottom:3px;">화면 테마</div>
-      <div class="cap" style="margin-bottom:12px;">다크 · 라이트 화면 테마 선택</div>
-      <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;" id="set-theme-seg">
-        <button class="seg-b" data-theme="dark" onclick="setThemeMode('dark')">다크 모드 (기본)</button>
-        <button class="seg-b" data-theme="light" onclick="setThemeMode('light')">라이트 모드</button>
-      </div>
-    </div>
-
-    <div class="card">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
         <div class="h2">휴식 타이머 · 백그라운드 알림</div>
-        <span id="bg-perm-badge" class="badge b-muted">권한 확인 중</span>
+        <span id="bg-perm-badge" class="badge b-muted">확인 중</span>
       </div>
-      <div class="cap" style="margin-bottom:10px;">종목·강도에 맞춰 휴식시간 자동 계산 및 백그라운드 알림</div>
-      <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:8px;" id="set-autorest-seg">
+      <div class="cap" style="margin-bottom:12px;">화면이 꺼져도 정확한 알람(AlarmManager)으로 지연 없이 울립니다.</div>
+
+      <div class="bg-status-grid" id="bg-status-grid">
+        <div class="bg-stat-tile" id="st-tile-notif"><div class="lbl">알림 권한</div><div class="val" id="st-val-notif">확인 중</div></div>
+        <div class="bg-stat-tile" id="st-tile-alarm"><div class="lbl">정확한 알람</div><div class="val" id="st-val-alarm">확인 중</div></div>
+        <div class="bg-stat-tile" id="st-tile-batt"><div class="lbl">배터리 절전</div><div class="val" id="st-val-batt">확인 중</div></div>
+      </div>
+
+      <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:10px;" id="set-autorest-seg">
         <button class="seg-b" data-autorest="1" onclick="setAutoRestMode(true)">맞춤 자동 휴식 (추천)</button>
         <button class="seg-b" data-autorest="0" onclick="setAutoRestMode(false)">고정 시간 사용</button>
       </div>
-      <div id="set-autorest-panel" style="margin-bottom:10px;">
-        <div class="cap" style="margin-bottom:5px;color:var(--ink);">운동 목적 기준</div>
-        <div class="seg" style="grid-template-columns:repeat(4,1fr);margin-bottom:7px;" id="set-goal-seg">
+      <div id="set-autorest-panel" style="margin-bottom:12px;">
+        <div class="cap" style="margin-bottom:6px;color:var(--ink);font-weight:600;">운동 목적 기준</div>
+        <div class="seg" style="grid-template-columns:repeat(4,1fr);margin-bottom:8px;" id="set-goal-seg">
           <button class="seg-b" data-goal="auto" onclick="setTrainingGoal('auto')">체성분 자동</button>
-          <button class="seg-b" data-goal="cut" onclick="setTrainingGoal('cut')">감량·밀도</button>
+          <button class="seg-b" data-goal="cut" onclick="setTrainingGoal('cut')">감량</button>
           <button class="seg-b" data-goal="hypertrophy" onclick="setTrainingGoal('hypertrophy')">근비대</button>
-          <button class="seg-b" data-goal="strength" onclick="setTrainingGoal('strength')">근력·증량</button>
+          <button class="seg-b" data-goal="strength" onclick="setTrainingGoal('strength')">근력</button>
         </div>
         <div id="set-rest-summary" class="z2-note" style="margin-top:0;"></div>
       </div>
-      <div id="set-fixed-rest-wrap" style="margin-bottom:10px;">
-        <div class="cap" style="margin-bottom:5px;color:var(--ink);">고정 휴식 시간</div>
+      <div id="set-fixed-rest-wrap" style="margin-bottom:12px;">
+        <div class="cap" style="margin-bottom:6px;color:var(--ink);font-weight:600;">고정 휴식 시간</div>
         <div class="seg" style="grid-template-columns:repeat(4,1fr);margin-bottom:0;" id="set-rest-seg">
           <button class="seg-b" data-sec="60" onclick="setDefaultRest(60)">60초</button>
           <button class="seg-b" data-sec="90" onclick="setDefaultRest(90)">90초</button>
@@ -1977,86 +2208,155 @@
           <button class="seg-b" data-sec="150" onclick="setDefaultRest(150)">150초</button>
         </div>
       </div>
-      <div style="margin-bottom:10px;">
-        <div class="cap" style="margin-bottom:5px;color:var(--ink);">알림 시 다른 앱 음악 줄이기 (오디오 덕킹)</div>
-        <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:6px;" id="set-duck-seg">
-          <button class="seg-b" data-duck="1" onclick="setDuckAudio(true)">배경 음악 줄이기 ON (추천)</button>
-          <button class="seg-b" data-duck="0" onclick="setDuckAudio(false)">음악과 함께 섞기 OFF</button>
+      <div style="margin-bottom:12px;">
+        <div class="cap" style="margin-bottom:6px;color:var(--ink);font-weight:600;">배경 음악 줄이기 (오디오 덕킹)</div>
+        <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:10px;" id="set-duck-seg">
+          <button class="seg-b" data-duck="1" onclick="setDuckAudio(true)">음악 줄이기 ON</button>
+          <button class="seg-b" data-duck="0" onclick="setDuckAudio(false)">함께 섞기 OFF</button>
         </div>
-        <div class="cap" style="margin-bottom:5px;color:var(--ink);">휴식 종료 10초 전 단발 알림 (소리+진동 1회)</div>
-        <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:4px;" id="set-pre10-seg">
-          <button class="seg-b" data-pre10="1" onclick="setPreWarn10(true)">10초 전 알림 ON (추천)</button>
+        <div class="cap" style="margin-bottom:6px;color:var(--ink);font-weight:600;">휴식 종료 10초 전 단발 알림</div>
+        <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;" id="set-pre10-seg">
+          <button class="seg-b" data-pre10="1" onclick="setPreWarn10(true)">10초 전 알림 ON</button>
           <button class="seg-b" data-pre10="0" onclick="setPreWarn10(false)">10초 전 알림 OFF</button>
         </div>
-        <div class="cap" style="font-size:11px;color:var(--ink-3);line-height:1.45;">알림 순간에만 배경 음악을 살짝 줄이고 즉시 복귀합니다.</div>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;">
         <div style="display:flex;gap:8px;">
           <button class="btn-out" id="set-alert-btn" onclick="cycleAlertMode()" style="flex:1;">소리+진동 알림</button>
-          <button class="btn-teal" onclick="testAlertBeep()" style="width:115px;">즉시 테스트</button>
+          <button class="btn-teal" onclick="testAlertBeep()" style="width:118px;">즉시 테스트</button>
         </div>
-        <button class="btn-volt" id="btn-req-notif" onclick="requestNotifPermission()">백그라운드 알림 권한 허용하기</button>
+        <button class="btn-volt" id="btn-req-notif" onclick="requestNotifPermission()">상단바 타이머 알림 권한 허용하기</button>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;" id="bg-fix-btn-row">
+          <button class="btn-out" id="btn-exact-alarm" onclick="openExactAlarmSettingsUI()" style="font-size:12.5px;">정확한 알람 허용</button>
+          <button class="btn-out" id="btn-batt-opt" onclick="openBatterySettingsUI()" style="font-size:12.5px;">배터리 제한 해제</button>
+        </div>
         <button class="btn-out" onclick="testBackgroundRest10s()">⏱ 10초 백그라운드 알림 테스트 (누르고 화면 끄기)</button>
       </div>
     </div>
 
+    <!-- 2. 화면 테마 · 포인트 컬러 · 언어 (1개 카드로 통합) -->
     <div class="card">
-      <div class="h2" style="margin-bottom:3px;">라운드숄더 보강 자동 포함</div>
-      <div class="cap" style="margin-bottom:10px;">상체 루틴 추천에 후면 어깨 보강 종목을 자동 포함합니다.</div>
-      <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:7px;" id="set-posture-seg">
-        <button class="seg-b" data-posture="1" onclick="setRoundShoulderCare(true)">자동 포함 ON (추천)</button>
-        <button class="seg-b" data-posture="0" onclick="setRoundShoulderCare(false)">자동 포함 OFF</button>
-      </div>
-      <div id="set-posture-summary" class="z2-note" style="margin-top:0;"></div>
-    </div>
+      <div class="h2" style="margin-bottom:4px;">화면 · 테마 · 언어</div>
+      <div class="cap" style="margin-bottom:14px;">눈에 편한 테마와 포인트 컬러를 선택하세요.</div>
 
-    <div class="card">
-      <div class="h2" style="margin-bottom:3px;">RIR 증량 제안 민감도</div>
-      <div class="cap" style="margin-bottom:12px;">컨디션에 맞춰 다음 주 자동 증량 기준을 선택하세요</div>
-      <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;" id="set-rir-seg">
-        <button class="seg-b" data-rir="2" onclick="setTargetRir(2)">표준 근비대 (RIR 1~2)</button>
-        <button class="seg-b" data-rir="3" onclick="setTargetRir(3)">피로 보호 (RIR 2~3)</button>
+      <div class="cap" style="margin-bottom:6px;color:var(--ink);font-weight:600;">포인트 컬러</div>
+      <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:12px;" id="set-accent-seg">
+        <button class="seg-b" data-accent="amber" onclick="setAccentTheme('amber')"><span class="swatch-dot" style="background:#ffb84e;"></span>웜 앰버 (기본)</button>
+        <button class="seg-b" data-accent="cobalt" onclick="setAccentTheme('cobalt')"><span class="swatch-dot" style="background:#3b76f6;"></span>코발트 블루</button>
       </div>
-    </div>
 
-    <div class="card">
-      <div class="h2" style="margin-bottom:3px;">기구 증량 단위 설정</div>
-      <div class="cap" style="margin-bottom:12px;">핀 머신·케이블 기본 증량 단위 선택</div>
-      <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;" id="set-mstep-seg">
-        <button class="seg-b" data-mstep="2.5" onclick="setMachineStep(2.5)">머신·케이블 2.5kg</button>
-        <button class="seg-b" data-mstep="5" onclick="setMachineStep(5)">머신·케이블도 5kg</button>
+      <div class="cap" style="margin-bottom:6px;color:var(--ink);font-weight:600;">화면 모드</div>
+      <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:12px;" id="set-theme-seg">
+        <button class="seg-b" data-theme="dark" onclick="setThemeMode('dark')">다크 모드 (기본)</button>
+        <button class="seg-b" data-theme="light" onclick="setThemeMode('light')">라이트 모드</button>
+      </div>
+
+      <div class="cap" style="margin-bottom:6px;color:var(--ink);font-weight:600;">언어 · Language</div>
+      <div class="seg" style="grid-template-columns:repeat(3,1fr);margin-bottom:0;" id="set-lang-seg">
+        <button class="seg-b" data-lang="auto" onclick="setAppLang('auto')">자동</button>
+        <button class="seg-b" data-lang="ko" onclick="setAppLang('ko')">한국어</button>
+        <button class="seg-b" data-lang="en" onclick="setAppLang('en')">English</button>
       </div>
     </div>
 
-    <div class="card">
-      <div class="h2" style="margin-bottom:3px;">첫 세트 미달 시 다음 세트 횟수 자동 조절</div>
-      <div class="cap" style="margin-bottom:12px;">여력(RIR)에 맞춰 남은 세트 목표 횟수를 자동 조절합니다.</div>
-      <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;" id="set-autorep-seg">
-        <button class="seg-b" data-auto="1" onclick="setAutoNextReps(true)">자동 조절 ON (추천)</button>
-        <button class="seg-b" data-auto="0" onclick="setAutoNextReps(false)">자동 조절 OFF</button>
+    <!-- 3. 고급 트레이닝 설정 (접이식 아코디언 — Progressive Disclosure) -->
+    <div class="adv-panel" id="setup-adv-panel">
+      <button type="button" class="adv-head" onclick="toggleAdvancedSetupPanel()">
+        <div style="min-width:0;flex:1;">
+          <div class="h2">고급 트레이닝 설정</div>
+          <div class="cap" style="margin-top:2px;color:var(--ink-3);">RIR 증량 민감도 · 라운드숄더 보강 · 증량 단위 · 횟수 자동 조절</div>
+        </div>
+        <svg class="ico-sm adv-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="adv-body">
+        <div class="adv-group">
+          <div style="font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:3px;">라운드숄더 보강 자동 포함</div>
+          <div class="cap" style="margin-bottom:10px;">상체 루틴 추천에 후면 어깨 보강 종목을 자동 포함합니다.</div>
+          <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:8px;" id="set-posture-seg">
+            <button class="seg-b" data-posture="1" onclick="setRoundShoulderCare(true)">자동 포함 ON</button>
+            <button class="seg-b" data-posture="0" onclick="setRoundShoulderCare(false)">자동 포함 OFF</button>
+          </div>
+          <div id="set-posture-summary" class="z2-note" style="margin-top:0;"></div>
+        </div>
+
+        <div class="adv-group">
+          <div style="font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:3px;">RIR 증량 제안 민감도</div>
+          <div class="cap" style="margin-bottom:10px;">컨디션에 맞춰 다음 주 자동 증량 기준을 선택하세요.</div>
+          <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;" id="set-rir-seg">
+            <button class="seg-b" data-rir="2" onclick="setTargetRir(2)">표준 근비대 (RIR 1~2)</button>
+            <button class="seg-b" data-rir="3" onclick="setTargetRir(3)">피로 보호 (RIR 2~3)</button>
+          </div>
+        </div>
+
+        <div class="adv-group">
+          <div style="font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:3px;">기구 증량 단위 설정</div>
+          <div class="cap" style="margin-bottom:10px;">핀 머신·케이블 기본 증량 단위 선택</div>
+          <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;" id="set-mstep-seg">
+            <button class="seg-b" data-mstep="2.5" onclick="setMachineStep(2.5)">머신·케이블 2.5kg</button>
+            <button class="seg-b" data-mstep="5" onclick="setMachineStep(5)">머신·케이블 5kg</button>
+          </div>
+        </div>
+
+        <div class="adv-group">
+          <div style="font-size:14.5px;font-weight:600;color:var(--ink);margin-bottom:3px;">첫 세트 미달 시 다음 세트 횟수 자동 조절</div>
+          <div class="cap" style="margin-bottom:10px;">여력(RIR)에 맞춰 남은 세트 목표 횟수를 자동 조절합니다.</div>
+          <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;" id="set-autorep-seg">
+            <button class="seg-b" data-auto="1" onclick="setAutoNextReps(true)">자동 조절 ON</button>
+            <button class="seg-b" data-auto="0" onclick="setAutoNextReps(false)">자동 조절 OFF</button>
+          </div>
+        </div>
       </div>
     </div>
 
+    <!-- 4. 데이터 백업 · 내보내기 -->
     <div class="card">
-      <div class="h2" style="margin-bottom:3px;">데이터 내보내기 · 기기 백업</div>
-      <div class="cap" style="margin-bottom:12px;">계정 없이 기기 내부에만 안전하게 저장됩니다</div>
+      <div class="h2" style="margin-bottom:4px;">데이터 백업 · 내보내기</div>
+      <div class="cap" style="margin-bottom:12px;">계정 없이 기기 내부에만 안전하게 저장됩니다.</div>
       <div style="display:flex;flex-direction:column;gap:8px;">
-        <button class="btn-volt" onclick="exportCSV()">
-          <svg class="ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          <span>CSV 내보내기 (엑셀 / 구글 시트)</span>
-        </button>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
           <button class="btn-out" onclick="exportBackup()">JSON 백업</button>
           <button class="btn-out" onclick="document.getElementById('import-file').click()">백업 복원</button>
           <input type="file" id="import-file" accept=".json,application/json,*/*" style="display:none;" onchange="importBackup(event)" />
         </div>
+        <button class="btn-out" onclick="exportCSV()">
+          <svg class="ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span>CSV 내보내기 (엑셀 / 구글 시트)</span>
+        </button>
         <button class="btn-out" onclick="openOnboardingTutorial(0)" style="color:var(--volt-text);border-color:var(--volt-border);">
           <span>앱 사용법 튜토리얼 다시 보기</span>
         </button>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-          <button class="btn-out" style="font-size:12px;" onclick="loadSampleData()">샘플 기록 불러오기</button>
-          <button class="btn-danger" style="font-size:12px;" onclick="resetFreshUserData()">기록 전체 초기화</button>
+          <button class="btn-out" style="font-size:13px;" onclick="loadSampleData()">샘플 기록 불러오기</button>
+          <button class="btn-danger" style="font-size:13px;" onclick="resetFreshUserData()">기록 전체 초기화</button>
         </div>
+      </div>
+    </div>
+
+    <!-- 5. 앱 정보 · 법적 고지 (하단 배치) -->
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <div>
+          <div class="h2">앱 정보 · 법적 고지</div>
+          <div class="cap" style="margin-top:2px;">완전 무료 · 광고 없음 · 기기 내 안전 보관</div>
+        </div>
+        <span class="badge b-solid-volt num" id="setup-ver-badge">v0.5</span>
+      </div>
+      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:13px 14px;font-size:13px;color:var(--ink-2);line-height:1.7;">
+        <div style="display:flex;justify-content:space-between;"><span>앱 이름</span><b style="color:var(--ink);">SETARC</b></div>
+        <div style="display:flex;justify-content:space-between;"><span>현재 버전</span><b style="color:var(--ink);" id="setup-ver-text">v0.5 (완전 무료)</b></div>
+        <div style="display:flex;justify-content:space-between;"><span>빌드 일자</span><b style="color:var(--ink);" id="setup-build-date">2026.12.11</b></div>
+        <div style="display:flex;justify-content:space-between;"><span>오픈소스 라이선스</span><b style="color:var(--ink);">Capacitor (MIT)</b></div>
+        <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:12px;color:var(--ink-3);text-align:left;line-height:1.55;">
+          본 앱의 운동·체성분·영양 정보는 일반 피트니스 참고용이며 의학적 진단·치료를 대체하지 않습니다.
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+        <button type="button" class="btn-out" style="font-size:13px;" onclick="openLegalDocumentSheet('privacy')">개인정보처리방침</button>
+        <button type="button" class="btn-out" style="font-size:13px;" onclick="openLegalDocumentSheet('terms')">이용약관 · 면책</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+        <button type="button" class="btn-out" style="font-size:13px;" onclick="openLegalDocumentSheet('oss')">오픈소스 라이선스</button>
+        <button type="button" class="btn-out" style="font-size:13px;" onclick="forceRefreshAppCache()">화면 캐시 새로고침</button>
       </div>
     </div>
   </main>
@@ -2134,7 +2434,7 @@
     </nav>
   </div>
 <script>
-const APP_VERSION = '0.4';
+const APP_VERSION = '0.5';
 const APP_BUILD_DATE = '2026.12.11';
 const APP_EDITION = 'free_store'; // 100% Free · Play Store Submission Ready (No Ads, No IAP)
 const LEGAL_URLS = {
@@ -2170,7 +2470,7 @@ function openLegalDocumentSheet(kind) {
         <div class="card" style="background:var(--surface-2);padding:13px 14px;font-size:12.5px;line-height:1.65;color:var(--ink-2);">
           <div><b style="color:var(--ink);">1. 일반 피트니스 참고 목적 (비의료 고지)</b><br/>본 앱에서 제공하는 운동 루틴, 중량·RIR 추천, 체성분 연동 가이드, 수분·단백질 및 유산소 제안은 <b>일반 피트니스 참고용이며 의학적 진단·치료·처방을 대체하지 않습니다.</b></div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">2. 안전 및 책임</b><br/>관절 통증, 어지러움, 심혈관·근골격계 기저질환이 있는 경우 운동을 중단하고 전문 의료진과 상담하세요. 모든 운동 수행의 최종 중량·강도 선택은 사용자 본인의 책임하에 안전하게 진행해야 합니다.</div>
-          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v0.4는 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
+          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v0.5는 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">4. 데이터 백업</b><br/>모든 기록은 기기 내부에만 저장되므로 기기 변경·초기화 전 설정의 JSON 백업 기능을 이용해 직접 보관해 주세요.</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
@@ -5301,7 +5601,7 @@ let state = {
   dailyLogs: {},
   inbody: JSON.parse(JSON.stringify(DEFAULT_INBODY)),
   lastOptimizedWeek: null,
-  prefs: { defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5 }
+  prefs: { defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', accent: 'amber', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5 }
 };
 
 let uiState = {
@@ -5394,7 +5694,7 @@ function loadState() {
       state.lastOptimizedWeek = p.lastOptimizedWeek || null;
       state.lastBlockRotation = p.lastBlockRotation || null;
       state.pro = Object.assign({ active: false, plan: null, trialEndsAt: null, trialUsed: false }, p.pro || {});
-      state.prefs = Object.assign({ defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto' }, p.prefs || {});
+      state.prefs = Object.assign({ defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', accent: 'amber', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto' }, p.prefs || {});
       state.workouts = (state.workouts || []).filter(w => w && typeof w === 'object' && w.date).map(w => {
         if (w.memo && (w.memo.includes('반스') || w.memo.includes('르무통'))) w.memo = '';
         const cleanEx = sanitizeExercisesList(w.exercises).map(e => {
@@ -5428,7 +5728,7 @@ function loadState() {
     lastOptimizedWeek: null,
     lastBlockRotation: null,
     pro: { active: false, plan: null, trialEndsAt: null, trialUsed: false },
-    prefs: { defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto' }
+    prefs: { defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', accent: 'amber', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto' }
   };
   saveState();
 }
@@ -6643,29 +6943,70 @@ function initNativeRestBridge() {
   } catch (e) {}
 }
 
+function setBgTile(idTile, idVal, ok, okTxt, warnTxt) {
+  const t = document.getElementById(idTile), v = document.getElementById(idVal);
+  if (t) { t.classList.toggle('ok', !!ok); t.classList.toggle('warn', !ok); }
+  if (v) v.textContent = ok ? okTxt : warnTxt;
+}
+function openExactAlarmSettingsUI() {
+  const np = getNativeRestPlugin();
+  if (np && typeof np.openExactAlarmSettings === 'function') {
+    np.openExactAlarmSettings().catch(() => {});
+    showToast('알람 및 리마인더 허용을 켜고 돌아오세요');
+    return;
+  }
+  showToast('안드로이드 앱에서 설정할 수 있습니다');
+}
+function openBatterySettingsUI() {
+  const np = getNativeRestPlugin();
+  if (np && typeof np.openBatterySettings === 'function') {
+    np.openBatterySettings().catch(() => {});
+    showToast('배터리 → 제한 없음(최적화 해제)을 선택하면 화면 꺼짐 지연이 사라집니다');
+    return;
+  }
+  showToast('안드로이드 앱 정보 → 배터리 → 제한 없음으로 설정하세요');
+}
 function updateNotifPermUI() {
   const badge = document.getElementById('bg-perm-badge');
   const btn = document.getElementById('btn-req-notif');
+  const fixRow = document.getElementById('bg-fix-btn-row');
   if (!badge) return;
   const np = getNativeRestPlugin();
   if (np) {
+    if (fixRow) fixRow.style.display = 'grid';
     np.getNotifPermissionStatus().then(res => {
-      if (res && res.granted) {
-        badge.textContent = '네이티브 알림 허용됨 ✓'; badge.className = 'badge b-teal';
+      const notifOk = !!(res && res.granted);
+      const exactOk = res && typeof res.exactAlarmGranted === 'boolean' ? res.exactAlarmGranted : true;
+      const battOk = res && typeof res.batteryUnrestricted === 'boolean' ? res.batteryUnrestricted : false;
+      setBgTile('st-tile-notif', 'st-val-notif', notifOk, '허용됨 ✓', '허용 필요');
+      setBgTile('st-tile-alarm', 'st-val-alarm', exactOk, '허용됨 ✓', '권장 설정');
+      setBgTile('st-tile-batt', 'st-val-batt', battOk, '제한 없음 ✓', '절전 중');
+      if (notifOk && exactOk) {
+        badge.textContent = battOk ? '정밀 알림 준비 완료 ✓' : '알림 허용됨 ✓';
+        badge.className = 'badge b-teal';
+        if (btn) btn.style.display = 'none';
+      } else if (notifOk) {
+        badge.textContent = '정확한 알람 허용 권장';
+        badge.className = 'badge b-volt';
         if (btn) btn.style.display = 'none';
       } else {
-        badge.textContent = '네이티브 알림 허용 필요'; badge.className = 'badge b-volt';
-        if (btn) { btn.style.display = 'inline-flex'; btn.textContent = '상단바 실시간 타이머 알림 허용하기'; }
+        badge.textContent = '알림 권한 필요';
+        badge.className = 'badge b-volt';
+        if (btn) { btn.style.display = 'inline-flex'; btn.textContent = '상단바 타이머 알림 권한 허용하기'; }
       }
     }).catch(() => {});
     return;
   }
+  if (fixRow) fixRow.style.display = 'none';
   if (!('Notification' in window)) {
     badge.textContent = '미지원 브라우저'; badge.className = 'badge b-muted';
     if (btn) btn.style.display = 'none';
     return;
   }
   const perm = Notification.permission;
+  setBgTile('st-tile-notif', 'st-val-notif', perm === 'granted', '허용됨 ✓', '허용 필요');
+  setBgTile('st-tile-alarm', 'st-val-alarm', true, '웹 모드', '웹 모드');
+  setBgTile('st-tile-batt', 'st-val-batt', true, '웹 모드', '웹 모드');
   if (perm === 'granted') {
     badge.textContent = '백그라운드 허용됨 ✓'; badge.className = 'badge b-teal';
     if (btn) btn.style.display = 'none';
@@ -6677,6 +7018,11 @@ function updateNotifPermUI() {
     if (btn) { btn.style.display = 'inline-flex'; btn.textContent = '백그라운드 알림 권한 허용하기'; }
   }
 }
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) {
+    try { updateNotifPermUI(); } catch (e) {}
+  }
+});
 
 async function requestNotifPermission() {
   const np = getNativeRestPlugin();
@@ -6712,16 +7058,16 @@ async function requestNotifPermission() {
 function testBackgroundRest10s() {
   const np = getNativeRestPlugin();
   if (np) {
-    np.requestNotifPermission().catch(() => {});
-    startFloatingRest(15, '15초 테스트 · 상단바 카운트다운 + 10초 전 단발 알림 확인');
-    showToast('15초 네이티브 타이머 시작! 상단바 카운트다운과 10초 전 알림을 확인하세요');
+    np.requestNotifPermission().then(() => updateNotifPermUI()).catch(() => {});
+    startFloatingRest(10, '10초 정밀 알람 테스트 · 지금 화면을 꺼서 3·2·1 및 완료 알림 확인');
+    showToast('10초 타이머 시작! 지금 화면을 끄고 10초 뒤 정확한 알림을 확인하세요');
     return;
   }
   if ('Notification' in window && Notification.permission === 'default') {
     Notification.requestPermission().then(() => updateNotifPermUI()).catch(() => {});
   }
-  startFloatingRest(15, '15초 테스트 · 10초 전 단발 알림 확인');
-  showToast('15초 타이머 시작! 화면을 끄거나 노래를 틀어두고 확인해 보세요');
+  startFloatingRest(10, '10초 테스트 · 화면을 꺼두고 완료 알림 확인');
+  showToast('10초 타이머 시작! 화면을 끄거나 노래를 틀어두고 확인해 보세요');
 }
 
 let alertWavUrls = null;
@@ -7133,7 +7479,7 @@ function renderToday() {
 
   document.getElementById('bento-week-cnt').textContent = `${weekW.length}회`;
   document.getElementById('bento-week-sets').textContent = weekSets;
-  document.getElementById('bento-mav-note').textContent = `${mavCount}/13 부위 최소세트 달성`;
+  document.getElementById('bento-mav-note').textContent = `${mavCount}/${Object.keys(MUSCLE_GUIDE).length} 부위 적정 도달`;
 
   const wDays = ['월','화','수','목','금','토','일'], dayVols = [];
   for (let i = 0; i < 7; i++) {
@@ -8752,18 +9098,32 @@ function setPreWarn10(on) {
 function setTargetRir(r) { state.prefs.targetRir = r; saveState(); syncSetupUI(); showToast(r === 2 ? '표준 근비대(RIR 1~2) 적용' : '피로 보호(RIR 2~3) 적용'); }
 function setMachineStep(s) { state.prefs.machineStep = Number(s) === 5 ? 5 : 2.5; saveState(); syncSetupUI(); if (activeSession) renderSessionStudio(); showToast(`머신·케이블 기본 증량 단위: ${state.prefs.machineStep}kg`); }
 function setAutoNextReps(on) { state.prefs.autoNextReps = !!on; saveState(); syncSetupUI(); showToast(on ? '첫 세트 여력 부족 시 다음 세트 횟수 자동 조절 ON' : '다음 세트 횟수 자동 조절 OFF'); }
-function applyTheme(mode) {
+function applyTheme(mode, accent) {
   const isLight = mode === 'light';
+  const acc = (accent || (state && state.prefs && state.prefs.accent) || 'amber') === 'cobalt' ? 'cobalt' : 'amber';
   document.body.classList.toggle('theme-light', isLight);
+  document.body.classList.toggle('accent-cobalt', acc === 'cobalt');
   const meta = document.getElementById('meta-theme-color');
-  if (meta) meta.setAttribute('content', isLight ? '#f2f4f8' : '#0c0e13');
+  if (meta) meta.setAttribute('content', isLight ? '#f3f4f7' : '#14161b');
 }
 function setThemeMode(mode) {
   state.prefs.theme = mode === 'light' ? 'light' : 'dark';
   saveState();
-  applyTheme(state.prefs.theme);
+  applyTheme(state.prefs.theme, state.prefs.accent || 'amber');
   syncSetupUI();
   showToast(state.prefs.theme === 'light' ? '라이트 모드가 적용되었습니다' : '다크 모드가 적용되었습니다');
+}
+function setAccentTheme(accent) {
+  state.prefs.accent = accent === 'cobalt' ? 'cobalt' : 'amber';
+  saveState();
+  applyTheme(state.prefs.theme || 'dark', state.prefs.accent);
+  syncSetupUI();
+  renderToday();
+  showToast(state.prefs.accent === 'cobalt' ? '코발트 블루 포인트 컬러가 적용되었습니다' : '웜 앰버(기본) 포인트 컬러가 적용되었습니다');
+}
+function toggleAdvancedSetupPanel() {
+  const el = document.getElementById('setup-adv-panel');
+  if (el) el.classList.toggle('open');
 }
 function setEcgZone2Safe(on) {
   state.prefs.ecgZone2Safe = !!on;
@@ -8783,7 +9143,9 @@ function syncSetupUI() {
   const rest = state.prefs.defaultRest || 90, rir = state.prefs.targetRir || 2, autoR = state.prefs.autoNextReps !== false;
   const theme = state.prefs.theme === 'light' ? 'light' : 'dark';
   const ecgSafe = state.prefs.ecgZone2Safe !== false;
-  applyTheme(theme);
+  const accent = state.prefs.accent === 'cobalt' ? 'cobalt' : 'amber';
+  applyTheme(theme, accent);
+  document.querySelectorAll('#set-accent-seg .seg-b').forEach(b => b.classList.toggle('active', b.dataset.accent === accent));
   const vPill = document.getElementById('setup-ver-pill'); if (vPill) vPill.textContent = 'v' + APP_VERSION;
   const vBadge = document.getElementById('setup-ver-badge'); if (vBadge) vBadge.textContent = 'v' + APP_VERSION;
   const vTxt = document.getElementById('setup-ver-text');
@@ -8866,7 +9228,7 @@ function importBackup(e) {
     try {
       const p = JSON.parse(r.result);
       if (Array.isArray(p.workouts) && Array.isArray(p.routines)) {
-        const mergedPrefs = Object.assign({ defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: true }, p.prefs || {});
+        const mergedPrefs = Object.assign({ defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', accent: 'amber', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: true }, p.prefs || {});
         mergedPrefs.onboardingDone = true;
         state = Object.assign({ dailyLogs: {}, inbody: JSON.parse(JSON.stringify(CLEAN_DEFAULT_INBODY)), lastOptimizedWeek: null, lastBlockRotation: null }, p, { prefs: mergedPrefs });
         saveState();
@@ -9950,7 +10312,21 @@ const PHRASE_EN = [
   ['즉시 테스트', 'Test Now'],
   ['백그라운드 알림 권한 허용하기', 'Allow Background Alerts'],
   ['상단바 실시간 타이머 알림 허용하기', 'Allow Status-Bar Timer Alerts'],
-  ['⏱ 10초 백그라운드 알림 테스트 (누르고 화면 끄기)', '⏱ 15s Background Alert Test'],
+  ['⏱ 10초 백그라운드 알림 테스트 (누르고 화면 끄기)', '⏱ 10s Background Alarm Test (Turn Screen Off)'],
+  ['화면 · 테마 · 언어', 'Display · Theme · Language'],
+  ['포인트 컬러', 'Accent Color'],
+  ['웜 앰버 (기본)', 'Warm Amber (Default)'],
+  ['코발트 블루', 'Cobalt Blue'],
+  ['화면 모드', 'Appearance'],
+  ['고급 트레이닝 설정', 'Advanced Training Settings'],
+  ['정확한 알람 허용', 'Allow Exact Alarms'],
+  ['배터리 제한 해제', 'Unrestricted Battery'],
+  ['정확한 알람', 'Exact Alarm'],
+  ['배터리 절전', 'Battery'],
+  ['알림 권한', 'Notifications'],
+  ['오늘 수분 · 단백질', 'Today Hydration & Protein'],
+  ['수분 섭취', 'Water'],
+  ['단백질 섭취', 'Protein'],
   ['상체 루틴 추천에 후면 어깨 보강 종목을 자동 포함합니다.', 'Automatically adds rear-delt work to upper-body splits.'],
   ['RIR 증량 제안 민감도', 'RIR Progression Sensitivity'],
   ['컨디션에 맞춰 다음 주 자동 증량 기준을 선택하세요', 'Choose how aggressively loads progress'],

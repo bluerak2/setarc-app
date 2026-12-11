@@ -1,13 +1,13 @@
-# SETARC (셋아크) v0.4 — Android (완전 무료 · 플레이스토어 출시 준비 완료)
+# SETARC (셋아크) v0.5 — Android (완전 무료 · UX/UI 전면 개편 & 정밀 백그라운드 알람)
 
-**SETARC (Set + Arc)**는 RIR 기반 점진적 과부하 코칭, 주 2회 분할 루틴 추천, 실시간 근육 회복 히트맵, 음악 방해 없는 상단바 스마트 휴식 타이머를 광고·결제 없이 완전 무료로 제공하는 안드로이드 운동 기록 앱입니다.
-
-## v0.4 주요 구성
-- **앱 이름 / 패키지 ID**: `SETARC` / `app.setarc.workout`
-- **상표권·법적 심사 대응**:
-  - 모든 체성분 관련 UI를 `체성분(Body Composition)`으로 통일
-  - 비의료 피트니스 면책 고지, 오픈소스 라이선스(`Capacitor · MIT`), 개인정보처리방침·이용약관(`https://bluerak2.github.io/setarc-policy/`) 연결
-- **기존 REPUP 백업 호환**: 기존 앱에서 `JSON 백업`한 파일을 `SETARC`의 `설정 → 백업 복원`으로 불러오면 운동 기록과 루틴이 그대로 복원됩니다.
-- **GitHub Actions 자동 빌드**:
-  - `.github/workflows/build-apk.yml`: `package.json` 버전을 자동 읽어 `SETARC-v0.4-APK` (`SETARC-v0.4-android.apk`) 생성
-  - `.github/workflows/build-release-aab.yml`: Play Store 업로드용 `SETARC-v0.4-PlayStore-AAB` (`app-release.aab`) 생성
+## v0.5 주요 업데이트
+1. **백그라운드 휴식 알림 지연 버그 완전 해결**:
+   - 설정의 **10초 백그라운드 알림 테스트**가 버튼 그대로 정확히 **10초** 타이머로 실행되도록 수정
+   - Android 절전(Doze)·화면 꺼짐 지연을 막기 위해 **`AlarmManager` (`setAlarmClock` / `setExactAndAllowWhileIdle` + `RestAlarmReceiver`)** + **`elapsedRealtime` 전용 스케줄러** 이중 정밀 트리거 적용
+   - Android 13+ 화면 꺼짐 진동 누락 방지를 위해 **`VibrationAttributes.USAGE_ALARM`** 적용 및 오디오 스레드 독립 WakeLock 보호
+   - 설정 상단에 **3종 상태 배지(`알림 권한` · `정확한 알람` · `배터리 절전`)**와 1탭 시스템 설정 바로가기 추가
+2. **UX/UI 전면 개편 (직관성 · 단순함 · 고대비)**:
+   - **기본 테마: 웜 앰버(Warm Amber `#FFB84E` + 매트 다크 `#14161B`)** 적용 + 설정에서 **코발트 블루** 즉시 전환 가능 (다크/라이트 모두 지원)
+   - 홈 화면에서 하단 탭과 중복되던 상단 설정 아이콘 및 3칸 바로가기 타일 제거, 좁았던 2열 카드를 **큼직한 1열 풀폭 카드**로 개편
+   - 모든 핵심 버튼 **46~54px 터치 영역**, 최소 폰트 **12px+**, 하단 탭 **상단 활성 인디케이터 바**, **28px 블러 바텀시트** 적용
+   - 설정 화면을 사용 빈도순으로 재배치하고 고급 트레이닝 옵션 4종을 **접이식 아코디언**으로 단순화

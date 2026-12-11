@@ -1,5 +1,6 @@
 package app.setarc.workout;
 
+import android.app.AlarmManager;
 import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -18,6 +19,8 @@ import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import android.os.PowerManager;
+import android.os.SystemClock;
+import android.os.VibrationAttributes;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.os.VibratorManager;
@@ -25,6 +28,9 @@ import androidx.core.app.NotificationCompat;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
 
 public class RestTimerService extends Service {
     public static final String ACTION_START = "app.setarc.workout.ACTION_START";
@@ -47,27 +53,39 @@ public class RestTimerService extends Service {
     private static final int NOTIF_ID_ONGOING = 4101;
     private static final int NOTIF_ID_DONE = 4102;
 
+    private static final int REQ_ALARM_PRE10 = 5101;
+    private static final int REQ_ALARM_TICK3 = 5102;
+    private static final int REQ_ALARM_TICK2 = 5103;
+    private static final int REQ_ALARM_TICK1 = 5104;
+    private static final int REQ_ALARM_DONE = 5105;
+
+    private static final Object STATE_LOCK = new Object();
+    private static volatile RestTimerService activeInstance = null;
     private static volatile boolean running = false;
+    private static volatile long activeSessionId = 0L;
     private static volatile long currentEndTimeMs = 0L;
+    private static volatile long currentEndElapsedMs = 0L;
     private static volatile int currentTotalSec = 90;
 
-    private static final ExecutorService audioExecutor = Executors.newSingleThreadExecutor();
+    private static volatile String sTitle = "휴식 중";
+    private static volatile String sReason = "다음 세트 준비";
+    private static volatile String sNextLabel = "다음 세트";
+    private static volatile String sAlertMode = "both";
+    private static volatile boolean sDuckAudio = true;
+    private static volatile boolean sPreWarn10 = true;
 
-    private final Handler handler = new Handler(Looper.getMainLooper());
+    private static volatile boolean firedPre10 = false;
+    private static volatile int firedTickMask = 0; // bit1=1s, bit2=2s, bit3=3s
+    private static volatile boolean firedDone = false;
+
+    private static final ExecutorService audioExecutor = Executors.newSingleThreadExecutor();
+    private static final ScheduledExecutorService tickScheduler = Executors.newSingleThreadScheduledExecutor();
+    private ScheduledFuture<?> tickFuture = null;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private PowerManager.WakeLock wakeLock = null;
 
-    private String title = "휴식 중";
-    private String reason = "다음 세트 준비";
-    private String nextLabel = "다음 세트";
-    private String alertMode = "both";
-    private boolean duckAudio = true;
-    private boolean preWarn10 = true;
-
-    private boolean warned10s = false;
-    private int lastBeepSec = -1;
-
     public static boolean isRunning() {
-        return running && currentEndTimeMs > System.currentTimeMillis();
+        return running && SystemClock.elapsedRealtime() < currentEndElapsedMs;
     }
 
     public static long getCurrentEndTimeMs() {
@@ -81,7 +99,8 @@ public class RestTimerService extends Service {
     @Override
     public void onCreate() {
         super.onCreate();
-        createChannels();
+        activeInstance = this;
+        createChannels(this);
     }
 
     @Override
@@ -91,114 +110,292 @@ public class RestTimerService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        activeInstance = this;
         if (intent == null || intent.getAction() == null) {
             return START_NOT_STICKY;
         }
         String action = intent.getAction();
         if (ACTION_STOP.equals(action) || ACTION_SKIP.equals(action)) {
             boolean fromNotif = ACTION_SKIP.equals(action);
-            stopTimerInternal(fromNotif ? "stopped" : null);
+            stopTimerInternal(fromNotif ? "stopped" : null, false);
             return START_NOT_STICKY;
         }
 
         if (ACTION_ADD_15.equals(action)) {
             if (!running) return START_NOT_STICKY;
-            currentEndTimeMs = Math.max(System.currentTimeMillis() + 1000L, currentEndTimeMs + 15000L);
-            int rem = (int) Math.ceil((currentEndTimeMs - System.currentTimeMillis()) / 1000.0);
-            if (rem > currentTotalSec) currentTotalSec = rem;
-            if (rem > 12) warned10s = false;
-            lastBeepSec = -1;
+            long nowWall = System.currentTimeMillis();
+            long nowElapsed = SystemClock.elapsedRealtime();
+            long remMs = Math.max(1000L, (currentEndElapsedMs - nowElapsed) + 15000L);
+            synchronized (STATE_LOCK) {
+                activeSessionId++;
+                currentEndElapsedMs = nowElapsed + remMs;
+                currentEndTimeMs = nowWall + remMs;
+                int remSec = (int) Math.ceil(remMs / 1000.0);
+                if (remSec > currentTotalSec) currentTotalSec = remSec;
+                firedPre10 = !sPreWarn10 || remSec < 14;
+                firedTickMask = 0;
+                firedDone = false;
+            }
             refreshWakeLock();
+            scheduleExactAlarms(this);
             postOngoingNotification();
+            startElapsedTicker();
             SetarcRestPlugin.emitRestEvent("adjusted", currentEndTimeMs, currentTotalSec);
             return START_NOT_STICKY;
         }
 
         if (ACTION_START.equals(action)) {
-            currentEndTimeMs = intent.getLongExtra(EXTRA_END_TIME, System.currentTimeMillis() + 90000L);
-            currentTotalSec = intent.getIntExtra(EXTRA_TOTAL_SEC, 90);
+            long nowWall = System.currentTimeMillis();
+            long nowElapsed = SystemClock.elapsedRealtime();
+            long targetWall = intent.getLongExtra(EXTRA_END_TIME, nowWall + 90000L);
+            long remMs = Math.max(1000L, targetWall - nowWall);
+            int totalSec = intent.getIntExtra(EXTRA_TOTAL_SEC, (int) Math.ceil(remMs / 1000.0));
             String t = intent.getStringExtra(EXTRA_TITLE);
             String r = intent.getStringExtra(EXTRA_REASON);
             String nl = intent.getStringExtra(EXTRA_NEXT_LABEL);
             String am = intent.getStringExtra(EXTRA_ALERT_MODE);
-            if (t != null) title = t;
-            if (r != null) reason = r;
-            if (nl != null) nextLabel = nl;
-            if (am != null) alertMode = am;
-            duckAudio = intent.getBooleanExtra(EXTRA_DUCK_AUDIO, true);
-            preWarn10 = intent.getBooleanExtra(EXTRA_PRE_WARN_10, true);
+            boolean duck = intent.getBooleanExtra(EXTRA_DUCK_AUDIO, true);
+            boolean pre10 = intent.getBooleanExtra(EXTRA_PRE_WARN_10, true);
 
-            int rem = (int) Math.ceil((currentEndTimeMs - System.currentTimeMillis()) / 1000.0);
-            warned10s = !preWarn10 || rem < 14;
-            lastBeepSec = -1;
-            running = true;
+            synchronized (STATE_LOCK) {
+                activeSessionId = System.nanoTime();
+                currentEndTimeMs = nowWall + remMs;
+                currentEndElapsedMs = nowElapsed + remMs;
+                currentTotalSec = totalSec;
+                if (t != null) sTitle = t;
+                if (r != null) sReason = r;
+                if (nl != null) sNextLabel = nl;
+                if (am != null) sAlertMode = am;
+                sDuckAudio = duck;
+                sPreWarn10 = pre10;
+                int remSec = (int) Math.ceil(remMs / 1000.0);
+                firedPre10 = !sPreWarn10 || remSec < 14;
+                firedTickMask = 0;
+                firedDone = false;
+                running = true;
+            }
 
-            cancelDoneNotification();
+            cancelDoneNotification(this);
             refreshWakeLock();
             startForegroundWithNotif(buildOngoingNotification());
-            handler.removeCallbacks(tickRunnable);
-            handler.post(tickRunnable);
+            scheduleExactAlarms(this);
+            startElapsedTicker();
             return START_NOT_STICKY;
         }
 
         if (ACTION_UPDATE.equals(action)) {
-            if (!running) {
-                currentEndTimeMs = intent.getLongExtra(EXTRA_END_TIME, System.currentTimeMillis() + 30000L);
-                currentTotalSec = intent.getIntExtra(EXTRA_TOTAL_SEC, 90);
+            long nowWall = System.currentTimeMillis();
+            long nowElapsed = SystemClock.elapsedRealtime();
+            long targetWall = intent.getLongExtra(EXTRA_END_TIME, currentEndTimeMs > nowWall ? currentEndTimeMs : (nowWall + 30000L));
+            long remMs = Math.max(1000L, targetWall - nowWall);
+            int totalSec = intent.getIntExtra(EXTRA_TOTAL_SEC, currentTotalSec);
+            String am = intent.getStringExtra(EXTRA_ALERT_MODE);
+            boolean duck = intent.getBooleanExtra(EXTRA_DUCK_AUDIO, sDuckAudio);
+            boolean pre10 = intent.getBooleanExtra(EXTRA_PRE_WARN_10, sPreWarn10);
+
+            boolean wasRunning = running;
+            synchronized (STATE_LOCK) {
+                activeSessionId = System.nanoTime();
+                currentEndTimeMs = nowWall + remMs;
+                currentEndElapsedMs = nowElapsed + remMs;
+                currentTotalSec = totalSec;
+                if (am != null) sAlertMode = am;
+                sDuckAudio = duck;
+                sPreWarn10 = pre10;
+                int remSec = (int) Math.ceil(remMs / 1000.0);
+                firedPre10 = !sPreWarn10 || remSec < 14;
+                firedTickMask = 0;
+                firedDone = false;
                 running = true;
+            }
+
+            refreshWakeLock();
+            if (!wasRunning) {
                 startForegroundWithNotif(buildOngoingNotification());
             } else {
-                currentEndTimeMs = intent.getLongExtra(EXTRA_END_TIME, currentEndTimeMs);
-                currentTotalSec = intent.getIntExtra(EXTRA_TOTAL_SEC, currentTotalSec);
+                postOngoingNotification();
             }
-            String am = intent.getStringExtra(EXTRA_ALERT_MODE);
-            if (am != null) alertMode = am;
-            duckAudio = intent.getBooleanExtra(EXTRA_DUCK_AUDIO, duckAudio);
-            preWarn10 = intent.getBooleanExtra(EXTRA_PRE_WARN_10, preWarn10);
-            int rem = (int) Math.ceil((currentEndTimeMs - System.currentTimeMillis()) / 1000.0);
-            if (rem > 12 && preWarn10) warned10s = false;
-            lastBeepSec = -1;
-            refreshWakeLock();
-            postOngoingNotification();
-            handler.removeCallbacks(tickRunnable);
-            handler.post(tickRunnable);
+            scheduleExactAlarms(this);
+            startElapsedTicker();
             return START_NOT_STICKY;
         }
 
         return START_NOT_STICKY;
     }
 
-    private final Runnable tickRunnable = new Runnable() {
-        @Override
-        public void run() {
-            if (!running) return;
-            long remainingMs = currentEndTimeMs - System.currentTimeMillis();
-            int sec = (int) Math.ceil(remainingMs / 1000.0);
+    private void startElapsedTicker() {
+        stopElapsedTicker();
+        final long sessionAtStart = activeSessionId;
+        tickFuture = tickScheduler.scheduleAtFixedRate(() -> {
+            if (!running || sessionAtStart != activeSessionId) return;
+            long remMs = currentEndElapsedMs - SystemClock.elapsedRealtime();
+            int sec = (int) Math.ceil(remMs / 1000.0);
 
-            if (sec <= 0) {
-                if (lastBeepSec != 0) {
-                    lastBeepSec = 0;
-                    playChimeAsync(getApplicationContext(), "done", alertMode, duckAudio);
-                }
-                postDoneNotification();
-                stopTimerInternal("finished");
+            if (remMs <= 80L || sec <= 0) {
+                handleAlarmTrigger(getApplicationContext(), sessionAtStart, "done");
                 return;
             }
-
-            if (sec <= 10 && sec > 3 && !warned10s && preWarn10) {
-                warned10s = true;
-                playChimeAsync(getApplicationContext(), "pre10", alertMode, duckAudio);
+            if (sec <= 10 && sec > 3 && sPreWarn10 && !firedPre10) {
+                handleAlarmTrigger(getApplicationContext(), sessionAtStart, "pre10");
             }
-
-            if (sec <= 3 && sec >= 1 && lastBeepSec != sec) {
-                lastBeepSec = sec;
-                String key = sec == 3 ? "tick3" : (sec == 2 ? "tick2" : "tick1");
-                playChimeAsync(getApplicationContext(), key, alertMode, duckAudio);
+            if (sec == 3 && (firedTickMask & (1 << 3)) == 0) {
+                handleAlarmTrigger(getApplicationContext(), sessionAtStart, "tick3");
+            } else if (sec == 2 && (firedTickMask & (1 << 2)) == 0) {
+                handleAlarmTrigger(getApplicationContext(), sessionAtStart, "tick2");
+            } else if (sec == 1 && (firedTickMask & (1 << 1)) == 0) {
+                handleAlarmTrigger(getApplicationContext(), sessionAtStart, "tick1");
             }
+        }, 0L, 120L, TimeUnit.MILLISECONDS);
+    }
 
-            handler.postDelayed(this, 200L);
+    private void stopElapsedTicker() {
+        if (tickFuture != null) {
+            try { tickFuture.cancel(false); } catch (Exception ignored) {}
+            tickFuture = null;
         }
-    };
+    }
+
+    public static void handleAlarmTrigger(Context ctx, long sessionId, String eventType) {
+        boolean shouldFire = false;
+        String modeCopy;
+        boolean duckCopy;
+
+        synchronized (STATE_LOCK) {
+            if (!running || sessionId != activeSessionId) return;
+            modeCopy = sAlertMode;
+            duckCopy = sDuckAudio;
+
+            if ("pre10".equals(eventType)) {
+                if (!firedPre10 && sPreWarn10) {
+                    firedPre10 = true;
+                    shouldFire = true;
+                }
+            } else if ("tick3".equals(eventType)) {
+                if ((firedTickMask & (1 << 3)) == 0 && !firedDone) {
+                    firedTickMask |= (1 << 3);
+                    shouldFire = true;
+                }
+            } else if ("tick2".equals(eventType)) {
+                if ((firedTickMask & (1 << 2)) == 0 && !firedDone) {
+                    firedTickMask |= (1 << 2);
+                    shouldFire = true;
+                }
+            } else if ("tick1".equals(eventType)) {
+                if ((firedTickMask & (1 << 1)) == 0 && !firedDone) {
+                    firedTickMask |= (1 << 1);
+                    shouldFire = true;
+                }
+            } else if ("done".equals(eventType)) {
+                if (!firedDone) {
+                    firedDone = true;
+                    running = false;
+                    shouldFire = true;
+                }
+            }
+        }
+
+        if (!shouldFire) return;
+
+        playChimeAsync(ctx, eventType, modeCopy, duckCopy);
+
+        if ("done".equals(eventType)) {
+            cancelAllExactAlarms(ctx);
+            postDoneNotification(ctx);
+            SetarcRestPlugin.emitRestEvent("finished", 0L, 0);
+            RestTimerService inst = activeInstance;
+            if (inst != null) {
+                inst.stopTimerInternal(null, true);
+            }
+        }
+    }
+
+    private static void scheduleExactAlarms(Context ctx) {
+        cancelAllExactAlarms(ctx);
+        AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
+        if (am == null) return;
+
+        long nowWall = System.currentTimeMillis();
+        long remMs = Math.max(1000L, currentEndElapsedMs - SystemClock.elapsedRealtime());
+        long endWall = nowWall + remMs;
+        long sid = activeSessionId;
+
+        if (sPreWarn10 && remMs >= 13500L) {
+            scheduleSingleAlarm(ctx, am, REQ_ALARM_PRE10, endWall - 10000L, sid, "pre10", false);
+        }
+        if (remMs > 3400L) {
+            scheduleSingleAlarm(ctx, am, REQ_ALARM_TICK3, endWall - 3000L, sid, "tick3", false);
+        }
+        if (remMs > 2400L) {
+            scheduleSingleAlarm(ctx, am, REQ_ALARM_TICK2, endWall - 2000L, sid, "tick2", false);
+        }
+        if (remMs > 1400L) {
+            scheduleSingleAlarm(ctx, am, REQ_ALARM_TICK1, endWall - 1000L, sid, "tick1", false);
+        }
+        scheduleSingleAlarm(ctx, am, REQ_ALARM_DONE, endWall, sid, "done", true);
+    }
+
+    private static void scheduleSingleAlarm(Context ctx, AlarmManager am, int reqCode, long triggerWallMs, long sid, String type, boolean useAlarmClock) {
+        int piFlags = PendingIntent.FLAG_UPDATE_CURRENT;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            piFlags |= PendingIntent.FLAG_IMMUTABLE;
+        }
+        Intent i = new Intent(ctx, RestAlarmReceiver.class);
+        i.putExtra(RestAlarmReceiver.EXTRA_EVENT_TYPE, type);
+        i.putExtra(RestAlarmReceiver.EXTRA_SESSION_ID, sid);
+        PendingIntent pi = PendingIntent.getBroadcast(ctx, reqCode, i, piFlags);
+
+        boolean canExact = true;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            canExact = am.canScheduleExactAlarms();
+        }
+
+        try {
+            if (useAlarmClock && canExact && Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                Intent showIntent = new Intent(ctx, MainActivity.class);
+                showIntent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                PendingIntent showPi = PendingIntent.getActivity(ctx, 5200, showIntent, piFlags);
+                am.setAlarmClock(new AlarmManager.AlarmClockInfo(triggerWallMs, showPi), pi);
+            } else if (canExact) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerWallMs, pi);
+                } else {
+                    am.setExact(AlarmManager.RTC_WAKEUP, triggerWallMs, pi);
+                }
+            } else {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerWallMs, pi);
+                } else {
+                    am.set(AlarmManager.RTC_WAKEUP, triggerWallMs, pi);
+                }
+            }
+        } catch (SecurityException se) {
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerWallMs, pi);
+                }
+            } catch (Exception ignored) {}
+        } catch (Exception ignored) {}
+    }
+
+    private static void cancelAllExactAlarms(Context ctx) {
+        AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
+        if (am == null) return;
+        int piFlags = PendingIntent.FLAG_NO_CREATE;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            piFlags |= PendingIntent.FLAG_IMMUTABLE;
+        }
+        int[] codes = new int[]{REQ_ALARM_PRE10, REQ_ALARM_TICK3, REQ_ALARM_TICK2, REQ_ALARM_TICK1, REQ_ALARM_DONE};
+        for (int rc : codes) {
+            try {
+                Intent i = new Intent(ctx, RestAlarmReceiver.class);
+                PendingIntent pi = PendingIntent.getBroadcast(ctx, rc, i, piFlags);
+                if (pi != null) {
+                    am.cancel(pi);
+                    pi.cancel();
+                }
+            } catch (Exception ignored) {}
+        }
+    }
 
     private void startForegroundWithNotif(Notification notif) {
         if (Build.VERSION.SDK_INT >= 34) {
@@ -235,8 +432,8 @@ public class RestTimerService extends Service {
 
         NotificationCompat.Builder b = new NotificationCompat.Builder(this, CHANNEL_ONGOING)
             .setSmallIcon(R.drawable.ic_stat_setarc)
-            .setContentTitle(title != null && !title.isEmpty() ? title : "SETARC · 세트 휴식 중")
-            .setContentText(reason != null && !reason.isEmpty() ? reason : "다음 세트 준비")
+            .setContentTitle(sTitle != null && !sTitle.isEmpty() ? sTitle : "SETARC · 세트 휴식 중")
+            .setContentText(sReason != null && !sReason.isEmpty() ? sReason : "다음 세트 준비")
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setSilent(true)
@@ -256,20 +453,21 @@ public class RestTimerService extends Service {
         return b.build();
     }
 
-    private void postDoneNotification() {
+    private static void postDoneNotification(Context ctx) {
         try {
+            createChannels(ctx);
             int piFlags = PendingIntent.FLAG_UPDATE_CURRENT;
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 piFlags |= PendingIntent.FLAG_IMMUTABLE;
             }
-            Intent openIntent = new Intent(this, MainActivity.class);
+            Intent openIntent = new Intent(ctx, MainActivity.class);
             openIntent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-            PendingIntent openPi = PendingIntent.getActivity(this, 20, openIntent, piFlags);
+            PendingIntent openPi = PendingIntent.getActivity(ctx, 20, openIntent, piFlags);
 
-            Notification notif = new NotificationCompat.Builder(this, CHANNEL_DONE)
+            Notification notif = new NotificationCompat.Builder(ctx, CHANNEL_DONE)
                 .setSmallIcon(R.drawable.ic_stat_setarc)
                 .setContentTitle("SETARC · 휴식 완료!")
-                .setContentText("다음: " + (nextLabel != null ? nextLabel : "다음 세트를 시작하세요!"))
+                .setContentText("다음: " + (sNextLabel != null ? sNextLabel : "다음 세트를 시작하세요!"))
                 .setAutoCancel(true)
                 .setSilent(true)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
@@ -278,24 +476,23 @@ public class RestTimerService extends Service {
                 .setContentIntent(openPi)
                 .build();
 
-            NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+            NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
             if (nm != null) nm.notify(NOTIF_ID_DONE, notif);
         } catch (Exception ignored) {}
     }
 
-    private void cancelDoneNotification() {
+    private static void cancelDoneNotification(Context ctx) {
         try {
-            NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+            NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
             if (nm != null) nm.cancel(NOTIF_ID_DONE);
         } catch (Exception ignored) {}
     }
 
-    private void createChannels() {
+    private static void createChannels(Context ctx) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
-        NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+        NotificationManager nm = (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
         if (nm == null) return;
 
-        // Completely silent ongoing channel -> NEVER ducks music when timer starts or updates!
         NotificationChannel ongoing = new NotificationChannel(
             CHANNEL_ONGOING,
             "휴식 타이머 (상단바 카운트다운)",
@@ -307,7 +504,6 @@ public class RestTimerService extends Service {
         ongoing.setShowBadge(false);
         nm.createNotificationChannel(ongoing);
 
-        // Silent high-priority heads-up channel for rest complete banner (our AudioTrack handles exact ducked chime)
         NotificationChannel done = new NotificationChannel(
             CHANNEL_DONE,
             "휴식 완료 안내 배너",
@@ -324,7 +520,8 @@ public class RestTimerService extends Service {
             releaseWakeLock();
             PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
             if (pm != null) {
-                long durMs = Math.max(15000L, (currentEndTimeMs - System.currentTimeMillis()) + 6000L);
+                long remMs = Math.max(10000L, currentEndElapsedMs - SystemClock.elapsedRealtime());
+                long durMs = remMs + 8000L;
                 wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "SETARC:RestTimerWakeLock");
                 wakeLock.setReferenceCounted(false);
                 wakeLock.acquire(durMs);
@@ -341,43 +538,48 @@ public class RestTimerService extends Service {
         } catch (Exception ignored) {}
     }
 
-    private void stopTimerInternal(String eventAction) {
-        handler.removeCallbacks(tickRunnable);
-        running = false;
-        currentEndTimeMs = 0L;
-        releaseWakeLock();
+    private void stopTimerInternal(String eventAction, boolean delayServiceStopForChime) {
+        stopElapsedTicker();
+        cancelAllExactAlarms(this);
+        synchronized (STATE_LOCK) {
+            running = false;
+            currentEndTimeMs = 0L;
+            currentEndElapsedMs = 0L;
+        }
         if (eventAction != null) {
             SetarcRestPlugin.emitRestEvent(eventAction, 0L, 0);
         }
-        try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                stopForeground(STOP_FOREGROUND_REMOVE);
-            } else {
-                stopForeground(true);
-            }
-        } catch (Exception ignored) {}
-        stopSelf();
+        Runnable finishStop = () -> {
+            if (running) return;
+            releaseWakeLock();
+            try {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                    stopForeground(STOP_FOREGROUND_REMOVE);
+                } else {
+                    stopForeground(true);
+                }
+            } catch (Exception ignored) {}
+            stopSelf();
+        };
+        if (delayServiceStopForChime) {
+            mainHandler.postDelayed(finishStop, 1200L);
+        } else {
+            finishStop.run();
+        }
     }
 
     @Override
     public void onDestroy() {
-        handler.removeCallbacks(tickRunnable);
-        running = false;
+        stopElapsedTicker();
+        if (activeInstance == this) activeInstance = null;
         releaseWakeLock();
         super.onDestroy();
     }
 
-    /* =========================================================================
-       PRECISION TRANSIENT-DUCKING AUDIO CHIME & VIBRATION ENGINE
-       Requests AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK ONLY for the exact chime length,
-       and calls abandonAudioFocusRequest IMMEDIATELY in finally -> music stays 100%
-       loud at all other times (including when a new rest timer starts!).
-       ========================================================================= */
     public static void playChimeAsync(Context ctx, String type, String mode, boolean duckAudio) {
         if ("mute".equals(mode)) return;
         final Context appCtx = ctx.getApplicationContext();
 
-        // Trigger tactile vibration immediately on caller thread
         if ("both".equals(mode) || "vibe".equals(mode)) {
             vibrateForType(appCtx, type);
         }
@@ -406,12 +608,23 @@ public class RestTimerService extends Service {
                 timings = new long[]{115L};
             }
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                if (timings.length == 1) {
-                    v.vibrate(VibrationEffect.createOneShot(timings[0], VibrationEffect.DEFAULT_AMPLITUDE));
-                } else {
-                    v.vibrate(VibrationEffect.createWaveform(timings, -1));
-                }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                VibrationEffect effect = timings.length == 1
+                    ? VibrationEffect.createOneShot(timings[0], VibrationEffect.DEFAULT_AMPLITUDE)
+                    : VibrationEffect.createWaveform(timings, -1);
+                VibrationAttributes vAttrs = new VibrationAttributes.Builder()
+                    .setUsage(VibrationAttributes.USAGE_ALARM)
+                    .build();
+                v.vibrate(effect, vAttrs);
+            } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                VibrationEffect effect = timings.length == 1
+                    ? VibrationEffect.createOneShot(timings[0], VibrationEffect.DEFAULT_AMPLITUDE)
+                    : VibrationEffect.createWaveform(timings, -1);
+                AudioAttributes vAttrs = new AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_ALARM)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .build();
+                v.vibrate(effect, vAttrs);
             } else {
                 if (timings.length == 1) {
                     v.vibrate(timings[0]);
@@ -459,6 +672,16 @@ public class RestTimerService extends Service {
     }
 
     private static void playPcmChimeSync(Context ctx, String type, boolean duckAudio) {
+        PowerManager pm = (PowerManager) ctx.getSystemService(Context.POWER_SERVICE);
+        PowerManager.WakeLock chimeLock = null;
+        try {
+            if (pm != null) {
+                chimeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "SETARC:ChimeAudioLock");
+                chimeLock.setReferenceCounted(false);
+                chimeLock.acquire(3500L);
+            }
+        } catch (Exception ignored) {}
+
         final int sampleRate = 22050;
         double[][] notes;
         if ("pre10".equals(type)) {
@@ -503,7 +726,6 @@ public class RestTimerService extends Service {
                     legacyListener = focusChange -> {};
                     am.requestAudioFocus(legacyListener, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK);
                 }
-                // Let OS smoothly duck background music before chime starts
                 Thread.sleep(45L);
             }
 
@@ -522,7 +744,7 @@ public class RestTimerService extends Service {
             );
             track.write(pcm, 0, pcm.length);
             track.play();
-            Thread.sleep(playMs + 45L);
+            Thread.sleep(playMs + 50L);
         } catch (Exception ignored) {
         } finally {
             if (track != null) {
@@ -538,6 +760,11 @@ public class RestTimerService extends Service {
                     }
                 } catch (Exception ignored) {}
             }
+            try {
+                if (chimeLock != null && chimeLock.isHeld()) {
+                    chimeLock.release();
+                }
+            } catch (Exception ignored) {}
         }
     }
 }
