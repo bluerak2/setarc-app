@@ -1,8 +1,8 @@
 {
   "name": "repup-android",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "REPUP v0.1 Native Android App (Craft UI Redesign + Personalized Split Onboarding + Active Exercise Auto-Focus + Live Rest Timer + Precision Audio Ducking)",
+  "description": "REPUP v0.2 Native Android App (Bilingual KO/EN Auto-Detect + Optional InBody + Adaptive Icon Fix + Cleaner UI & Micro-Interactions)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"

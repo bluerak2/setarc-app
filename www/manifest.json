@@ -2,8 +2,8 @@
   "id": "/",
   "name": "REPUP",
   "short_name": "REPUP",
-  "version": "0.1",
-  "description": "RIR 기반 개인 맞춤형 웨이트·유산소 트레이닝, 4주 로테이션 및 인바디 연동 코치 (v0.1)",
+  "version": "0.2",
+  "description": "RIR 기반 개인 맞춤형 웨이트·유산소 트레이닝, 4주 로테이션 및 인바디 연동 코치 (v0.2)",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -12,8 +12,8 @@
     "fullscreen"
   ],
   "orientation": "portrait",
-  "background_color": "#0c0e13",
-  "theme_color": "#0c0e13",
+  "background_color": "#0f1116",
+  "theme_color": "#0f1116",
   "lang": "ko",
   "icons": [
     {

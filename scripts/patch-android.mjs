@@ -68,14 +68,15 @@ fs.copyFileSync(path.join(root, 'www', 'badge-96.png'), path.join(drawableDir, '
 const mipmapFolders = ['mipmap-mdpi', 'mipmap-hdpi', 'mipmap-xhdpi', 'mipmap-xxhdpi', 'mipmap-xxxhdpi'];
 const icon192 = path.join(root, 'www', 'icon-192-v14.png');
 const icon512 = path.join(root, 'www', 'icon-512-v14.png');
+const iconFg = path.join(root, 'www', 'icon-foreground-512.png');
 
 for (const folder of mipmapFolders) {
   const dir = path.join(resDir, folder);
   if (fs.existsSync(dir)) {
     const srcIcon = (folder === 'mipmap-xxhdpi' || folder === 'mipmap-xxxhdpi') ? icon512 : icon192;
-    for (const target of ['ic_launcher.png', 'ic_launcher_round.png', 'ic_launcher_foreground.png']) {
-      fs.copyFileSync(srcIcon, path.join(dir, target));
-    }
+    fs.copyFileSync(srcIcon, path.join(dir, 'ic_launcher.png'));
+    fs.copyFileSync(srcIcon, path.join(dir, 'ic_launcher_round.png'));
+    fs.copyFileSync(fs.existsSync(iconFg) ? iconFg : srcIcon, path.join(dir, 'ic_launcher_foreground.png'));
   }
 }
 
@@ -83,7 +84,7 @@ const bgColorPath = path.join(resDir, 'values', 'ic_launcher_background.xml');
 if (fs.existsSync(bgColorPath)) {
   fs.writeFileSync(
     bgColorPath,
-    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#0c0e13</color>\n</resources>\n',
+    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#0f1116</color>\n</resources>\n',
     'utf-8'
   );
 }
@@ -99,8 +100,8 @@ if (fs.existsSync(srcKeystore)) {
 const appGradlePath = path.join(root, 'android', 'app', 'build.gradle');
 if (fs.existsSync(appGradlePath)) {
   let gradle = fs.readFileSync(appGradlePath, 'utf-8');
-  gradle = gradle.replace(/versionCode\s+\d+/, 'versionCode 1');
-  gradle = gradle.replace(/versionName\s+"[^"]+"/, 'versionName "0.1"');
+  gradle = gradle.replace(/versionCode\s+\d+/, 'versionCode 2');
+  gradle = gradle.replace(/versionName\s+"[^"]+"/, 'versionName "0.2"');
 
   if (!gradle.includes('repup-dev.jks') && fs.existsSync(dstKeystore)) {
     const signingBlock = `
@@ -116,7 +117,7 @@ if (fs.existsSync(appGradlePath)) {
     gradle = gradle.replace('    buildTypes {', signingBlock);
   }
   fs.writeFileSync(appGradlePath, gradle, 'utf-8');
-  console.log('Updated app/build.gradle to v0.1 (versionCode 1) with persistent signing keystore');
+  console.log('Updated app/build.gradle to v0.2 (versionCode 2) with persistent signing keystore');
 }
 
-console.log('Android native v0.1 patch complete!');
+console.log('Android native v0.2 patch complete!');

@@ -12,7 +12,7 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/png" href="/icon-192-v14.png" />
   <link rel="apple-touch-icon" href="/icon-192-v14.png" />
-  <title>REPUP v0.1</title>
+  <title>REPUP v0.2</title>
   <style>
     /* =======================================================================
        REPUP v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
@@ -1171,6 +1171,96 @@
     .sheet { border-radius: 22px 22px 0 0; padding: 12px 20px calc(24px + var(--safe-bottom)); }
     .toast { font-weight: 600; font-size: 13px; }
 
+
+    /* =======================================================================
+       REPUP v0.2 POLISH LAYER
+       - Filled Active Bottom Navigation Icons (DesignBase Audit)
+       - Uniform 10px Small Component Radius & 44px Touch Targets (Kole Jain + Audit)
+       - Legible >= 11.5px Micro-Labels & Airy Vertical Spacing
+       - Tactile Micro-Animations & Emotional Feedback (Codex + Madia)
+       ======================================================================= */
+    .dock-btn {
+      font-size: 11.5px;
+      height: 52px;
+      border-radius: 14px;
+    }
+    .dock-btn svg {
+      transition: transform 220ms var(--spring), color 180ms var(--ease), fill 180ms var(--ease);
+    }
+    .dock-btn.active svg {
+      fill: currentColor;
+      fill-opacity: 0.22;
+      stroke-width: 2.15;
+      transform: translateY(-1px) scale(1.06);
+    }
+    .dock-btn[data-tab="train"].active svg {
+      fill: currentColor;
+      fill-opacity: 0.92;
+    }
+
+    /* Uniform 10px small radii & comfortable 44px tap targets */
+    .icon-sq { width: 40px; height: 40px; border-radius: 10px; }
+    .rt-act-edit, .rt-act-go { min-height: 38px; border-radius: 10px; font-size: 12.5px; padding: 7px 12px; }
+    .cup-btn { min-height: 44px; border-radius: 10px; justify-content: center; }
+    .prot-open-btn { min-height: 40px; border-radius: 10px; }
+    .seg { border-radius: 12px; }
+    .seg-b { min-height: 38px; border-radius: 10px; font-size: 12.5px; }
+    .num-in, .rir-box, .set-idx, .chk-pill { height: 40px; border-radius: 10px; }
+    .ex-pill { min-height: 38px; border-radius: 10px; }
+
+    /* Legible minimum label sizing (no tiny 10px micro-text) */
+    .eyebrow { font-size: 11.5px; }
+    .badge { font-size: 11.5px; padding: 3px 8px; border-radius: 8px; }
+    .quick-tile-sub { font-size: 11.5px; }
+    .cycle-pill { font-size: 11.5px; padding: 7px 4px; border-radius: 10px; }
+    .ex-m-lbl { font-size: 11.5px; }
+    .set-head { font-size: 11.5px; }
+
+    /* Calm Vertical Breathing Room */
+    .card { padding: 16px; margin-bottom: 14px; }
+    .cockpit { padding: 18px; margin-bottom: 16px; }
+    .quick-3 { margin-bottom: 18px; gap: 10px; }
+    .carousel-head { margin: 22px 2px 10px; }
+    .bento-2 { margin-bottom: 16px; gap: 10px; }
+
+    /* Emotional Streak Pill */
+    .streak-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11.5px; font-weight: 600;
+      padding: 2px 8px; border-radius: 8px;
+      background: var(--teal-soft); color: var(--teal-text);
+      animation: fadePop 260ms var(--ease) both;
+    }
+
+    /* Tactile Micro-Animations */
+    @keyframes setCheckPop {
+      0% { transform: scale(0.95); }
+      55% { transform: scale(1.035); }
+      100% { transform: scale(1); }
+    }
+    @keyframes fadePop {
+      0% { opacity: 0; transform: translateY(4px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .set-row.just-checked {
+      animation: setCheckPop 300ms var(--spring) both;
+    }
+    .nutr-bump {
+      animation: setCheckPop 260ms var(--spring) both;
+    }
+    .ob-lang-pill {
+      display: inline-flex; align-items: center; gap: 2px;
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 10px; padding: 2px;
+    }
+    .ob-lang-btn {
+      padding: 4px 8px; border-radius: 8px; font-size: 11.5px; font-weight: 600;
+      color: var(--ink-3); min-height: 28px;
+    }
+    .ob-lang-btn.on {
+      background: var(--volt); color: var(--on-brand);
+    }
+
   </style>
 </head>
 <body>
@@ -1217,7 +1307,7 @@
         <div style="min-width:0;flex:1;">
           <div style="display:inline-flex;align-items:center;gap:6px;margin-bottom:5px;">
             <span style="font-size:11.5px;font-weight:600;color:var(--volt-text);letter-spacing:0.2px;">오늘 추천 운동</span>
-            <span id="cockpit-day-tag" style="font-size:11px;font-weight:700;background:var(--surface-2);color:var(--ink-2);padding:2px 7px;border-radius:6px;">목</span>
+            <span id="cockpit-day-tag" style="font-size:11.5px;font-weight:600;background:var(--surface-2);color:var(--ink-2);padding:2px 7px;border-radius:6px;">목</span><span id="cockpit-streak-pill" class="streak-chip" style="display:none;"></span>
           </div>
           <div id="cockpit-title" style="font-size:24px;font-weight:700;letter-spacing:-0.5px;line-height:1.18;">등, 이두</div>
           <div id="cockpit-preview" style="font-size:12.5px;color:var(--ink-2);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
@@ -1347,7 +1437,7 @@
             <span style="font-size:14px;font-weight:600;color:var(--ink);">스마트 코칭 · 자동 최적화</span>
             <span class="badge b-volt" id="coach-summary-badge" style="font-size:10.5px;">RIR·인바디 연동</span>
           </div>
-          <div class="cap" id="coach-summary-sub" style="margin-top:2px;font-size:11.5px;color:var(--ink-3);">다음 주 자동 증량 · 4주 종목 교체 · 컨디션 저하 모드</div>
+          <div class="cap" id="coach-summary-sub" style="margin-top:2px;font-size:11.5px;color:var(--ink-3);">자동 증량 · 종목 교체 · 컨디션 모드</div>
         </div>
         <svg class="ico-sm coach-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
       </button>
@@ -1359,7 +1449,7 @@
               <span class="cap" id="nw-status-txt" style="color:var(--volt-text);">이번 주 0/4 완료</span>
             </div>
             <div style="font-size:14px;font-weight:600;color:var(--ink);">다음 주 최적 루틴 자동 세팅</div>
-            <div class="cap" style="margin-top:2px;">이번 주 RIR · 볼륨 결과로 다음 주 중량·세트 자동 계산</div>
+            <div class="cap" style="margin-top:2px;">이번 주 기록 기반 중량·세트 자동 계산</div>
           </div>
           <div class="icon-sq accent">
             <svg class="ico-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
@@ -1380,9 +1470,9 @@
     <!-- 6. 최근 완료 운동 (달력 바로가기) -->
     <div class="card tap-card" onclick="jumpToLatestRecord()" style="display:flex;align-items:center;justify-content:space-between;cursor:pointer;margin-top:4px;">
       <div>
-        <div class="cap" style="color:var(--teal-text);">최근 완료 운동 · 달력 보기</div>
-        <div id="today-last-title" style="font-size:15px;font-weight:600;margin-top:2px;">아직 완료된 운동 기록이 없어요</div>
-        <div id="today-last-sub" class="cap" style="color:var(--ink-3);margin-top:1px;">오늘 첫 운동을 시작하면 달력에 자동으로 쌓입니다</div>
+        <div class="cap" style="color:var(--teal-text);">최근 완료 운동</div>
+        <div id="today-last-title" style="font-size:15px;font-weight:600;margin-top:2px;">아직 기록이 없어요</div>
+        <div id="today-last-sub" class="cap" style="color:var(--ink-3);margin-top:1px;">첫 운동을 완료하면 달력에 자동 저장됩니다</div>
       </div>
       <div class="icon-sq" style="background:var(--surface-2);">
         <svg class="ico-sm" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
@@ -1498,7 +1588,7 @@
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
           <div>
             <div class="h2">실시간 근육 회복 · 피로 히트맵</div>
-            <div class="cap">운동 후 1~3일 경과에 따라 피로가 서서히 회복됩니다 · 부위를 눌러 확인하세요</div>
+            <div class="cap">부위를 눌러 회복률과 잔여 피로 확인</div>
           </div>
         </div>
         <div style="display:flex;align-items:center;justify-content:flex-end;gap:5px;font-size:10.5px;color:var(--ink-2);font-weight:700;margin-bottom:8px;">
@@ -1567,7 +1657,7 @@
 
     <!-- Auto-Calculated Daily Water & Protein Targets -->
     <div class="card" style="background:var(--cockpit-bg);border-color:var(--border-strong);">
-      <div class="cap" style="color:var(--volt-text);margin-bottom:8px;">학술 근거(Morton 2018 · ISSN) 일일 권장 목표</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;"><div class="cap" style="color:var(--volt-text);">일일 권장 수분 · 단백질</div><span class="badge b-muted" id="ib-source-badge" style="font-size:11px;">기본 신체 기준</span></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
         <div style="background:var(--surface-2);border-radius:13px;padding:12px;">
           <div class="cap">하루 권장 수분</div>
@@ -1589,17 +1679,17 @@
         <span class="badge b-volt" id="ib-strat-badge">체지방 감량</span>
       </div>
       <div id="ib-strat-summary" class="cap" style="line-height:1.5;margin-bottom:8px;">
-        입력된 체지방률과 인바디 변화 추세에 맞춰 웨이트 볼륨·유산소 시간을 자동 조절합니다.
+        신체 정보와 인바디를 바탕으로 운동 강도를 조절합니다.
       </div>
       <div id="ib-strat-prot-cta" style="display:none;margin-bottom:10px;"></div>
-      <div class="cap" style="margin-bottom:6px;color:var(--ink);">우선 보강 부위 (다음 주 세팅 · 4주 로테이션 우선 반영)</div>
+      <div class="cap" style="margin-bottom:6px;color:var(--ink);">우선 보강 부위</div>
       <div class="seg" style="grid-template-columns:repeat(4,1fr);margin-bottom:10px;" id="ib-focus-seg">
         <button class="seg-b" data-focus="balanced" onclick="setFocusArea('balanced')">균형</button>
         <button class="seg-b" data-focus="upper" onclick="setFocusArea('upper')">상체</button>
         <button class="seg-b" data-focus="arms" onclick="setFocusArea('arms')">팔·어깨</button>
         <button class="seg-b" data-focus="lower" onclick="setFocusArea('lower')">하체</button>
       </div>
-      <div class="cap" style="margin-bottom:6px;color:var(--ink);">운동 목적 (세트·종목 간 맞춤 휴식시간 연동)</div>
+      <div class="cap" style="margin-bottom:6px;color:var(--ink);">운동 목적</div>
       <div class="seg" style="grid-template-columns:repeat(4,1fr);margin-bottom:8px;" id="ib-goal-seg">
         <button class="seg-b" data-goal="auto" onclick="setTrainingGoal('auto')">인바디 자동</button>
         <button class="seg-b" data-goal="cut" onclick="setTrainingGoal('cut')">감량·밀도</button>
@@ -1607,7 +1697,7 @@
         <button class="seg-b" data-goal="strength" onclick="setTrainingGoal('strength')">근력·증량</button>
       </div>
       <div id="ib-rest-preview" class="z2-note" style="margin-top:0;margin-bottom:10px;"></div>
-      <div class="cap" style="margin-bottom:6px;color:var(--ink);">라운드숄더 보강 자동 포함 (케이블·머신·덤벨만 · 밴드/스트레칭 제외)</div>
+      <div class="cap" style="margin-bottom:6px;color:var(--ink);">라운드숄더 보강 자동 포함</div>
       <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:6px;" id="ib-posture-seg">
         <button class="seg-b" data-posture="1" onclick="setRoundShoulderCare(true)">자동 포함 ON (추천)</button>
         <button class="seg-b" data-posture="0" onclick="setRoundShoulderCare(false)">자동 포함 OFF</button>
@@ -1625,7 +1715,7 @@
         <span class="badge b-volt" id="ib-cardio-week-badge">이번 주 유산소 0분</span>
       </div>
       <div id="ib-cardio-tier-desc" class="cap" style="line-height:1.5;margin-bottom:8px;">
-        현재 체지방률 구간에 맞춰 웨이트 후·단독 유산소 시간과 경사도가 자동 조절됩니다.
+        신체·목표에 맞춰 유산소 시간과 강도를 추천합니다.
       </div>
       <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:8px;" id="ib-ecg-seg">
         <button class="seg-b" data-ecg="1" onclick="setEcgZone2Safe(true)">Zone 2 중강도 우선</button>
@@ -1671,15 +1761,15 @@
         </div>
         <div class="ib-field">
           <label>골격근량 (kg)</label>
-          <input type="number" step="0.1" id="ib-smm" value="31.2" oninput="previewInbodyCalc()" />
+          <input type="number" step="0.1" id="ib-smm" value="" placeholder="미입력 (선택)" oninput="previewInbodyCalc()" />
         </div>
         <div class="ib-field">
           <label>체지방률 (%)</label>
-          <input type="number" step="0.1" id="ib-bfp" value="25.9" oninput="previewInbodyCalc()" />
+          <input type="number" step="0.1" id="ib-bfp" value="" placeholder="미입력 (선택)" oninput="previewInbodyCalc()" />
         </div>
         <div class="ib-field">
           <label>목표 체중 (kg)</label>
-          <input type="number" step="0.1" id="ib-target-w" value="70.2" oninput="previewInbodyCalc()" />
+          <input type="number" step="0.1" id="ib-target-w" value="" placeholder="선택 입력" oninput="previewInbodyCalc()" />
         </div>
         <div class="ib-field">
           <label>단백질 계수 (g/kg)</label>
@@ -1710,23 +1800,23 @@
         <div class="eyebrow">PREFERENCES</div>
         <h1 class="h1">설정</h1>
       </div>
-      <span class="badge b-volt num" id="setup-ver-pill">v0.1</span>
+      <span class="badge b-volt num" id="setup-ver-pill">v0.2</span>
     </div>
 
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
         <div>
           <div class="h2">앱 정보 · 현재 버전</div>
-          <div class="cap" style="margin-top:2px;">배포 반영 여부와 빌드 버전을 바로 확인할 수 있습니다</div>
+          <div class="cap" style="margin-top:2px;">현재 설치된 앱 버전</div>
         </div>
-        <span class="badge b-solid-volt num" id="setup-ver-badge">v0.1</span>
+        <span class="badge b-solid-volt num" id="setup-ver-badge">v0.2</span>
       </div>
       <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:11px;padding:10px 12px;font-size:12px;color:var(--ink-2);line-height:1.6;">
         <div style="display:flex;justify-content:space-between;"><span>앱 이름</span><b style="color:var(--ink);">REPUP</b></div>
-        <div style="display:flex;justify-content:space-between;"><span>현재 버전</span><b style="color:var(--volt-text);" id="setup-ver-text">v0.1 (얼리 액세스)</b></div>
+        <div style="display:flex;justify-content:space-between;"><span>현재 버전</span><b style="color:var(--volt-text);" id="setup-ver-text">v0.2 (얼리 액세스)</b></div>
         <div style="display:flex;justify-content:space-between;"><span>빌드 일자</span><b style="color:var(--ink);" id="setup-build-date">2026.12.11</b></div>
         <div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border);font-size:11.5px;color:var(--ink-3);">
-          실무 UI 리디자인(20px 그리드·타이포 계층·아이콘 통일·과한 효과 제거) · 맞춤 분할 온보딩 · 진행 종목 자동 복귀
+          한국어·English 자동 언어 · 텍스트 다이어트 & 마이크로 인터랙션 · 인바디 선택 입력 연동 · 어댑티브 아이콘 개선
         </div>
       </div>
       <button class="btn-out" style="margin-top:10px;min-height:40px;font-size:12.5px;" onclick="forceRefreshAppCache()">
@@ -1735,8 +1825,18 @@
     </div>
 
     <div class="card">
-      <div class="h2" style="margin-bottom:3px;">화면 테마 (UI 컬러 시스템)</div>
-      <div class="cap" style="margin-bottom:12px;">70:25:5 중립-코발트 디자인 토큰 기반의 눈이 편안한 다크·라이트 테마</div>
+      <div class="h2" style="margin-bottom:3px;">언어 · Language</div>
+      <div class="cap" style="margin-bottom:10px;">시스템 언어 자동 감지 또는 직접 선택</div>
+      <div class="seg" style="grid-template-columns:repeat(3,1fr);margin-bottom:0;" id="set-lang-seg">
+        <button class="seg-b" data-lang="auto" onclick="setAppLang('auto')">자동 (System)</button>
+        <button class="seg-b" data-lang="ko" onclick="setAppLang('ko')">한국어</button>
+        <button class="seg-b" data-lang="en" onclick="setAppLang('en')">English</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="h2" style="margin-bottom:3px;">화면 테마</div>
+      <div class="cap" style="margin-bottom:12px;">다크 · 라이트 화면 테마 선택</div>
       <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;" id="set-theme-seg">
         <button class="seg-b" data-theme="dark" onclick="setThemeMode('dark')">다크 모드 (기본)</button>
         <button class="seg-b" data-theme="light" onclick="setThemeMode('light')">라이트 모드</button>
@@ -1748,7 +1848,7 @@
         <div class="h2">휴식 타이머 · 백그라운드 알림</div>
         <span id="bg-perm-badge" class="badge b-muted">권한 확인 중</span>
       </div>
-      <div class="cap" style="margin-bottom:10px;">종목 유형·인바디 상태·운동 목적·직전 RIR·종목 전환을 종합해 휴식시간을 자동 계산하며, 화면이 꺼져도 알림을 울립니다</div>
+      <div class="cap" style="margin-bottom:10px;">종목·강도에 맞춰 휴식시간 자동 계산 및 백그라운드 알림</div>
       <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:8px;" id="set-autorest-seg">
         <button class="seg-b" data-autorest="1" onclick="setAutoRestMode(true)">맞춤 자동 휴식 (추천)</button>
         <button class="seg-b" data-autorest="0" onclick="setAutoRestMode(false)">고정 시간 사용</button>
@@ -1783,7 +1883,7 @@
           <button class="seg-b" data-pre10="1" onclick="setPreWarn10(true)">10초 전 알림 ON (추천)</button>
           <button class="seg-b" data-pre10="0" onclick="setPreWarn10(false)">10초 전 알림 OFF</button>
         </div>
-        <div class="cap" style="font-size:11px;color:var(--ink-3);line-height:1.45;">음악 재생 중 알림이 울릴 때 짧은 오디오 포커스를 요청해 배경 노래 소리를 잠시 줄이고, 알림 종료 즉시 원래 볼륨으로 복귀합니다.</div>
+        <div class="cap" style="font-size:11px;color:var(--ink-3);line-height:1.45;">알림 순간에만 배경 음악을 살짝 줄이고 즉시 복귀합니다.</div>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;">
         <div style="display:flex;gap:8px;">
@@ -1797,7 +1897,7 @@
 
     <div class="card">
       <div class="h2" style="margin-bottom:3px;">라운드숄더 보강 자동 포함</div>
-      <div class="cap" style="margin-bottom:10px;">밴드·스트레칭 없이 페이스 풀·리버스 펙 덱·리버스 케이블 플라이 등 웨이트 종목만 상체 루틴 추천·다음 주 세팅에 자연스럽게 포함합니다</div>
+      <div class="cap" style="margin-bottom:10px;">상체 루틴 추천에 후면 어깨 보강 종목을 자동 포함합니다.</div>
       <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:7px;" id="set-posture-seg">
         <button class="seg-b" data-posture="1" onclick="setRoundShoulderCare(true)">자동 포함 ON (추천)</button>
         <button class="seg-b" data-posture="0" onclick="setRoundShoulderCare(false)">자동 포함 OFF</button>
@@ -1816,7 +1916,7 @@
 
     <div class="card">
       <div class="h2" style="margin-bottom:3px;">기구 증량 단위 설정</div>
-      <div class="cap" style="margin-bottom:12px;">바벨·스미스·하이로우 등 원판 기구는 5kg 단위가 기본 적용됩니다. 핀 머신·케이블의 기본 단위를 선택하세요.</div>
+      <div class="cap" style="margin-bottom:12px;">핀 머신·케이블 기본 증량 단위 선택</div>
       <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;" id="set-mstep-seg">
         <button class="seg-b" data-mstep="2.5" onclick="setMachineStep(2.5)">머신·케이블 2.5kg</button>
         <button class="seg-b" data-mstep="5" onclick="setMachineStep(5)">머신·케이블도 5kg</button>
@@ -1825,7 +1925,7 @@
 
     <div class="card">
       <div class="h2" style="margin-bottom:3px;">첫 세트 미달 시 다음 세트 횟수 자동 조절</div>
-      <div class="cap" style="margin-bottom:12px;">본세트 완료 시 목표 횟수에 못 미치거나 여력(RIR)이 적으면 남은 본세트 횟수를 현실적으로 자동 조정합니다</div>
+      <div class="cap" style="margin-bottom:12px;">여력(RIR)에 맞춰 남은 세트 목표 횟수를 자동 조절합니다.</div>
       <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;" id="set-autorep-seg">
         <button class="seg-b" data-auto="1" onclick="setAutoNextReps(true)">자동 조절 ON (추천)</button>
         <button class="seg-b" data-auto="0" onclick="setAutoNextReps(false)">자동 조절 OFF</button>
@@ -1929,7 +2029,7 @@
     </nav>
   </div>
 <script>
-const APP_VERSION = '0.1';
+const APP_VERSION = '0.2';
 const APP_BUILD_DATE = '2026.12.11';
 
 function escJs(str) {
@@ -2100,18 +2200,44 @@ function getFocusAreaInfo() {
 }
 
 function analyzeInbodyStrategy() {
-  const ib = state.inbody || DEFAULT_INBODY;
-  const bfp = Number(ib.bfp) || 25.9;
-  const w = Number(ib.weight) || 75.4;
-  const smm = Number(ib.smm) || 31.2;
-  const targetW = Number(ib.targetWeight) || 70.2;
+  const ib = state.inbody || CLEAN_DEFAULT_INBODY;
+  const hasIb = hasInbodyData(ib);
+  const w = Number(ib.weight) || 70.0;
+  const h = Number(ib.height) || 175.0;
+  const age = Number(ib.age) || 28;
+  const gender = ib.gender || 'M';
+  const bmi = Math.round((w / Math.pow(h / 100, 2)) * 10) / 10;
   const focus = getFocusAreaInfo();
 
-  // 1. BFP Tier -> Cardio duration & incline preset parameters
+  if (!hasIb) {
+    const goalPref = state.prefs?.trainingGoal || 'auto';
+    let tier = 'maintain', tierLabel = '균형 관리', postMin = 15, legMin = 12, soloMin = 25, jogMin = 12, walkIncline = 4.5;
+    if (goalPref === 'cut' || (goalPref === 'auto' && bmi >= 25.0)) {
+      tier = 'cut'; tierLabel = '체지방 감량'; postMin = 20; legMin = 15; soloMin = 30; jogMin = 15; walkIncline = 5.5;
+    } else if (goalPref === 'strength' || (goalPref === 'auto' && bmi < 20.0)) {
+      tier = 'lean'; tierLabel = '린매스 · 근력'; postMin = 10; legMin = 10; soloMin = 20; jogMin = 10; walkIncline = 3.0;
+    }
+    const gTxt = gender === 'F' ? '여성' : '남성';
+    const trendText = `신체 프로필(${gTxt} · ${age}세 · ${h}cm · ${w}kg · BMI ${bmi}) 기반 추천입니다. 인바디를 입력하면 체지방·골격근 변화까지 정밀 연동됩니다.`;
+    return {
+      hasInbody: false, bfp: null, w, smm: null, bmi, tier, tierLabel,
+      mode: 'profile', modeLabel: `${tierLabel} (신체 기준)`, trendText, suggestProt18: false,
+      dW: 0, dSmm: 0, dBfp: 0, focus,
+      cardioPlan: { postMin, legMin, soloMin, jogMin, walkIncline }
+    };
+  }
+
+  const bfp = Number(ib.bfp) || (gender === 'F' ? 25.0 : 20.0);
+  const smm = Number(ib.smm) || 0;
+  const targetW = Number(ib.targetWeight) || w;
+
+  // 1. BFP Tier -> Cardio duration & incline preset parameters (gender-aware cutoffs)
+  const leanCut = gender === 'F' ? 22 : 18;
+  const midCut = gender === 'F' ? 28 : 22;
   let tier = 'cut', tierLabel = '체지방 감량', postMin = 20, legMin = 15, soloMin = 35, jogMin = 15, walkIncline = 6.0;
-  if (bfp < 18) {
+  if (bfp < leanCut) {
     tier = 'lean'; tierLabel = '린매스 · 회복'; postMin = 10; legMin = 10; soloMin = 20; jogMin = 10; walkIncline = 3.0;
-  } else if (bfp < 22) {
+  } else if (bfp < midCut) {
     tier = 'maintain'; tierLabel = '균형 관리'; postMin = 15; legMin = 12; soloMin = 25; jogMin = 12; walkIncline = 4.5;
   }
 
@@ -2152,7 +2278,7 @@ function analyzeInbodyStrategy() {
   }
 
   return {
-    bfp, w, smm, tier, tierLabel, mode, modeLabel, trendText, suggestProt18,
+    hasInbody: true, bfp, w, smm, bmi, tier, tierLabel, mode, modeLabel, trendText, suggestProt18,
     dW, dSmm, dBfp, focus,
     cardioPlan: { postMin, legMin, soloMin, jogMin, walkIncline }
   };
@@ -2480,14 +2606,16 @@ function getCardioRecommendations(routineTitle = '', isCardioOnly = false) {
     ? `${strat.tierLabel} · 유산소 단독 ${soloWalkMin}분 (${hrGuide})`
     : isLegDay
       ? `${strat.tierLabel} · 하체 후 ${legWalkMin}분 쿨다운 권장`
-      : `${strat.tierLabel}(체지방 ${bfp}%) · 웨이트 후 ${postWalkMin}분 (${hrGuide})`;
+      : strat.hasInbody ? `${strat.tierLabel}(체지방 ${bfp}%) · 웨이트 후 ${postWalkMin}분 (${hrGuide})` : `${strat.tierLabel} · 웨이트 후 ${postWalkMin}분 (${hrGuide})`;
 
   const detail = [
-    strat.tier === 'cut'
-      ? `체지방률 ${bfp}%(감량 구간) 기준으로 체지방 연소 효율이 높은 경사 걷기 ${postWalkMin}분(단독 ${soloWalkMin}분)을 제안합니다.`
-      : strat.tier === 'maintain'
-        ? `체지방률 ${bfp}%(균형 관리 구간)에 맞춰 웨이트 후 ${postWalkMin}분(단독 ${soloWalkMin}분)으로 조정했습니다.`
-        : `체지방률 ${bfp}%(린매스 구간)이므로 근성장을 방해하지 않는 ${postWalkMin}분 회복 유산소를 제안합니다.`,
+    strat.hasInbody
+      ? (strat.tier === 'cut'
+        ? `체지방률 ${bfp}%(감량 구간) 기준으로 경사 걷기 ${postWalkMin}분(단독 ${soloWalkMin}분)을 제안합니다.`
+        : strat.tier === 'maintain'
+          ? `체지방률 ${bfp}%(균형 구간)에 맞춰 웨이트 후 ${postWalkMin}분(단독 ${soloWalkMin}분)으로 조정했습니다.`
+          : `체지방률 ${bfp}%(린매스 구간) 기준으로 ${postWalkMin}분 회복 유산소를 제안합니다.`)
+      : `신체 프로필(BMI ${strat.bmi})과 목표에 맞춰 웨이트 후 ${postWalkMin}분(단독 ${soloWalkMin}분)을 제안합니다.`,
     strat.mode === 'protect' ? `최근 인바디에서 근손실 방어가 필요해 유산소 시간을 5분 단축했습니다.` : '',
     ecgSafe ? `지속 가능성과 피로 관리를 위해 Zone 2 중심의 점진적 강도로 구성했습니다.` : `컨디션에 맞춰 속도와 경사를 점진적으로 올려보세요.`,
     tired ? `컨디션 저하 모드가 켜져 있어 시간과 충격을 줄인 옵션을 우선 배치했습니다.` : `선호하시는 런닝머신(트레드밀)을 1~2순위로 두고, 대안 종목도 자유롭게 선택할 수 있습니다.`
@@ -4793,12 +4921,19 @@ const CLEAN_DEFAULT_INBODY = {
   weeklyDays: 4,
   height: 175.0,
   weight: 70.0,
-  smm: 30.0,
-  bfp: 20.0,
-  targetWeight: 68.0,
+  smm: null,
+  bfp: null,
+  targetWeight: null,
   activity: 1.6,
   history: []
 };
+
+function hasInbodyData(ib = state.inbody) {
+  if (!ib) return false;
+  if (Array.isArray(ib.history) && ib.history.length > 0) return true;
+  const bfp = Number(ib.bfp), smm = Number(ib.smm);
+  return (ib.bfp !== null && ib.bfp !== '' && bfp > 0) || (ib.smm !== null && ib.smm !== '' && smm > 0);
+}
 
 const PROTEIN_FOODS = [
   { id: 'whey', name: '단백질 보충제 (1스쿱)', grams: 24, desc: '유청/분리유청 쉐이크 1회분' },
@@ -4860,18 +4995,28 @@ function getWeekBounds(offset = 0) {
    - If BFP <= 30%: total body weight * factor (1.6 / 1.8 / 1.3) -> 75.4kg * 1.6 = 121g (= 2.16 g/kg FFM!)
    - If BFP > 30%: FFM-capped to prevent overestimation of fat mass */
 function calcBodyTargets(ib = state.inbody) {
-  const w = Number(ib.weight) || 75.4;
-  const bfp = Number(ib.bfp) || 25.9;
-  let act = Number(ib.activity) || 1.6;
-  if (act === 1.5) act = 1.6; // auto-upgrade legacy 1.5 default to Morton 1.6 standard
+  const w = Number(ib?.weight) || 70.0;
+  const h = Number(ib?.height) || 175.0;
+  const hasBfp = ib && ib.bfp !== null && ib.bfp !== '' && Number(ib.bfp) > 0;
+  const bfp = hasBfp ? Number(ib.bfp) : null;
+  let act = Number(ib?.activity) || 1.6;
+  if (act === 1.5) act = 1.6;
 
   const waterGoal = Math.round((w * 32) / 50) * 50;
-  const leanMass = w * (1 - bfp / 100);
   const rawProt = w * act;
-  const ffmCap = leanMass * (act * 1.38);
-  const protGoal = Math.round(bfp > 30 ? Math.min(rawProt, ffmCap) : rawProt);
-  const perFfm = leanMass > 0 ? (protGoal / leanMass).toFixed(2) : '2.0';
-  return { waterGoal, protGoal, act, leanMass: Math.round(leanMass * 10) / 10, perFfm };
+
+  if (hasBfp) {
+    const leanMass = w * (1 - bfp / 100);
+    const ffmCap = leanMass * (act * 1.38);
+    const protGoal = Math.round(bfp > 30 ? Math.min(rawProt, ffmCap) : rawProt);
+    const perFfm = leanMass > 0 ? (protGoal / leanMass).toFixed(2) : '2.0';
+    return { waterGoal, protGoal, act, leanMass: Math.round(leanMass * 10) / 10, perFfm, hasInbody: true };
+  }
+  // Body-profile-only calculation (height, weight, gender, age — no fake BFP!)
+  const bmi = w / Math.pow(h / 100, 2);
+  const refW = bmi > 29 ? (26 * Math.pow(h / 100, 2)) : w;
+  const protGoal = Math.round(refW * act);
+  return { waterGoal, protGoal, act, leanMass: null, perFfm: null, hasInbody: false };
 }
 
 function getTodayNutrition() {
@@ -4901,7 +5046,7 @@ function loadState() {
       }
       state.lastOptimizedWeek = p.lastOptimizedWeek || null;
       state.lastBlockRotation = p.lastBlockRotation || null;
-      state.prefs = Object.assign({ defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false }, p.prefs || {});
+      state.prefs = Object.assign({ defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto' }, p.prefs || {});
       state.workouts = (state.workouts || []).filter(w => w && typeof w === 'object' && w.date).map(w => {
         if (w.memo && (w.memo.includes('반스') || w.memo.includes('르무통'))) w.memo = '';
         const cleanEx = sanitizeExercisesList(w.exercises).map(e => {
@@ -4934,7 +5079,7 @@ function loadState() {
     inbody: JSON.parse(JSON.stringify(CLEAN_DEFAULT_INBODY)),
     lastOptimizedWeek: null,
     lastBlockRotation: null,
-    prefs: { defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false }
+    prefs: { defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto' }
   };
   saveState();
 }
@@ -5113,11 +5258,11 @@ function renderBodyTab() {
   if (dateEl && !dateEl.value) dateEl.value = todayISO();
   if (document.getElementById('ib-age')) document.getElementById('ib-age').value = ib.age || 28;
   if (document.getElementById('ib-gender')) document.getElementById('ib-gender').value = ib.gender || 'M';
-  document.getElementById('ib-height').value = ib.height;
-  document.getElementById('ib-weight').value = ib.weight;
-  document.getElementById('ib-smm').value = ib.smm;
-  document.getElementById('ib-bfp').value = ib.bfp;
-  document.getElementById('ib-target-w').value = ib.targetWeight;
+  document.getElementById('ib-height').value = ib.height || '';
+  document.getElementById('ib-weight').value = ib.weight || '';
+  document.getElementById('ib-smm').value = (ib.smm !== null && ib.smm !== undefined && Number(ib.smm) > 0) ? ib.smm : '';
+  document.getElementById('ib-bfp').value = (ib.bfp !== null && ib.bfp !== undefined && Number(ib.bfp) > 0) ? ib.bfp : '';
+  document.getElementById('ib-target-w').value = (ib.targetWeight !== null && ib.targetWeight !== undefined && Number(ib.targetWeight) > 0) ? ib.targetWeight : '';
   document.getElementById('ib-act').value = String(ib.activity || 1.6);
   previewInbodyCalc();
   const cwEl = document.getElementById('ib-cardio-week-badge');
@@ -5139,7 +5284,7 @@ function renderBodyTab() {
     }
   }
   const ct = document.getElementById('ib-cardio-tier-desc');
-  if (ct) ct.textContent = `체지방 ${strat.bfp}%(${strat.tierLabel}) 기준 → 웨이트 후 ${strat.cardioPlan.postMin}분(경사 ${strat.cardioPlan.walkIncline}%) · 하체 후 ${strat.cardioPlan.legMin}분 · 단독 ${strat.cardioPlan.soloMin}분 자동 추천`;
+  if (ct) ct.textContent = strat.hasInbody ? `체지방 ${strat.bfp}%(${strat.tierLabel}) 기준 · 웨이트 후 ${strat.cardioPlan.postMin}분 · 단독 ${strat.cardioPlan.soloMin}분` : `신체 프로필(${strat.tierLabel}) 기준 · 웨이트 후 ${strat.cardioPlan.postMin}분 · 단독 ${strat.cardioPlan.soloMin}분`;
   const fKey = strat.focus.key;
   document.querySelectorAll('#ib-focus-seg .seg-b').forEach(b => b.classList.toggle('active', b.dataset.focus === fKey));
   const gPref = state.prefs?.trainingGoal || 'auto';
@@ -5180,48 +5325,71 @@ function renderBodyTab() {
 }
 
 function previewInbodyCalc() {
-  const h = Number(document.getElementById('ib-height').value) || 178.7;
-  const w = Number(document.getElementById('ib-weight').value) || 75.4;
-  const smm = Number(document.getElementById('ib-smm').value) || 31.2;
-  const bfp = Number(document.getElementById('ib-bfp').value) || 25.9;
+  const h = Number(document.getElementById('ib-height').value) || 175.0;
+  const w = Number(document.getElementById('ib-weight').value) || 70.0;
+  const rawSmm = document.getElementById('ib-smm').value;
+  const rawBfp = document.getElementById('ib-bfp').value;
+  const smm = rawSmm !== '' && Number(rawSmm) > 0 ? Number(rawSmm) : null;
+  const bfp = rawBfp !== '' && Number(rawBfp) > 0 ? Number(rawBfp) : null;
   const act = Number(document.getElementById('ib-act').value) || 1.6;
 
   const bmi = Math.round((w / Math.pow(h / 100, 2)) * 10) / 10;
   document.getElementById('ib-bmi-txt').textContent = `BMI ${bmi}`;
-  document.getElementById('ib-goal-badge').textContent = bfp > 22 ? '체지방 감량 · 근보강' : '린매스 · 근비대';
+  const gBadge = document.getElementById('ib-goal-badge');
+  if (gBadge) {
+    gBadge.textContent = bfp !== null
+      ? (bfp > 22 ? '체지방 감량 · 근보강' : '린매스 · 근비대')
+      : (bmi >= 25 ? '체지방 감량 추천' : '신체 기반 균형 관리');
+  }
 
   const t = calcBodyTargets({ height: h, weight: w, smm, bfp, activity: act });
   document.getElementById('ib-calc-water').textContent = t.waterGoal.toLocaleString();
   document.getElementById('ib-calc-prot').textContent = t.protGoal;
-  document.getElementById('ib-prot-formula').textContent = `체중×${t.act}g (제지방 ${t.perFfm}g/kg)`;
+  document.getElementById('ib-prot-formula').textContent = t.hasInbody
+    ? `체중×${t.act}g (제지방 ${t.perFfm}g/kg)`
+    : `신체 기준 · 체중×${t.act}g`;
+  const srcBadge = document.getElementById('ib-source-badge');
+  if (srcBadge) {
+    srcBadge.textContent = t.hasInbody ? '인바디 정밀 연동' : '기본 신체 기준';
+    srcBadge.className = 'badge ' + (t.hasInbody ? 'b-teal' : 'b-muted');
+  }
 }
 
 function saveInbodyProfile() {
   const dt = document.getElementById('ib-date').value || todayISO();
-  const h = Number(document.getElementById('ib-height').value) || 178.7;
-  const w = Number(document.getElementById('ib-weight').value) || 75.4;
-  const smm = Number(document.getElementById('ib-smm').value) || 31.2;
-  const bfp = Number(document.getElementById('ib-bfp').value) || 25.9;
-  const tw = Number(document.getElementById('ib-target-w').value) || 70.2;
+  const h = Number(document.getElementById('ib-height').value) || 175.0;
+  const w = Number(document.getElementById('ib-weight').value) || 70.0;
+  const rawSmm = document.getElementById('ib-smm').value;
+  const rawBfp = document.getElementById('ib-bfp').value;
+  const rawTw = document.getElementById('ib-target-w').value;
+  const smm = rawSmm !== '' && Number(rawSmm) > 0 ? Number(rawSmm) : null;
+  const bfp = rawBfp !== '' && Number(rawBfp) > 0 ? Number(rawBfp) : null;
+  const tw = rawTw !== '' && Number(rawTw) > 0 ? Number(rawTw) : null;
   const act = Number(document.getElementById('ib-act').value) || 1.6;
 
   state.inbody.age = Number(document.getElementById('ib-age')?.value) || state.inbody.age || 28;
   state.inbody.gender = document.getElementById('ib-gender')?.value || state.inbody.gender || 'M';
   state.inbody.height = h;
+  state.inbody.weight = w;
+  state.inbody.smm = smm;
+  state.inbody.bfp = bfp;
   state.inbody.targetWeight = tw;
   state.inbody.activity = act;
   state.inbody.history = state.inbody.history || [];
 
-  const existing = state.inbody.history.find(x => x.date === dt);
-  if (existing) { existing.weight = w; existing.smm = smm; existing.bfp = bfp; }
-  else state.inbody.history.push({ date: dt, weight: w, smm, bfp });
-
-  syncLatestInbodyFromHistory();
+  if (smm !== null || bfp !== null) {
+    const existing = state.inbody.history.find(x => x.date === dt);
+    if (existing) { existing.weight = w; existing.smm = smm ?? existing.smm; existing.bfp = bfp ?? existing.bfp; }
+    else state.inbody.history.push({ date: dt, weight: w, smm: smm || 0, bfp: bfp || 0 });
+    syncLatestInbodyFromHistory();
+  }
   saveState();
   renderBodyTab();
   renderNutritionCard();
   const { waterGoal, protGoal } = calcBodyTargets();
-  showToast(`${dt} 인바디 저장! 목표 수분 ${waterGoal.toLocaleString()}ml · 단백질 ${protGoal}g`);
+  showToast(smm !== null || bfp !== null
+    ? `${dt} 인바디 저장! 수분 ${waterGoal.toLocaleString()}ml · 단백질 ${protGoal}g`
+    : `신체 정보 저장! 수분 ${waterGoal.toLocaleString()}ml · 단백질 ${protGoal}g`);
 }
 
 function openInbodyEditSheet(idx) {
@@ -6552,8 +6720,22 @@ function renderToday() {
   if (qtCal) qtCal.textContent = `이번 달 ${monthCnt}회`;
   const qtIb = document.getElementById('qt-ib-sub');
   if (qtIb) {
-    const hasIb = (state.inbody?.history || []).length > 0;
-    qtIb.textContent = hasIb ? `${state.inbody.weight}kg · ${state.inbody.bfp}%` : '내 체성분 입력';
+    const hasIb = hasInbodyData();
+    qtIb.textContent = hasIb ? `${state.inbody.weight}kg · ${state.inbody.bfp}%` : `${state.inbody.weight || 70}kg · 선택 입력`;
+  }
+  const streakPill = document.getElementById('cockpit-streak-pill');
+  if (streakPill) {
+    const wkBounds = getWeekBounds(0);
+    const wkCnt = state.workouts.filter(w => w.date >= wkBounds.start && w.date <= wkBounds.end).length;
+    if (wkCnt > 0) {
+      streakPill.style.display = 'inline-flex';
+      streakPill.textContent = isEn() ? `${wkCnt} this week 🔥` : `이번 주 ${wkCnt}회 🔥`;
+    } else if (!state.workouts.length) {
+      streakPill.style.display = 'inline-flex';
+      streakPill.textContent = isEn() ? 'First session' : '첫 운동 시작';
+    } else {
+      streakPill.style.display = 'none';
+    }
   }
 
   const nwCard = document.getElementById('nextweek-banner');
@@ -6574,7 +6756,7 @@ function renderToday() {
       cSub.textContent = `이번 주 ${doneSplits}/${splitMax} 완료 · 다음 주 루틴 자동 세팅 가능`;
     } else {
       cBadge.textContent = 'RIR·인바디 연동'; cBadge.className = 'badge b-volt';
-      cSub.textContent = '다음 주 자동 증량 · 4주 종목 교체 · 컨디션 저하 모드';
+      cSub.textContent = '자동 증량 · 종목 교체 · 컨디션 모드';
     }
   }
 
@@ -6640,8 +6822,8 @@ function renderToday() {
     document.getElementById('today-last-title').textContent = `${latest.date.slice(5).replace('-','/')} (${getDayKor(latest.date)}) · ${latest.title}`;
     document.getElementById('today-last-sub').textContent = `${latest.durationMin || 55}분 · ${info.vol.toLocaleString()}kg · ~${cal.total.toLocaleString()} kcal · 평균 RIR ${info.avgRir}`;
   } else {
-    document.getElementById('today-last-title').textContent = '아직 완료된 운동 기록이 없어요';
-    document.getElementById('today-last-sub').textContent = '오늘 첫 운동을 시작하면 달력에 자동으로 쌓입니다';
+    document.getElementById('today-last-title').textContent = '아직 기록이 없어요';
+    document.getElementById('today-last-sub').textContent = '첫 운동을 완료하면 달력에 자동 저장됩니다';
   }
 }
 
@@ -6761,7 +6943,11 @@ function renderTrainTab() {
   if (activeSession) {
     document.getElementById('train-idle').style.display = 'none';
     document.getElementById('train-session').style.display = 'block';
-    renderSessionStudio(); updateStickyActionBar(); return;
+    renderSessionStudio(); updateStickyActionBar();
+  if (s.done) {
+    const rowEl = document.querySelector(`#ex-card-${ei} .set-row:nth-of-type(${si + 1})`);
+    if (rowEl) { rowEl.classList.add('just-checked'); setTimeout(() => rowEl.classList.remove('just-checked'), 340); }
+  } return;
   }
   document.getElementById('train-idle').style.display = 'block';
   document.getElementById('train-session').style.display = 'none';
@@ -7898,7 +8084,8 @@ function renderVolumeView() {
     wData.push({ lbl: o === 0 ? '이번주' : `${Math.abs(o)}주전`, v: state.workouts.filter(w => w.date >= b.start && w.date <= b.end).reduce((s, w) => s + calcWorkoutVolume(w).vol, 0), cur: o === 0 });
   }
   const maxW = Math.max(5000, ...wData.map(x => x.v));
-  document.getElementById('vol-4w-bars').innerHTML = wData.map(x => {
+  const yTicks = `<div style="display:flex;flex-direction:column;justify-content:space-between;height:100%;padding-bottom:20px;font-size:10.5px;color:var(--ink-3);text-align:right;min-width:30px;font-variant-numeric:tabular-nums;"><span>${(maxW/1000).toFixed(0)}t</span><span>${(maxW/2000).toFixed(1)}t</span><span>0</span></div>`;
+  document.getElementById('vol-4w-bars').innerHTML = yTicks + wData.map(x => {
     const h = x.v > 0 ? Math.max(14, Math.round((x.v / maxW) * 100)) : 6;
     return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;"><div class="cap num" style="font-size:11px;color:${x.cur?'var(--volt-text)':'var(--ink-2)'};margin-bottom:5px;">${x.v > 0 ? (x.v/1000).toFixed(1)+'t' : ''}</div><div style="width:100%;height:${h}%;border-radius:10px 10px 4px 4px;background:${x.cur?'var(--volt)':'var(--surface-3)'};"></div><div class="cap" style="margin-top:6px;">${x.lbl}</div></div>`;
   }).join('');
@@ -8724,15 +8911,10 @@ function applyOnboardingPlanAndStart() {
   state.inbody.activity = plan.repCfg.protAct;
 
   if (!state.inbody.history || !state.inbody.history.length) {
-    const estBfp = obDraft.gender === 'F' ? 25.0 : 19.5;
-    const estSmm = Math.round((state.inbody.weight * (obDraft.gender === 'F' ? 0.36 : 0.44)) * 10) / 10;
-    state.inbody.bfp = estBfp;
-    state.inbody.smm = estSmm;
-    state.inbody.targetWeight = obDraft.goal === 'cut'
-      ? Math.round((state.inbody.weight - 4) * 10) / 10
-      : obDraft.goal === 'hypertrophy'
-        ? Math.round((state.inbody.weight + 2) * 10) / 10
-        : state.inbody.weight;
+    // Keep InBody metrics blank until the user actually enters an InBody measurement
+    state.inbody.bfp = null;
+    state.inbody.smm = null;
+    state.inbody.targetWeight = null;
   }
 
   state.prefs.trainingGoal = plan.repCfg.prefGoal;
@@ -8890,7 +9072,13 @@ function renderOnboardingSlide() {
   card.innerHTML = `
     <div class="ob-top">
       <div class="ob-dots">${dots}</div>
-      <button onclick="closeOnboardingTutorial()" style="font-size:12.5px;font-weight:700;color:var(--ink-2);padding:4px 6px;">건너뛰기</button>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="ob-lang-pill">
+          <button type="button" class="ob-lang-btn ${getLang()==='ko'?'on':''}" onclick="setAppLang('ko')">한국어</button>
+          <button type="button" class="ob-lang-btn ${getLang()==='en'?'on':''}" onclick="setAppLang('en')">EN</button>
+        </div>
+        <button onclick="closeOnboardingTutorial()" style="font-size:12.5px;font-weight:600;color:var(--ink-2);padding:4px 6px;">건너뛰기</button>
+      </div>
     </div>
     ${bodyHtml}`;
 
@@ -8963,11 +9151,692 @@ if (!getNativeRestPlugin() && 'serviceWorker' in navigator && location.protocol.
   });
 }
 
+
+/* =========================================================================
+   21. FULL BILINGUAL ENGINE (KOREAN / ENGLISH · AUTO SYSTEM LANGUAGE DETECT)
+       Preserves canonical Korean storage keys so switching languages never
+       breaks history, charts, or JSON backups!
+   ========================================================================= */
+function getLang() {
+  const pref = state?.prefs?.lang || 'auto';
+  if (pref === 'ko') return 'ko';
+  if (pref === 'en') return 'en';
+  try {
+    const nav = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
+    return nav.startsWith('ko') ? 'ko' : 'en';
+  } catch (e) {
+    return 'ko';
+  }
+}
+function isEn() { return getLang() === 'en'; }
+
+const EX_EN = {
+  '바벨 벤치 프레스': 'Barbell Bench Press',
+  '스미스 머신 벤치 프레스': 'Smith Machine Bench Press',
+  '덤벨 벤치 프레스': 'Dumbbell Bench Press',
+  '인클라인 벤치 프레스': 'Incline Barbell Bench Press',
+  '스미스 인클라인 벤치 프레스': 'Smith Incline Bench Press',
+  '인클라인 덤벨 프레스': 'Incline Dumbbell Press',
+  '디클라인 벤치 프레스': 'Decline Bench Press',
+  '체스트 프레스 머신': 'Chest Press Machine',
+  '인클라인 체스트 프레스 머신': 'Incline Chest Press Machine',
+  '펙 플라이 머신': 'Pec Fly Machine',
+  '덤벨 플라이': 'Dumbbell Fly',
+  '인클라인 덤벨 플라이': 'Incline Dumbbell Fly',
+  '케이블 크로스오버': 'Cable Crossover',
+  '로우 케이블 플라이': 'Low Cable Fly',
+  '딥스': 'Dips',
+  '어시스트 딥스': 'Assisted Dips',
+  '중량 딥스': 'Weighted Dips',
+  '푸쉬업': 'Push-Up',
+  '랜드마인 프레스': 'Landmine Press',
+  '풀업 (턱걸이)': 'Pull-Up',
+  '친업 (언더그립 풀업)': 'Chin-Up',
+  '중량 풀업': 'Weighted Pull-Up',
+  '뉴트럴그립 풀업': 'Neutral-Grip Pull-Up',
+  '어시스트 풀 업': 'Assisted Pull-Up',
+  '랫 풀다운': 'Lat Pulldown',
+  '언더그립 랫 풀다운': 'Underhand Lat Pulldown',
+  '맥그립 랫 풀다운': 'MAG-Grip Lat Pulldown',
+  '시티드 케이블 로우': 'Seated Cable Row',
+  '시티드 로우 머신': 'Seated Row Machine',
+  '하이 로우 머신': 'High Row Machine',
+  '로우 로우 머신': 'Low Row Machine',
+  '티바 로우': 'T-Bar Row',
+  '체스트 서포티드 티바 로우': 'Chest-Supported T-Bar Row',
+  '인클라인 덤벨 로우 (씰 로우)': 'Incline Dumbbell Row',
+  '바벨 로우': 'Barbell Row',
+  '펜들레이 로우': 'Pendlay Row',
+  '스트레이트 암 풀다운': 'Straight-Arm Pulldown',
+  '덤벨 풀오버': 'Dumbbell Pullover',
+  '바벨 슈러그': 'Barbell Shrug',
+  '덤벨 슈러그': 'Dumbbell Shrug',
+  '바벨 오버헤드 프레스 (밀리터리)': 'Barbell Overhead Press',
+  '스미스 숄더 프레스': 'Smith Shoulder Press',
+  '스미스 머신 오버헤드 프레스': 'Smith Overhead Press',
+  '덤벨 숄더 프레스': 'Dumbbell Shoulder Press',
+  '아놀드 프레스': 'Arnold Press',
+  '숄더 프레스 머신': 'Shoulder Press Machine',
+  '머신 레터럴 레이즈': 'Machine Lateral Raise',
+  '덤벨 레터럴 레이즈': 'Dumbbell Lateral Raise',
+  '케이블 레터럴 레이즈': 'Cable Lateral Raise',
+  '이지바 프론트 레이즈': 'EZ-Bar Front Raise',
+  '덤벨 프론트 레이즈': 'Dumbbell Front Raise',
+  '플레이트 프론트 레이즈': 'Plate Front Raise',
+  '리버스 펙 덱 플라이': 'Reverse Pec Deck Fly',
+  '펙 덱 리어 델트': 'Pec Deck Rear Delt',
+  '벤트오버 덤벨 리어 델트 레이즈': 'Bent-Over Rear Delt Raise',
+  '리버스 케이블 플라이': 'Reverse Cable Fly',
+  '페이스 풀': 'Face Pull',
+  '바벨 업라이트 로우': 'Barbell Upright Row',
+  '케이블 업라이트 로우': 'Cable Upright Row',
+  '바벨 스쿼트': 'Barbell Squat',
+  '프론트 스쿼트': 'Front Squat',
+  '고블릿 스쿼트': 'Goblet Squat',
+  '스미스 스쿼트': 'Smith Machine Squat',
+  '핵 스쿼트': 'Hack Squat',
+  '핵 스쿼트 머신': 'Hack Squat Machine',
+  'V스쿼트 머신': 'V-Squat Machine',
+  '펜듈럼 스쿼트': 'Pendulum Squat',
+  '레그 프레스': 'Leg Press',
+  '불가리안 스플릿 스쿼트': 'Bulgarian Split Squat',
+  '덤벨 런지': 'Dumbbell Lunge',
+  '워킹 런지': 'Walking Lunge',
+  '스텝 업': 'Step-Up',
+  '머신 레그 익스텐션': 'Leg Extension Machine',
+  '레그 익스텐션': 'Leg Extension',
+  '컨벤셔널 데드리프트': 'Conventional Deadlift',
+  '스모 데드리프트': 'Sumo Deadlift',
+  '트랩바 데드리프트': 'Trap Bar Deadlift',
+  '바벨 루마니안 데드리프트': 'Barbell Romanian Deadlift',
+  '루마니안 데드리프트': 'Romanian Deadlift',
+  '덤벨 루마니안 데드리프트': 'Dumbbell Romanian Deadlift',
+  '굿모닝': 'Good Morning',
+  '머신 시티드 레그 컬': 'Seated Leg Curl Machine',
+  '시티드 레그 컬': 'Seated Leg Curl',
+  '라잉 레그 컬': 'Lying Leg Curl',
+  '스탠딩 레그 컬': 'Standing Leg Curl',
+  '힙 쓰러스트': 'Barbell Hip Thrust',
+  '힙 쓰러스트 머신': 'Hip Thrust Machine',
+  '케이블 킥백': 'Cable Glute Kickback',
+  '힙 어브덕션 머신 (아웃타이)': 'Hip Abduction Machine',
+  '힙 어덕션 머신 (이너타이)': 'Hip Adduction Machine',
+  '카프 레이즈': 'Calf Raise',
+  '스탠딩 카프 레이즈': 'Standing Calf Raise',
+  '시티드 카프 레이즈': 'Seated Calf Raise',
+  '바벨 컬': 'Barbell Curl',
+  '바벨 컬 (이지바)': 'EZ-Bar Curl',
+  '덤벨 바이셉 컬': 'Dumbbell Bicep Curl',
+  '인클라인 덤벨 컬': 'Incline Dumbbell Curl',
+  '프리처 컬 머신': 'Preacher Curl Machine',
+  '이지바 프리처 컬': 'EZ-Bar Preacher Curl',
+  '컨센트레이션 컬': 'Concentration Curl',
+  '스파이더 컬': 'Spider Curl',
+  '케이블 바이셉 컬': 'Cable Bicep Curl',
+  '덤벨 해머 컬': 'Dumbbell Hammer Curl',
+  '케이블 로프 해머 컬': 'Cable Rope Hammer Curl',
+  '리버스 바벨 컬': 'Reverse Barbell Curl',
+  '바벨 리스트 컬': 'Barbell Wrist Curl',
+  '리버스 바벨 리스트 컬': 'Reverse Barbell Wrist Curl',
+  '파머스 워크': "Farmer's Walk",
+  '케이블 트라이셉 푸쉬다운': 'Cable Tricep Pushdown',
+  '케이블 로프 푸쉬다운': 'Cable Rope Pushdown',
+  '오버헤드 케이블 트라이셉 익스텐션 I': 'Overhead Cable Tricep Extension',
+  '케이블 로프 트라이셉 익스텐션': 'Cable Rope Tricep Extension',
+  '덤벨 오버헤드 트라이셉 익스텐션': 'Dumbbell Overhead Tricep Extension',
+  '라잉 트라이셉 익스텐션 (스컬 크러셔)': 'Skull Crusher (Lying Tricep Ext.)',
+  '라잉 트라이셉 익스텐션': 'Lying Tricep Extension',
+  '클로즈그립 벤치 프레스': 'Close-Grip Bench Press',
+  '덤벨 킥백': 'Dumbbell Tricep Kickback',
+  '행잉 레그 레이즈': 'Hanging Leg Raise',
+  '행잉 니 레이즈': 'Hanging Knee Raise',
+  '버티컬 레그 레이즈': 'Vertical Leg Raise',
+  '캡틴스 체어 레그 레이즈': "Captain's Chair Leg Raise",
+  '라잉 레그 레이즈': 'Lying Leg Raise',
+  '케이블 크런치': 'Cable Crunch',
+  '크런치': 'Crunch',
+  '머신 크런치': 'Machine Crunch',
+  '디클라인 크런치': 'Decline Crunch',
+  '바이시클 크런치': 'Bicycle Crunch',
+  '플랭크': 'Plank',
+  '사이드 플랭크': 'Side Plank',
+  '러시안 트위스트': 'Russian Twist',
+  '팰로프 프레스': 'Pallof Press',
+  '백 익스텐션': 'Back Extension'
+};
+
+const CARDIO_EN = {
+  '트레드밀 (런닝머신) 경사 걷기': 'Treadmill Incline Walk',
+  '트레드밀 (런닝머신) 조깅': 'Treadmill Jogging',
+  '트레드밀 (런닝머신) 걷기·조깅 인터벌': 'Treadmill Walk-Jog Interval',
+  '무동력 트레드밀 (커브 트레드밀)': 'Curved Non-Motorized Treadmill',
+  '야외 러닝 (조깅)': 'Outdoor Running',
+  '야외 파워워킹 · 식후 산책': 'Outdoor Power Walk',
+  '가벼운 등산 · 트레킹': 'Hiking / Trekking',
+  '실내 사이클 (입식/스핀)': 'Indoor Spin Bike',
+  '좌식 사이클 (리컴번트)': 'Recumbent Bike',
+  '스텝밀 (천국의 계단)': 'StairMaster / StepMill',
+  '일립티컬 (크로스 트레이너)': 'Elliptical Trainer',
+  '로잉 머신 (실내 조정)': 'Rowing Machine',
+  '트레드밀 러닝': 'Treadmill Running'
+};
+
+const PHRASE_EN = [
+  // Exact & longer phrases first
+  ['딱 3가지로 시작하는 REPUP', 'Start REPUP in 3 Simple Steps'],
+  ['복잡한 설정 없이 오늘 운동 시작 · 루틴 짜기 · 운동 달력 중심으로 바로 운동을 기록할 수 있어요.', 'Jump straight into workouts, custom routines, and calendar tracking with zero clutter.'],
+  ['오늘 운동 시작 — 홈 화면 파란 버튼으로 추천 루틴·자유 운동을 바로 시작해요.', 'Start Today — Tap the main button on Home to launch your recommended or free workout.'],
+  ['맞춤 루틴 짜기 — 다음 화면에서 신체·목표만 고르면 내 분할 루틴을 자동 추천해 드려요.', 'Personalized Split — Enter your profile & goal next to get a tailored split automatically.'],
+  ['운동 달력 확인 — 하단 달력 탭에서 날짜별 기록·칼로리·근육 회복률을 한눈에 봐요.', 'Workout Calendar — Check your history, calories, and muscle recovery in the Calendar tab.'],
+  ['30초 맞춤 루틴 세팅 시작 →', 'Start 30s Setup →'],
+  ['기존 REPUP 사용자이신가요?', 'Already use REPUP?'],
+  ['백업 파일(JSON) 불러오기 →', 'Import Backup (JSON) →'],
+  ['내 신체 정보를 알려주세요', 'Tell Us About Your Body'],
+  ['키·몸무게·나이·성별에 맞춰 시작 중량과 하루 권장 수분·단백질을 자동 계산합니다.', 'Used to estimate starter weights and daily water & protein targets.'],
+  ['나이 (만 나이 · 세)', 'Age (years)'],
+  ['다음 (목표 · 주간 횟수)', 'Next (Goal & Frequency)'],
+  ['운동 목표와 주간 횟수는?', 'Your Goal & Weekly Days'],
+  ['선택하신 목표와 주간 횟수에 맞춰 가장 효율적인 분할과 루틴을 설계합니다.', 'We design the most effective split and rep scheme for your schedule.'],
+  ['체지방 감량', 'Fat Loss'],
+  ['고밀도 12회 · 유산소 병행', '12 reps · Higher density + cardio'],
+  ['근비대 · 몸만들기', 'Hypertrophy'],
+  ['표준 10~12회 · 부위별 볼륨', '10–12 reps · Balanced muscle volume'],
+  ['근력 · 중량 향상', 'Strength'],
+  ['복합관절 6~8회 · 스트렝스', '6–8 reps · Heavy compound lifts'],
+  ['체력 · 건강 균형', 'General Fitness'],
+  ['무리 없는 전신 균형 관리', 'Sustainable full-body balance'],
+  ['일주일에 몇 번 운동하시나요?', 'How many days per week?'],
+  ['내 맞춤 분할 추천 보기 →', 'See My Recommended Split →'],
+  ['이 추천 분할·루틴을 내 루틴으로 바로 적용', 'Apply this recommended split as my routines'],
+  ['다음 (핵심 기능 안내)', 'Next (Smart Features)'],
+  ['REPUP 스마트 코칭 3가지', '3 Smart Features in REPUP'],
+  ['운동 기록이 쌓일수록 내 몸에 맞춰 무게와 휴식시간을 자동으로 최적화해 드려요.', 'As you log sessions, REPUP automatically tunes your loads and rest times.'],
+  ['여유 횟수(RIR) 자동 강도 조절 — 세트 후 더 들 수 있던 횟수를 기록하면 다음 세트 횟수와 다음 주 증량(+2.5/+5kg)을 자동 제안해요.', 'RIR Auto-Progression — Log Reps in Reserve to get smart weight & rep suggestions next session.'],
+  ['인바디 기록 연동 — 하단 인바디 탭에 체성분을 입력하면 수분·단백질 목표, 유산소 시간, 근손실 방어 강도까지 연동됩니다.', 'Optional InBody Sync — Add body composition anytime for tailored cardio & nutrition targets.'],
+  ['음악 방해 없는 상단바 타이머 — 세트 완료 시 맞춤 휴식이 시작되며 10초 전·완료 순간에만 음악 소리를 살짝 줄여 알려줘요.', 'Music-Friendly Rest Timer — Live status-bar countdown ducks audio briefly only when chiming.'],
+  ['맞춤 설정 적용하고 시작!', 'Apply & Start Training!'],
+  ['주 2회 전신 2분할', '2-Day Full Body Split'],
+  ['주 3회 밀기·당기기·하체 (PPL)', '3-Day Push / Pull / Legs (PPL)'],
+  ['주 4회 상·하체 / 4분할', '4-Day Upper / Lower Split'],
+  ['주 5회 5분할 (부위 집중)', '5-Day Body-Part Split'],
+  ['건너뛰기', 'Skip'],
+  ['이전', 'Back'],
+  ['닫기', 'Close'],
+  ['취소', 'Cancel'],
+  ['수정', 'Edit'],
+  ['삭제', 'Delete'],
+  ['추가', 'Add'],
+  ['저장', 'Save'],
+
+  // Home & Navigation
+  ['오늘 추천 운동', "TODAY'S PICK"],
+  ['오늘 운동 시작하기', 'Start Workout'],
+  ['자유 운동 시작', 'Free Workout'],
+  ['자유 운동', 'Free Workout'],
+  ['유산소만 하기', 'Cardio Only'],
+  ['루틴 짜기 · 관리', 'Routines'],
+  ['루틴 짜기', 'Routines'],
+  ['운동 달력 · 리포트', 'Calendar & Report'],
+  ['운동 달력', 'Calendar'],
+  ['인바디 연동', 'Body & InBody'],
+  ['내 운동 루틴', 'My Routines'],
+  ['전체 관리', 'Manage All'],
+  ['+ 새 루틴 짜기', '+ New Routine'],
+  ['이번 주 운동', 'This Week'],
+  ['오늘 수분', 'Water'],
+  ['반 컵', 'Half'],
+  ['한 컵', 'Cup'],
+  ['두 컵', '2 Cups'],
+  ['단백질', 'Protein'],
+  ['음식별 단백질 추가', 'Add Protein'],
+  ['스마트 코칭 · 자동 최적화', 'Smart Coaching'],
+  ['RIR·인바디 연동', 'Auto-Tune'],
+  ['자동 증량 · 종목 교체 · 컨디션 모드', 'Progression · Swaps · Fatigue Mode'],
+  ['다음 주 최적 루틴 자동 세팅', 'Auto-Plan Next Week'],
+  ['이번 주 기록 기반 중량·세트 자동 계산', 'Auto-calculate next week loads & sets'],
+  ['컨디션 저하 · 보조 -1세트', 'Low Energy Mode (-1 Aux Set)'],
+  ['최근 완료 운동', 'Latest Workout'],
+  ['아직 기록이 없어요', 'No workouts yet'],
+  ['첫 운동을 완료하면 달력에 자동 저장됩니다', 'Complete your first workout to track it here'],
+  ['내 목표·주간 횟수 맞춤 분할 추천받기', 'Get Personalized Split Recommendation'],
+  ['내 목표·주간 횟수로 맞춤 분할·루틴 다시 추천받기', 'Re-run Personalized Split Wizard'],
+  ['REPUP 단독 앱으로 설치', 'Install REPUP App'],
+  ['주소창 없이 홈 화면에서 바로 실행', 'Launch fullscreen from your home screen'],
+
+  // Bottom Dock
+  ['홈', 'Home'],
+  ['루틴', 'Train'],
+  ['달력', 'Calendar'],
+  ['인바디', 'Body'],
+  ['설정', 'Setup'],
+
+  // Report & Calendar
+  ['근육 회복·볼륨', 'Recovery'],
+  ['종목별 성장', 'Progress'],
+  ['월간', 'Month'],
+  ['주간(1줄)', 'Week'],
+  ['파란색 진하기 = 당일 볼륨 강도', 'Darker blue = Higher volume'],
+  ['부위 · kcal', 'Muscle · kcal'],
+  ['실시간 근육 회복 · 피로 히트맵', 'Muscle Recovery Heatmap'],
+  ['부위를 눌러 회복률과 잔여 피로 확인', 'Tap any muscle to inspect recovery'],
+  ['완전 회복', 'Fresh'],
+  ['고피로', 'Fatigued'],
+  ['전면', 'Front'],
+  ['후면', 'Back'],
+  ['이번 주 부위별 적정 세트', 'Weekly Sets by Muscle'],
+  ['이번 주 결과로 다음 주 루틴 자동 세팅', 'Auto-Plan Next Week from Results'],
+  ['최근 4주 총 볼륨 추이', '4-Week Volume Trend'],
+  ['주당 총 리프팅 중량(kg)', 'Total lifting volume per week (kg)'],
+  ['종목별 RIR 분석 · 추정 1RM', 'Exercise RIR & Est. 1RM'],
+  ['최근 수행 RIR 기준으로 다음 중량을 제안합니다', 'Next load suggestion based on your recent RIR'],
+  ['이번주', 'This Wk'],
+  ['3대 운동 추정 1RM 합계', 'Big 3 Est. 1RM Total'],
+  ['스쿼트', 'Squat'],
+  ['벤치', 'Bench'],
+  ['데드', 'Deadlift'],
+  ['아직 수행 기록이 없는 종목입니다', 'No records for this exercise yet'],
+  ['첫 기록을 저장하면 추정 1RM 그래프와 3대 중량에 자동 반영됩니다.', 'Log your first session to plot your 1RM trend.'],
+
+  // Body & InBody Tab
+  ['내 몸 · 인바디', 'Body & InBody'],
+  ['일일 권장 수분 · 단백질', 'Daily Water & Protein Targets'],
+  ['기본 신체 기준', 'Profile-Based'],
+  ['인바디 정밀 연동', 'InBody Synced'],
+  ['하루 권장 수분', 'Daily Water'],
+  ['하루 권장 단백질', 'Daily Protein'],
+  ['체중 × 32ml 기준', 'Weight × 32ml'],
+  ['인바디 연동 · 운동 전략', 'Body & Training Strategy'],
+  ['신체 정보와 인바디를 바탕으로 운동 강도를 조절합니다.', 'Adapts workout volume & cardio to your profile or InBody.'],
+  ['우선 보강 부위', 'Focus Area'],
+  ['균형', 'Balanced'],
+  ['상체', 'Upper'],
+  ['팔·어깨', 'Arms/Shldr'],
+  ['하체', 'Lower'],
+  ['운동 목적', 'Training Goal'],
+  ['인바디 자동', 'Auto'],
+  ['감량·밀도', 'Fat Loss'],
+  ['근비대', 'Hypertrophy'],
+  ['근력·증량', 'Strength'],
+  ['라운드숄더 보강 자동 포함', 'Auto Round-Shoulder Care'],
+  ['자동 포함 ON (추천)', 'Auto ON (Rec.)'],
+  ['자동 포함 OFF', 'Auto OFF'],
+  ['유산소 강도 · 추천 모드', 'Cardio Mode'],
+  ['신체·목표에 맞춰 유산소 시간과 강도를 추천합니다.', 'Auto-tunes cardio duration and incline to your profile.'],
+  ['Zone 2 중강도 우선', 'Zone 2 Moderate'],
+  ['일반 · 고강도 포함', 'Standard + HIIT'],
+  ['신체 · 인바디 수치 입력', 'Body Profile & Optional InBody'],
+  ['측정 날짜', 'Date'],
+  ['나이 (세)', 'Age'],
+  ['성별', 'Gender'],
+  ['남성', 'Male'],
+  ['여성', 'Female'],
+  ['신장 (cm)', 'Height (cm)'],
+  ['현재 체중 (kg)', 'Weight (kg)'],
+  ['골격근량 (kg)', 'Skeletal Muscle (kg)'],
+  ['체지방률 (%)', 'Body Fat (%)'],
+  ['목표 체중 (kg)', 'Target Weight (kg)'],
+  ['단백질 계수 (g/kg)', 'Protein Factor (g/kg)'],
+  ['1.6g/kg (표준 근비대·리컴프)', '1.6 g/kg (Standard)'],
+  ['1.8g/kg (고강도·감량기 방어)', '1.8 g/kg (High / Cut)'],
+  ['1.3g/kg (휴식기·가벼운 운동)', '1.3 g/kg (Light)'],
+  ['기록 저장 & 수분·단백질 목표 반영', 'Save & Update Daily Targets'],
+  ['인바디 변화 기록', 'InBody History'],
+  ['항목 터치로 날짜·수치 수정', 'Tap an entry to edit'],
+  ['기록된 인바디 내역이 없습니다.', 'No InBody entries yet (optional).'],
+  ['다음 인바디 추천 측정일', 'Suggested Next Check-in'],
+
+  // Setup Tab
+  ['앱 정보 · 현재 버전', 'App Info & Version'],
+  ['현재 설치된 앱 버전', 'Current installed build'],
+  ['앱 이름', 'App Name'],
+  ['현재 버전', 'Version'],
+  ['빌드 일자', 'Build Date'],
+  ['앱 캐시 초기화 · 최신 화면 강제 새로고침 (기록 유지)', 'Clear Cache & Reload (Keeps Data)'],
+  ['화면 테마', 'Appearance'],
+  ['다크 · 라이트 화면 테마 선택', 'Choose dark or light theme'],
+  ['다크 모드 (기본)', 'Dark Mode'],
+  ['라이트 모드', 'Light Mode'],
+  ['휴식 타이머 · 백그라운드 알림', 'Rest Timer & Alerts'],
+  ['종목·강도에 맞춰 휴식시간 자동 계산 및 백그라운드 알림', 'Smart rest durations & background notifications'],
+  ['맞춤 자동 휴식 (추천)', 'Smart Auto Rest'],
+  ['고정 시간 사용', 'Fixed Duration'],
+  ['운동 목적 기준', 'Goal Basis'],
+  ['고정 휴식 시간', 'Fixed Rest Time'],
+  ['알림 시 다른 앱 음악 줄이기 (오디오 덕킹)', 'Audio Ducking During Chimes'],
+  ['배경 음악 줄이기 ON (추천)', 'Duck Music ON'],
+  ['음악과 함께 섞기 OFF', 'Mix Audio OFF'],
+  ['휴식 종료 10초 전 단발 알림 (소리+진동 1회)', '10s Pre-Alert Chime'],
+  ['10초 전 알림 ON (추천)', '10s Alert ON'],
+  ['10초 전 알림 OFF', '10s Alert OFF'],
+  ['알림 순간에만 배경 음악을 살짝 줄이고 즉시 복귀합니다.', 'Briefly lowers music volume only while chiming.'],
+  ['소리+진동 알림', 'Sound + Vibrate'],
+  ['소리+진동', 'Sound+Vibe'],
+  ['진동만', 'Vibrate Only'],
+  ['무음', 'Mute'],
+  ['즉시 테스트', 'Test Now'],
+  ['백그라운드 알림 권한 허용하기', 'Allow Background Alerts'],
+  ['상단바 실시간 타이머 알림 허용하기', 'Allow Status-Bar Timer Alerts'],
+  ['⏱ 10초 백그라운드 알림 테스트 (누르고 화면 끄기)', '⏱ 15s Background Alert Test'],
+  ['상체 루틴 추천에 후면 어깨 보강 종목을 자동 포함합니다.', 'Automatically adds rear-delt work to upper-body splits.'],
+  ['RIR 증량 제안 민감도', 'RIR Progression Sensitivity'],
+  ['컨디션에 맞춰 다음 주 자동 증량 기준을 선택하세요', 'Choose how aggressively loads progress'],
+  ['표준 근비대 (RIR 1~2)', 'Standard (RIR 1–2)'],
+  ['피로 보호 (RIR 2~3)', 'Conservative (RIR 2–3)'],
+  ['기구 증량 단위 설정', 'Machine Weight Increment'],
+  ['핀 머신·케이블 기본 증량 단위 선택', 'Default step for pin machines & cables'],
+  ['머신·케이블 2.5kg', 'Machines 2.5 kg'],
+  ['머신·케이블도 5kg', 'Machines 5 kg'],
+  ['첫 세트 미달 시 다음 세트 횟수 자동 조절', 'Auto-Adjust Remaining Sets'],
+  ['여력(RIR)에 맞춰 남은 세트 목표 횟수를 자동 조절합니다.', 'Adapts remaining set reps based on RIR.'],
+  ['자동 조절 ON (추천)', 'Auto-Adjust ON'],
+  ['자동 조절 OFF', 'Auto-Adjust OFF'],
+  ['데이터 내보내기 · 기기 백업', 'Export & Local Backup'],
+  ['계정 없이 기기 내부에만 안전하게 저장됩니다', 'Stored 100% locally on your device'],
+  ['CSV 내보내기 (엑셀 / 구글 시트)', 'Export CSV (Excel / Sheets)'],
+  ['JSON 백업', 'Backup JSON'],
+  ['백업 복원', 'Restore JSON'],
+  ['앱 사용법 튜토리얼 다시 보기', 'Replay Onboarding Tutorial'],
+  ['샘플 기록 불러오기', 'Load Sample Data'],
+  ['기록 전체 초기화', 'Reset All Data'],
+
+  // Workout Studio & Timer
+  ['루틴 미리보기 · 시작 전', 'Preview · Ready'],
+  ['운동 진행 중', 'Live Session'],
+  ['일시정지됨', 'Paused'],
+  ['운동 시작하기', 'Start Workout'],
+  ['운동 완료', 'Finish'],
+  ['일시정지', 'Pause'],
+  ['재개', 'Resume'],
+  ['⏱ 휴식 타이머', '⏱ Rest Timer'],
+  ['세트 휴식 중', 'Resting'],
+  ['휴식 완료 · 다음 세트 시작!', 'Rest Done · Next Set!'],
+  ['+ 종목 추가하기', '+ Add Exercise'],
+  ['종목 추가', 'Add Exercise'],
+  ['세트 추가', '+ Set'],
+  ['워밍업 추가', '+ Warmup'],
+  ['완료', 'Done'],
+  ['유산소 추가', 'Add Cardio'],
+  ['유산소 기록', 'Cardio Log'],
+
+  // Routine Names & Muscle Names
+  ['가슴, 삼두', 'Chest & Triceps'],
+  ['등, 이두', 'Back & Biceps'],
+  ['어깨, 하체', 'Shoulders & Legs'],
+  ['가슴·삼두', 'Chest/Tri'],
+  ['등·이두', 'Back/Bi'],
+  ['어깨·하체', 'Shldr/Leg'],
+  ['상체 A (미는 날)', 'Upper A (Push)'],
+  ['상체 B (당기는 날)', 'Upper B (Pull)'],
+  ['하체 A (대퇴 중심)', 'Lower A (Quads)'],
+  ['하체 B (둔근·후면)', 'Lower B (Glutes/Ham)'],
+  ['전신 A', 'Full Body A'],
+  ['전신 B', 'Full Body B'],
+  ['밀기 (가슴·어깨·삼두)', 'Push (Chest/Shldr/Tri)'],
+  ['당기기 (등·이두)', 'Pull (Back/Biceps)'],
+  ['하체 (스쿼트·후면)', 'Legs'],
+  ['대퇴사두', 'Quads'],
+  ['햄스트링', 'Hamstrings'],
+  ['척추기립근', 'Lower Back'],
+  ['엉덩이', 'Glutes'],
+  ['종아리', 'Calves'],
+  ['가슴', 'Chest'],
+  ['광배', 'Lats'],
+  ['승모', 'Traps'],
+  ['어깨', 'Shoulders'],
+  ['이두', 'Biceps'],
+  ['삼두', 'Triceps'],
+  ['전완', 'Forearms'],
+  ['복근', 'Abs'],
+
+  // Common Short Tokens
+  ['증량 가능', 'Ready'],
+  ['강도 유지', 'Maintain'],
+  ['회복 권장', 'Recover'],
+  ['저볼륨 모드', 'Low Vol'],
+  ['자동 최적화', 'Auto-Plan'],
+  ['세팅 추천', 'Ready'],
+  ['적용 완료 ✓', 'Applied ✓'],
+  ['네이티브 알림 허용됨 ✓', 'Alerts On ✓'],
+  ['백그라운드 허용됨 ✓', 'Alerts On ✓'],
+  ['허용 필요', 'Allow Needed'],
+  ['주동근', 'Primary'],
+  ['협응근', 'Secondary'],
+  ['협응', 'Secondary'],
+  ['볼륨', 'Vol'],
+  ['세트', 'sets'],
+  ['종목', 'ex'],
+  ['분', 'min'],
+  ['초', 's'],
+  ['회', 'reps'],
+  ['편집', 'Edit'],
+  ['시작', 'Start'],
+  ['미수행', 'None'],
+  ['적정', 'Optimal'],
+  ['초과 주의', 'High']
+];
+
+const _SORTED_EX_ENTRIES = Object.entries({ ...CARDIO_EN, ...EX_EN }).sort((a, b) => b[0].length - a[0].length);
+
+function translateTextEn(str) {
+  if (!str || typeof str !== 'string') return str;
+  if (!/[가-힣]/.test(str)) return str;
+  let s = str;
+  // Pattern replacements for dates & counts
+  s = s.replace(/(\d{4})년\s*(\d{1,2})월/g, (_, y, m) => `${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][Number(m)-1] || m} ${y}`);
+  s = s.replace(/이번 주\s*(\d+)\/(\d+)\s*완료/g, '$1/$2 splits done');
+  s = s.replace(/이번 달\s*(\d+)회/g, '$1 this mo');
+  s = s.replace(/(\d+)개 루틴 편집/g, '$1 routines');
+  s = s.replace(/주\s*(\d+)회/g, '$1d/wk');
+  s = s.replace(/(\d+)주전/g, '$1w ago');
+  s = s.replace(/본세트\s*(\d+)세트/g, '$1 work sets');
+  s = s.replace(/마지막\s*(\d{2}\/\d{2})/g, 'Last $1');
+  s = s.replace(/첫 수행/g, 'First time');
+  s = s.replace(/선택 입력/g, 'Optional');
+  s = s.replace(/미입력\s*\(선택\)/g, 'Optional');
+  s = s.replace(/진행 중인\s*(.+?)\s*이어하기/g, 'Resume $1');
+  s = s.replace(/오늘 운동 시작하기\s*·\s*/g, 'Start · ');
+  s = s.replace(/이번 주 유산소\s*(\d+)분/g, 'Cardio $1 min/wk');
+  s = s.replace(/신체 기준\s*·\s*체중×([\d.]+)g/g, 'Profile · $1 g/kg');
+  s = s.replace(/체중×([\d.]+)g\s*\(제지방\s*([\d.]+)g\/kg\)/g, '$1 g/kg (FFM $2 g/kg)');
+  s = s.replace(/(\d+)\s*종목/g, '$1 ex');
+  s = s.replace(/(\d+)\s*세트/g, '$1 sets');
+  s = s.replace(/(\d+)\s*회/g, '$1x');
+
+  // Exercise & cardio exact names
+  for (const [ko, en] of _SORTED_EX_ENTRIES) {
+    if (s.includes(ko)) s = s.split(ko).join(en);
+  }
+  // UI phrase dictionary
+  for (const [ko, en] of PHRASE_EN) {
+    if (s.includes(ko)) s = s.split(ko).join(en);
+  }
+  // Single weekday labels
+  const dayMap = { '월': 'Mon', '화': 'Tue', '수': 'Wed', '목': 'Thu', '금': 'Fri', '토': 'Sat', '일': 'Sun' };
+  const trim = s.trim();
+  if (dayMap[trim]) return dayMap[trim];
+  s = s.replace(/\(([월화수목금토일])\)/g, (_, d) => `(${dayMap[d]})`);
+  s = s.replace(/(\d{1,2}\.\d{2})\s+([월화수목금토일])$/g, (_, dt, d) => `${dt} ${dayMap[d]}`);
+  return s;
+}
+
+function translateElementTree(root) {
+  if (!isEn() || !root) return;
+  try {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      const pTag = node.parentElement && node.parentElement.tagName;
+      if (pTag === 'SCRIPT' || pTag === 'STYLE') continue;
+      const orig = node.nodeValue;
+      if (orig && /[가-힣]/.test(orig)) {
+        const next = translateTextEn(orig);
+        if (next !== orig) node.nodeValue = next;
+      }
+    }
+    root.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+      const ph = el.getAttribute('placeholder');
+      if (ph && /[가-힣]/.test(ph)) el.setAttribute('placeholder', translateTextEn(ph));
+    });
+    root.querySelectorAll('option').forEach(opt => {
+      if (opt.textContent && /[가-힣]/.test(opt.textContent)) {
+        opt.textContent = translateTextEn(opt.textContent);
+      }
+    });
+  } catch (e) {}
+}
+
+// Store original Korean static DOM snapshot once so switching EN -> KO restores 100% cleanly!
+const _origStaticText = new WeakMap();
+const _origStaticAttr = new WeakMap();
+
+function captureStaticKoreanSnapshot() {
+  if (window._koSnapDone) return;
+  window._koSnapDone = true;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+  let node;
+  while ((node = walker.nextNode())) {
+    const pTag = node.parentElement && node.parentElement.tagName;
+    if (pTag === 'SCRIPT' || pTag === 'STYLE') continue;
+    if (node.nodeValue && /[가-힣]/.test(node.nodeValue)) {
+      _origStaticText.set(node, node.nodeValue);
+    }
+  }
+  document.body.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+    const ph = el.getAttribute('placeholder');
+    if (ph && /[가-힣]/.test(ph)) _origStaticAttr.set(el, ph);
+  });
+}
+
+function restoreStaticKoreanSnapshot() {
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (_origStaticText.has(node)) node.nodeValue = _origStaticText.get(node);
+  }
+  document.body.querySelectorAll('input[placeholder], textarea[placeholder]').forEach(el => {
+    if (_origStaticAttr.has(el)) el.setAttribute('placeholder', _origStaticAttr.get(el));
+  });
+}
+
+function applyAppLanguage() {
+  captureStaticKoreanSnapshot();
+  const lang = getLang();
+  document.documentElement.lang = lang;
+  const pref = state.prefs.lang || 'auto';
+  document.querySelectorAll('#set-lang-seg .seg-b').forEach(b => b.classList.toggle('active', b.dataset.lang === pref));
+  if (lang === 'ko') {
+    restoreStaticKoreanSnapshot();
+  } else {
+    translateElementTree(document.body);
+  }
+}
+
+function setAppLang(val) {
+  state.prefs.lang = val;
+  saveState();
+  // Re-render current views cleanly in new language
+  restoreStaticKoreanSnapshot();
+  renderToday();
+  renderTrainTab();
+  renderReportTab();
+  renderBodyTab();
+  syncSetupUI();
+  const ov = document.getElementById('onboarding-overlay');
+  if (ov && ov.classList.contains('open')) renderOnboardingSlide();
+  applyAppLanguage();
+  const lbl = val === 'auto' ? (isEn() ? 'Auto (English)' : '자동 (한국어)') : (val === 'en' ? 'English' : '한국어');
+  showToast(isEn() ? `Language: ${lbl}` : `언어 설정: ${lbl}`);
+}
+
+// Enhance search matching so English users can search exercises in English too!
+const _origMatchesFilter = typeof matchesFilter === 'function' ? matchesFilter : null;
+if (_origMatchesFilter) {
+  matchesFilter = function(name, filter, q) {
+    if (_origMatchesFilter(name, filter, q)) return true;
+    if (q && EX_EN[name] && EX_EN[name].toLowerCase().includes(q.toLowerCase())) {
+      return _origMatchesFilter(name, filter, '');
+    }
+    return false;
+  };
+}
+
+// Wrap toast, sheet, and key dynamic renderers to seamlessly apply English translation when active
+(function wrapDynamicRenderersForI18n() {
+  const _origToast = showToast;
+  showToast = function(msg) {
+    _origToast(isEn() ? translateTextEn(msg) : msg);
+  };
+  const _origOpenSheet = openSheet;
+  openSheet = function(h) {
+    _origOpenSheet(h);
+    if (isEn()) translateElementTree(document.getElementById('sheet-content'));
+  };
+  const _origRenderOb = renderOnboardingSlide;
+  renderOnboardingSlide = function() {
+    _origRenderOb();
+    if (isEn()) translateElementTree(document.getElementById('onboarding-card'));
+  };
+  const _origRenderToday = renderToday;
+  renderToday = function() {
+    _origRenderToday();
+    if (isEn()) translateElementTree(document.getElementById('page-today'));
+  };
+  const _origRenderTrain = renderTrainTab;
+  renderTrainTab = function() {
+    _origRenderTrain();
+    if (isEn()) translateElementTree(document.getElementById('page-train'));
+  };
+  const _origRenderSession = renderSessionStudio;
+  renderSessionStudio = function() {
+    _origRenderSession();
+    if (isEn()) translateElementTree(document.getElementById('train-session'));
+  };
+  const _origUpdateSticky = updateStickyActionBar;
+  updateStickyActionBar = function() {
+    _origUpdateSticky();
+    if (isEn()) translateElementTree(document.getElementById('session-action-bar'));
+  };
+  const _origRenderReport = renderReportTab;
+  renderReportTab = function() {
+    _origRenderReport();
+    if (isEn()) translateElementTree(document.getElementById('page-report'));
+  };
+  const _origRenderCal = renderCalendarView;
+  renderCalendarView = function() {
+    _origRenderCal();
+    if (isEn()) translateElementTree(document.getElementById('rep-calendar'));
+  };
+  const _origRenderVol = renderVolumeView;
+  renderVolumeView = function() {
+    _origRenderVol();
+    if (isEn()) translateElementTree(document.getElementById('rep-volume'));
+  };
+  const _origRenderTrend = renderTrendChart;
+  renderTrendChart = function() {
+    _origRenderTrend();
+    if (isEn()) translateElementTree(document.getElementById('rep-trend'));
+  };
+  const _origRenderBody = renderBodyTab;
+  renderBodyTab = function() {
+    _origRenderBody();
+    if (isEn()) translateElementTree(document.getElementById('page-body'));
+  };
+  const _origSyncSetup = syncSetupUI;
+  syncSetupUI = function() {
+    _origSyncSetup();
+    const pref = state.prefs.lang || 'auto';
+    document.querySelectorAll('#set-lang-seg .seg-b').forEach(b => b.classList.toggle('active', b.dataset.lang === pref));
+    if (isEn()) translateElementTree(document.getElementById('page-setup'));
+  };
+})();
+
 loadState();
 initNativeRestBridge();
+captureStaticKoreanSnapshot();
 const _restored = restoreActiveSession();
 renderToday();
 syncSetupUI();
+applyAppLanguage();
 if (_restored && activeSession && activeSession.started) {
   switchTab('train');
   showToast(`진행 중이던 '${activeSession.title}' 운동을 이어합니다`);

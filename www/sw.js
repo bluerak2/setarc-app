@@ -1,4 +1,4 @@
-const CACHE_NAME = 'repup-v0.1';
+const CACHE_NAME = 'repup-v0.2';
 const ASSETS = ['/', '/index.html', '/manifest.json', '/icon-192-v14.png', '/icon-512-v14.png', '/badge-96.png'];
 
 self.addEventListener('install', e => {
