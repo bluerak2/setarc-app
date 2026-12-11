@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192-v14.png?v=13" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=13" />
-  <title>SETARC v1.4</title>
+  <title>SETARC v1.6</title>
   <style>
     /* =======================================================================
        SETARC v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
@@ -2845,6 +2845,104 @@
     .tier-B { background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--border-strong); }
     .tier-C { background: var(--surface-2); color: var(--ink-3); }
 
+
+    /* =========================================================================
+       SETARC v1.6 KOREAN TYPOGRAPHY (keep-all) & CLEAN 2-ROW EXERCISE CARD UI
+       - Prevents awkward mid-word Korean breaks (e.g. 트라이/셉, 익스텐/션, 잡/으세요)
+       - Gives exercise titles ~3x wider horizontal space by separating the
+         action toolbar (영상·교체·원판·▲▼✕) onto a neat second row.
+       ========================================================================= */
+    body {
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .h1, .h2, .ob-title, .ex-card-title, .rir-reason, .motion-cue-row, .sub, .cap {
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .h1, .h2, .ob-title, .ex-card-title {
+      text-wrap: pretty;
+    }
+
+    /* Clean 2-Row Exercise Card Header */
+    .ex-card-top {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .ex-card-top .ex-thumb {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      flex-shrink: 0;
+    }
+    .ex-card-head-main {
+      min-width: 0;
+      flex: 1;
+    }
+    .ex-card-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ex-card-meta {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 5px;
+      flex-wrap: wrap;
+    }
+    .ex-card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border);
+    }
+    .ex-act-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ex-act-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .ex-act-btn {
+      padding: 6px 10px !important;
+      min-height: 32px;
+      font-size: 12px !important;
+      white-space: nowrap;
+    }
+
+    /* Clean Korean wrapping on Picker, Free Picker, Routine Editor & Routine Cards */
+    .ex-item-name {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.32;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      text-wrap: pretty;
+    }
+    .rt-card-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+
   </style>
 </head>
 <body>
@@ -3381,7 +3479,7 @@
         <div class="eyebrow">PREFERENCES</div>
         <h1 class="h1">설정</h1>
       </div>
-      <span class="badge b-muted num" id="setup-ver-pill">v1.4</span>
+      <span class="badge b-muted num" id="setup-ver-pill">v1.6</span>
     </div>
 
     <!-- 1. 휴식 타이머 · 백그라운드 알림 (최우선) -->
@@ -3555,11 +3653,11 @@
           <div class="h2">앱 정보 · 법적 고지</div>
           <div class="cap" style="margin-top:2px;">완전 무료 · 광고 없음 · 기기 내 안전 보관</div>
         </div>
-        <span class="badge b-solid-volt num" id="setup-ver-badge">v1.4</span>
+        <span class="badge b-solid-volt num" id="setup-ver-badge">v1.6</span>
       </div>
       <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:13px 14px;font-size:13px;color:var(--ink-2);line-height:1.7;">
         <div style="display:flex;justify-content:space-between;"><span>앱 이름</span><b style="color:var(--ink);">SETARC</b></div>
-        <div style="display:flex;justify-content:space-between;"><span>현재 버전</span><b style="color:var(--ink);" id="setup-ver-text">v1.4 (완전 무료)</b></div>
+        <div style="display:flex;justify-content:space-between;"><span>현재 버전</span><b style="color:var(--ink);" id="setup-ver-text">v1.6 (완전 무료)</b></div>
         <div style="display:flex;justify-content:space-between;"><span>빌드 일자</span><b style="color:var(--ink);" id="setup-build-date">2026.12.11</b></div>
         <div style="display:flex;justify-content:space-between;"><span>오픈소스 라이선스</span><b style="color:var(--ink);">Capacitor (MIT)</b></div>
         <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:12px;color:var(--ink-3);text-align:left;line-height:1.55;">
@@ -3650,7 +3748,7 @@
     </nav>
   </div>
 <script>
-const APP_VERSION = '1.4';
+const APP_VERSION = '1.6';
 const APP_BUILD_DATE = '2026.12.11';
 const APP_EDITION = 'free_store'; // 100% Free · Play Store Submission Ready (No Ads, No IAP)
 const LEGAL_URLS = {
@@ -3686,7 +3784,7 @@ function openLegalDocumentSheet(kind) {
         <div class="card" style="background:var(--surface-2);padding:13px 14px;font-size:12.5px;line-height:1.65;color:var(--ink-2);">
           <div><b style="color:var(--ink);">1. 일반 피트니스 참고 목적 (비의료 고지)</b><br/>본 앱에서 제공하는 운동 루틴, 중량·RIR 추천, 체성분 연동 가이드, 수분·단백질 및 유산소 제안은 <b>일반 피트니스 참고용이며 의학적 진단·치료·처방을 대체하지 않습니다.</b></div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">2. 안전 및 책임</b><br/>관절 통증, 어지러움, 심혈관·근골격계 기저질환이 있는 경우 운동을 중단하고 전문 의료진과 상담하세요. 모든 운동 수행의 최종 중량·강도 선택은 사용자 본인의 책임하에 안전하게 진행해야 합니다.</div>
-          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v1.4는 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
+          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v1.6은 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">4. 데이터 백업</b><br/>모든 기록은 기기 내부에만 저장되므로 기기 변경·초기화 전 설정의 JSON 백업 기능을 이용해 직접 보관해 주세요.</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
@@ -6349,7 +6447,7 @@ function syncCardVideoButtons() {
     const btn = document.getElementById('ex-vid-btn-' + idx);
     if (!btn) return;
     const isOpen = !motionState.collapsed && motionState.activeExIdx === idx;
-    btn.className = 'badge ' + (isOpen ? 'b-volt' : 'b-muted');
+    btn.className = 'badge ex-act-btn ' + (isOpen ? 'b-volt' : 'b-muted');
     btn.textContent = isOpen ? '영상 ▴' : '▶ 영상';
   });
 }
@@ -7834,6 +7932,43 @@ function loadState() {
           });
         return { ...r, name: String(r.name || '루틴'), exercises: cleanEx };
       });
+      if (!state.prefs.v15DbWeightFix) {
+        const performedExSet = new Set();
+        (state.workouts || []).forEach(w => (w.exercises || []).forEach(e => { if (e && e.name) performedExSet.add(e.name); }));
+        const isLightDbIso = (nm) => isPerHandDumbbellEx(nm) && /플라이|레터럴|리어|리버스 플라이|프론트 레이즈|킥백|컬|스컬 크러셔|오버헤드 익스텐션/.test(nm || '');
+        (state.routines || []).forEach(rt => {
+          (rt.exercises || []).forEach(ex => {
+            if (ex && isLightDbIso(ex.name) && !performedExSet.has(ex.name)) {
+              const firstW = (ex.sets || []).find(s => !s.warm)?.w || 0;
+              if (firstW >= 20) {
+                const safeW = estimateSmartStarterWeight(ex.name, 10);
+                (ex.sets || []).forEach(s => { if (!s.warm) s.w = safeW; });
+              }
+            }
+          });
+        });
+        try {
+          const rawAct = localStorage.getItem(ACTIVE_KEY);
+          if (rawAct) {
+            const act = JSON.parse(rawAct);
+            if (act && !act.started && Array.isArray(act.exercises)) {
+              let changed = false;
+              act.exercises.forEach(ex => {
+                if (ex && isLightDbIso(ex.name) && !performedExSet.has(ex.name)) {
+                  const firstW = (ex.sets || []).find(s => !s.warm)?.w || 0;
+                  if (firstW >= 20) {
+                    const safeW = estimateSmartStarterWeight(ex.name, 10);
+                    (ex.sets || []).forEach(s => { if (!s.warm) s.w = safeW; });
+                    changed = true;
+                  }
+                }
+              });
+              if (changed) localStorage.setItem(ACTIVE_KEY, JSON.stringify(act));
+            }
+          }
+        } catch (e) {}
+        state.prefs.v15DbWeightFix = true;
+      }
       saveState();
       return;
     }
@@ -8259,7 +8394,7 @@ function renderRoutineEditorSheet() {
             <div style="display:flex;align-items:center;gap:9px;margin-bottom:8px;">
               <div class="ex-thumb-sm" style="width:42px;height:42px;">${safeIllust(ex.name, 38)}</div>
               <div style="min-width:0;flex:1;">
-                <div style="font-size:14px;font-weight:600;">${idx+1}. ${ex.name}</div>
+                <div class="ex-item-name">${idx+1}. ${ex.name}</div>
                 <div class="cap" style="font-size:11px;color:var(--ink-3);">${(getMuscleInfo(ex.name).primary||[]).join('·')}</div>
               </div>
               <div style="display:flex;gap:3px;">
@@ -8374,13 +8509,104 @@ function getEffectivePullupLoad(exName, assistWeight, bodyWeightOverride = null)
   return Math.max(5, Math.round((bw - aw) * 10) / 10);
 }
 
+
+/* =========================================================================
+   SETARC v1.5 PER-HAND DUMBBELL LOGIC & SMART STARTER WEIGHT ESTIMATOR
+   ========================================================================= */
+function isPerHandDumbbellEx(exName) {
+  const n = String(exName || '');
+  if (!n) return false;
+  // Single dumbbell held with both hands (NOT per-hand)
+  if (/고블릿 스쿼트|덤벨 풀오버/.test(n)) return false;
+  if (n === '덤벨 오버헤드 트라이셉 익스텐션') return false;
+  return /덤벨|크록|조트만|파머스|불가리안 스플릿 스쿼트|워킹 런지|스텝 업|커시 런지/.test(n)
+    && !/바벨|스미스|케이블|머신|랫 풀다운|펙 플라이/.test(n);
+}
+
+function isBilateralTwoDumbbellEx(exName) {
+  if (!isPerHandDumbbellEx(exName)) return false;
+  return !/원암|싱글|컨센트레이션|크록/.test(String(exName || ''));
+}
+
+function getEffectiveSetLoadKg(exName, rawW) {
+  if (isAssistedPullup(exName)) return getEffectivePullupLoad(exName, rawW);
+  const w = Number(rawW) || 0;
+  return isBilateralTwoDumbbellEx(exName) ? w * 2 : w;
+}
+
+function getBaseMale70StarterWeight(exName) {
+  const n = String(exName || '');
+  const info = getMuscleInfo(n);
+  const step = info.step !== undefined ? info.step : 2.5;
+  if (step === 0) return { base: 0, compound: false };
+  if (isAssistedPullup(n) || n === '어시스트 딥스') return { base: 30, compound: true };
+  if (/중량\s*(풀업|딥스|푸쉬업)|웨이티드/.test(n)) return { base: 5, compound: true };
+
+  // 1) Per-hand dumbbell exercises (realistic single-hand weights for 70kg male)
+  if (isPerHandDumbbellEx(n)) {
+    if (/레터럴|리어|리버스 플라이|프론트 레이즈|킥백/.test(n)) return { base: 6, compound: false };
+    if (/플라이/.test(n)) return { base: 10, compound: false };
+    if (/컬|스컬 크러셔|오버헤드 익스텐션/.test(n)) return { base: 9, compound: false };
+    if (/숄더 프레스|아놀드|불가리안|런지|스텝 업/.test(n)) return { base: 12, compound: true };
+    if (/루마니안|슈러그|파머스|크록|원암 덤벨 로우|벤치 프레스|인클라인 덤벨 프레스|디클라인 덤벨 프레스/.test(n)) return { base: 16, compound: true };
+    return { base: 10, compound: false };
+  }
+  // Single shared dumbbell held with two hands
+  if (/고블릿|덤벨 풀오버|덤벨 오버헤드 트라이셉/.test(n)) return { base: 16, compound: false };
+
+  // 2) Cable exercises
+  if (/케이블|페이스 풀|팰로프|베이지안|카타나/.test(n)) {
+    if (/레터럴|리어|리버스|Y 레이즈|프론트|킥백|어브덕션|프레스 어라운드|베이지안|카타나|원암 케이블 오버헤드|팰로프/.test(n)) return { base: 7.5, compound: false };
+    if (/플라이|크로스오버|우드찹|사이드 벤드|컬|풀스루/.test(n)) return { base: 15, compound: false };
+    if (/푸쉬다운|익스텐션|크런치|스트레이트 암|풀어라운드|슈러그/.test(n)) return { base: 22.5, compound: false };
+    if (/원암 랫 풀다운|하프 닐링/.test(n)) return { base: 25, compound: true };
+    return { base: 35, compound: true };
+  }
+
+  // 3) Barbell & Smith exercises
+  if (/바벨|스미스|이지바|티바|트랩바|랜드마인|메도우즈|랙 풀|스티프 레그|굿모닝|스컬 크러셔|컨벤셔널|스모 데드|루마니안/.test(n)) {
+    if (/컬|스컬|라잉 트라이셉|리스트|프론트 레이즈|업라이트/.test(n)) return { base: 20, compound: false };
+    if (/오버헤드|숄더 프레스|랜드마인|JM|메도우즈/.test(n)) return { base: 30, compound: true };
+    if (/벤치|로우|클로즈그립|슈러그|굿모닝/.test(n)) return { base: 45, compound: true };
+    if (/스쿼트|데드리프트|힙 쓰러스트|글루트 브릿지|랙 풀/.test(n)) return { base: 60, compound: true };
+    return { base: 40, compound: true };
+  }
+
+  // 4) Machine exercises
+  if (/레그 프레스|핵 스쿼트|펜듈럼|V스쿼트/.test(n)) return { base: 70, compound: true };
+  if (/힙 쓰러스트 머신|카프 레이즈/.test(n)) return { base: 55, compound: true };
+  if (/레그 익스텐션|레그 컬|어브덕션|어덕션/.test(n)) return { base: 45, compound: false };
+  if (/랫 풀다운|로우|체스트 프레스|펙 플라이|펙 덱|딥스|슈러그/.test(n)) return { base: 35, compound: true };
+  if (/숄더 프레스|프리처|바이셉스|크런치|백 익스텐션/.test(n)) return { base: 25, compound: false };
+  if (/레터럴/.test(n)) return { base: 15, compound: false };
+
+  return { base: 20, compound: false };
+}
+
+function estimateSmartStarterWeight(exName, targetReps = 10) {
+  const info = getMuscleInfo(exName);
+  const step = info.step !== undefined ? info.step : 2.5;
+  const spec = getBaseMale70StarterWeight(exName);
+  if (spec.base === 0 || step === 0) return 0;
+  const ib = (state && state.inbody) ? state.inbody : CLEAN_DEFAULT_INBODY;
+  const draft = {
+    gender: ib.gender || 'M',
+    age: Number(ib.age) || 28,
+    weight: Number(ib.weight) || 70,
+    hasExperience: ib.experience === 'experienced',
+    lifts: ib.lifts || {}
+  };
+  const cal = typeof computeOnboardingStrengthCalibration === 'function' ? computeOnboardingStrengthCalibration(draft) : null;
+  return calcRecommendedStarterLoad(spec.base, step, draft, exName, spec.compound, targetReps, cal);
+}
+
 function calcWorkoutVolume(w) {
   let vol = 0, effSets = 0, rirSum = 0, rirCnt = 0;
   (w.exercises || []).forEach(ex => {
     (ex.sets || []).forEach(s => {
       if (!s.warm && s.done !== false) {
         effSets++;
-        const loadKg = isAssistedPullup(ex.name) ? getEffectivePullupLoad(ex.name, s.w) : (Number(s.w) || 0);
+        const loadKg = getEffectiveSetLoadKg(ex.name, s.w);
         vol += loadKg * (Number(s.r) || 0);
         if (typeof s.rir === 'number') { rirSum += s.rir; rirCnt++; }
       }
@@ -8408,7 +8634,7 @@ function calcWorkoutIntensityScore(w) {
         const rir = typeof s.rir === 'number' ? s.rir : 2;
         const rirMult = rir <= 0 ? 1.22 : (rir <= 1 ? 1.12 : (rir <= 2 ? 1.0 : (rir <= 3 ? 0.88 : 0.76)));
         weightedSets += rirMult;
-        const loadKg = isAssistedPullup(ex.name) ? getEffectivePullupLoad(ex.name, s.w) : (Number(s.w) || 0);
+        const loadKg = getEffectiveSetLoadKg(ex.name, s.w);
         const reps = Number(s.r) || 0;
         if (loadKg <= 0 || isCore) {
           normVol += Math.max(260, reps * 24);
@@ -8988,9 +9214,8 @@ function applyBlockRotation() {
   pendingBlockRotation.selected.forEach(item => {
     const rt = state.routines.find(r => r.id === item.routineId);
     if (rt && rt.exercises[item.exIndex]) {
-      const prevW = rt.exercises[item.exIndex].sets.filter(s => !s.warm)[0]?.w;
       const rec = getRirRecommendation(item.toName);
-      const nextW = rec.weight !== null && rec.weight > 0 ? rec.weight : (prevW ?? 15);
+      const nextW = rec.weight !== null ? rec.weight : estimateSmartStarterWeight(item.toName, rec.reps || 12);
       const workCnt = Math.max(2, rt.exercises[item.exIndex].sets.filter(s => !s.warm).length);
       rt.exercises[item.exIndex] = {
         name: item.toName,
@@ -9831,8 +10056,8 @@ function renderTrainTab() {
       <div class="card" style="${isRec?'border-color:var(--teal-border);':''}">
         <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px;">
           <div style="min-width:0;flex:1;">
-            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;">
-              <span style="font-size:17px;font-weight:700;">${rt.name}</span>
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap;">
+              <span class="rt-card-title">${rt.name}</span>
               ${rt.dayTag ? `<span class="badge b-muted">${rt.dayTag}</span>` : ''}
               ${isRec ? `<span class="badge b-volt">다음 추천</span>` : ''}
             </div>
@@ -9950,7 +10175,7 @@ function renderFreePickerList() {
       <div class="free-pick-item" onclick="toggleFreePickEx('${escJs(n)}')">
         <div class="ex-thumb-sm">${safeIllust(n, 46)}</div>
         <div style="min-width:0;flex:1;">
-          <div style="font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><span class="tier-pill tier-${tier}">${tier}</span><span>${n}</span></div>
+          <div class="ex-item-name" style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;"><span class="tier-pill tier-${tier}">${tier}</span><span>${n}</span></div>
           <div class="cap" style="font-size:11px;color:var(--ink-3);margin-top:2px;">${info.primary.join('·')}</div>
         </div>
         <div class="free-chk ${isOn?'on':''}">${isOn?'✓':''}</div>
@@ -9980,8 +10205,8 @@ function launchFreeWorkoutNow(forceEmpty = false) {
     exTemplates = picks.map(n => {
       const prev = getLastExerciseRecord(n);
       const rec = getRirRecommendation(n);
-      const w = rec.weight !== null ? rec.weight : (prev ? prev.top.w : 20);
       const r = prev ? prev.top.r : 10;
+      const w = rec.weight !== null ? rec.weight : (prev ? prev.top.w : estimateSmartStarterWeight(n, r));
       return { name: n, sets: [{w,r,rir:2},{w,r,rir:2},{w,r,rir:1}] };
     });
   }
@@ -10123,7 +10348,7 @@ function renderSessionStudio() {
   document.getElementById('hud-rest-open').style.display = started ? 'inline-block' : 'none';
 
   let doneVol = 0, doneWorkSets = 0, totalWorkSets = 0;
-  activeSession.exercises.forEach(ex => ex.sets.forEach(s => { if (!s.warm) { totalWorkSets++; if (s.done) { doneWorkSets++; doneVol += (Number(s.w)||0)*(Number(s.r)||0); } } }));
+  activeSession.exercises.forEach(ex => ex.sets.forEach(s => { if (!s.warm) { totalWorkSets++; if (s.done) { doneWorkSets++; doneVol += getEffectiveSetLoadKg(ex.name, s.w)*(Number(s.r)||0); } } }));
   document.getElementById('hud-vol').textContent = Math.round(doneVol).toLocaleString();
   document.getElementById('hud-sets').textContent = `${doneWorkSets}/${totalWorkSets}`;
 
@@ -10151,8 +10376,10 @@ function renderSessionStudio() {
     try {
     const prev = getLastExerciseRecord(ex.name), rirRec = getRirRecommendation(ex.name);
     const work = ex.sets.filter(s => !s.warm), doneC = work.filter(s => s.done).length, allDone = work.length > 0 && doneC === work.length;
-    const exVol = ex.sets.reduce((s, x) => s + (!x.warm && x.done ? (Number(x.w)||0)*(Number(x.r)||0) : 0), 0);
-    const plannedVol = ex.sets.reduce((s, x) => s + (!x.warm ? (Number(x.w)||0)*(Number(x.r)||0) : 0), 0);
+    const exVol = ex.sets.reduce((s, x) => s + (!x.warm && x.done ? getEffectiveSetLoadKg(ex.name, x.w)*(Number(x.r)||0) : 0), 0);
+    const plannedVol = ex.sets.reduce((s, x) => s + (!x.warm ? getEffectiveSetLoadKg(ex.name, x.w)*(Number(x.r)||0) : 0), 0);
+    const isPerHandDb = isPerHandDumbbellEx(ex.name);
+    const isBilateralDb = isBilateralTwoDumbbellEx(ex.name);
     const curBestE1 = work.length ? Math.round(Math.max(...work.map(s => (Number(s.w)||0)*(1+(Number(s.r)||0)/30)))*10)/10 : 0;
     const prevBestE1 = (prev && prev.sets && prev.sets.length) ? Math.round(Math.max(...prev.sets.map(s => (Number(s.w)||0)*(1+(Number(s.r)||0)/30)))*10)/10 : 0;
     const isNewPr = started && doneC > 0 && prevBestE1 > 0 && curBestE1 > prevBestE1;
@@ -10162,27 +10389,31 @@ function renderSessionStudio() {
 
     return `
       <div class="ex-card ${allDone?'all-done':''}" id="ex-card-${ei}">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-          <div class="ex-thumb" onclick="focusLiveMotionExercise(${ei});openExercisePreviewSheet('${escJs(ex.name)}')" title="운동 영상 크게 보기">${safeIllust(ex.name, 60)}</div>
-          <div style="min-width:0;flex:1;" onclick="focusLiveMotionExercise(${ei})">
-            <div style="font-size:15.5px;font-weight:700;line-height:1.25;display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span>${ei+1}. ${ex.name}</span>${isNewPr ? '<span class="pr-trophy-badge">🏆 PR</span>' : ''}</div>
-            <div style="display:flex;align-items:center;gap:5px;margin-top:5px;flex-wrap:wrap;">
-              <span class="badge b-muted" style="font-size:10.5px;">${muscles}</span>
+        <div class="ex-card-top">
+          <div class="ex-thumb" onclick="focusLiveMotionExercise(${ei});openExercisePreviewSheet('${escJs(ex.name)}')" title="운동 영상 크게 보기">${safeIllust(ex.name, 54)}</div>
+          <div class="ex-card-head-main" onclick="focusLiveMotionExercise(${ei})">
+            <div class="ex-card-title"><span>${ei+1}. ${ex.name}</span>${isNewPr ? '<span class="pr-trophy-badge">🏆 PR</span>' : ''}</div>
+            <div class="ex-card-meta">
+              <span class="badge b-muted" style="font-size:11px;">${muscles}</span>
               <span class="badge ${allDone ? 'b-solid-volt' : 'b-teal'}">${doneC}/${work.length}</span>
               ${(() => {
                 const rp = calcSmartRestPlan(ex.name);
                 return `<button type="button" class="rest-info-pill" onclick="event.stopPropagation();openExercisePreviewSheet('${escJs(ex.name)}')" title="맞춤 휴식시간 근거 보기">⏱ ${formatRestKor(rp.sec)}</button>`;
               })()}
-              ${isBarbellType ? `<button type="button" class="badge b-muted" style="font-size:10.5px;padding:3px 7px;" onclick="event.stopPropagation();openPlateCalcSheet(${firstWorkW}, ${ex.name.includes('스미스')?10:20})">원판 계산</button>` : ''}
-              ${ex.postureTag ? `<span class="badge b-warn" style="font-size:10px;" title="${ex.postureReason || '라운드숄더 교정·보강 추천 종목'}">${ex.postureTag}</span>` : ''}
+              ${ex.postureTag ? `<span class="badge b-warn" style="font-size:10.5px;" title="${ex.postureReason || '라운드숄더 교정·보강 추천 종목'}">${ex.postureTag}</span>` : ''}
             </div>
           </div>
-          <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
-            <button type="button" id="ex-vid-btn-${ei}" onclick="event.stopPropagation();toggleCardMotion(${ei})" class="badge ${(!motionState.collapsed && motionState.activeExIdx === ei) ? 'b-volt' : 'b-muted'}" style="padding:6px 9px;min-height:32px;">${(!motionState.collapsed && motionState.activeExIdx === ei) ? '영상 ▴' : '▶ 영상'}</button>
-            <button onclick="openExercisePickerSheet('swap', ${ei})" class="badge b-teal" style="padding:6px 9px;min-height:32px;">교체</button>
-            ${ei > 0 ? `<button onclick="moveLiveEx(${ei},-1)" class="icon-sq" style="width:28px;height:32px;">▲</button>` : ''}
-            ${ei < totalEx - 1 ? `<button onclick="moveLiveEx(${ei},1)" class="icon-sq" style="width:28px;height:32px;">▼</button>` : ''}
-            <button onclick="removeLiveEx(${ei})" class="icon-sq" style="width:28px;height:32px;color:var(--ink-2);">✕</button>
+        </div>
+        <div class="ex-card-actions">
+          <div class="ex-act-left">
+            <button type="button" id="ex-vid-btn-${ei}" onclick="event.stopPropagation();toggleCardMotion(${ei})" class="badge ex-act-btn ${(!motionState.collapsed && motionState.activeExIdx === ei) ? 'b-volt' : 'b-muted'}">${(!motionState.collapsed && motionState.activeExIdx === ei) ? '영상 ▴' : '▶ 영상'}</button>
+            <button type="button" onclick="openExercisePickerSheet('swap', ${ei})" class="badge b-teal ex-act-btn">교체</button>
+            ${isBarbellType ? `<button type="button" class="badge b-muted ex-act-btn" onclick="event.stopPropagation();openPlateCalcSheet(${firstWorkW}, ${ex.name.includes('스미스')?10:20})">원판 계산</button>` : ''}
+          </div>
+          <div class="ex-act-right">
+            ${ei > 0 ? `<button type="button" onclick="moveLiveEx(${ei},-1)" class="icon-sq" style="width:30px;height:32px;" aria-label="위로 이동">▲</button>` : ''}
+            ${ei < totalEx - 1 ? `<button type="button" onclick="moveLiveEx(${ei},1)" class="icon-sq" style="width:30px;height:32px;" aria-label="아래로 이동">▼</button>` : ''}
+            <button type="button" onclick="removeLiveEx(${ei})" class="icon-sq" style="width:30px;height:32px;color:var(--ink-2);" aria-label="종목 삭제">✕</button>
           </div>
         </div>
 
@@ -10190,8 +10421,8 @@ function renderSessionStudio() {
 
         <div class="ex-metrics">
           <div><div class="ex-m-lbl">이전 기록</div><div class="ex-m-val">${prev ? `${prev.top.w}×${prev.top.r}` : '첫 수행'}</div></div>
-          <div><div class="ex-m-lbl">추정 1RM</div><div class="ex-m-val" style="color:var(--volt-text);">${curBestE1 > 0 ? curBestE1 + 'kg' : '-'}</div></div>
-          <div><div class="ex-m-lbl">${started ? '완료 볼륨' : '예정 볼륨'}</div><div class="ex-m-val">${(started ? exVol : plannedVol).toLocaleString()}kg</div></div>
+          <div><div class="ex-m-lbl">추정 1RM${isPerHandDb ? '(한손)' : ''}</div><div class="ex-m-val" style="color:var(--volt-text);">${curBestE1 > 0 ? curBestE1 + 'kg' : '-'}</div></div>
+          <div><div class="ex-m-lbl">${started ? '완료 볼륨' : '예정 볼륨'}${isBilateralDb ? '(양손)' : ''}</div><div class="ex-m-val">${Math.round(started ? exVol : plannedVol).toLocaleString()}kg</div></div>
         </div>
 
         <div class="rir-banner">
@@ -10212,7 +10443,7 @@ function renderSessionStudio() {
           ` : ''}
         </div>
 
-        <div class="set-head"><span>세트</span><span>무게(kg)</span><span>횟수</span><span><button type="button" class="rir-help-chip" onclick="openRirExplainSheet()">RIR ?</button></span><span>완료 체크</span><span></span></div>
+        <div class="set-head"><span>세트</span><span>무게(kg)${isPerHandDb ? '<span style="display:block;font-size:10px;font-weight:700;color:var(--volt-text);line-height:1.15;">한 손 기준</span>' : ''}</span><span>횟수</span><span><button type="button" class="rir-help-chip" onclick="openRirExplainSheet()">RIR ?</button></span><span>완료 체크</span><span></span></div>
         ${ex.sets.map((s, si) => {
           const wIdx = ex.sets.slice(0, si + 1).filter(x => !x.warm).length;
           const isNextRow = nextPending && nextPending.ei === ei && nextPending.si === si;
@@ -11135,7 +11366,7 @@ function renderPickerList() {
       <div onclick="selectPickedEx('${escJs(n)}')" style="padding:10px 2px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;${meta.dim ? 'opacity:0.58;' : ''}">
         <div class="ex-thumb-sm">${safeIllust(n, 46)}</div>
         <div style="min-width:0;flex:1;">
-          <div style="font-size:14px;font-weight:600;display:flex;align-items:center;gap:5px;flex-wrap:wrap;">${tierHtml}<span>${n}</span>${badgeHtml}</div>
+          <div class="ex-item-name" style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">${tierHtml}<span>${n}</span>${badgeHtml}</div>
           <div class="cap" style="color:var(--ink-3);margin-top:2px;">${info.primary.join('·')} · ${rirRec.label}</div>
         </div>
         <span class="cap" style="color:var(--volt-text);font-weight:600;flex-shrink:0;">${pMode==='swap'?'교체':'추가'}</span>
@@ -11145,7 +11376,8 @@ function renderPickerList() {
 function selectPickedEx(name) {
   name = (name || '').trim(); if (!name) return;
   const rec = getRirRecommendation(name), prev = getLastExerciseRecord(name);
-  const w = rec.weight !== null ? rec.weight : 20, r = prev ? prev.top.r : 10;
+  const r = prev ? prev.top.r : 10;
+  const w = rec.weight !== null ? rec.weight : estimateSmartStarterWeight(name, r);
 
   if (pMode === 'routine_add' && editRtDraft) {
     editRtDraft.exercises.push({ name, sets: [{w,r,rir:2},{w,r,rir:2},{w,r,rir:1}] });
@@ -12043,7 +12275,12 @@ function calcRecommendedStarterLoad(baseMale70, step, draft, exName = '', isComp
     }
     const cat = getExerciseCalibrationCategory(exName);
     const catMult = cat === 'push' ? cal.pushMult : (cat === 'pull' ? cal.pullMult : (cat === 'legs' ? cal.legMult : (cal.pushMult + cal.pullMult + cal.legMult) / 3));
-    const scaledMult = isCompound ? catMult : Math.pow(catMult, 0.72);
+    let scaledMult;
+    if (isPerHandDumbbellEx(exName)) {
+      scaledMult = Math.min(1.28, Math.pow(catMult, isCompound ? 0.55 : 0.35));
+    } else {
+      scaledMult = isCompound ? catMult : Math.pow(catMult, 0.72);
+    }
     const repAdj = (1 + 10 / 30) / (1 + targetReps / 30);
     return snap(baseMale70 * scaledMult * repAdj);
   }
@@ -13193,6 +13430,10 @@ const PHRASE_EN = [
   ['세트 수', 'Sets'],
   ['▶ 영상', '▶ Video'],
   ['영상 ▴', 'Hide ▴'],
+  ['한 손 기준', 'Per Hand'],
+  ['추정 1RM(한손)', 'Est. 1RM (1H)'],
+  ['완료 볼륨(양손)', 'Done Vol (2H)'],
+  ['예정 볼륨(양손)', 'Plan Vol (2H)'],
   ['체성분', 'Body'],
   ['설정', 'Setup'],
 

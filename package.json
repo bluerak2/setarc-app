@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "1.4.0",
-  "versionCode": 14,
+  "version": "1.6.0",
+  "versionCode": 16,
   "private": true,
-  "description": "SETARC v1.4 100% Free Android App (2026 Unified S~C Tier List 200+ Korean-Gym Exercises + Space-Insensitive Alias Search + Tier Badges & S-Tier Routine Recommendations)",
+  "description": "SETARC v1.6 100% Free Android App (Korean keep-all Typography + 2-Row Spacious Exercise Card Header Layout)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
