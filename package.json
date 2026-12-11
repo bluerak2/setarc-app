@@ -1,8 +1,9 @@
 {
   "name": "repup-android",
-  "version": "0.3.0",
+  "version": "0.4.0",
+  "versionCode": 4,
   "private": true,
-  "description": "REPUP v0.3 Personal All-Free Android App (ACSM 2026 + 9-Video Routine Engine + Detailed Anatomy Illustrations + No Calves)",
+  "description": "REPUP v0.4 100% Free Play Store Ready Android App (Body Composition Rebrand + Legal/Disclaimer/OSS + UX/UI Polish + Dynamic Build Version)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"

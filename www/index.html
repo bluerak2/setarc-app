@@ -12,7 +12,7 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/png" href="/icon-192-v14.png" />
   <link rel="apple-touch-icon" href="/icon-192-v14.png" />
-  <title>REPUP v0.3</title>
+  <title>REPUP v0.4</title>
   <style>
     /* =======================================================================
        REPUP v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
@@ -153,7 +153,7 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
       margin: 0; padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
       font-size: 15px; line-height: 1.48;
       background: var(--bg); color: var(--ink);
       overscroll-behavior-y: none;
@@ -604,7 +604,7 @@
     .chip { padding: 7px 12px; border-radius: 99px; background: var(--surface); border: 1px solid var(--border); font-size: 12.5px; font-weight: 700; color: var(--ink-2); white-space: nowrap; flex-shrink: 0; }
     .chip.active { background: var(--volt); border-color: var(--volt); color: var(--on-brand); font-weight: 600; }
 
-    /* InBody & Food & Routine Editor */
+    /* BodyComp & Food & Routine Editor */
     .ib-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .ib-field { background: var(--surface-2); border: 1px solid var(--border); border-radius: 13px; padding: 10px 12px; }
     .ib-field label { display: block; font-size: 11px; font-weight: 700; color: var(--ink-2); margin-bottom: 4px; }
@@ -676,7 +676,7 @@
       margin-top: 2px;
     }
 
-    /* Core 3-Action Grid (오늘 운동 · 루틴 짜기 · 운동 달력 · 인바디) */
+    /* Core 3-Action Grid (오늘 운동 · 루틴 짜기 · 운동 달력 · 체성분) */
     .quick-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .quick-tile {
       background: var(--surface); background-image: var(--surface-grad);
@@ -1261,25 +1261,7 @@
       background: var(--volt); color: var(--on-brand);
     }
 
-    /* REPUP v0.3 Pro & Science Styling */
-    .pro-pill {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700;
-      letter-spacing: 0.3px;
-      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-      color: #ffffff;
-    }
-    .pro-lock-blur {
-      filter: blur(5px); opacity: 0.42; pointer-events: none; user-select: none;
-    }
-    .pro-plan-card {
-      border: 1.5px solid var(--border-strong); border-radius: 14px;
-      padding: 12px 14px; background: var(--surface-2); text-align: left;
-      transition: transform 0.16s var(--ease), border-color 0.16s;
-    }
-    .pro-plan-card.best {
-      border-color: var(--volt); background: var(--volt-soft);
-    }
+    /* REPUP Science & Legend Styling */
     .sci-legend {
       display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
       font-size: 11px; color: var(--ink-2); margin: -4px 0 12px;
@@ -1289,8 +1271,89 @@
     }
     .vol-cap-warn {
       background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35);
-      color: var(--ink); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
-      font-size: 12px; line-height: 1.5;
+      color: var(--ink); border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;
+      font-size: 12.5px; line-height: 1.55; text-align: left;
+    }
+
+    /* =========================================================================
+       REPUP v0.4 UX/UI POLISH (Typography · 70:25:5 Color · Touch · Responsive)
+       ========================================================================= */
+    .card {
+      padding: 17px 16px;
+      margin-bottom: 14px;
+      border-color: var(--border);
+    }
+    .cockpit {
+      padding: 20px 18px;
+      margin-bottom: 14px;
+    }
+    .sub {
+      font-size: 13.5px;
+      font-weight: 400;
+      line-height: 1.58;
+      color: var(--ink-2);
+    }
+    .cap {
+      font-size: 12.5px;
+      font-weight: 400;
+      line-height: 1.48;
+      color: var(--ink-2);
+    }
+    .h1 { font-size: 23px; font-weight: 700; letter-spacing: -0.5px; }
+    .h2 { font-size: 16px; font-weight: 600; letter-spacing: -0.25px; }
+    .eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: 0.55px; }
+
+    /* Color restraint (70:25:5): calm non-interactive badges & cleaner touch chips */
+    .badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+    }
+    .seg-b {
+      min-height: 40px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .chip, .am-chip, .ex-pill {
+      min-height: 38px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .toggle-pill {
+      min-height: 40px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    /* Multi-line onboarding / sheet descriptions left-aligned for comfortable reading */
+    .ob-desc {
+      text-align: left;
+      font-size: 13.5px;
+      line-height: 1.58;
+    }
+    .ob-points, .ob-plan-box {
+      text-align: left;
+    }
+    .disclaimer-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      line-height: 1.58;
+      color: var(--ink-3);
+      text-align: left;
+    }
+    .legal-link-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      width: 100%; min-height: 44px; border-radius: 12px;
+      background: var(--volt); color: var(--on-brand);
+      font-size: 13.5px; font-weight: 600; text-decoration: none;
+    }
+    /* Consistent responsive layout for foldables & tablets (>= 600px) without breaking ratios */
+    @media (min-width: 600px) {
+      body { max-width: 540px; }
+      .page { padding: calc(18px + var(--safe-top)) 20px 32px; }
     }
 
   </style>
@@ -1375,7 +1438,7 @@
       </div>
     </section>
 
-    <!-- 2. 3대 핵심 기능 빠른 바로가기 (루틴 짜기 · 운동 달력 · 인바디 연동) -->
+    <!-- 2. 3대 핵심 기능 빠른 바로가기 (루틴 짜기 · 운동 달력 · 체성분 연동) -->
     <section class="quick-3">
       <button class="quick-tile tap-card" onclick="switchTab('train')">
         <div class="quick-tile-ico">
@@ -1400,7 +1463,7 @@
           <svg class="ico-sm" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
         </div>
         <div>
-          <div class="quick-tile-title">인바디 연동</div>
+          <div class="quick-tile-title">체성분 연동</div>
           <div class="quick-tile-sub" id="qt-ib-sub">체성분·목표</div>
         </div>
       </button>
@@ -1467,7 +1530,7 @@
         <div style="min-width:0;flex:1;">
           <div style="display:flex;align-items:center;gap:6px;">
             <span style="font-size:14px;font-weight:600;color:var(--ink);">스마트 코칭 · 자동 최적화</span>
-            <span class="badge b-volt" id="coach-summary-badge" style="font-size:10.5px;">RIR·인바디 연동</span>
+            <span class="badge b-volt" id="coach-summary-badge" style="font-size:10.5px;">RIR·체성분 연동</span>
           </div>
           <div class="cap" id="coach-summary-sub" style="margin-top:2px;font-size:11.5px;color:var(--ink-3);">자동 증량 · 종목 교체 · 컨디션 모드</div>
         </div>
@@ -1681,8 +1744,8 @@
   <main id="page-body" class="page">
     <div class="top-bar">
       <div>
-        <div class="eyebrow">INBODY & EVIDENCE TARGET</div>
-        <h1 class="h1">내 몸 · 인바디</h1>
+        <div class="eyebrow">BODY COMPOSITION & TARGETS</div>
+        <h1 class="h1">내 몸 · 체성분</h1>
       </div>
       <span class="badge b-volt" id="ib-goal-badge">체지방 감량 · 근보강</span>
     </div>
@@ -1704,14 +1767,14 @@
       </div>
     </div>
 
-    <!-- 인바디 추세 연동 · 운동 코칭 & 우선 보강 부위 카드 -->
+    <!-- 체성분 추세 연동 · 운동 코칭 & 우선 보강 부위 카드 -->
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
-        <div class="h2">인바디 연동 · 운동 전략</div>
+        <div class="h2">체성분 연동 · 운동 전략</div>
         <span class="badge b-volt" id="ib-strat-badge">체지방 감량</span>
       </div>
       <div id="ib-strat-summary" class="cap" style="line-height:1.5;margin-bottom:8px;">
-        신체 정보와 인바디를 바탕으로 운동 강도를 조절합니다.
+        신체 정보와 체성분을 바탕으로 운동 강도를 조절합니다.
       </div>
       <div id="ib-strat-prot-cta" style="display:none;margin-bottom:10px;"></div>
       <div class="cap" style="margin-bottom:6px;color:var(--ink);">우선 보강 부위</div>
@@ -1723,7 +1786,7 @@
       </div>
       <div class="cap" style="margin-bottom:6px;color:var(--ink);">운동 목적</div>
       <div class="seg" style="grid-template-columns:repeat(4,1fr);margin-bottom:8px;" id="ib-goal-seg">
-        <button class="seg-b" data-goal="auto" onclick="setTrainingGoal('auto')">인바디 자동</button>
+        <button class="seg-b" data-goal="auto" onclick="setTrainingGoal('auto')">체성분 자동</button>
         <button class="seg-b" data-goal="cut" onclick="setTrainingGoal('cut')">감량·밀도</button>
         <button class="seg-b" data-goal="hypertrophy" onclick="setTrainingGoal('hypertrophy')">근비대</button>
         <button class="seg-b" data-goal="strength" onclick="setTrainingGoal('strength')">근력·증량</button>
@@ -1758,10 +1821,10 @@
       </div>
     </div>
 
-    <!-- InBody Inputs (Including Measurement Date!) -->
+    <!-- BodyComp Inputs (Including Measurement Date!) -->
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-        <div class="h2">신체 · 인바디 수치 입력</div>
+        <div class="h2">신체 · 체성분 수치 입력</div>
         <span class="cap" id="ib-bmi-txt">BMI 23.6</span>
       </div>
       <div id="ib-next-rec-box" class="ib-rec-strip"></div>
@@ -1815,13 +1878,17 @@
       <button class="btn-volt" style="margin-top:14px;" onclick="saveInbodyProfile()">기록 저장 & 수분·단백질 목표 반영</button>
     </div>
 
-    <!-- Editable InBody History Log -->
+    <!-- Editable Body Composition History Log -->
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-        <div class="h2">인바디 변화 기록</div>
+        <div class="h2">체성분 변화 기록</div>
         <span class="cap" style="color:var(--ink-3);">항목 터치로 날짜·수치 수정</span>
       </div>
       <div id="ib-history-list"></div>
+    </div>
+
+    <div class="disclaimer-box">
+      <b>피트니스 참고 안내</b> · 본 앱의 운동·체성분·수분·단백질·유산소 가이드는 일반 피트니스 참고용이며 의학적 진단·치료를 대체하지 않습니다. 통증이나 기저질환이 있는 경우 전문 의료진과 상담하세요.
     </div>
   </main>
 
@@ -1832,41 +1899,34 @@
         <div class="eyebrow">PREFERENCES</div>
         <h1 class="h1">설정</h1>
       </div>
-      <span class="badge b-volt num" id="setup-ver-pill">v0.3</span>
-    </div>
-
-    <div id="setup-pro-card" class="card" style="display:none;background:var(--cockpit-bg);border-color:var(--volt-border);">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
-        <div>
-          <div style="display:flex;align-items:center;gap:6px;">
-            <span class="h2">REPUP Pro 멤버십</span>
-            <span class="pro-pill" id="setup-pro-badge">FREE</span>
-          </div>
-          <div class="cap" style="margin-top:2px;" id="setup-pro-sub">스마트 코칭 · 근육 히트맵 · 1RM 분석 · 자동 휴식</div>
-        </div>
-      </div>
-      <div id="setup-pro-actions" style="display:flex;flex-direction:column;gap:8px;margin-top:10px;"></div>
+      <span class="badge b-muted num" id="setup-ver-pill">v0.4</span>
     </div>
 
     <div class="card">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
         <div>
-          <div class="h2">앱 정보 · 현재 버전</div>
-          <div class="cap" style="margin-top:2px;">현재 설치된 앱 버전</div>
+          <div class="h2">앱 정보 · 법적 고지</div>
+          <div class="cap" style="margin-top:2px;">완전 무료 · 광고 없음 · 기기 내 안전 보관</div>
         </div>
-        <span class="badge b-solid-volt num" id="setup-ver-badge">v0.3</span>
+        <span class="badge b-solid-volt num" id="setup-ver-badge">v0.4</span>
       </div>
-      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:11px;padding:10px 12px;font-size:12px;color:var(--ink-2);line-height:1.6;">
+      <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:12.5px;color:var(--ink-2);line-height:1.65;">
         <div style="display:flex;justify-content:space-between;"><span>앱 이름</span><b style="color:var(--ink);">REPUP</b></div>
-        <div style="display:flex;justify-content:space-between;"><span>현재 버전</span><b style="color:var(--volt-text);" id="setup-ver-text">v0.3</b></div>
+        <div style="display:flex;justify-content:space-between;"><span>현재 버전</span><b style="color:var(--ink);" id="setup-ver-text">v0.4 (완전 무료)</b></div>
         <div style="display:flex;justify-content:space-between;"><span>빌드 일자</span><b style="color:var(--ink);" id="setup-build-date">2026.12.11</b></div>
-        <div style="margin-top:6px;padding-top:6px;border-top:1px solid var(--border);font-size:11.5px;color:var(--ink-3);">
-          ACSM 2026 · 주 2회 분할 최적화 · S티어 6종 추가 · 종아리 제외 · 고해상도 해부학/템포 일러스트 업그레이드
+        <div style="display:flex;justify-content:space-between;"><span>오픈소스 라이선스</span><b style="color:var(--ink);">Capacitor (MIT)</b></div>
+        <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:12px;color:var(--ink-3);text-align:left;line-height:1.55;">
+          본 앱의 운동·체성분·영양 정보는 일반 피트니스 참고용이며 의학적 진단·치료를 대체하지 않습니다.
         </div>
       </div>
-      <button class="btn-out" style="margin-top:10px;min-height:40px;font-size:12.5px;" onclick="forceRefreshAppCache()">
-        <span>앱 캐시 초기화 · 최신 화면 강제 새로고침 (기록 유지)</span>
-      </button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
+        <button type="button" class="btn-out" style="min-height:42px;font-size:12.5px;" onclick="openLegalDocumentSheet('privacy')">개인정보처리방침</button>
+        <button type="button" class="btn-out" style="min-height:42px;font-size:12.5px;" onclick="openLegalDocumentSheet('terms')">이용약관 · 면책</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+        <button type="button" class="btn-out" style="min-height:42px;font-size:12.5px;" onclick="openLegalDocumentSheet('oss')">오픈소스 라이선스</button>
+        <button type="button" class="btn-out" style="min-height:42px;font-size:12.5px;" onclick="forceRefreshAppCache()">화면 캐시 새로고침</button>
+      </div>
     </div>
 
     <div class="card">
@@ -1901,7 +1961,7 @@
       <div id="set-autorest-panel" style="margin-bottom:10px;">
         <div class="cap" style="margin-bottom:5px;color:var(--ink);">운동 목적 기준</div>
         <div class="seg" style="grid-template-columns:repeat(4,1fr);margin-bottom:7px;" id="set-goal-seg">
-          <button class="seg-b" data-goal="auto" onclick="setTrainingGoal('auto')">인바디 자동</button>
+          <button class="seg-b" data-goal="auto" onclick="setTrainingGoal('auto')">체성분 자동</button>
           <button class="seg-b" data-goal="cut" onclick="setTrainingGoal('cut')">감량·밀도</button>
           <button class="seg-b" data-goal="hypertrophy" onclick="setTrainingGoal('hypertrophy')">근비대</button>
           <button class="seg-b" data-goal="strength" onclick="setTrainingGoal('strength')">근력·증량</button>
@@ -2065,7 +2125,7 @@
       </button>
       <button class="dock-btn" data-tab="body" onclick="switchTab('body')">
         <svg class="ico-sm" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <span>인바디</span>
+        <span>체성분</span>
       </button>
       <button class="dock-btn" data-tab="setup" onclick="switchTab('setup')">
         <svg class="ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
@@ -2074,154 +2134,65 @@
     </nav>
   </div>
 <script>
-const APP_VERSION = '0.3';
+const APP_VERSION = '0.4';
 const APP_BUILD_DATE = '2026.12.11';
-const APP_EDITION = 'personal_free'; // 'store' (Play Store Free/Pro) | 'personal_free' (All Features Unlocked)
+const APP_EDITION = 'free_store'; // 100% Free · Play Store Submission Ready (No Ads, No IAP)
+const LEGAL_URLS = {
+  privacy: 'https://bluerak2.github.io/repup-app/privacy.html',
+  terms: 'https://bluerak2.github.io/repup-app/terms.html'
+};
 
-function isStoreEdition() { return APP_EDITION === 'store'; }
-function isProUser() {
-  if (APP_EDITION === 'personal_free') return true;
-  const pro = state && state.pro;
-  if (!pro) return false;
-  if (pro.active) return true;
-  if (pro.trialEndsAt && Number(pro.trialEndsAt) > Date.now()) return true;
-  return false;
-}
-function getProStatusLabel() {
-  if (APP_EDITION === 'personal_free') return '전면 무료 · 개인용';
-  const pro = state && state.pro;
-  if (pro && pro.active) return pro.plan === 'yearly' ? 'PRO (연간 구독)' : pro.plan === 'monthly' ? 'PRO (월간 구독)' : 'PRO 활성화';
-  if (pro && pro.trialEndsAt && Number(pro.trialEndsAt) > Date.now()) {
-    const daysLeft = Math.max(1, Math.ceil((Number(pro.trialEndsAt) - Date.now()) / 86400000));
-    return `PRO 무료 체험 (${daysLeft}일 남음)`;
-  }
-  return 'FREE 플랜';
-}
-function requirePro(featureKey, featureTitle, featureDesc) {
-  if (isProUser()) return true;
-  openProPaywallSheet(featureTitle, featureDesc, featureKey);
-  return false;
-}
-function startProTrial7Days() {
-  if (!state.pro) state.pro = { active: false, plan: null, trialEndsAt: null, trialUsed: false };
-  if (state.pro.trialUsed) {
-    showToast('이미 7일 무료 체험을 사용하셨습니다. 구독 플랜을 선택해 주세요.');
-    return;
-  }
-  state.pro.trialEndsAt = Date.now() + 7 * 86400000;
-  state.pro.trialUsed = true;
-  saveState();
-  closeSheet();
-  refreshAllViewsAfterProChange();
-  showToast('REPUP Pro 7일 무료 체험이 시작되었습니다!');
-}
-async function purchaseProPlan(planId) {
-  try {
-    if (window.RepupBilling && typeof window.RepupBilling.purchase === 'function') {
-      const ok = await window.RepupBilling.purchase(planId);
-      if (!ok) return;
-    }
-  } catch (e) {
-    showToast('결제 연결에 실패했습니다. 잠시 후 다시 시도해 주세요.');
-    return;
-  }
-  if (!state.pro) state.pro = {};
-  state.pro.active = true;
-  state.pro.plan = planId === 'repup_pro_yearly' ? 'yearly' : 'monthly';
-  state.pro.updatedAt = Date.now();
-  saveState();
-  closeSheet();
-  refreshAllViewsAfterProChange();
-  showToast(planId === 'repup_pro_yearly' ? 'REPUP Pro 연간 구독이 활성화되었습니다!' : 'REPUP Pro 월간 구독이 활성화되었습니다!');
-}
-async function restoreProPurchases() {
-  try {
-    if (window.RepupBilling && typeof window.RepupBilling.restore === 'function') {
-      const ok = await window.RepupBilling.restore();
-      if (ok) {
-        state.pro = { ...(state.pro || {}), active: true, plan: 'restored', updatedAt: Date.now() };
-        saveState();
-        refreshAllViewsAfterProChange();
-        showToast('구독 내역을 복원했습니다!');
-        return;
-      }
-    }
-  } catch (e) {}
-  showToast(isProUser() ? '현재 REPUP Pro가 이미 활성화되어 있습니다.' : 'Google Play 계정에서 복원할 활성 구독을 찾지 못했습니다.');
-}
-function toggleStoreDemoProMode() {
-  if (!isStoreEdition()) return;
-  if (!state.pro) state.pro = { active: false, plan: null, trialEndsAt: null, trialUsed: false };
-  const next = !isProUser();
-  state.pro.active = next;
-  state.pro.plan = next ? 'yearly' : null;
-  state.pro.trialEndsAt = null;
-  if (!next) {
-    state.prefs.autoRest = false;
-    state.prefs.duckAudio = false;
-    state.prefs.preWarn10 = false;
-    state.prefs.roundShoulderCare = false;
-  } else {
-    state.prefs.autoRest = true;
-    state.prefs.duckAudio = true;
-    state.prefs.preWarn10 = true;
-    state.prefs.roundShoulderCare = true;
-  }
-  saveState();
-  refreshAllViewsAfterProChange();
-  showToast(next ? 'QA 테스트: REPUP Pro 모드로 전환했습니다' : 'QA 테스트: 무료(Free) 모드로 전환했습니다');
-}
-function refreshAllViewsAfterProChange() {
-  syncSetupUI();
-  renderToday();
-  renderTrainTab();
-  renderReportTab();
-  renderBodyTab();
-  if (activeSession) renderSessionStudio();
-}
-function openProPaywallSheet(featureTitle = 'REPUP Pro 업그레이드', featureDesc = '과학적 루틴 자동 코칭과 근육 분석 기능을 모두 잠금 해제하세요.', featureKey = '') {
-  if (!isStoreEdition()) return;
-  const trialAvailable = !(state.pro && state.pro.trialUsed);
-  openSheet(`
-    <div style="text-align:center;margin-bottom:12px;">
-      <span class="pro-pill" style="padding:4px 10px;font-size:11px;margin-bottom:8px;">REPUP PRO</span>
-      <h3 style="margin:6px 0 4px;font-size:20px;font-weight:700;">${featureTitle}</h3>
-      <p class="sub" style="margin:0;font-size:12.5px;line-height:1.5;">${featureDesc}</p>
-    </div>
-    <div class="card" style="padding:12px 14px;margin-bottom:12px;background:var(--surface-2);">
-      <div class="cap" style="color:var(--volt-text);margin-bottom:8px;font-weight:700;">무료(Free) vs 유료(REPUP Pro) 비교</div>
-      <div style="display:flex;flex-direction:column;gap:7px;font-size:12.5px;color:var(--ink);">
-        <div>✓ <b>다음 주 루틴 자동 세팅</b> · ACSM 2026 & RIR 자동 증량</div>
-        <div>✓ <b>실시간 근육 회복 히트맵</b> · 부위별 MAV/MRV 정밀 추적</div>
-        <div>✓ <b>3대 중량 · 종목별 1RM 성장 그래프</b> · 4주 보조종목 교체</div>
-        <div>✓ <b>스마트 자동 휴식 · 음악 볼륨 덕킹</b> · 10초 전 알림</div>
-        <div>✓ <b>무제한 커스텀 루틴</b> · 인바디 정밀 연동 · CSV 내보내기</div>
-      </div>
-      <div class="cap" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:11px;">
-        무료 플랜에서도 무제한 운동 기록 · 루틴 3개 · 운동 달력 · 상세 일러스트 · 고정 휴식 타이머 · JSON 백업은 평생 무료입니다.
-      </div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
-      <button type="button" class="pro-plan-card best" onclick="purchaseProPlan('repup_pro_yearly')">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-          <b style="font-size:13.5px;color:var(--ink);">연간 구독</b>
-          <span class="badge b-solid-volt" style="font-size:10px;">38% 할인</span>
+
+function openLegalDocumentSheet(kind) {
+  if (kind === 'privacy') {
+    openSheet(`
+      <div style="text-align:left;">
+        <h3 style="margin:0 0 8px;font-size:19px;font-weight:700;">개인정보처리방침</h3>
+        <p class="sub" style="margin:0 0 12px;">REPUP은 회원가입 없이 모든 데이터를 사용자 기기 내부에만 안전하게 저장하는 완전 무료 운동 기록 앱입니다.</p>
+        <div class="card" style="background:var(--surface-2);padding:13px 14px;font-size:12.5px;line-height:1.65;color:var(--ink-2);">
+          <div><b style="color:var(--ink);">1. 수집 및 서버 전송 없음</b><br/>운동 기록, 루틴, 신체·체성분 수치, 수분·단백질 기록은 외부 서버로 전송되거나 제3자와 공유되지 않습니다.</div>
+          <div style="margin-top:8px;"><b style="color:var(--ink);">2. 기기 내부 저장</b><br/>모든 데이터는 앱 내부 저장소(localStorage)에만 보관되며, 앱 삭제 또는 설정의 '기록 전체 초기화' 시 즉시 영구 삭제됩니다.</div>
+          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 사용 권한 안내</b><br/>• 알림 및 포그라운드 서비스(POST_NOTIFICATIONS, FOREGROUND_SERVICE_SPECIAL_USE): 세트 간 휴식 타이머를 상단바에 실시간 표시하고 종료 알림을 울리기 위해서만 사용합니다.<br/>• 진동·절전 방지(VIBRATE, WAKE_LOCK): 화면 꺼짐 상태에서도 정확한 휴식 종료 알림을 제공합니다.</div>
+          <div style="margin-top:8px;"><b style="color:var(--ink);">4. 문의처</b><br/>GitHub 저장소(bluerak2/repup-app) Issues 또는 스토어 개발자 연락처를 통해 문의하실 수 있습니다.</div>
         </div>
-        <div style="font-size:17px;font-weight:700;color:var(--volt-text);" class="num">₩29,000<span style="font-size:11px;font-weight:500;color:var(--ink-2);">/년</span></div>
-        <div class="cap" style="font-size:10.5px;margin-top:2px;">월 약 2,417원</div>
-      </button>
-      <button type="button" class="pro-plan-card" onclick="purchaseProPlan('repup_pro_monthly')">
-        <div style="margin-bottom:4px;"><b style="font-size:13.5px;color:var(--ink);">월간 구독</b></div>
-        <div style="font-size:17px;font-weight:700;color:var(--ink);" class="num">₩3,900<span style="font-size:11px;font-weight:500;color:var(--ink-2);">/월</span></div>
-        <div class="cap" style="font-size:10.5px;margin-top:2px;">언제든 해지 가능</div>
-      </button>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-      ${trialAvailable ? `<button type="button" class="btn-volt" onclick="startProTrial7Days()">7일 무료 체험 시작하기</button>` : ''}
-      <div style="display:flex;gap:8px;">
-        <button type="button" class="btn-out" style="flex:1;font-size:12.5px;" onclick="restoreProPurchases()">구매 내역 복원</button>
-        <button type="button" class="btn-out" style="flex:1;font-size:12.5px;" onclick="closeSheet()">나중에 하기</button>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+          <a class="legal-link-btn" href="${LEGAL_URLS.privacy}" target="_blank" rel="noopener">웹페이지(GitHub Pages)로 보기</a>
+          <button type="button" class="btn-out" onclick="closeSheet()">닫기</button>
+        </div>
       </div>
+    `);
+    return;
+  }
+  if (kind === 'terms') {
+    openSheet(`
+      <div style="text-align:left;">
+        <h3 style="margin:0 0 8px;font-size:19px;font-weight:700;">이용약관 · 비의료 면책 고지</h3>
+        <div class="card" style="background:var(--surface-2);padding:13px 14px;font-size:12.5px;line-height:1.65;color:var(--ink-2);">
+          <div><b style="color:var(--ink);">1. 일반 피트니스 참고 목적 (비의료 고지)</b><br/>본 앱에서 제공하는 운동 루틴, 중량·RIR 추천, 체성분 연동 가이드, 수분·단백질 및 유산소 제안은 <b>일반 피트니스 참고용이며 의학적 진단·치료·처방을 대체하지 않습니다.</b></div>
+          <div style="margin-top:8px;"><b style="color:var(--ink);">2. 안전 및 책임</b><br/>관절 통증, 어지러움, 심혈관·근골격계 기저질환이 있는 경우 운동을 중단하고 전문 의료진과 상담하세요. 모든 운동 수행의 최종 중량·강도 선택은 사용자 본인의 책임하에 안전하게 진행해야 합니다.</div>
+          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>REPUP v0.4는 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
+          <div style="margin-top:8px;"><b style="color:var(--ink);">4. 데이터 백업</b><br/>모든 기록은 기기 내부에만 저장되므로 기기 변경·초기화 전 설정의 JSON 백업 기능을 이용해 직접 보관해 주세요.</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+          <a class="legal-link-btn" href="${LEGAL_URLS.terms}" target="_blank" rel="noopener">웹페이지(GitHub Pages)로 보기</a>
+          <button type="button" class="btn-out" onclick="closeSheet()">닫기</button>
+        </div>
+      </div>
+    `);
+    return;
+  }
+  openSheet(`
+    <div style="text-align:left;">
+      <h3 style="margin:0 0 8px;font-size:19px;font-weight:700;">오픈소스 라이선스 고지</h3>
+      <p class="sub" style="margin:0 0 12px;">REPUP 안드로이드 앱은 아래 오픈소스 소프트웨어를 사용하여 제작되었습니다.</p>
+      <div class="card" style="background:var(--surface-2);padding:13px 14px;font-size:12px;line-height:1.6;color:var(--ink-2);">
+        <div><b style="color:var(--ink);">Capacitor (@capacitor/core, @capacitor/android)</b></div>
+        <div style="margin-top:2px;">Copyright (c) 2017-present Drifty Co. (Ionic) · <b>MIT License</b></div>
+        <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:11.5px;color:var(--ink-3);">
+          Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, subject to the MIT License notice and disclaimer ("AS IS", WITHOUT WARRANTY OF ANY KIND).
+        </div>
+      </div>
+      <button type="button" class="btn-out" style="margin-top:10px;" onclick="closeSheet()">닫기</button>
     </div>
   `);
 }
@@ -2412,7 +2383,7 @@ function analyzeInbodyStrategy() {
       tier = 'lean'; tierLabel = '린매스 · 근력'; postMin = 10; legMin = 10; soloMin = 20; jogMin = 10; walkIncline = 3.0;
     }
     const gTxt = gender === 'F' ? '여성' : '남성';
-    const trendText = `신체 프로필(${gTxt} · ${age}세 · ${h}cm · ${w}kg · BMI ${bmi}) 기반 추천입니다. 인바디를 입력하면 체지방·골격근 변화까지 정밀 연동됩니다.`;
+    const trendText = `신체 프로필(${gTxt} · ${age}세 · ${h}cm · ${w}kg · BMI ${bmi}) 기반 추천입니다. 체성분을 입력하면 체지방·골격근 변화까지 정밀 연동됩니다.`;
     return {
       hasInbody: false, bfp: null, w, smm: null, bmi, tier, tierLabel,
       mode: 'profile', modeLabel: `${tierLabel} (신체 기준)`, trendText, suggestProt18: false,
@@ -2435,7 +2406,7 @@ function analyzeInbodyStrategy() {
     tier = 'maintain'; tierLabel = '균형 관리'; postMin = 15; legMin = 12; soloMin = 25; jogMin = 12; walkIncline = 4.5;
   }
 
-  // 2. Compare latest 2 InBody entries for trend-based lifting & cardio strategy
+  // 2. Compare latest 2 BodyComp entries for trend-based lifting & cardio strategy
   const hist = [...(ib.history || [])].sort((a, b) => a.date.localeCompare(b.date));
   let mode = 'baseline', modeLabel = tierLabel, trendText = '', suggestProt18 = false;
   let dW = 0, dSmm = 0, dBfp = 0;
@@ -2468,7 +2439,7 @@ function analyzeInbodyStrategy() {
     }
   } else {
     const gap = Math.round((w - targetW) * 10) / 10;
-    trendText = `현재 체지방률 ${bfp}%(${tierLabel} 구간${gap > 0 ? `, 목표 체중까지 -${gap}kg` : ''}) 기준으로 웨이트 후 ${postMin}분·단독 ${soloMin}분 유산소를 제안합니다. 인바디가 2회 이상 쌓이면 근손실 방어·증량 강도까지 자동 조절됩니다.`;
+    trendText = `현재 체지방률 ${bfp}%(${tierLabel} 구간${gap > 0 ? `, 목표 체중까지 -${gap}kg` : ''}) 기준으로 웨이트 후 ${postMin}분·단독 ${soloMin}분 유산소를 제안합니다. 체성분 기록이 2회 이상 쌓이면 근손실 방어·증량 강도까지 자동 조절됩니다.`;
   }
 
   return {
@@ -2532,10 +2503,10 @@ function resolveTrainingGoal() {
   if (pref === 'cut') return { pref, effective: 'cut', label: '체지방 감량·밀도', isAuto: false, strat };
   if (pref === 'hypertrophy') return { pref, effective: 'hypertrophy', label: '근비대 표준', isAuto: false, strat };
   if (pref === 'strength') return { pref, effective: 'strength', label: '근력·스트렝스', isAuto: false, strat };
-  // Auto from InBody tier
-  if (strat.tier === 'cut') return { pref: 'auto', effective: 'cut', label: '감량·밀도 (인바디 연동)', isAuto: true, strat };
-  if (strat.tier === 'lean') return { pref: 'auto', effective: 'strength', label: '린매스·증량 (인바디 연동)', isAuto: true, strat };
-  return { pref: 'auto', effective: 'hypertrophy', label: '근비대 균형 (인바디 연동)', isAuto: true, strat };
+  // Auto from BodyComp tier
+  if (strat.tier === 'cut') return { pref: 'auto', effective: 'cut', label: '감량·밀도 (체성분 연동)', isAuto: true, strat };
+  if (strat.tier === 'lean') return { pref: 'auto', effective: 'strength', label: '린매스·증량 (체성분 연동)', isAuto: true, strat };
+  return { pref: 'auto', effective: 'hypertrophy', label: '근비대 균형 (체성분 연동)', isAuto: true, strat };
 }
 
 function formatRestKor(sec) {
@@ -2553,7 +2524,7 @@ function calcSmartRestPlan(exName, opts = {}) {
   const isTransition = !!opts.isTransition;
   const nextExName = opts.nextExName || '';
 
-  if (state.prefs.autoRest === false || !isProUser()) {
+  if (state.prefs.autoRest === false) {
     const fixed = Number(state.prefs.defaultRest) || 90;
     return {
       sec: fixed,
@@ -2586,7 +2557,7 @@ function calcSmartRestPlan(exName, opts = {}) {
   // 2. Training goal adjustment
   if (goalInfo.effective === 'cut') {
     sec -= 15;
-    tags.push(goalInfo.isAuto ? '인바디 감량 밀도 -15초' : '감량 밀도 -15초');
+    tags.push(goalInfo.isAuto ? '체성분 감량 밀도 -15초' : '감량 밀도 -15초');
   } else if (goalInfo.effective === 'strength') {
     const add = tier.key === 'heavy_compound' ? 45 : tier.key === 'moderate_compound' ? 30 : 15;
     sec += add;
@@ -2595,7 +2566,7 @@ function calcSmartRestPlan(exName, opts = {}) {
     tags.push('근비대 표준');
   }
 
-  // 3. InBody state & trend adjustments
+  // 3. BodyComp state & trend adjustments
   if (strat.mode === 'protect') {
     sec += 15;
     tags.push('근손실 방어 +15초');
@@ -2811,7 +2782,7 @@ function getCardioRecommendations(routineTitle = '', isCardioOnly = false) {
           : `체지방률 ${bfp}%(린매스 구간) 기준으로 ${postWalkMin}분 회복 유산소를 제안합니다.`)
       : `신체 프로필(BMI ${strat.bmi})과 목표에 맞춰 웨이트 후 ${postWalkMin}분(단독 ${soloWalkMin}분)을 제안합니다.`,
     '간섭 효과 최소화: 웨이트 전 유산소는 중추신경계 피로를 유발하므로 반드시 웨이트 후 수행하거나 가능하면 별도 날(24시간 분리)을 권장합니다.',
-    strat.mode === 'protect' ? `최근 인바디에서 근손실 방어가 필요해 유산소 시간을 5분 단축했습니다.` : '',
+    strat.mode === 'protect' ? `최근 체성분 추이에서 근손실 방어가 필요해 유산소 시간을 5분 단축했습니다.` : '',
     ecgSafe ? `심폐 지구력이 올라가면 세트 간 회복 속도도 빨라집니다(Zone 2 중심).` : `컨디션에 맞춰 속도와 경사를 점진적으로 올려보세요.`,
     tired ? `컨디션 저하 모드가 켜져 있어 시간과 충격을 줄인 옵션을 우선 배치했습니다.` : `시간 대비 효율 1순위 스텝밀(천국의 계단)과 트레드밀 경사 걷기를 우선 추천합니다.`
   ].filter(Boolean).join(' ');
@@ -4791,7 +4762,7 @@ function openExercisePreviewSheet(exName) {
         const rp = calcSmartRestPlan(exName);
         const rpTrans = calcSmartRestPlan(exName, { isTransition: true });
         return `<div class="card" style="width:100%;text-align:left;margin-bottom:14px;background:var(--surface-2);">
-          <div class="cap" style="color:var(--volt-text);margin-bottom:3px;">맞춤 휴식시간 (종목·인바디·목적 연동)</div>
+          <div class="cap" style="color:var(--volt-text);margin-bottom:3px;">맞춤 휴식시간 (종목·체성분·목적 연동)</div>
           <div style="font-size:14px;font-weight:600;">세트 간 ${formatRestKor(rp.sec)}${rp.isAuto ? ` · 종목 전환 ${formatRestKor(rpTrans.sec)}` : ''}</div>
           <div class="cap" style="margin-top:2px;">${rp.shortReason}</div>
         </div>`;
@@ -5457,7 +5428,7 @@ function loadState() {
     lastOptimizedWeek: null,
     lastBlockRotation: null,
     pro: { active: false, plan: null, trialEndsAt: null, trialUsed: false },
-    prefs: { defaultRest: 90, autoRest: APP_EDITION === 'personal_free', trainingGoal: 'auto', roundShoulderCare: APP_EDITION === 'personal_free', alertMode: 'both', duckAudio: APP_EDITION === 'personal_free', preWarn10: APP_EDITION === 'personal_free', targetRir: 2, autoNextReps: true, theme: 'dark', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto' }
+    prefs: { defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto' }
   };
   saveState();
 }
@@ -5597,7 +5568,7 @@ function getNextInbodyRecommendation() {
       iso: todayStr,
       isToday: true,
       title: `오늘 ${fmtMD(todayStr)}`,
-      sub: '첫 인바디 기록을 측정해 보세요 · 2~3주 간격 권장'
+      sub: '첫 체성분 기록을 측정해 보세요 · 2~3주 간격 권장'
     };
   }
 
@@ -5681,7 +5652,7 @@ function renderBodyTab() {
   if (recBox) {
     recBox.innerHTML = `
       <div style="min-width:0;flex:1;">
-        <div style="font-size:11px;font-weight:600;color:var(--volt-text);">다음 인바디 추천 측정일</div>
+        <div style="font-size:11px;font-weight:600;color:var(--volt-text);">다음 체성분 추천 측정일</div>
         <div style="font-size:13.5px;font-weight:700;color:var(--ink);margin-top:1px;" class="num">${nextRec.title}</div>
         <div class="cap" style="font-size:11px;color:var(--ink-2);margin-top:1px;">${nextRec.sub}</div>
       </div>
@@ -5699,7 +5670,7 @@ function renderBodyTab() {
       </div>
       <span class="badge b-muted" style="padding:5px 9px;">수정</span>
     </div>
-  `).join('') : '<div class="sub">기록된 인바디 내역이 없습니다.</div>';
+  `).join('') : '<div class="sub">기록된 체성분 내역이 없습니다.</div>';
 }
 
 function previewInbodyCalc() {
@@ -5728,7 +5699,7 @@ function previewInbodyCalc() {
     : `신체 기준 · 체중×${t.act}g`;
   const srcBadge = document.getElementById('ib-source-badge');
   if (srcBadge) {
-    srcBadge.textContent = t.hasInbody ? '인바디 정밀 연동' : '기본 신체 기준';
+    srcBadge.textContent = t.hasInbody ? '체성분 정밀 연동' : '기본 신체 기준';
     srcBadge.className = 'badge ' + (t.hasInbody ? 'b-teal' : 'b-muted');
   }
 }
@@ -5756,7 +5727,6 @@ function saveInbodyProfile() {
   state.inbody.history = state.inbody.history || [];
 
   if (smm !== null || bfp !== null) {
-    if (!requirePro('inbody_pro', '인바디 체성분 정밀 연동 (PRO)', '키·체중 기반 수분·단백질 계산은 무료입니다. 골격근량·체지방률 추이 연동(근손실 방어·맞춤 유산소)은 REPUP Pro 기능입니다.')) return;
     const existing = state.inbody.history.find(x => x.date === dt);
     if (existing) { existing.weight = w; existing.smm = smm ?? existing.smm; existing.bfp = bfp ?? existing.bfp; }
     else state.inbody.history.push({ date: dt, weight: w, smm: smm || 0, bfp: bfp || 0 });
@@ -5767,7 +5737,7 @@ function saveInbodyProfile() {
   renderNutritionCard();
   const { waterGoal, protGoal } = calcBodyTargets();
   showToast(smm !== null || bfp !== null
-    ? `${dt} 인바디 저장! 수분 ${waterGoal.toLocaleString()}ml · 단백질 ${protGoal}g`
+    ? `${dt} 체성분 저장! 수분 ${waterGoal.toLocaleString()}ml · 단백질 ${protGoal}g`
     : `신체 정보 저장! 수분 ${waterGoal.toLocaleString()}ml · 단백질 ${protGoal}g`);
 }
 
@@ -5775,7 +5745,7 @@ function openInbodyEditSheet(idx) {
   const item = (state.inbody.history || [])[idx];
   if (!item) return;
   openSheet(`
-    <h3 style="margin:0 0 12px;font-size:19px;font-weight:700;">인바디 기록 수정</h3>
+    <h3 style="margin:0 0 12px;font-size:19px;font-weight:700;">체성분 기록 수정</h3>
     <div class="ib-field" style="margin-bottom:10px;">
       <label>측정 날짜</label>
       <input type="date" id="ibe-date" value="${item.date}" style="font-size:15px;" />
@@ -5803,15 +5773,15 @@ function saveInbodyHistoryEdit(idx) {
   item.date = nd; item.weight = nw; item.smm = ns; item.bfp = nb;
   syncLatestInbodyFromHistory();
   saveState(); closeSheet(); renderBodyTab(); renderNutritionCard();
-  showToast('인바디 기록이 수정되었습니다');
+  showToast('체성분 기록이 수정되었습니다');
 }
 
 function deleteInbodyHistoryItem(idx) {
-  if (!confirm('이 인바디 기록을 삭제할까요?')) return;
+  if (!confirm('이 체성분 기록을 삭제할까요?')) return;
   state.inbody.history.splice(idx, 1);
   syncLatestInbodyFromHistory();
   saveState(); closeSheet(); renderBodyTab(); renderNutritionCard();
-  showToast('인바디 기록을 삭제했습니다');
+  showToast('체성분 기록을 삭제했습니다');
 }
 
 /* =========================================================================
@@ -5827,10 +5797,7 @@ function openRoutineEditor(rtId) {
 }
 
 function openNewRoutineSheet() {
-  if (!isProUser() && (state.routines || []).length >= 3) {
-    requirePro('unlimited_routines', '무제한 커스텀 루틴 (PRO)', '무료 플랜에서는 기본 루틴을 최대 3개까지 저장할 수 있습니다. REPUP Pro에서 무제한 분할과 커스텀 템플릿을 사용해 보세요.');
-    return;
-  }
+
   editRtDraft = {
     id: 'rt-' + Date.now(),
     isNew: true,
@@ -6348,14 +6315,13 @@ function buildNextWeekOptimization() {
 }
 
 function openNextWeekOptimizerSheet() {
-  if (!requirePro('next_week_opt', '다음 주 최적 루틴 자동 세팅 (PRO)', 'ACSM 2026 가이드라인과 최근 RIR 기록을 분석해 다음 주 증량(+2.5/+5kg)과 세트 수를 자동으로 세팅합니다.')) return;
   pendingNextWeekPlan = buildNextWeekOptimization();
   const p = pendingNextWeekPlan;
   const ib = p.ibStrat;
   const alreadyApplied = state.lastOptimizedWeek === p.weekKey;
   const notes = [];
-  if (ib.mode === 'protect') notes.push('인바디 근손실 방어 모드: 과도한 볼륨을 줄이고 중량 유지에 집중합니다.');
-  else if (ib.mode === 'boost') notes.push('인바디 순항 추세: 여유 종목 증량과 주력 볼륨을 적극 반영합니다.');
+  if (ib.mode === 'protect') notes.push('체성분 근손실 방어 모드: 과도한 볼륨을 줄이고 중량 유지에 집중합니다.');
+  else if (ib.mode === 'boost') notes.push('체성분 순항 추세: 여유 종목 증량과 주력 볼륨을 적극 반영합니다.');
   else notes.push(p.readiness.score <= 65 ? '누적 피로가 높아 회복 보호(-1세트)로 조절했습니다.' : `최근 평균 RIR ${p.readiness.avgRir} 기준, 여유 종목을 자동 증량합니다.`);
   if (ib.focus.key !== 'balanced') notes.push(`우선 보강 부위(${ib.focus.label}) 볼륨을 우선 반영했습니다.`);
   if (p.underMEV.length) notes.push(`부족 부위(${p.underMEV.slice(0,3).join(', ')}) +1세트 보강.`);
@@ -6368,7 +6334,7 @@ function openNextWeekOptimizerSheet() {
       <span class="badge ${p.completedCount>=4?'b-solid-volt':'b-teal'}">이번 주 ${p.completedCount}/${Math.min(4, state.routines.length)} 완료</span>
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-      <span class="badge ${ib.mode==='protect'?'b-warn':'b-volt'}">인바디 · ${ib.modeLabel}</span>
+      <span class="badge ${ib.mode==='protect'?'b-warn':'b-volt'}">체성분 · ${ib.modeLabel}</span>
       ${ib.focus.key !== 'balanced' ? `<span class="badge b-teal">우선 부위 · ${ib.focus.short}</span>` : ''}
       ${p.postureAdded ? `<span class="badge b-warn">라운드숄더 · ${p.postureAdded.name}</span>` : (state.prefs.roundShoulderCare !== false ? `<span class="badge b-teal">라운드숄더 보강 ON</span>` : '')}
     </div>
@@ -6529,7 +6495,6 @@ function renderBlockRotationCard() {
 }
 
 function openBlockRotationSheet() {
-  if (!requirePro('block_rotation', '4주 주기 보조 종목 자동 로테이션 (PRO)', '핵심 주력 종목은 유지하면서 4주마다 S티어 보조 종목을 교체해 정체기와 지루함을 방지합니다.')) return;
   const info = buildAccessoryRotationProposal();
   pendingBlockRotation = info;
   openSheet(`
@@ -7145,7 +7110,7 @@ function renderToday() {
       cBadge.textContent = '세팅 추천!'; cBadge.className = 'badge b-solid-volt';
       cSub.textContent = `이번 주 ${doneSplits}/${splitMax} 완료 · 다음 주 루틴 자동 세팅 가능`;
     } else {
-      cBadge.textContent = 'RIR·인바디 연동'; cBadge.className = 'badge b-volt';
+      cBadge.textContent = 'RIR·체성분 연동'; cBadge.className = 'badge b-volt';
       cSub.textContent = '자동 증량 · 종목 교체 · 컨디션 모드';
     }
   }
@@ -7783,10 +7748,10 @@ function renderSessionCardioCard() {
 
       <div class="rir-banner" style="margin:0 0 10px;">
         <div style="cursor:pointer;" onclick="toggleCardioReason()">
-          <div style="font-size:12px;font-weight:600;color:var(--volt-text);">인바디 맞춤 유산소 · ${cRec.summary}</div>
+          <div style="font-size:12px;font-weight:600;color:var(--volt-text);">체성분 맞춤 유산소 · ${cRec.summary}</div>
           <div class="z2-note">${cRec.zone2Short}</div>
           <div class="rir-reason ${activeSession.cardioOpen ? 'open' : ''}" style="margin-top:5px;">${cRec.detail}</div>
-          <button type="button" class="rir-toggle-btn">${activeSession.cardioOpen ? '접기 ▴' : '인바디 추천 근거 보기 ▾'}</button>
+          <button type="button" class="rir-toggle-btn">${activeSession.cardioOpen ? '접기 ▴' : '추천 근거 보기 ▾'}</button>
         </div>
       </div>
 
@@ -8484,24 +8449,6 @@ function renderVolumeView() {
   }
   const maxW = Math.max(5000, ...wData.map(x => x.v));
   const yTicks = `<div style="display:flex;flex-direction:column;justify-content:space-between;height:100%;padding-bottom:20px;font-size:10.5px;color:var(--ink-3);text-align:right;min-width:30px;font-variant-numeric:tabular-nums;"><span>${(maxW/1000).toFixed(0)}t</span><span>${(maxW/2000).toFixed(1)}t</span><span>0</span></div>`;
-  const repVolEl = document.getElementById('rep-volume');
-  if (repVolEl) {
-    let lockBanner = document.getElementById('pro-vol-lock');
-    if (isStoreEdition() && !isProUser()) {
-      if (!lockBanner) {
-        lockBanner = document.createElement('div');
-        lockBanner.id = 'pro-vol-lock';
-        lockBanner.className = 'card';
-        lockBanner.style.cssText = 'border-color:var(--volt-border);background:var(--cockpit-bg);text-align:center;margin-bottom:12px;';
-        repVolEl.prepend(lockBanner);
-      }
-      lockBanner.innerHTML = `<span class="pro-pill" style="margin-bottom:6px;">REPUP PRO</span><div class="h2" style="margin-bottom:4px;">실시간 근육 회복 히트맵 · 적정 세트(MAV)</div><p class="cap" style="margin:0 0 10px;">부위별 회복률 추적과 주간 10~20세트 최적화 코칭은 REPUP Pro 기능입니다. (운동 달력은 평생 무료)</p><button type="button" class="btn-volt" style="min-height:40px;font-size:13px;" onclick="openProPaywallSheet('근육 회복 히트맵 · MAV 분석 (PRO)', '전면·후면 근육 피로도 히트맵과 ACSM 2026 기준 부위별 적정 세트를 실시간으로 확인하세요.')">7일 무료 체험으로 잠금 해제</button>`;
-      Array.from(repVolEl.children).forEach(ch => { if (ch.id !== 'pro-vol-lock') ch.classList.add('pro-lock-blur'); });
-    } else {
-      if (lockBanner) lockBanner.remove();
-      Array.from(repVolEl.children).forEach(ch => ch.classList.remove('pro-lock-blur'));
-    }
-  }
   document.getElementById('vol-4w-bars').innerHTML = yTicks + wData.map(x => {
     const h = x.v > 0 ? Math.max(14, Math.round((x.v / maxW) * 100)) : 6;
     return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;"><div class="cap num" style="font-size:11px;color:${x.cur?'var(--volt-text)':'var(--ink-2)'};margin-bottom:5px;">${x.v > 0 ? (x.v/1000).toFixed(1)+'t' : ''}</div><div style="width:100%;height:${h}%;border-radius:10px 10px 4px 4px;background:${x.cur?'var(--volt)':'var(--surface-3)'};"></div><div class="cap" style="margin-top:6px;">${x.lbl}</div></div>`;
@@ -8691,24 +8638,6 @@ function renderTrendView() {
   else if (orderedValues.length) sel.value = orderedValues[0];
 
   renderTrendChart();
-  const repTrendEl = document.getElementById('rep-trend');
-  if (repTrendEl) {
-    let tLock = document.getElementById('pro-trend-lock');
-    if (isStoreEdition() && !isProUser()) {
-      if (!tLock) {
-        tLock = document.createElement('div');
-        tLock.id = 'pro-trend-lock';
-        tLock.className = 'card';
-        tLock.style.cssText = 'border-color:var(--volt-border);background:var(--cockpit-bg);text-align:center;margin-bottom:12px;';
-        repTrendEl.prepend(tLock);
-      }
-      tLock.innerHTML = `<span class="pro-pill" style="margin-bottom:6px;">REPUP PRO</span><div class="h2" style="margin-bottom:4px;">3대 중량 · 종목별 추정 1RM 성장 그래프</div><p class="cap" style="margin:0 0 10px;">종목별 RIR 분석과 1RM 추세 그래프를 REPUP Pro에서 확인하세요.</p><button type="button" class="btn-volt" style="min-height:40px;font-size:13px;" onclick="openProPaywallSheet('3대 중량 · 1RM 성장 그래프 (PRO)', '모든 운동 종목의 추정 1RM 변화와 RIR 기반 증량 시점을 한눈에 추적합니다.')">7일 무료 체험으로 잠금 해제</button>`;
-      Array.from(repTrendEl.children).forEach(ch => { if (ch.id !== 'pro-trend-lock') ch.classList.add('pro-lock-blur'); });
-    } else {
-      if (tLock) tLock.remove();
-      Array.from(repTrendEl.children).forEach(ch => ch.classList.remove('pro-lock-blur'));
-    }
-  }
 }
 
 function renderTrendChart() {
@@ -8782,13 +8711,12 @@ function renderTrendChart() {
 
 function setDefaultRest(sec) { state.prefs.defaultRest = sec; state.prefs.autoRest = false; saveState(); syncSetupUI(); if (activeSession) renderSessionStudio(); showToast(`고정 휴식: ${formatRestKor(sec)}`); }
 function setAutoRestMode(on) {
-  if (on && !requirePro('auto_rest', '스마트 자동 휴식 계산 (PRO)', '종목 유형(복합·고립), RIR, 누적 피로도에 맞춰 최적 휴식 시간을 자동으로 계산합니다. 무료 플랜은 고정 시간 타이머를 이용할 수 있습니다.')) return;
   state.prefs.autoRest = !!on;
   saveState();
   syncSetupUI();
   renderBodyTab();
   if (activeSession) renderSessionStudio();
-  showToast(on ? '맞춤 자동 휴식 ON (종목·인바디·목적·RIR 연동)' : `고정 휴식 모드 (${formatRestKor(state.prefs.defaultRest || 90)})`);
+  showToast(on ? '맞춤 자동 휴식 ON (종목·체성분·목적·RIR 연동)' : `고정 휴식 모드 (${formatRestKor(state.prefs.defaultRest || 90)})`);
 }
 function setTrainingGoal(goal) {
   const valid = ['auto', 'cut', 'hypertrophy', 'strength'];
@@ -8800,7 +8728,6 @@ function setTrainingGoal(goal) {
   showToast(`운동 목적: ${resolveTrainingGoal().label}`);
 }
 function setRoundShoulderCare(on) {
-  if (on && !requirePro('round_shoulder', '라운드숄더 보강 자동 포함 (PRO)', '상체 루틴 추천에 후면 삼각근·승모 보강 종목을 자동으로 배정하고 주간 목표를 추적합니다.')) return;
   state.prefs.roundShoulderCare = !!on;
   saveState();
   syncSetupUI();
@@ -8809,7 +8736,6 @@ function setRoundShoulderCare(on) {
   showToast(on ? '라운드숄더 보강 자동 포함 ON (웨이트 종목만)' : '라운드숄더 보강 자동 포함 OFF');
 }
 function setDuckAudio(on) {
-  if (on && !requirePro('audio_duck', '음악 볼륨 자동 덕킹 (PRO)', '휴식 종료 알림 순간에만 배경 음악 소리를 부드럽게 줄이고 즉시 원래 볼륨으로 복귀합니다.')) return;
   unlockAudio();
   state.prefs.duckAudio = !!on;
   saveState();
@@ -8817,7 +8743,6 @@ function setDuckAudio(on) {
   showToast(on ? '알림 시 배경 음악 줄이기(덕킹) ON' : '배경 음악과 함께 섞기(덕킹 OFF)');
 }
 function setPreWarn10(on) {
-  if (on && !requirePro('pre_warn_10', '휴식 종료 10초 전 사전 알림 (PRO)', '다음 세트를 미리 준비할 수 있도록 종료 10초 전에 가벼운 단발 알림을 보냅니다.')) return;
   unlockAudio();
   state.prefs.preWarn10 = !!on;
   saveState();
@@ -8862,33 +8787,10 @@ function syncSetupUI() {
   const vPill = document.getElementById('setup-ver-pill'); if (vPill) vPill.textContent = 'v' + APP_VERSION;
   const vBadge = document.getElementById('setup-ver-badge'); if (vBadge) vBadge.textContent = 'v' + APP_VERSION;
   const vTxt = document.getElementById('setup-ver-text');
-  if (vTxt) {
-    const edLbl = APP_EDITION === 'personal_free' ? '개인용 전면 무료' : '스토어 에디션 · Free/Pro';
-    vTxt.textContent = `v${APP_VERSION} (${edLbl})`;
-  }
-  const proCard = document.getElementById('setup-pro-card');
-  if (proCard) {
-    if (isStoreEdition()) {
-      proCard.style.display = 'block';
-      const pb = document.getElementById('setup-pro-badge');
-      const ps = document.getElementById('setup-pro-sub');
-      const pa = document.getElementById('setup-pro-actions');
-      if (pb) pb.textContent = getProStatusLabel();
-      if (ps) ps.textContent = isProUser()
-        ? '모든 코칭 · 근육 히트맵 · 1RM 분석 · 스마트 휴식 기능이 활성화되었습니다.'
-        : '무료 플랜 사용 중 · Pro 업그레이드 시 코칭/히트맵/1RM/자동 휴식이 열립니다.';
-      if (pa) {
-        pa.innerHTML = isProUser()
-          ? `<div style="display:flex;gap:8px;"><button type="button" class="btn-out" style="flex:1;min-height:38px;font-size:12px;" onclick="restoreProPurchases()">구독 상태 새로고침</button><button type="button" class="btn-out" style="flex:1;min-height:38px;font-size:12px;" onclick="toggleStoreDemoProMode()">QA: 무료 모드 테스트</button></div>`
-          : `<button type="button" class="btn-volt" style="min-height:42px;font-size:13.5px;" onclick="openProPaywallSheet()">REPUP Pro 시작하기 (7일 무료 체험)</button><div style="display:flex;gap:8px;"><button type="button" class="btn-out" style="flex:1;min-height:36px;font-size:11.5px;" onclick="restoreProPurchases()">구매 복원</button><button type="button" class="btn-out" style="flex:1;min-height:36px;font-size:11.5px;" onclick="toggleStoreDemoProMode()">QA: Pro 미리보기</button></div>`;
-      }
-    } else {
-      proCard.style.display = 'none';
-    }
-  }
+  if (vTxt) vTxt.textContent = `v${APP_VERSION} (완전 무료)`;
   const vDt = document.getElementById('setup-build-date'); if (vDt) vDt.textContent = APP_BUILD_DATE;
   document.querySelectorAll('#set-theme-seg .seg-b').forEach(b => b.classList.toggle('active', b.dataset.theme === theme));
-  const autoRestOn = state.prefs.autoRest !== false && isProUser();
+  const autoRestOn = state.prefs.autoRest !== false;
   const gPref = state.prefs.trainingGoal || 'auto';
   document.querySelectorAll('#set-autorest-seg .seg-b').forEach(b => b.classList.toggle('active', (b.dataset.autorest === '1') === autoRestOn));
   document.querySelectorAll('#set-goal-seg .seg-b').forEach(b => b.classList.toggle('active', b.dataset.goal === gPref));
@@ -8898,12 +8800,12 @@ function syncSetupUI() {
   if (fxWrap) fxWrap.style.display = autoRestOn ? 'none' : 'block';
   const rsEl = document.getElementById('set-rest-summary');
   if (rsEl) rsEl.innerHTML = getSmartRestSummaryLine();
-  const rsCareOn = state.prefs.roundShoulderCare !== false && isProUser();
+  const rsCareOn = state.prefs.roundShoulderCare !== false;
   document.querySelectorAll('#set-posture-seg .seg-b').forEach(b => b.classList.toggle('active', (b.dataset.posture === '1') === rsCareOn));
   const spEl = document.getElementById('set-posture-summary');
   if (spEl) spEl.innerHTML = getRoundShoulderSummaryLine();
-  const duckOn = state.prefs.duckAudio !== false && isProUser();
-  const pre10On = state.prefs.preWarn10 !== false && isProUser();
+  const duckOn = state.prefs.duckAudio !== false;
+  const pre10On = state.prefs.preWarn10 !== false;
   document.querySelectorAll('#set-duck-seg .seg-b').forEach(b => b.classList.toggle('active', (b.dataset.duck === '1') === duckOn));
   document.querySelectorAll('#set-pre10-seg .seg-b').forEach(b => b.classList.toggle('active', (b.dataset.pre10 === '1') === pre10On));
   document.querySelectorAll('#set-rest-seg .seg-b').forEach(b => b.classList.toggle('active', Number(b.dataset.sec) === rest));
@@ -8938,7 +8840,6 @@ async function saveExportedTextFile(filename, mimeType, textContent, successLabe
 }
 
 function exportCSV() {
-  if (!requirePro('csv_export', 'CSV(엑셀) 상세 내보내기 (PRO)', 'JSON 백업·복원은 무료입니다. 날짜·종목·세트·RIR·칼로리가 정리된 CSV 엑셀 내보내기는 REPUP Pro에서 지원합니다.')) return;
   const rows = [['날짜','루틴','소요시간(분)','세션추정칼로리(kcal)','종목','세트','워밍업','무게(kg)','횟수','RIR','세트볼륨(kg)','메모']];
   [...state.workouts].sort((a,b) => a.date.localeCompare(b.date)).forEach(w => {
     const cal = calcWorkoutCalories(w);
@@ -8986,7 +8887,7 @@ function importBackup(e) {
 }
 
 function resetFreshUserData() {
-  if (!confirm('모든 운동 기록과 인바디 기록을 비우고 신규 사용자 상태로 초기화할까요? (기본 4분할 루틴은 유지됩니다)')) return;
+  if (!confirm('모든 운동 기록과 체성분 기록을 비우고 신규 사용자 상태로 초기화할까요? (기본 4분할 루틴은 유지됩니다)')) return;
   state.workouts = [];
   state.routines = JSON.parse(JSON.stringify(DEFAULT_ROUTINES));
   state.dailyLogs = {};
@@ -9002,7 +8903,7 @@ function resetFreshUserData() {
 }
 
 function loadSampleData() {
-  if (!confirm('기본 샘플 데이터(11~12월 운동 기록 + 샘플 인바디)를 불러올까요? 현재 기록을 덮어씁니다.')) return;
+  if (!confirm('기본 샘플 데이터(11~12월 운동 기록 + 샘플 체성분)를 불러올까요? 현재 기록을 덮어씁니다.')) return;
   state.workouts = JSON.parse(JSON.stringify(INITIAL_WORKOUTS));
   state.routines = JSON.parse(JSON.stringify(DEFAULT_ROUTINES));
   state.inbody = JSON.parse(JSON.stringify(DEFAULT_INBODY));
@@ -9430,7 +9331,7 @@ function applyOnboardingPlanAndStart() {
   state.inbody.activity = plan.repCfg.protAct;
 
   if (!state.inbody.history || !state.inbody.history.length) {
-    // Keep InBody metrics blank until the user actually enters an InBody measurement
+    // Keep BodyComp metrics blank until the user actually enters an BodyComp measurement
     state.inbody.bfp = null;
     state.inbody.smm = null;
     state.inbody.targetWeight = null;
@@ -9584,9 +9485,12 @@ function renderOnboardingSlide() {
       <p class="ob-desc">운동 기록이 쌓일수록 내 몸에 맞춰 무게와 휴식시간을 자동으로 최적화해 드려요.</p>
       <div class="ob-points">
         <div class="ob-pt"><span class="ob-pt-badge">RIR</span><span><b>여유 횟수(RIR) 자동 강도 조절</b> — 세트 후 더 들 수 있던 횟수를 기록하면 다음 세트 횟수와 다음 주 증량(+2.5/+5kg)을 자동 제안해요.</span></div>
-        <div class="ob-pt"><span class="ob-pt-badge">몸</span><span><b>인바디 기록 연동</b> — 하단 <b>인바디</b> 탭에 체성분을 입력하면 수분·단백질 목표, 유산소 시간, 근손실 방어 강도까지 연동됩니다.</span></div>
+        <div class="ob-pt"><span class="ob-pt-badge">몸</span><span><b>체성분 기록 연동</b> — 하단 <b>체성분</b> 탭에 체성분을 입력하면 수분·단백질 목표, 유산소 시간, 근손실 방어 강도까지 연동됩니다.</span></div>
         <div class="ob-pt"><span class="ob-pt-badge">⏱</span><span><b>음악 방해 없는 상단바 타이머</b> — 세트 완료 시 맞춤 휴식이 시작되며 10초 전·완료 순간에만 음악 소리를 살짝 줄여 알려줘요.</span></div>
       </div>
+      <p class="cap" style="text-align:left;font-size:11.5px;color:var(--ink-3);margin:0 0 12px;line-height:1.5;">
+        ※ 본 앱의 운동·체성분·영양 정보는 일반 피트니스 참고용이며 의학적 진단·치료를 대체하지 않습니다.
+      </p>
       <div class="ob-foot">
         <button class="btn-out" style="flex:0.32;" onclick="openOnboardingTutorial(3)">이전</button>
         <button class="btn-volt" style="flex:1;" onclick="applyOnboardingPlanAndStart()">맞춤 설정 적용하고 시작!</button>
@@ -9882,7 +9786,7 @@ const PHRASE_EN = [
   ['REPUP 스마트 코칭 3가지', '3 Smart Features in REPUP'],
   ['운동 기록이 쌓일수록 내 몸에 맞춰 무게와 휴식시간을 자동으로 최적화해 드려요.', 'As you log sessions, REPUP automatically tunes your loads and rest times.'],
   ['여유 횟수(RIR) 자동 강도 조절 — 세트 후 더 들 수 있던 횟수를 기록하면 다음 세트 횟수와 다음 주 증량(+2.5/+5kg)을 자동 제안해요.', 'RIR Auto-Progression — Log Reps in Reserve to get smart weight & rep suggestions next session.'],
-  ['인바디 기록 연동 — 하단 인바디 탭에 체성분을 입력하면 수분·단백질 목표, 유산소 시간, 근손실 방어 강도까지 연동됩니다.', 'Optional InBody Sync — Add body composition anytime for tailored cardio & nutrition targets.'],
+  ['체성분 기록 연동 — 하단 체성분 탭에 체성분을 입력하면 수분·단백질 목표, 유산소 시간, 근손실 방어 강도까지 연동됩니다.', 'Optional Body Composition Sync — Add body composition anytime for tailored cardio & nutrition targets.'],
   ['음악 방해 없는 상단바 타이머 — 세트 완료 시 맞춤 휴식이 시작되며 10초 전·완료 순간에만 음악 소리를 살짝 줄여 알려줘요.', 'Music-Friendly Rest Timer — Live status-bar countdown ducks audio briefly only when chiming.'],
   ['맞춤 설정 적용하고 시작!', 'Apply & Start Training!'],
   ['주 2회 전신 2분할', '2-Day Full Body Split'],
@@ -9908,7 +9812,7 @@ const PHRASE_EN = [
   ['루틴 짜기', 'Routines'],
   ['운동 달력 · 리포트', 'Calendar & Report'],
   ['운동 달력', 'Calendar'],
-  ['인바디 연동', 'Body & InBody'],
+  ['체성분 연동', 'Body Comp'],
   ['내 운동 루틴', 'My Routines'],
   ['전체 관리', 'Manage All'],
   ['+ 새 루틴 짜기', '+ New Routine'],
@@ -9920,7 +9824,7 @@ const PHRASE_EN = [
   ['단백질', 'Protein'],
   ['음식별 단백질 추가', 'Add Protein'],
   ['스마트 코칭 · 자동 최적화', 'Smart Coaching'],
-  ['RIR·인바디 연동', 'Auto-Tune'],
+  ['RIR·체성분 연동', 'Auto-Tune'],
   ['자동 증량 · 종목 교체 · 컨디션 모드', 'Progression · Swaps · Fatigue Mode'],
   ['다음 주 최적 루틴 자동 세팅', 'Auto-Plan Next Week'],
   ['이번 주 기록 기반 중량·세트 자동 계산', 'Auto-calculate next week loads & sets'],
@@ -9937,7 +9841,7 @@ const PHRASE_EN = [
   ['홈', 'Home'],
   ['루틴', 'Train'],
   ['달력', 'Calendar'],
-  ['인바디', 'Body'],
+  ['체성분', 'Body'],
   ['설정', 'Setup'],
 
   // Report & Calendar
@@ -9967,23 +9871,23 @@ const PHRASE_EN = [
   ['아직 수행 기록이 없는 종목입니다', 'No records for this exercise yet'],
   ['첫 기록을 저장하면 추정 1RM 그래프와 3대 중량에 자동 반영됩니다.', 'Log your first session to plot your 1RM trend.'],
 
-  // Body & InBody Tab
-  ['내 몸 · 인바디', 'Body & InBody'],
+  // Body Comp Tab
+  ['내 몸 · 체성분', 'Body Comp'],
   ['일일 권장 수분 · 단백질', 'Daily Water & Protein Targets'],
   ['기본 신체 기준', 'Profile-Based'],
-  ['인바디 정밀 연동', 'InBody Synced'],
+  ['체성분 정밀 연동', 'Body Comp Synced'],
   ['하루 권장 수분', 'Daily Water'],
   ['하루 권장 단백질', 'Daily Protein'],
   ['체중 × 32ml 기준', 'Weight × 32ml'],
-  ['인바디 연동 · 운동 전략', 'Body & Training Strategy'],
-  ['신체 정보와 인바디를 바탕으로 운동 강도를 조절합니다.', 'Adapts workout volume & cardio to your profile or InBody.'],
+  ['체성분 연동 · 운동 전략', 'Body & Training Strategy'],
+  ['신체 정보와 체성분을 바탕으로 운동 강도를 조절합니다.', 'Adapts workout volume & cardio to your profile or body composition.'],
   ['우선 보강 부위', 'Focus Area'],
   ['균형', 'Balanced'],
   ['상체', 'Upper'],
   ['팔·어깨', 'Arms/Shldr'],
   ['하체', 'Lower'],
   ['운동 목적', 'Training Goal'],
-  ['인바디 자동', 'Auto'],
+  ['체성분 자동', 'Auto'],
   ['감량·밀도', 'Fat Loss'],
   ['근비대', 'Hypertrophy'],
   ['근력·증량', 'Strength'],
@@ -9994,7 +9898,7 @@ const PHRASE_EN = [
   ['신체·목표에 맞춰 유산소 시간과 강도를 추천합니다.', 'Auto-tunes cardio duration and incline to your profile.'],
   ['Zone 2 중강도 우선', 'Zone 2 Moderate'],
   ['일반 · 고강도 포함', 'Standard + HIIT'],
-  ['신체 · 인바디 수치 입력', 'Body Profile & Optional InBody'],
+  ['신체 · 체성분 수치 입력', 'Body Profile & Body Composition'],
   ['측정 날짜', 'Date'],
   ['나이 (세)', 'Age'],
   ['성별', 'Gender'],
@@ -10010,10 +9914,10 @@ const PHRASE_EN = [
   ['1.8g/kg (고강도·감량기 방어)', '1.8 g/kg (High / Cut)'],
   ['1.3g/kg (휴식기·가벼운 운동)', '1.3 g/kg (Light)'],
   ['기록 저장 & 수분·단백질 목표 반영', 'Save & Update Daily Targets'],
-  ['인바디 변화 기록', 'InBody History'],
+  ['체성분 변화 기록', 'Body Composition History'],
   ['항목 터치로 날짜·수치 수정', 'Tap an entry to edit'],
-  ['기록된 인바디 내역이 없습니다.', 'No InBody entries yet (optional).'],
-  ['다음 인바디 추천 측정일', 'Suggested Next Check-in'],
+  ['기록된 체성분 내역이 없습니다.', 'No body composition entries yet (optional).'],
+  ['다음 체성분 추천 측정일', 'Suggested Next Check-in'],
 
   // Setup Tab
   ['앱 정보 · 현재 버전', 'App Info & Version'],
@@ -10155,7 +10059,17 @@ const PHRASE_EN = [
   ['연간 구독', 'Yearly Plan'],
   ['월간 구독', 'Monthly Plan'],
   ['구매 내역 복원', 'Restore Purchases'],
-  ['나중에 하기', 'Maybe Later']
+  ['나중에 하기', 'Maybe Later'],
+  ['앱 정보 · 법적 고지', 'App Info & Legal'],
+  ['완전 무료 · 광고 없음 · 기기 내 안전 보관', '100% Free · No Ads · Stored Locally on Device'],
+  ['오픈소스 라이선스', 'Open-Source Licenses'],
+  ['개인정보처리방침', 'Privacy Policy'],
+  ['이용약관 · 면책', 'Terms & Disclaimer'],
+  ['화면 캐시 새로고침', 'Refresh App Cache'],
+  ['완전 무료', '100% Free'],
+  ['피트니스 참고 안내', 'Fitness Reference Notice'],
+  ['본 앱의 운동·체성분·영양 정보는 일반 피트니스 참고용이며 의학적 진단·치료를 대체하지 않습니다.', 'Workout, body composition, and nutrition info in this app is for general fitness reference only and does not replace medical diagnosis or treatment.'],
+  ['체성분', 'Body Comp']
 ];
 
 const _SORTED_EX_ENTRIES = Object.entries({ ...CARDIO_EN, ...EX_EN }).sort((a, b) => b[0].length - a[0].length);

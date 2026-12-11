@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REPUP 개인정보처리방침 (Privacy Policy)</title>
+  
+  <style>
+    :root { --bg:#0c0e13; --card:#151922; --ink:#edf0f6; --ink2:#9ba4b5; --line:rgba(255,255,255,.1); --accent:#346ce0; --accent2:#7daeff; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Noto Sans KR",sans-serif; background:var(--bg); color:var(--ink); line-height:1.68; padding:28px 18px 64px; }
+    .wrap { max-width:740px; margin:0 auto; }
+    .top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:24px; flex-wrap:wrap; }
+    .brand { font-size:22px; font-weight:700; letter-spacing:.4px; }
+    .brand span { color:var(--accent2); }
+    nav a { color:var(--ink2); text-decoration:none; font-size:14px; font-weight:600; margin-left:14px; }
+    nav a.active, nav a:hover { color:var(--accent2); }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:24px 22px; margin-bottom:16px; }
+    h1 { font-size:24px; margin:0 0 8px; }
+    h2 { font-size:17px; margin:22px 0 8px; color:var(--ink); }
+    p, li { color:var(--ink2); font-size:14.5px; }
+    ul { padding-left:20px; }
+    .badge { display:inline-block; font-size:12px; font-weight:600; padding:3px 10px; border-radius:99px; background:rgba(52,108,224,.18); color:var(--accent2); margin-bottom:12px; }
+    .notice { background:rgba(229,161,59,.10); border:1px solid rgba(229,161,59,.30); border-radius:12px; padding:14px 16px; color:var(--ink); font-size:14px; margin:16px 0; }
+    footer { text-align:center; color:#64748b; font-size:12.5px; margin-top:28px; }
+  </style>
+
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">REP<span>UP</span></div>
+      <nav>
+        <a href="index.html">홈</a>
+        <a href="privacy.html" class="active">개인정보처리방침</a>
+        <a href="terms.html">이용약관 · 면책</a>
+      </nav>
+    </div>
+
+    <div class="card">
+      <span class="badge">시행일: 2026년 12월 11일 · v0.4</span>
+      <h1>개인정보처리방침 (Privacy Policy)</h1>
+      <p><strong>REPUP</strong>(이하 "앱")은 사용자의 개인정보를 최우선으로 보호하며, 별도의 회원가입이나 외부 서버 전송 없이 <strong>모든 데이터를 사용자의 기기 내부에만 저장</strong>하는 완전 무료 피트니스 기록 앱입니다.</p>
+
+      <h2>1. 수집하는 개인정보 및 외부 전송 여부</h2>
+      <ul>
+        <li>앱은 이름, 이메일, 전화번호, 위치정보, 기기 식별자 등 어떠한 개인정보도 외부 서버로 수집·전송·보관하지 않습니다.</li>
+        <li>사용자가 앱에 직접 입력하는 운동 기록, 루틴, 신체 정보(성별·나이·키·체중), 체성분(골격근량·체지방률), 수분 및 단백질 기록은 <strong>오직 사용자 스마트폰 내부 저장소(localStorage)</strong>에만 저장됩니다.</li>
+        <li>앱은 광고 SDK, 제3자 분석(트래킹) SDK, 인앱결제 모듈을 포함하지 않습니다.</li>
+      </ul>
+
+      <h2>2. 데이터 보관 및 삭제 방법</h2>
+      <ul>
+        <li>모든 데이터는 사용자가 앱을 삭제하거나 앱 내 <strong>[설정 → 기록 전체 초기화]</strong>를 실행하는 즉시 기기에서 영구 삭제됩니다.</li>
+        <li>사용자는 언제든 앱 내 <strong>[설정 → JSON 백업 / CSV 내보내기]</strong> 기능을 통해 자신의 기록을 직접 백업하거나 삭제할 수 있습니다.</li>
+      </ul>
+
+      <h2>3. 앱 권한 사용 목적</h2>
+      <ul>
+        <li><strong>알림 및 포그라운드 서비스 (POST_NOTIFICATIONS, FOREGROUND_SERVICE_SPECIAL_USE):</strong> 운동 세트 간 휴식 카운트다운을 상단 상태바에 실시간 표시하고 휴식 종료 시 알림을 제공하기 위해서만 사용합니다.</li>
+        <li><strong>진동 및 절전 모드 해제 (VIBRATE, WAKE_LOCK):</strong> 화면이 꺼진 상태에서도 정확한 시간에 휴식 종료 진동 및 소리 알림을 울리기 위해 사용합니다.</li>
+      </ul>
+
+      <h2>4. 비의료 참고 고지</h2>
+      <div class="notice">
+        본 앱의 운동·체성분·영양 정보는 <strong>일반 피트니스 참고용이며 의학적 진단·치료를 대체하지 않습니다.</strong>
+      </div>
+
+      <h2>5. 문의처 (Contact)</h2>
+      <p>개인정보 보호 및 앱 이용 관련 문의는 GitHub 저장소(<a href="https://github.com/bluerak2/repup-app/issues" style="color:#7daeff;">github.com/bluerak2/repup-app</a>) 또는 Google Play 스토어 개발자 연락처를 통해 접수하실 수 있습니다.</p>
+    </div>
+
+    <div class="card">
+      <span class="badge">English Summary</span>
+      <h1>Privacy Policy (English)</h1>
+      <p><strong>REPUP</strong> does not require an account and does <strong>not</strong> collect, transmit, or share any personal data with external servers or third parties.</p>
+      <ul>
+        <li>All workout logs, routines, optional body composition measurements, and hydration/protein logs are stored <strong>locally on your device only</strong>.</li>
+        <li>No advertising, analytics tracking, or third-party data sharing SDKs are used.</li>
+        <li>Foreground service and notification permissions are used solely to display and alert the workout rest timer.</li>
+        <li>Deleting the app or tapping <em>Reset All Data</em> in Settings permanently removes all stored local data.</li>
+      </ul>
+      <div class="notice">
+        <strong>Medical Disclaimer:</strong> Workout, body composition, and nutrition guidance in REPUP is for general fitness reference only and does not replace professional medical diagnosis or treatment.
+      </div>
+    </div>
+
+    <footer>© 2026 REPUP · Built with Capacitor (MIT License)</footer>
+  </div>
+</body>
+</html>

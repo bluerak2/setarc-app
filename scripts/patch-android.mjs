@@ -2,6 +2,10 @@ import fs from 'fs';
 import path from 'path';
 
 const root = process.cwd();
+const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf-8'));
+const appVersionName = String(pkg.version || '0.4.0').replace(/\.0$/, '');
+const appVersionCode = Number(pkg.versionCode) || 4;
+
 const androidMain = path.join(root, 'android', 'app', 'src', 'main');
 const pkgDir = path.join(androidMain, 'java', 'app', 'repup', 'workout');
 
@@ -100,8 +104,8 @@ if (fs.existsSync(srcKeystore)) {
 const appGradlePath = path.join(root, 'android', 'app', 'build.gradle');
 if (fs.existsSync(appGradlePath)) {
   let gradle = fs.readFileSync(appGradlePath, 'utf-8');
-  gradle = gradle.replace(/versionCode\s+\d+/, 'versionCode 3');
-  gradle = gradle.replace(/versionName\s+"[^"]+"/, 'versionName "0.3"');
+  gradle = gradle.replace(/versionCode\s+\d+/, `versionCode ${appVersionCode}`);
+  gradle = gradle.replace(/versionName\s+"[^"]+"/, `versionName "${appVersionName}"`);
 
   if (!gradle.includes('repup-dev.jks') && fs.existsSync(dstKeystore)) {
     const signingBlock = `
@@ -112,12 +116,26 @@ if (fs.existsSync(appGradlePath)) {
             keyAlias 'repupdev'
             keyPassword 'repup2026dev'
         }
+        release {
+            if (file('repup-release.jks').exists()) {
+                storeFile file('repup-release.jks')
+                storePassword System.getenv('KEYSTORE_PASSWORD') ?: ''
+                keyAlias System.getenv('KEY_ALIAS') ?: ''
+                keyPassword System.getenv('KEY_PASSWORD') ?: ''
+            }
+        }
     }
     buildTypes {`;
     gradle = gradle.replace('    buildTypes {', signingBlock);
   }
+  if (!gradle.includes('signingConfig signingConfigs.release')) {
+    gradle = gradle.replace(
+      'release {',
+      'release {\n            if (file(\'repup-release.jks\').exists()) { signingConfig signingConfigs.release }'
+    );
+  }
   fs.writeFileSync(appGradlePath, gradle, 'utf-8');
-  console.log('Updated app/build.gradle to v0.3 (versionCode 3) with persistent signing keystore');
+  console.log(`Updated app/build.gradle to v${appVersionName} (versionCode ${appVersionCode})`);
 }
 
-console.log('Android native v0.3 patch complete!');
+console.log(`Android native v${appVersionName} patch complete!`);
