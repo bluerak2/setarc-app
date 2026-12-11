@@ -7,7 +7,7 @@ const appVersionName = String(pkg.version || '0.4.0').replace(/\.0$/, '');
 const appVersionCode = Number(pkg.versionCode) || 4;
 
 const androidMain = path.join(root, 'android', 'app', 'src', 'main');
-const pkgDir = path.join(androidMain, 'java', 'app', 'repup', 'workout');
+const pkgDir = path.join(androidMain, 'java', 'app', 'setarc', 'workout');
 
 if (!fs.existsSync(androidMain)) {
   console.error('android/ folder not found. Run `npx cap add android` first.');
@@ -17,7 +17,7 @@ if (!fs.existsSync(androidMain)) {
 fs.mkdirSync(pkgDir, { recursive: true });
 
 // 1. Copy Native Java Plugin, Foreground Service, and MainActivity
-for (const file of ['MainActivity.java', 'RepupRestPlugin.java', 'RestTimerService.java']) {
+for (const file of ['MainActivity.java', 'SetarcRestPlugin.java', 'RestTimerService.java']) {
   const src = path.join(root, 'native-android', file);
   const dst = path.join(pkgDir, file);
   fs.copyFileSync(src, dst);
@@ -67,7 +67,7 @@ console.log('Patched AndroidManifest.xml');
 const resDir = path.join(androidMain, 'res');
 const drawableDir = path.join(resDir, 'drawable');
 fs.mkdirSync(drawableDir, { recursive: true });
-fs.copyFileSync(path.join(root, 'www', 'badge-96.png'), path.join(drawableDir, 'ic_stat_repup.png'));
+fs.copyFileSync(path.join(root, 'www', 'badge-96.png'), path.join(drawableDir, 'ic_stat_setarc.png'));
 
 const mipmapFolders = ['mipmap-mdpi', 'mipmap-hdpi', 'mipmap-xhdpi', 'mipmap-xxhdpi', 'mipmap-xxxhdpi'];
 const icon192 = path.join(root, 'www', 'icon-192-v14.png');
@@ -94,8 +94,8 @@ if (fs.existsSync(bgColorPath)) {
 }
 
 // 4. Copy persistent signing keystore into android/app/ and wire signingConfigs in build.gradle
-const srcKeystore = path.join(root, 'android-signing', 'repup-dev.jks');
-const dstKeystore = path.join(root, 'android', 'app', 'repup-dev.jks');
+const srcKeystore = path.join(root, 'android-signing', 'setarc-dev.jks');
+const dstKeystore = path.join(root, 'android', 'app', 'setarc-dev.jks');
 if (fs.existsSync(srcKeystore)) {
   fs.copyFileSync(srcKeystore, dstKeystore);
   console.log('Copied persistent signing keystore:', dstKeystore);
@@ -107,18 +107,18 @@ if (fs.existsSync(appGradlePath)) {
   gradle = gradle.replace(/versionCode\s+\d+/, `versionCode ${appVersionCode}`);
   gradle = gradle.replace(/versionName\s+"[^"]+"/, `versionName "${appVersionName}"`);
 
-  if (!gradle.includes('repup-dev.jks') && fs.existsSync(dstKeystore)) {
+  if (!gradle.includes('setarc-dev.jks') && fs.existsSync(dstKeystore)) {
     const signingBlock = `
     signingConfigs {
         debug {
-            storeFile file('repup-dev.jks')
+            storeFile file('setarc-dev.jks')
             storePassword 'repup2026dev'
             keyAlias 'repupdev'
             keyPassword 'repup2026dev'
         }
         release {
-            if (file('repup-release.jks').exists()) {
-                storeFile file('repup-release.jks')
+            if (file('setarc-release.jks').exists()) {
+                storeFile file('setarc-release.jks')
                 storePassword System.getenv('KEYSTORE_PASSWORD') ?: ''
                 keyAlias System.getenv('KEY_ALIAS') ?: ''
                 keyPassword System.getenv('KEY_PASSWORD') ?: ''
@@ -131,7 +131,7 @@ if (fs.existsSync(appGradlePath)) {
   if (!gradle.includes('signingConfig signingConfigs.release')) {
     gradle = gradle.replace(
       'release {',
-      'release {\n            if (file(\'repup-release.jks\').exists()) { signingConfig signingConfigs.release }'
+      'release {\n            if (file(\'setarc-release.jks\').exists()) { signingConfig signingConfigs.release }'
     );
   }
   fs.writeFileSync(appGradlePath, gradle, 'utf-8');

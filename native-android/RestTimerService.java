@@ -1,4 +1,4 @@
-package app.repup.workout;
+package app.setarc.workout;
 
 import android.app.Notification;
 import android.app.NotificationChannel;
@@ -27,11 +27,11 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class RestTimerService extends Service {
-    public static final String ACTION_START = "app.repup.workout.ACTION_START";
-    public static final String ACTION_UPDATE = "app.repup.workout.ACTION_UPDATE";
-    public static final String ACTION_ADD_15 = "app.repup.workout.ACTION_ADD_15";
-    public static final String ACTION_SKIP = "app.repup.workout.ACTION_SKIP";
-    public static final String ACTION_STOP = "app.repup.workout.ACTION_STOP";
+    public static final String ACTION_START = "app.setarc.workout.ACTION_START";
+    public static final String ACTION_UPDATE = "app.setarc.workout.ACTION_UPDATE";
+    public static final String ACTION_ADD_15 = "app.setarc.workout.ACTION_ADD_15";
+    public static final String ACTION_SKIP = "app.setarc.workout.ACTION_SKIP";
+    public static final String ACTION_STOP = "app.setarc.workout.ACTION_STOP";
 
     public static final String EXTRA_END_TIME = "endTimeMs";
     public static final String EXTRA_TOTAL_SEC = "totalSec";
@@ -42,8 +42,8 @@ public class RestTimerService extends Service {
     public static final String EXTRA_DUCK_AUDIO = "duckAudio";
     public static final String EXTRA_PRE_WARN_10 = "preWarn10";
 
-    private static final String CHANNEL_ONGOING = "repup_rest_ongoing_v1";
-    private static final String CHANNEL_DONE = "repup_rest_done_v1";
+    private static final String CHANNEL_ONGOING = "setarc_rest_ongoing_v1";
+    private static final String CHANNEL_DONE = "setarc_rest_done_v1";
     private static final int NOTIF_ID_ONGOING = 4101;
     private static final int NOTIF_ID_DONE = 4102;
 
@@ -110,7 +110,7 @@ public class RestTimerService extends Service {
             lastBeepSec = -1;
             refreshWakeLock();
             postOngoingNotification();
-            RepupRestPlugin.emitRestEvent("adjusted", currentEndTimeMs, currentTotalSec);
+            SetarcRestPlugin.emitRestEvent("adjusted", currentEndTimeMs, currentTotalSec);
             return START_NOT_STICKY;
         }
 
@@ -234,8 +234,8 @@ public class RestTimerService extends Service {
         PendingIntent skipPi = PendingIntent.getService(this, 12, skipIntent, piFlags);
 
         NotificationCompat.Builder b = new NotificationCompat.Builder(this, CHANNEL_ONGOING)
-            .setSmallIcon(R.drawable.ic_stat_repup)
-            .setContentTitle(title != null && !title.isEmpty() ? title : "REPUP · 세트 휴식 중")
+            .setSmallIcon(R.drawable.ic_stat_setarc)
+            .setContentTitle(title != null && !title.isEmpty() ? title : "SETARC · 세트 휴식 중")
             .setContentText(reason != null && !reason.isEmpty() ? reason : "다음 세트 준비")
             .setOngoing(true)
             .setOnlyAlertOnce(true)
@@ -267,8 +267,8 @@ public class RestTimerService extends Service {
             PendingIntent openPi = PendingIntent.getActivity(this, 20, openIntent, piFlags);
 
             Notification notif = new NotificationCompat.Builder(this, CHANNEL_DONE)
-                .setSmallIcon(R.drawable.ic_stat_repup)
-                .setContentTitle("REPUP · 휴식 완료!")
+                .setSmallIcon(R.drawable.ic_stat_setarc)
+                .setContentTitle("SETARC · 휴식 완료!")
                 .setContentText("다음: " + (nextLabel != null ? nextLabel : "다음 세트를 시작하세요!"))
                 .setAutoCancel(true)
                 .setSilent(true)
@@ -325,7 +325,7 @@ public class RestTimerService extends Service {
             PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
             if (pm != null) {
                 long durMs = Math.max(15000L, (currentEndTimeMs - System.currentTimeMillis()) + 6000L);
-                wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "REPUP:RestTimerWakeLock");
+                wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "SETARC:RestTimerWakeLock");
                 wakeLock.setReferenceCounted(false);
                 wakeLock.acquire(durMs);
             }
@@ -347,7 +347,7 @@ public class RestTimerService extends Service {
         currentEndTimeMs = 0L;
         releaseWakeLock();
         if (eventAction != null) {
-            RepupRestPlugin.emitRestEvent(eventAction, 0L, 0);
+            SetarcRestPlugin.emitRestEvent(eventAction, 0L, 0);
         }
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {

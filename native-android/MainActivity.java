@@ -1,4 +1,4 @@
-package app.repup.workout;
+package app.setarc.workout;
 
 import android.graphics.Color;
 import android.os.Build;
@@ -9,7 +9,7 @@ import com.getcapacitor.BridgeActivity;
 public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
-        registerPlugin(RepupRestPlugin.class);
+        registerPlugin(SetarcRestPlugin.class);
         super.onCreate(savedInstanceState);
         try {
             Window w = getWindow();

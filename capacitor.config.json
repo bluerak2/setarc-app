@@ -1,6 +1,6 @@
 {
-  "appId": "app.repup.workout",
-  "appName": "REPUP",
+  "appId": "app.setarc.workout",
+  "appName": "SETARC",
   "webDir": "www",
   "server": {
     "androidScheme": "https"

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'repup-v0.4';
+const CACHE_NAME = 'setarc-v0.4';
 const ASSETS = ['/', '/index.html', '/manifest.json', '/icon-192-v14.png', '/icon-512-v14.png', '/badge-96.png'];
 
 self.addEventListener('install', e => {
@@ -84,12 +84,12 @@ self.addEventListener('message', e => {
       swPre10Timer = setTimeout(() => {
         hasVisibleClient().then(vis => {
           if (vis) return;
-          return self.registration.showNotification('REPUP · 휴식 10초 전', {
+          return self.registration.showNotification('SETARC · 휴식 10초 전', {
             body: data.preBody || '10초 뒤 휴식이 종료됩니다. 다음 세트를 준비하세요!',
             icon: '/icon-192-v14.png',
             badge: '/badge-96.png',
             vibrate: [200],
-            tag: 'repup-rest-10s',
+            tag: 'setarc-rest-10s',
             renotify: true,
             requireInteraction: false,
             silent: silentFlag
@@ -100,15 +100,15 @@ self.addEventListener('message', e => {
     }
 
     swRestTimer = setTimeout(() => {
-      self.registration.getNotifications({ tag: 'repup-rest-10s' })
+      self.registration.getNotifications({ tag: 'setarc-rest-10s' })
         .then(ns => ns.forEach(n => n.close()))
         .catch(() => {});
-      self.registration.showNotification('REPUP · 휴식 완료!', {
+      self.registration.showNotification('SETARC · 휴식 완료!', {
         body: data.body || '휴식이 끝났습니다. 다음 세트를 시작하세요!',
         icon: '/icon-192-v14.png',
         badge: '/badge-96.png',
         vibrate: [250, 90, 250, 90, 380],
-        tag: 'repup-rest-done',
+        tag: 'setarc-rest-done',
         renotify: true,
         requireInteraction: true,
         silent: silentFlag
@@ -117,18 +117,18 @@ self.addEventListener('message', e => {
     }, delay);
   } else if (data.type === 'CANCEL_REST') {
     clearSwRestTimers();
-    self.registration.getNotifications({ tag: 'repup-rest-10s' })
+    self.registration.getNotifications({ tag: 'setarc-rest-10s' })
       .then(ns => ns.forEach(n => n.close()))
       .catch(() => {});
   } else if (data.type === 'NOTIFY_NOW') {
     const alertMode = data.alertMode || 'both';
     if (alertMode === 'mute') return;
-    self.registration.showNotification(data.title || 'REPUP · 휴식 완료!', {
+    self.registration.showNotification(data.title || 'SETARC · 휴식 완료!', {
       body: data.body || '다음 세트를 시작하세요!',
       icon: '/icon-192-v14.png',
       badge: '/badge-96.png',
       vibrate: Array.isArray(data.vibrate) ? data.vibrate : [250, 90, 250, 90, 380],
-      tag: data.tag || 'repup-rest-done',
+      tag: data.tag || 'setarc-rest-done',
       renotify: true,
       requireInteraction: data.requireInteraction !== false,
       silent: alertMode !== 'both'

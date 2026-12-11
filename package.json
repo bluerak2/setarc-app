@@ -1,9 +1,9 @@
 {
-  "name": "repup-android",
+  "name": "setarc-android",
   "version": "0.4.0",
   "versionCode": 4,
   "private": true,
-  "description": "REPUP v0.4 100% Free Play Store Ready Android App (Body Composition Rebrand + Legal/Disclaimer/OSS + UX/UI Polish + Dynamic Build Version)",
+  "description": "SETARC v0.4 100% Free Play Store Ready Android App (RIR Overload · ACSM 2026 · Body Composition · Smart Rest Timer)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"

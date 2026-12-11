@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "REPUP",
-  "short_name": "REPUP",
+  "name": "SETARC",
+  "short_name": "SETARC",
   "version": "0.4",
   "description": "ACSM 2026 · RIR 기반 개인 맞춤형 웨이트·유산소 트레이닝 및 체성분 연동 코치 (v0.4 완전 무료)",
   "start_url": "/",

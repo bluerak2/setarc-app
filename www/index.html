@@ -8,14 +8,14 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="REPUP" />
+  <meta name="apple-mobile-web-app-title" content="SETARC" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/png" href="/icon-192-v14.png" />
   <link rel="apple-touch-icon" href="/icon-192-v14.png" />
-  <title>REPUP v0.4</title>
+  <title>SETARC v0.4</title>
   <style>
     /* =======================================================================
-       REPUP v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
+       SETARC v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
        70% Neutral Base · 25% Neutral Surface/Text Hierarchy · 5% Cobalt Action
        Semantic Colors reserved strictly for Status (Success / Warn / Danger)
        ======================================================================= */
@@ -788,7 +788,7 @@
 
 
     /* =======================================================================
-       REPUP v0.1 CRAFT UI REDESIGN LAYER
+       SETARC v0.1 CRAFT UI REDESIGN LAYER
        Synthesized from 4 UI/UX Design Systems:
        1. Strict 20px Horizontal Layout Grid & Proximity Grouping
        2. Korean Pretendard Typographic Rhythm (140%/145% LH, -2.5% Tracking, 400/500/600/700 Weights)
@@ -1173,7 +1173,7 @@
 
 
     /* =======================================================================
-       REPUP v0.2 POLISH LAYER
+       SETARC v0.2 POLISH LAYER
        - Filled Active Bottom Navigation Icons (DesignBase Audit)
        - Uniform 10px Small Component Radius & 44px Touch Targets (Kole Jain + Audit)
        - Legible >= 11.5px Micro-Labels & Airy Vertical Spacing
@@ -1261,7 +1261,7 @@
       background: var(--volt); color: var(--on-brand);
     }
 
-    /* REPUP Science & Legend Styling */
+    /* SETARC Science & Legend Styling */
     .sci-legend {
       display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
       font-size: 11px; color: var(--ink-2); margin: -4px 0 12px;
@@ -1276,7 +1276,7 @@
     }
 
     /* =========================================================================
-       REPUP v0.4 UX/UI POLISH (Typography · 70:25:5 Color · Touch · Responsive)
+       SETARC v0.4 UX/UI POLISH (Typography · 70:25:5 Color · Touch · Responsive)
        ========================================================================= */
     .card {
       padding: 17px 16px;
@@ -1364,7 +1364,7 @@
   <main id="page-today" class="page active">
     <div id="pwa-install-box" style="background:var(--teal-soft);border:1px solid var(--teal-border);color:var(--ink);border-radius:12px;padding:12px 14px;margin-bottom:12px;display:none;align-items:center;justify-content:space-between;gap:10px;">
       <div>
-        <div style="font-size:13.5px;font-weight:600;">REPUP 단독 앱으로 설치</div>
+        <div style="font-size:13.5px;font-weight:600;">SETARC 단독 앱으로 설치</div>
         <div style="font-size:11.5px;color:var(--ink-2);">주소창 없이 홈 화면에서 바로 실행</div>
       </div>
       <button id="pwa-install-btn" style="background:var(--volt);color:var(--on-brand);padding:7px 13px;border-radius:9px;font-size:12.5px;font-weight:700;">설치</button>
@@ -1382,7 +1382,7 @@
             <rect x="18.7" y="14.7" width="1.8" height="4.6" rx="0.8" fill="var(--ink)"/>
           </svg>
         </div>
-        <span class="brand-word">REP<span>UP</span></span>
+        <span class="brand-word">SET<span>ARC</span></span>
       </div>
       <div style="display:flex;align-items:center;gap:6px;">
         <span class="date-pill" id="today-date-pill">12.10 목</span>
@@ -1911,7 +1911,7 @@
         <span class="badge b-solid-volt num" id="setup-ver-badge">v0.4</span>
       </div>
       <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:12.5px;color:var(--ink-2);line-height:1.65;">
-        <div style="display:flex;justify-content:space-between;"><span>앱 이름</span><b style="color:var(--ink);">REPUP</b></div>
+        <div style="display:flex;justify-content:space-between;"><span>앱 이름</span><b style="color:var(--ink);">SETARC</b></div>
         <div style="display:flex;justify-content:space-between;"><span>현재 버전</span><b style="color:var(--ink);" id="setup-ver-text">v0.4 (완전 무료)</b></div>
         <div style="display:flex;justify-content:space-between;"><span>빌드 일자</span><b style="color:var(--ink);" id="setup-build-date">2026.12.11</b></div>
         <div style="display:flex;justify-content:space-between;"><span>오픈소스 라이선스</span><b style="color:var(--ink);">Capacitor (MIT)</b></div>
@@ -2103,7 +2103,7 @@
   <div class="toast-wrap"><div id="toast" class="toast">저장되었습니다</div></div>
 
   <!-- First-Run Short Onboarding Tutorial Overlay -->
-  <div id="onboarding-overlay" class="ob-overlay" role="dialog" aria-modal="true" aria-label="REPUP 사용법 안내">
+  <div id="onboarding-overlay" class="ob-overlay" role="dialog" aria-modal="true" aria-label="SETARC 사용법 안내">
     <div class="ob-card" id="onboarding-card"></div>
   </div>
 
@@ -2138,8 +2138,8 @@ const APP_VERSION = '0.4';
 const APP_BUILD_DATE = '2026.12.11';
 const APP_EDITION = 'free_store'; // 100% Free · Play Store Submission Ready (No Ads, No IAP)
 const LEGAL_URLS = {
-  privacy: 'https://bluerak2.github.io/repup-app/privacy.html',
-  terms: 'https://bluerak2.github.io/repup-app/terms.html'
+  privacy: 'https://bluerak2.github.io/setarc-policy/privacy.html',
+  terms: 'https://bluerak2.github.io/setarc-policy/terms.html'
 };
 
 
@@ -2148,12 +2148,12 @@ function openLegalDocumentSheet(kind) {
     openSheet(`
       <div style="text-align:left;">
         <h3 style="margin:0 0 8px;font-size:19px;font-weight:700;">개인정보처리방침</h3>
-        <p class="sub" style="margin:0 0 12px;">REPUP은 회원가입 없이 모든 데이터를 사용자 기기 내부에만 안전하게 저장하는 완전 무료 운동 기록 앱입니다.</p>
+        <p class="sub" style="margin:0 0 12px;">SETARC은 회원가입 없이 모든 데이터를 사용자 기기 내부에만 안전하게 저장하는 완전 무료 운동 기록 앱입니다.</p>
         <div class="card" style="background:var(--surface-2);padding:13px 14px;font-size:12.5px;line-height:1.65;color:var(--ink-2);">
           <div><b style="color:var(--ink);">1. 수집 및 서버 전송 없음</b><br/>운동 기록, 루틴, 신체·체성분 수치, 수분·단백질 기록은 외부 서버로 전송되거나 제3자와 공유되지 않습니다.</div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">2. 기기 내부 저장</b><br/>모든 데이터는 앱 내부 저장소(localStorage)에만 보관되며, 앱 삭제 또는 설정의 '기록 전체 초기화' 시 즉시 영구 삭제됩니다.</div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">3. 사용 권한 안내</b><br/>• 알림 및 포그라운드 서비스(POST_NOTIFICATIONS, FOREGROUND_SERVICE_SPECIAL_USE): 세트 간 휴식 타이머를 상단바에 실시간 표시하고 종료 알림을 울리기 위해서만 사용합니다.<br/>• 진동·절전 방지(VIBRATE, WAKE_LOCK): 화면 꺼짐 상태에서도 정확한 휴식 종료 알림을 제공합니다.</div>
-          <div style="margin-top:8px;"><b style="color:var(--ink);">4. 문의처</b><br/>GitHub 저장소(bluerak2/repup-app) Issues 또는 스토어 개발자 연락처를 통해 문의하실 수 있습니다.</div>
+          <div style="margin-top:8px;"><b style="color:var(--ink);">4. 문의처</b><br/>GitHub 저장소(bluerak2/setarc-policy) 또는 Google Play 스토어 개발자 연락처를 통해 문의하실 수 있습니다.</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
           <a class="legal-link-btn" href="${LEGAL_URLS.privacy}" target="_blank" rel="noopener">웹페이지(GitHub Pages)로 보기</a>
@@ -2170,7 +2170,7 @@ function openLegalDocumentSheet(kind) {
         <div class="card" style="background:var(--surface-2);padding:13px 14px;font-size:12.5px;line-height:1.65;color:var(--ink-2);">
           <div><b style="color:var(--ink);">1. 일반 피트니스 참고 목적 (비의료 고지)</b><br/>본 앱에서 제공하는 운동 루틴, 중량·RIR 추천, 체성분 연동 가이드, 수분·단백질 및 유산소 제안은 <b>일반 피트니스 참고용이며 의학적 진단·치료·처방을 대체하지 않습니다.</b></div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">2. 안전 및 책임</b><br/>관절 통증, 어지러움, 심혈관·근골격계 기저질환이 있는 경우 운동을 중단하고 전문 의료진과 상담하세요. 모든 운동 수행의 최종 중량·강도 선택은 사용자 본인의 책임하에 안전하게 진행해야 합니다.</div>
-          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>REPUP v0.4는 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
+          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v0.4는 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">4. 데이터 백업</b><br/>모든 기록은 기기 내부에만 저장되므로 기기 변경·초기화 전 설정의 JSON 백업 기능을 이용해 직접 보관해 주세요.</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
@@ -2184,7 +2184,7 @@ function openLegalDocumentSheet(kind) {
   openSheet(`
     <div style="text-align:left;">
       <h3 style="margin:0 0 8px;font-size:19px;font-weight:700;">오픈소스 라이선스 고지</h3>
-      <p class="sub" style="margin:0 0 12px;">REPUP 안드로이드 앱은 아래 오픈소스 소프트웨어를 사용하여 제작되었습니다.</p>
+      <p class="sub" style="margin:0 0 12px;">SETARC 안드로이드 앱은 아래 오픈소스 소프트웨어를 사용하여 제작되었습니다.</p>
       <div class="card" style="background:var(--surface-2);padding:13px 14px;font-size:12px;line-height:1.6;color:var(--ink-2);">
         <div><b style="color:var(--ink);">Capacitor (@capacitor/core, @capacitor/android)</b></div>
         <div style="margin-top:2px;">Copyright (c) 2017-present Drifty Co. (Ionic) · <b>MIT License</b></div>
@@ -5244,8 +5244,8 @@ const INITIAL_WORKOUTS = [
 /* =========================================================================
    5. STATE, EVIDENCE-BASED NUTRITION (MORTON 2018 / ISSN), INBODY EDIT
    ========================================================================= */
-const STORAGE_KEY = 'repup_app_v4';
-const LEGACY_KEYS = ['repup_app_v3', 'repup_app_v2', 'repup_app_v1', 'forma_app_v4'];
+const STORAGE_KEY = 'setarc_app_v1';
+const LEGACY_KEYS = ['repup_app_v4', 'repup_app_v3', 'repup_app_v2', 'repup_app_v1', 'forma_app_v4'];
 
 const DEFAULT_INBODY = {
   age: 29,
@@ -6590,7 +6590,7 @@ function postSwMessage(msg) {
 function getNativeRestPlugin() {
   try {
     if (window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform()) {
-      return (window.Capacitor.Plugins && window.Capacitor.Plugins.RepupRest) || null;
+      return (window.Capacitor.Plugins && (window.Capacitor.Plugins.SetarcRest || window.Capacitor.Plugins.RepupRest)) || null;
     }
   } catch (e) {}
   return null;
@@ -6687,14 +6687,14 @@ async function requestNotifPermission() {
       if (res && res.granted) {
         showToast('상단바 실시간 타이머·백그라운드 알림이 허용되었습니다!');
       } else {
-        showToast('휴대폰 설정 → 앱 → REPUP → 알림 허용을 켜주세요');
+        showToast('휴대폰 설정 → 앱 → SETARC → 알림 허용을 켜주세요');
       }
     } catch (e) {}
     return;
   }
   if (!('Notification' in window)) { showToast('이 브라우저는 시스템 알림을 지원하지 않습니다'); return; }
   if (Notification.permission === 'denied') {
-    showToast('휴대폰 설정 → 앱 → Chrome/REPUP → 알림 허용을 켜주세요');
+    showToast('휴대폰 설정 → 앱 → Chrome/SETARC → 알림 허용을 켜주세요');
     return;
   }
   try {
@@ -6702,7 +6702,7 @@ async function requestNotifPermission() {
     updateNotifPermUI();
     if (res === 'granted') {
       showToast('백그라운드 휴식 알림이 허용되었습니다!');
-      postSwMessage({ type: 'NOTIFY_NOW', title: 'REPUP 알림 연결 완료', body: '이제 다른 앱을 보거나 화면이 꺼져도 휴식 종료 알림이 울립니다.' });
+      postSwMessage({ type: 'NOTIFY_NOW', title: 'SETARC 알림 연결 완료', body: '이제 다른 앱을 보거나 화면이 꺼져도 휴식 종료 알림이 울립니다.' });
     } else {
       showToast('알림 권한이 거부되었습니다');
     }
@@ -6896,9 +6896,9 @@ function triggerTenSecAlert() {
   if ('Notification' in window && Notification.permission === 'granted' && document.hidden) {
     postSwMessage({
       type: 'NOTIFY_NOW',
-      title: 'REPUP · 휴식 10초 전',
+      title: 'SETARC · 휴식 10초 전',
       body: '10초 뒤 휴식이 종료됩니다. 다음 세트를 준비하세요!',
-      tag: 'repup-rest-10s',
+      tag: 'setarc-rest-10s',
       vibrate: [200],
       requireInteraction: false,
       alertMode: m
@@ -6931,9 +6931,9 @@ function triggerRestCompleteAlert() {
   if ('Notification' in window && Notification.permission === 'granted' && document.hidden) {
     postSwMessage({
       type: 'NOTIFY_NOW',
-      title: 'REPUP · 휴식 완료!',
+      title: 'SETARC · 휴식 완료!',
       body: '휴식이 끝났습니다. 다음 세트를 시작하세요!',
-      tag: 'repup-rest-done',
+      tag: 'setarc-rest-done',
       alertMode: m
     });
   }
@@ -7220,7 +7220,7 @@ function openReadinessSheet() {
 /* =========================================================================
    12. TRAIN TAB (ROUTINES WITH DEDICATED EDIT BUTTON & STUDIO)
    ========================================================================= */
-const SESSION_STORAGE_KEY = 'repup_active_session_v4';
+const SESSION_STORAGE_KEY = 'setarc_active_session_v1';
 let activeSession = null, elapsedSec = 0, elapsedTimer = null, isPaused = false;
 let sessionAccumSec = 0, sessionResumedAt = 0;
 
@@ -8852,11 +8852,11 @@ function exportCSV() {
     }
   });
   const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
-  saveExportedTextFile(`REPUP_log_${todayISO()}.csv`, 'text/csv;charset=utf-8', csv, 'CSV 저장');
+  saveExportedTextFile(`SETARC_log_${todayISO()}.csv`, 'text/csv;charset=utf-8', csv, 'CSV 저장');
 }
 
 function exportBackup() {
-  saveExportedTextFile(`REPUP_backup_${todayISO()}.json`, 'application/json', JSON.stringify(state, null, 2), 'JSON 백업 저장');
+  saveExportedTextFile(`SETARC_backup_${todayISO()}.json`, 'application/json', JSON.stringify(state, null, 2), 'JSON 백업 저장');
 }
 
 function importBackup(e) {
@@ -8878,7 +8878,7 @@ function importBackup(e) {
         if (uiState.currentTab === 'body') renderBodyTab();
         showToast(`기존 기록(${state.workouts.length}건)과 루틴을 완벽하게 복원했습니다!`);
       } else {
-        showToast('올바른 REPUP 백업 파일이 아닙니다');
+        showToast('올바른 SETARC 백업 파일이 아닙니다');
       }
     } catch (err) { showToast('올바른 JSON 파일이 아닙니다'); }
     e.target.value = '';
@@ -8923,12 +8923,12 @@ function toggleSmartCoachPanel() {
 
 function openHelpHubSheet() {
   openSheet(`
-    <h3 style="margin:0 0 6px;font-size:19px;font-weight:700;">REPUP 사용 가이드</h3>
+    <h3 style="margin:0 0 6px;font-size:19px;font-weight:700;">SETARC 사용 가이드</h3>
     <p class="sub" style="margin:0 0 14px;">처음 사용하시거나 RIR·적정 세트 기준이 궁금할 때 언제든 확인하세요.</p>
     <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:14px;">
       <button class="btn-volt" onclick="closeSheet(); openOnboardingTutorial(0)">핵심 기능 30초 튜토리얼 보기</button>
       <button class="btn-out" onclick="openGuideSheet()">RIR · 부위별 주당 적정 세트표 보기</button>
-      <button class="btn-out" onclick="closeSheet(); document.getElementById('import-file').click()">기존 REPUP 백업(JSON) 불러오기</button>
+      <button class="btn-out" onclick="closeSheet(); document.getElementById('import-file').click()">기존 SETARC 백업(JSON) 불러오기</button>
     </div>
     <button class="btn-out" style="border:none;color:var(--ink-2);" onclick="closeSheet()">닫기</button>
   `);
@@ -9383,7 +9383,7 @@ function renderOnboardingSlide() {
       <div class="ob-illus">
         <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
       </div>
-      <h3 class="ob-title">딱 3가지로 시작하는 REPUP</h3>
+      <h3 class="ob-title">딱 3가지로 시작하는 SETARC</h3>
       <p class="ob-desc">복잡한 설정 없이 <b>오늘 운동 시작 · 루틴 짜기 · 운동 달력</b> 중심으로 바로 운동을 기록할 수 있어요.</p>
       <div class="ob-points">
         <div class="ob-pt"><span class="ob-pt-badge">1</span><span><b>오늘 운동 시작</b> — 홈 화면 파란 버튼으로 추천 루틴·자유 운동을 바로 시작해요.</span></div>
@@ -9394,7 +9394,7 @@ function renderOnboardingSlide() {
         <button class="btn-volt" style="flex:1;" onclick="openOnboardingTutorial(1)">30초 맞춤 루틴 세팅 시작 →</button>
       </div>
       <button class="ob-restore-link" onclick="document.getElementById('import-file').click()">
-        기존 REPUP 사용자이신가요? <b style="color:var(--volt-text);">백업 파일(JSON) 불러오기 →</b>
+        기존 SETARC 사용자이신가요? <b style="color:var(--volt-text);">백업 파일(JSON) 불러오기 →</b>
       </button>`;
   } else if (obStep === 1) {
     bodyHtml = `
@@ -9481,7 +9481,7 @@ function renderOnboardingSlide() {
       <div class="ob-illus teal">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
       </div>
-      <h3 class="ob-title">REPUP 스마트 코칭 3가지</h3>
+      <h3 class="ob-title">SETARC 스마트 코칭 3가지</h3>
       <p class="ob-desc">운동 기록이 쌓일수록 내 몸에 맞춰 무게와 휴식시간을 자동으로 최적화해 드려요.</p>
       <div class="ob-points">
         <div class="ob-pt"><span class="ob-pt-badge">RIR</span><span><b>여유 횟수(RIR) 자동 강도 조절</b> — 세트 후 더 들 수 있던 횟수를 기록하면 다음 세트 횟수와 다음 주 증량(+2.5/+5kg)을 자동 제안해요.</span></div>
@@ -9536,7 +9536,7 @@ document.getElementById('pwa-install-btn').addEventListener('click', async () =>
   if (!deferredPrompt) return;
   deferredPrompt.prompt();
   const { outcome } = await deferredPrompt.userChoice;
-  if (outcome === 'accepted') { document.getElementById('pwa-install-box').style.display = 'none'; showToast('REPUP 설치 완료'); }
+  if (outcome === 'accepted') { document.getElementById('pwa-install-box').style.display = 'none'; showToast('SETARC 설치 완료'); }
   deferredPrompt = null;
 });
 async function forceRefreshAppCache() {
@@ -9757,13 +9757,13 @@ const CARDIO_EN = {
 
 const PHRASE_EN = [
   // Exact & longer phrases first
-  ['딱 3가지로 시작하는 REPUP', 'Start REPUP in 3 Simple Steps'],
+  ['딱 3가지로 시작하는 SETARC', 'Start SETARC in 3 Simple Steps'],
   ['복잡한 설정 없이 오늘 운동 시작 · 루틴 짜기 · 운동 달력 중심으로 바로 운동을 기록할 수 있어요.', 'Jump straight into workouts, custom routines, and calendar tracking with zero clutter.'],
   ['오늘 운동 시작 — 홈 화면 파란 버튼으로 추천 루틴·자유 운동을 바로 시작해요.', 'Start Today — Tap the main button on Home to launch your recommended or free workout.'],
   ['맞춤 루틴 짜기 — 다음 화면에서 신체·목표만 고르면 내 분할 루틴을 자동 추천해 드려요.', 'Personalized Split — Enter your profile & goal next to get a tailored split automatically.'],
   ['운동 달력 확인 — 하단 달력 탭에서 날짜별 기록·칼로리·근육 회복률을 한눈에 봐요.', 'Workout Calendar — Check your history, calories, and muscle recovery in the Calendar tab.'],
   ['30초 맞춤 루틴 세팅 시작 →', 'Start 30s Setup →'],
-  ['기존 REPUP 사용자이신가요?', 'Already use REPUP?'],
+  ['기존 SETARC 사용자이신가요?', 'Already use SETARC?'],
   ['백업 파일(JSON) 불러오기 →', 'Import Backup (JSON) →'],
   ['내 신체 정보를 알려주세요', 'Tell Us About Your Body'],
   ['키·몸무게·나이·성별에 맞춰 시작 중량과 하루 권장 수분·단백질을 자동 계산합니다.', 'Used to estimate starter weights and daily water & protein targets.'],
@@ -9783,8 +9783,8 @@ const PHRASE_EN = [
   ['내 맞춤 분할 추천 보기 →', 'See My Recommended Split →'],
   ['이 추천 분할·루틴을 내 루틴으로 바로 적용', 'Apply this recommended split as my routines'],
   ['다음 (핵심 기능 안내)', 'Next (Smart Features)'],
-  ['REPUP 스마트 코칭 3가지', '3 Smart Features in REPUP'],
-  ['운동 기록이 쌓일수록 내 몸에 맞춰 무게와 휴식시간을 자동으로 최적화해 드려요.', 'As you log sessions, REPUP automatically tunes your loads and rest times.'],
+  ['SETARC 스마트 코칭 3가지', '3 Smart Features in SETARC'],
+  ['운동 기록이 쌓일수록 내 몸에 맞춰 무게와 휴식시간을 자동으로 최적화해 드려요.', 'As you log sessions, SETARC automatically tunes your loads and rest times.'],
   ['여유 횟수(RIR) 자동 강도 조절 — 세트 후 더 들 수 있던 횟수를 기록하면 다음 세트 횟수와 다음 주 증량(+2.5/+5kg)을 자동 제안해요.', 'RIR Auto-Progression — Log Reps in Reserve to get smart weight & rep suggestions next session.'],
   ['체성분 기록 연동 — 하단 체성분 탭에 체성분을 입력하면 수분·단백질 목표, 유산소 시간, 근손실 방어 강도까지 연동됩니다.', 'Optional Body Composition Sync — Add body composition anytime for tailored cardio & nutrition targets.'],
   ['음악 방해 없는 상단바 타이머 — 세트 완료 시 맞춤 휴식이 시작되며 10초 전·완료 순간에만 음악 소리를 살짝 줄여 알려줘요.', 'Music-Friendly Rest Timer — Live status-bar countdown ducks audio briefly only when chiming.'],
@@ -9834,7 +9834,7 @@ const PHRASE_EN = [
   ['첫 운동을 완료하면 달력에 자동 저장됩니다', 'Complete your first workout to track it here'],
   ['내 목표·주간 횟수 맞춤 분할 추천받기', 'Get Personalized Split Recommendation'],
   ['내 목표·주간 횟수로 맞춤 분할·루틴 다시 추천받기', 'Re-run Personalized Split Wizard'],
-  ['REPUP 단독 앱으로 설치', 'Install REPUP App'],
+  ['SETARC 단독 앱으로 설치', 'Install SETARC App'],
   ['주소창 없이 홈 화면에서 바로 실행', 'Launch fullscreen from your home screen'],
 
   // Bottom Dock
@@ -10054,7 +10054,6 @@ const PHRASE_EN = [
   ['수축 방향', 'Concentric'],
   ['이완 통제(2~3초)', 'Eccentric (2-3s)'],
   ['팔·어깨 집중 보강 (하체 날 초반 팔 선배치)', 'Arm Focus (Arms at Start of Lower Days)'],
-  ['REPUP Pro 멤버십', 'REPUP Pro Membership'],
   ['7일 무료 체험 시작하기', 'Start 7-Day Free Trial'],
   ['연간 구독', 'Yearly Plan'],
   ['월간 구독', 'Monthly Plan'],
