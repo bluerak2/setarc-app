@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "0.7.0",
-  "versionCode": 7,
+  "version": "0.9.0",
+  "versionCode": 9,
   "private": true,
-  "description": "SETARC v0.7 100% Free Android App (5-Video Optimized Color System + Readiness Ring Fix + 15s Exact Native Rest Timer)",
+  "description": "SETARC v0.9 100% Free Android App (Pastel Teal Default + 5 Pastel/Brand Themes + Teal Launcher Icon + Capsule Bar Charts & Tactile UI)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"

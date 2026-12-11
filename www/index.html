@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#131210" id="meta-theme-color" />
+  <meta name="theme-color" content="#0f1516" id="meta-theme-color" />
   <meta name="color-scheme" content="dark light" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="SETARC" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/png" href="./icon-192-v14.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
-  <title>SETARC v0.7</title>
+  <link rel="icon" type="image/png" href="./icon-192-v14.png?v=09" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=09" />
+  <title>SETARC v0.9</title>
   <style>
     /* =======================================================================
        SETARC v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
@@ -1980,6 +1980,503 @@
       box-shadow: var(--shadow-card);
     }
 
+
+    /* SETARC v0.8 HUD Wrapping Fix */
+    .hud-top { align-items: flex-start; gap: 10px; }
+    .hud-top > div:first-child { min-width: 0; flex: 1; }
+    #hud-right-btns { flex-shrink: 0; align-items: center; }
+    .hud-btn { white-space: nowrap; flex-shrink: 0; padding: 8px 12px; min-height: 36px; }
+
+
+    /* =========================================================================
+       SETARC v0.9 DESIGN POLISH & 5-ACCENT PASTEL THEME ENGINE
+       Inspired by Modern Fitness UI & Core UI/UX Principles:
+       1. Default Theme: Pastel Teal (#6DD5CB on Deep Teal-Obsidian #0F1516)
+       2. 5 Selectable Accents: Pastel Teal · Pastel Lavender · Pastel Pink ·
+          Warm Amber · Cobalt Blue (all 10 Dark/Light pairs WCAG AA/AAA verified)
+       3. Pill-Capsule Track Bar Charts, Tactile Press Feedback & Input Focus Rings
+       4. Muted Dark-Mode Chips & Soft-Blur Light-Mode Elevation Shadows
+       ========================================================================= */
+
+    /* 1) DEFAULT: PASTEL TEAL (Dark Mode) */
+    :root {
+      --bg: #0f1516;
+      --bg-2: #141c1e;
+      --surface: #161f21;
+      --surface-grad: linear-gradient(180deg, rgba(215, 248, 245, 0.036) 0%, rgba(215, 248, 245, 0) 100%);
+      --surface-2: #1f2a2d;
+      --surface-3: #28363a;
+      --cockpit-bg: linear-gradient(180deg, #1b272a 0%, #151e20 100%);
+      --hud-bg: linear-gradient(180deg, #1b272a 0%, #151e20 100%);
+      --dock-bg: rgba(20, 28, 30, 0.92);
+
+      --ink: #edf4f4;
+      --ink-2: #a7b9bc;
+      --ink-3: #869ca0;
+      --border: rgba(210, 244, 240, 0.075);
+      --border-hi: rgba(210, 244, 240, 0.14);
+      --border-strong: rgba(210, 244, 240, 0.13);
+
+      --volt: #6dd5cb;
+      --volt-hover: #58c7bc;
+      --volt-text: #82e0d7;
+      --volt-soft: rgba(109, 213, 203, 0.14);
+      --volt-border: rgba(109, 213, 203, 0.34);
+      --on-brand: #0d1718;
+
+      --teal: #27996e;
+      --teal-text: #6ed4a5;
+      --teal-soft: rgba(39, 153, 110, 0.14);
+      --teal-done: rgba(39, 153, 110, 0.12);
+      --teal-border: rgba(110, 212, 165, 0.28);
+      --warn: #f0b254;
+      --warn-soft: rgba(240, 178, 84, 0.14);
+      --red: #dc5858;
+      --red-text: #f28b8b;
+      --red-soft: rgba(220, 88, 88, 0.14);
+
+      --cal-v1: rgba(109, 213, 203, 0.15);
+      --cal-v2: rgba(109, 213, 203, 0.34);
+      --cal-v3: rgba(109, 213, 203, 0.62);
+      --cal-v4: #6dd5cb;
+      --cal-v3-ink: #0d1718;
+      --cal-v4-ink: #0d1718;
+
+      --shadow-card: 0 1px 0 rgba(215, 248, 245, 0.045) inset, 0 4px 14px rgba(0, 0, 0, 0.24);
+      --shadow-float: 0 14px 34px rgba(0, 0, 0, 0.50);
+    }
+
+    /* 1-L) PASTEL TEAL (Light Mode) */
+    body.theme-light {
+      --bg: #eff6f5;
+      --bg-2: #ffffff;
+      --surface: #ffffff;
+      --surface-grad: none;
+      --surface-2: #e5f0ee;
+      --surface-3: #d6e6e4;
+      --cockpit-bg: #ffffff;
+      --hud-bg: #ffffff;
+      --dock-bg: rgba(255, 255, 255, 0.94);
+
+      --ink: #101d1e;
+      --ink-2: #415659;
+      --ink-3: #556e71;
+      --border: rgba(16, 29, 30, 0.07);
+      --border-hi: #ffffff;
+      --border-strong: rgba(16, 29, 30, 0.13);
+
+      --volt: #157e77;
+      --volt-hover: #106963;
+      --volt-text: #126e68;
+      --volt-soft: rgba(21, 126, 119, 0.10);
+      --volt-border: rgba(21, 126, 119, 0.28);
+      --on-brand: #ffffff;
+
+      --teal: #157a50;
+      --teal-text: #157a50;
+      --teal-soft: rgba(21, 122, 80, 0.10);
+      --teal-border: rgba(21, 122, 80, 0.26);
+      --red: #c62828;
+      --red-text: #c62828;
+
+      --cal-v1: rgba(21, 126, 119, 0.14);
+      --cal-v2: rgba(21, 126, 119, 0.34);
+      --cal-v3: rgba(21, 126, 119, 0.66);
+      --cal-v4: #157e77;
+      --cal-v3-ink: #ffffff;
+      --cal-v4-ink: #ffffff;
+
+      --shadow-card: 0 2px 6px rgba(16, 29, 30, 0.045), 0 8px 22px rgba(16, 29, 30, 0.04);
+      --shadow-float: 0 4px 12px rgba(16, 29, 30, 0.07), 0 14px 30px rgba(16, 29, 30, 0.09);
+    }
+
+    /* 2) PASTEL LAVENDER (Dark Mode) */
+    body.accent-lavender {
+      --bg: #131118;
+      --bg-2: #181520;
+      --surface: #1c1924;
+      --surface-grad: linear-gradient(180deg, rgba(236, 226, 255, 0.036) 0%, rgba(236, 226, 255, 0) 100%);
+      --surface-2: #252130;
+      --surface-3: #302b3e;
+      --cockpit-bg: linear-gradient(180deg, #231e2f 0%, #1a1723 100%);
+      --hud-bg: linear-gradient(180deg, #231e2f 0%, #1a1723 100%);
+      --dock-bg: rgba(24, 21, 32, 0.92);
+
+      --ink: #f1eef7;
+      --ink-2: #b4acc4;
+      --ink-3: #948ba8;
+      --border: rgba(232, 220, 255, 0.075);
+      --border-hi: rgba(232, 220, 255, 0.14);
+      --border-strong: rgba(232, 220, 255, 0.13);
+
+      --volt: #bca6f5;
+      --volt-hover: #aa90f0;
+      --volt-text: #cab8fa;
+      --volt-soft: rgba(188, 166, 245, 0.14);
+      --volt-border: rgba(188, 166, 245, 0.34);
+      --on-brand: #15111e;
+
+      --teal-text: #69d4a6;
+      --red-text: #f28b94;
+
+      --cal-v1: rgba(188, 166, 245, 0.16);
+      --cal-v2: rgba(188, 166, 245, 0.35);
+      --cal-v3: rgba(188, 166, 245, 0.64);
+      --cal-v4: #bca6f5;
+      --cal-v3-ink: #15111e;
+      --cal-v4-ink: #15111e;
+
+      --shadow-card: 0 1px 0 rgba(236, 226, 255, 0.045) inset, 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    /* 2-L) PASTEL LAVENDER (Light Mode) */
+    body.theme-light.accent-lavender {
+      --bg: #f4f1fa;
+      --bg-2: #ffffff;
+      --surface: #ffffff;
+      --surface-grad: none;
+      --surface-2: #ebe6f5;
+      --surface-3: #ded7ee;
+      --cockpit-bg: #ffffff;
+      --hud-bg: #ffffff;
+      --dock-bg: rgba(255, 255, 255, 0.94);
+
+      --ink: #181424;
+      --ink-2: #4e4761;
+      --ink-3: #645c7a;
+      --border: rgba(24, 20, 36, 0.07);
+      --border-hi: #ffffff;
+      --border-strong: rgba(24, 20, 36, 0.13);
+
+      --volt: #6d4fc2;
+      --volt-hover: #5c3fb0;
+      --volt-text: #5e41b0;
+      --volt-soft: rgba(109, 79, 194, 0.10);
+      --volt-border: rgba(109, 79, 194, 0.28);
+      --on-brand: #ffffff;
+
+      --cal-v1: rgba(109, 79, 194, 0.14);
+      --cal-v2: rgba(109, 79, 194, 0.34);
+      --cal-v3: rgba(109, 79, 194, 0.66);
+      --cal-v4: #6d4fc2;
+      --cal-v3-ink: #ffffff;
+      --cal-v4-ink: #ffffff;
+
+      --shadow-card: 0 2px 6px rgba(24, 20, 36, 0.045), 0 8px 22px rgba(24, 20, 36, 0.04);
+    }
+
+    /* 3) PASTEL PINK (Dark Mode) */
+    body.accent-pink {
+      --bg: #171114;
+      --bg-2: #1d1519;
+      --surface: #22191e;
+      --surface-grad: linear-gradient(180deg, rgba(255, 226, 238, 0.036) 0%, rgba(255, 226, 238, 0) 100%);
+      --surface-2: #2d2228;
+      --surface-3: #3a2b33;
+      --cockpit-bg: linear-gradient(180deg, #291e24 0%, #20171c 100%);
+      --hud-bg: linear-gradient(180deg, #291e24 0%, #20171c 100%);
+      --dock-bg: rgba(29, 21, 25, 0.92);
+
+      --ink: #f6eff2;
+      --ink-2: #c2aeb7;
+      --ink-3: #a28d97;
+      --border: rgba(255, 220, 234, 0.075);
+      --border-hi: rgba(255, 220, 234, 0.14);
+      --border-strong: rgba(255, 220, 234, 0.13);
+
+      --volt: #f2a2bc;
+      --volt-hover: #ea8bab;
+      --volt-text: #f7b5ca;
+      --volt-soft: rgba(242, 162, 188, 0.15);
+      --volt-border: rgba(242, 162, 188, 0.34);
+      --on-brand: #1c1116;
+
+      --teal-text: #68d4a6;
+      --red-text: #f48a8a;
+
+      --cal-v1: rgba(242, 162, 188, 0.16);
+      --cal-v2: rgba(242, 162, 188, 0.35);
+      --cal-v3: rgba(242, 162, 188, 0.64);
+      --cal-v4: #f2a2bc;
+      --cal-v3-ink: #1c1116;
+      --cal-v4-ink: #1c1116;
+
+      --shadow-card: 0 1px 0 rgba(255, 226, 238, 0.045) inset, 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    /* 3-L) PASTEL PINK (Light Mode) */
+    body.theme-light.accent-pink {
+      --bg: #faf2f5;
+      --bg-2: #ffffff;
+      --surface: #ffffff;
+      --surface-grad: none;
+      --surface-2: #f4e6ec;
+      --surface-3: #ebd7e0;
+      --cockpit-bg: #ffffff;
+      --hud-bg: #ffffff;
+      --dock-bg: rgba(255, 255, 255, 0.94);
+
+      --ink: #21141a;
+      --ink-2: #5c4751;
+      --ink-3: #755c68;
+      --border: rgba(33, 20, 26, 0.07);
+      --border-hi: #ffffff;
+      --border-strong: rgba(33, 20, 26, 0.13);
+
+      --volt: #b83b6b;
+      --volt-hover: #9f2f5a;
+      --volt-text: #a3305c;
+      --volt-soft: rgba(184, 59, 107, 0.10);
+      --volt-border: rgba(184, 59, 107, 0.28);
+      --on-brand: #ffffff;
+
+      --cal-v1: rgba(184, 59, 107, 0.14);
+      --cal-v2: rgba(184, 59, 107, 0.34);
+      --cal-v3: rgba(184, 59, 107, 0.66);
+      --cal-v4: #b83b6b;
+      --cal-v3-ink: #ffffff;
+      --cal-v4-ink: #ffffff;
+
+      --shadow-card: 0 2px 6px rgba(33, 20, 26, 0.045), 0 8px 22px rgba(33, 20, 26, 0.04);
+    }
+
+    /* 4) WARM AMBER (Dark Mode) */
+    body.accent-amber {
+      --bg: #131210;
+      --bg-2: #191714;
+      --surface: #1d1b18;
+      --surface-grad: linear-gradient(180deg, rgba(255, 248, 236, 0.036) 0%, rgba(255, 248, 236, 0) 100%);
+      --surface-2: #26231f;
+      --surface-3: #312d28;
+      --cockpit-bg: linear-gradient(180deg, #24211d 0%, #1c1a17 100%);
+      --hud-bg: linear-gradient(180deg, #24211d 0%, #1c1a17 100%);
+      --dock-bg: rgba(25, 23, 20, 0.92);
+
+      --ink: #f2efea;
+      --ink-2: #b8b1a6;
+      --ink-3: #968e83;
+      --border: rgba(255, 245, 230, 0.075);
+      --border-hi: rgba(255, 245, 230, 0.14);
+      --border-strong: rgba(255, 245, 230, 0.13);
+
+      --volt: #f5b041;
+      --volt-hover: #e89e2c;
+      --volt-text: #f7c066;
+      --volt-soft: rgba(245, 176, 65, 0.14);
+      --volt-border: rgba(245, 176, 65, 0.34);
+      --on-brand: #151310;
+
+      --teal-text: #62d4a2;
+      --red-text: #f28482;
+
+      --cal-v1: rgba(245, 176, 65, 0.16);
+      --cal-v2: rgba(245, 176, 65, 0.34);
+      --cal-v3: rgba(245, 176, 65, 0.64);
+      --cal-v4: #f5b041;
+      --cal-v3-ink: #151310;
+      --cal-v4-ink: #151310;
+
+      --shadow-card: 0 1px 0 rgba(255, 248, 236, 0.045) inset, 0 4px 14px rgba(0, 0, 0, 0.24);
+    }
+
+    /* 4-L) WARM AMBER (Light Mode) */
+    body.theme-light.accent-amber {
+      --bg: #f5f3ef;
+      --bg-2: #ffffff;
+      --surface: #ffffff;
+      --surface-grad: none;
+      --surface-2: #efece6;
+      --surface-3: #e4dfd6;
+      --cockpit-bg: #ffffff;
+      --hud-bg: #ffffff;
+      --dock-bg: rgba(255, 255, 255, 0.94);
+
+      --ink: #1a1815;
+      --ink-2: #524d45;
+      --ink-3: #6b645a;
+      --border: rgba(26, 24, 21, 0.07);
+      --border-hi: #ffffff;
+      --border-strong: rgba(26, 24, 21, 0.13);
+
+      --volt: #ad5b04;
+      --volt-hover: #924c03;
+      --volt-text: #9e5203;
+      --volt-soft: rgba(173, 91, 4, 0.10);
+      --volt-border: rgba(173, 91, 4, 0.28);
+      --on-brand: #ffffff;
+
+      --cal-v1: rgba(173, 91, 4, 0.14);
+      --cal-v2: rgba(173, 91, 4, 0.34);
+      --cal-v3: rgba(173, 91, 4, 0.66);
+      --cal-v4: #ad5b04;
+      --cal-v3-ink: #ffffff;
+      --cal-v4-ink: #ffffff;
+
+      --shadow-card: 0 2px 6px rgba(26, 24, 21, 0.045), 0 8px 22px rgba(26, 24, 21, 0.04);
+    }
+
+    /* 5) COBALT BLUE (Dark & Light) */
+    body.accent-cobalt {
+      --bg: #101318;
+      --bg-2: #151921;
+      --surface: #181d27;
+      --surface-grad: linear-gradient(180deg, rgba(235, 244, 255, 0.036) 0%, rgba(235, 244, 255, 0) 100%);
+      --surface-2: #212734;
+      --surface-3: #2b3344;
+      --cockpit-bg: linear-gradient(180deg, #1f2634 0%, #171c26 100%);
+      --hud-bg: linear-gradient(180deg, #1f2634 0%, #171c26 100%);
+      --dock-bg: rgba(21, 25, 33, 0.92);
+
+      --ink: #eef2f8;
+      --ink-2: #abb6c8;
+      --ink-3: #8c99b0;
+      --border: rgba(225, 238, 255, 0.075);
+      --border-hi: rgba(225, 238, 255, 0.14);
+      --border-strong: rgba(225, 238, 255, 0.13);
+
+      --volt: #2b67e0;
+      --volt-hover: #2157c7;
+      --volt-text: #7db2ff;
+      --volt-soft: rgba(43, 103, 224, 0.16);
+      --volt-border: rgba(125, 178, 255, 0.34);
+      --on-brand: #ffffff;
+
+      --teal-text: #5dd4a8;
+      --red-text: #f28488;
+
+      --cal-v1: rgba(59, 122, 245, 0.18);
+      --cal-v2: rgba(59, 122, 245, 0.38);
+      --cal-v3: rgba(43, 103, 224, 0.72);
+      --cal-v4: #2b67e0;
+      --cal-v3-ink: #ffffff;
+      --cal-v4-ink: #ffffff;
+
+      --shadow-card: 0 1px 0 rgba(235, 244, 255, 0.045) inset, 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+    body.theme-light.accent-cobalt {
+      --bg: #f1f4f9;
+      --bg-2: #ffffff;
+      --surface: #ffffff;
+      --surface-grad: none;
+      --surface-2: #e9eef6;
+      --surface-3: #dce3ef;
+      --cockpit-bg: #ffffff;
+      --hud-bg: #ffffff;
+      --dock-bg: rgba(255, 255, 255, 0.94);
+
+      --ink: #111622;
+      --ink-2: #475266;
+      --ink-3: #5c687d;
+      --border: rgba(17, 22, 34, 0.07);
+      --border-hi: #ffffff;
+      --border-strong: rgba(17, 22, 34, 0.13);
+
+      --volt: #2563eb;
+      --volt-hover: #1d4ed8;
+      --volt-text: #1d4ed8;
+      --volt-soft: rgba(37, 99, 235, 0.10);
+      --volt-border: rgba(37, 99, 235, 0.28);
+      --on-brand: #ffffff;
+
+      --cal-v1: rgba(37, 99, 235, 0.14);
+      --cal-v2: rgba(37, 99, 235, 0.34);
+      --cal-v3: rgba(37, 99, 235, 0.66);
+      --cal-v4: #2563eb;
+      --cal-v3-ink: #ffffff;
+      --cal-v4-ink: #ffffff;
+
+      --shadow-card: 0 2px 6px rgba(17, 22, 34, 0.045), 0 8px 22px rgba(17, 22, 34, 0.04);
+    }
+
+    /* Typography Polish (Kole Jain: tighter pro heading rhythm) */
+    .h1 { letter-spacing: -0.032em; line-height: 1.22; }
+    .h2 { letter-spacing: -0.022em; line-height: 1.32; }
+
+    /* Pill-Capsule Track Bar Chart (Graphic Elements Fitness Tracker style) */
+    .home-pace-bars {
+      display: flex; align-items: flex-end; gap: 7px; height: 60px; width: 164px; flex-shrink: 0;
+    }
+    .mini-b-col {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end;
+    }
+    .mini-b-track {
+      width: 11px; flex: 1; background: var(--surface-2); border-radius: 999px;
+      display: flex; align-items: flex-end; overflow: hidden; padding: 1px;
+    }
+    .mini-b {
+      width: 100%; border-radius: 999px; background: var(--surface-3); min-height: 4px;
+      transition: height 420ms var(--ease), background 240ms var(--ease);
+    }
+    .mini-b.hit {
+      background: linear-gradient(180deg, var(--volt-text) 0%, var(--volt) 100%);
+      opacity: 1;
+    }
+    .mini-b.today { outline: none; }
+    .mini-b-col.is-today .mini-b-track {
+      box-shadow: 0 0 0 1.5px var(--volt-border);
+    }
+    .mini-b-col.is-today .mini-b-lbl {
+      color: var(--volt-text);
+      font-weight: 700;
+    }
+
+    /* Tactile Affordance & States (Kole Jain: every control responds cleanly) */
+    .volt-cta, .btn-volt, .btn-out, .btn-teal, .btn-danger,
+    .cockpit-sub-btn, .cup-btn, .prot-open-btn, .chk-pill,
+    .dock-btn, .accent-swatch-btn, .tap-card {
+      transition: transform 140ms var(--ease), background-color 180ms var(--ease), border-color 180ms var(--ease), opacity 180ms var(--ease);
+    }
+    .volt-cta:active, .btn-volt:active, .btn-out:active, .btn-teal:active, .btn-danger:active,
+    .cockpit-sub-btn:active, .cup-btn:active, .prot-open-btn:active, .chk-pill:active,
+    .accent-swatch-btn:active {
+      transform: scale(0.975);
+    }
+    .tap-card:active {
+      transform: scale(0.988);
+    }
+    input:focus-visible, select:focus-visible, textarea:focus-visible, .num-in:focus {
+      outline: none;
+      border-color: var(--volt) !important;
+      box-shadow: 0 0 0 3px var(--volt-soft);
+    }
+
+    /* 5-Theme Swatch Picker Grid in Settings */
+    .accent-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .accent-swatch-btn {
+      display: flex; align-items: center; gap: 9px;
+      min-height: 46px; padding: 9px 12px;
+      border-radius: 13px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      color: var(--ink-2);
+      font-size: 13px; font-weight: 600;
+      text-align: left;
+    }
+    .accent-swatch-btn.span-2 {
+      grid-column: span 2;
+    }
+    .accent-swatch-btn.active {
+      background: var(--volt-soft);
+      border-color: var(--volt);
+      color: var(--ink);
+    }
+    .swatch-circle {
+      width: 18px; height: 18px; border-radius: 999px; flex-shrink: 0;
+      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.28);
+    }
+    .accent-swatch-btn .acc-chk {
+      margin-left: auto; font-size: 13px; font-weight: 700; color: var(--volt-text);
+      opacity: 0;
+    }
+    .accent-swatch-btn.active .acc-chk {
+      opacity: 1;
+    }
+
   </style>
 </head>
 <body>
@@ -2204,9 +2701,9 @@
               <input type="date" id="live-date-input" onchange="if(activeSession) activeSession.date=this.value"
                 style="background:var(--surface-2);color:var(--ink-2);border:none;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:700;" />
             </div>
-            <div style="display:flex;align-items:baseline;gap:10px;">
-              <span id="live-title" style="font-size:19px;font-weight:700;">등, 이두</span>
-              <span class="hud-clock standby" id="live-clock">00:00:00</span>
+            <div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;">
+              <span id="live-title" style="font-size:18px;font-weight:700;line-height:1.25;">등, 이두</span>
+              <span class="hud-clock standby" id="live-clock" style="font-size:18px;">00:00:00</span>
             </div>
           </div>
           <div style="display:flex;gap:6px;" id="hud-right-btns"></div>
@@ -2504,7 +3001,7 @@
         <div class="eyebrow">PREFERENCES</div>
         <h1 class="h1">설정</h1>
       </div>
-      <span class="badge b-muted num" id="setup-ver-pill">v0.7</span>
+      <span class="badge b-muted num" id="setup-ver-pill">v0.9</span>
     </div>
 
     <!-- 1. 휴식 타이머 · 백그라운드 알림 (최우선) -->
@@ -2575,10 +3072,13 @@
       <div class="h2" style="margin-bottom:4px;">화면 · 테마 · 언어</div>
       <div class="cap" style="margin-bottom:14px;">눈에 편한 테마와 포인트 컬러를 선택하세요.</div>
 
-      <div class="cap" style="margin-bottom:6px;color:var(--ink);font-weight:600;">포인트 컬러</div>
-      <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:12px;" id="set-accent-seg">
-        <button class="seg-b" data-accent="amber" onclick="setAccentTheme('amber')"><span class="swatch-dot" style="background:#ffb84e;"></span>웜 앰버 (기본)</button>
-        <button class="seg-b" data-accent="cobalt" onclick="setAccentTheme('cobalt')"><span class="swatch-dot" style="background:#3b76f6;"></span>코발트 블루</button>
+      <div class="cap" style="margin-bottom:8px;color:var(--ink);font-weight:600;">포인트 컬러</div>
+      <div class="accent-grid" id="set-accent-seg">
+        <button type="button" class="accent-swatch-btn span-2" data-accent="teal" onclick="setAccentTheme('teal')"><span class="swatch-circle" style="background:#6dd5cb;"></span><span>파스텔 청록 (기본)</span><span class="acc-chk">✓</span></button>
+        <button type="button" class="accent-swatch-btn" data-accent="lavender" onclick="setAccentTheme('lavender')"><span class="swatch-circle" style="background:#bca6f5;"></span><span>파스텔 라벤더</span><span class="acc-chk">✓</span></button>
+        <button type="button" class="accent-swatch-btn" data-accent="pink" onclick="setAccentTheme('pink')"><span class="swatch-circle" style="background:#f2a2bc;"></span><span>파스텔 핑크</span><span class="acc-chk">✓</span></button>
+        <button type="button" class="accent-swatch-btn" data-accent="amber" onclick="setAccentTheme('amber')"><span class="swatch-circle" style="background:#f5b041;"></span><span>웜 앰버</span><span class="acc-chk">✓</span></button>
+        <button type="button" class="accent-swatch-btn" data-accent="cobalt" onclick="setAccentTheme('cobalt')"><span class="swatch-circle" style="background:#3b7af5;"></span><span>코발트 블루</span><span class="acc-chk">✓</span></button>
       </div>
 
       <div class="cap" style="margin-bottom:6px;color:var(--ink);font-weight:600;">화면 모드</div>
@@ -2675,11 +3175,11 @@
           <div class="h2">앱 정보 · 법적 고지</div>
           <div class="cap" style="margin-top:2px;">완전 무료 · 광고 없음 · 기기 내 안전 보관</div>
         </div>
-        <span class="badge b-solid-volt num" id="setup-ver-badge">v0.7</span>
+        <span class="badge b-solid-volt num" id="setup-ver-badge">v0.9</span>
       </div>
       <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:13px 14px;font-size:13px;color:var(--ink-2);line-height:1.7;">
         <div style="display:flex;justify-content:space-between;"><span>앱 이름</span><b style="color:var(--ink);">SETARC</b></div>
-        <div style="display:flex;justify-content:space-between;"><span>현재 버전</span><b style="color:var(--ink);" id="setup-ver-text">v0.7 (완전 무료)</b></div>
+        <div style="display:flex;justify-content:space-between;"><span>현재 버전</span><b style="color:var(--ink);" id="setup-ver-text">v0.9 (완전 무료)</b></div>
         <div style="display:flex;justify-content:space-between;"><span>빌드 일자</span><b style="color:var(--ink);" id="setup-build-date">2026.12.11</b></div>
         <div style="display:flex;justify-content:space-between;"><span>오픈소스 라이선스</span><b style="color:var(--ink);">Capacitor (MIT)</b></div>
         <div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:12px;color:var(--ink-3);text-align:left;line-height:1.55;">
@@ -2770,7 +3270,7 @@
     </nav>
   </div>
 <script>
-const APP_VERSION = '0.7';
+const APP_VERSION = '0.9';
 const APP_BUILD_DATE = '2026.12.11';
 const APP_EDITION = 'free_store'; // 100% Free · Play Store Submission Ready (No Ads, No IAP)
 const LEGAL_URLS = {
@@ -2806,7 +3306,7 @@ function openLegalDocumentSheet(kind) {
         <div class="card" style="background:var(--surface-2);padding:13px 14px;font-size:12.5px;line-height:1.65;color:var(--ink-2);">
           <div><b style="color:var(--ink);">1. 일반 피트니스 참고 목적 (비의료 고지)</b><br/>본 앱에서 제공하는 운동 루틴, 중량·RIR 추천, 체성분 연동 가이드, 수분·단백질 및 유산소 제안은 <b>일반 피트니스 참고용이며 의학적 진단·치료·처방을 대체하지 않습니다.</b></div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">2. 안전 및 책임</b><br/>관절 통증, 어지러움, 심혈관·근골격계 기저질환이 있는 경우 운동을 중단하고 전문 의료진과 상담하세요. 모든 운동 수행의 최종 중량·강도 선택은 사용자 본인의 책임하에 안전하게 진행해야 합니다.</div>
-          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v0.7은 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
+          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v0.9는 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">4. 데이터 백업</b><br/>모든 기록은 기기 내부에만 저장되므로 기기 변경·초기화 전 설정의 JSON 백업 기능을 이용해 직접 보관해 주세요.</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
@@ -5937,7 +6437,7 @@ let state = {
   dailyLogs: {},
   inbody: JSON.parse(JSON.stringify(DEFAULT_INBODY)),
   lastOptimizedWeek: null,
-  prefs: { defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', accent: 'amber', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5 }
+  prefs: { defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', accent: 'teal', accentMigratedV09: true, ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5 }
 };
 
 let uiState = {
@@ -6030,7 +6530,11 @@ function loadState() {
       state.lastOptimizedWeek = p.lastOptimizedWeek || null;
       state.lastBlockRotation = p.lastBlockRotation || null;
       state.pro = Object.assign({ active: false, plan: null, trialEndsAt: null, trialUsed: false }, p.pro || {});
-      state.prefs = Object.assign({ defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', accent: 'amber', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto' }, p.prefs || {});
+      state.prefs = Object.assign({ defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', accent: 'teal', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto' }, p.prefs || {});
+      if (!state.prefs.accentMigratedV09) {
+        state.prefs.accent = 'teal';
+        state.prefs.accentMigratedV09 = true;
+      }
       state.workouts = (state.workouts || []).filter(w => w && typeof w === 'object' && w.date).map(w => {
         if (w.memo && (w.memo.includes('반스') || w.memo.includes('르무통'))) w.memo = '';
         const cleanEx = sanitizeExercisesList(w.exercises).map(e => {
@@ -6064,7 +6568,7 @@ function loadState() {
     lastOptimizedWeek: null,
     lastBlockRotation: null,
     pro: { active: false, plan: null, trialEndsAt: null, trialUsed: false },
-    prefs: { defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', accent: 'amber', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto' }
+    prefs: { defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', accent: 'teal', accentMigratedV09: true, ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto' }
   };
   saveState();
 }
@@ -7865,8 +8369,8 @@ function renderToday() {
   }
   const maxV = Math.max(4000, ...dayVols.map(x => x.v));
   document.getElementById('bento-mini-bars').innerHTML = dayVols.map(x => {
-    const h = x.v > 0 ? Math.max(24, Math.round((x.v / maxV) * 100)) : 12;
-    return `<div class="mini-b-col"><div class="mini-b ${x.v>0?'hit':''} ${x.isT?'today':''}" style="height:${h}%;"></div><span class="mini-b-lbl">${x.lbl}</span></div>`;
+    const h = x.v > 0 ? Math.max(22, Math.round((x.v / maxV) * 100)) : 0;
+    return `<div class="mini-b-col ${x.isT?'is-today':''}"><div class="mini-b-track"><div class="mini-b ${x.v>0?'hit':''} ${x.isT?'today':''}" style="height:${h}%;"></div></div><span class="mini-b-lbl">${x.lbl}</span></div>`;
   }).join('');
 
   renderNutritionCard();
@@ -8140,7 +8644,10 @@ function toggleFreePickEx(name) {
 function renderFreePickerList() {
   const q = (document.getElementById('free-search')?.value || '').trim().toLowerCase();
   const list = Object.keys(EXERCISE_DB).filter(n => {
-    if (q) return n.toLowerCase().includes(q) || EXERCISE_DB[n].primary.join(' ').includes(q);
+    if (q) {
+      const enName = (typeof EX_EN !== 'undefined' && EX_EN[n]) ? EX_EN[n].toLowerCase() : '';
+      return n.toLowerCase().includes(q) || enName.includes(q) || EXERCISE_DB[n].primary.join(' ').includes(q);
+    }
     return matchesFilter(n, freePickFilter, []);
   });
   const el = document.getElementById('free-pick-list');
@@ -8861,8 +9368,12 @@ function openExercisePickerSheet(mode, idx = -1) {
 function setPFilter(f, btn) { pFilter = f; btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active')); btn.classList.add('active'); renderPickerList(); }
 function matchesFilter(name, f, tm) {
   const i = EXERCISE_DB[name]; if (!i) return false;
+  const targetMuscles = Array.isArray(tm) ? tm : [];
   if (f === '전체') return true;
-  if (f === '추천') return i.primary.some(m => tm.includes(m));
+  if (f === '추천') {
+    if (!targetMuscles.length) return true;
+    return i.primary.some(m => targetMuscles.includes(m));
+  }
   if (f === '라운드숄더') return isRoundShoulderExercise(name);
   if (f === '등') return i.primary.some(m => ['광배','승모'].includes(m));
   if (f === '하체') return i.primary.some(m => ['대퇴사두','햄스트링','엉덩이','종아리'].includes(m));
@@ -8874,12 +9385,32 @@ function renderPickerList() {
   const q = (document.getElementById('p-search')?.value || '').trim().toLowerCase();
   const cur = (pMode === 'swap' && activeSession) ? activeSession.exercises[pSwapIdx] : null;
   const tm = cur ? (getMuscleInfo(cur.name).primary || []) : [];
-  const list = Object.keys(EXERCISE_DB).filter(n => {
+  const preferredSwaps = (cur && typeof ACCESSORY_SWAPS !== 'undefined' && Array.isArray(ACCESSORY_SWAPS[cur.name])) ? ACCESSORY_SWAPS[cur.name] : [];
+  let list = Object.keys(EXERCISE_DB).filter(n => {
     if (cur && n === cur.name) return false;
-    if (q) return n.toLowerCase().includes(q) || EXERCISE_DB[n].primary.join(' ').includes(q);
+    if (q) {
+      const enName = (typeof EX_EN !== 'undefined' && EX_EN[n]) ? EX_EN[n].toLowerCase() : '';
+      return n.toLowerCase().includes(q) || enName.includes(q) || EXERCISE_DB[n].primary.join(' ').includes(q);
+    }
     return matchesFilter(n, pFilter, tm);
   });
+  // Fallback: if '추천' yields 0 (e.g. rare custom exercise), include secondary muscles or all
+  if (!q && pFilter === '추천' && !list.length && cur) {
+    const secM = getMuscleInfo(cur.name).secondary || [];
+    list = Object.keys(EXERCISE_DB).filter(n => n !== cur.name && EXERCISE_DB[n].primary.some(m => secM.includes(m)));
+    if (!list.length) list = Object.keys(EXERCISE_DB).filter(n => n !== cur.name);
+  }
+  if (preferredSwaps.length) {
+    list.sort((a, b) => {
+      const ia = preferredSwaps.indexOf(a), ib = preferredSwaps.indexOf(b);
+      if (ia !== -1 && ib !== -1) return ia - ib;
+      if (ia !== -1) return -1;
+      if (ib !== -1) return 1;
+      return 0;
+    });
+  }
   const el = document.getElementById('p-list');
+  if (!el) return;
   if (!list.length) { el.innerHTML = `<div class="sub" style="text-align:center;padding:24px 0;">일치하는 종목이 없습니다.</div>`; return; }
   el.innerHTML = list.map(n => {
     const info = EXERCISE_DB[n], rirRec = getRirRecommendation(n);
@@ -9475,28 +10006,43 @@ function setPreWarn10(on) {
 function setTargetRir(r) { state.prefs.targetRir = r; saveState(); syncSetupUI(); showToast(r === 2 ? '표준 근비대(RIR 1~2) 적용' : '피로 보호(RIR 2~3) 적용'); }
 function setMachineStep(s) { state.prefs.machineStep = Number(s) === 5 ? 5 : 2.5; saveState(); syncSetupUI(); if (activeSession) renderSessionStudio(); showToast(`머신·케이블 기본 증량 단위: ${state.prefs.machineStep}kg`); }
 function setAutoNextReps(on) { state.prefs.autoNextReps = !!on; saveState(); syncSetupUI(); showToast(on ? '첫 세트 여력 부족 시 다음 세트 횟수 자동 조절 ON' : '다음 세트 횟수 자동 조절 OFF'); }
+const ACCENT_THEMES = {
+  teal:     { label: '파스텔 청록', darkBg: '#0f1516', lightBg: '#eff6f5' },
+  lavender: { label: '파스텔 라벤더', darkBg: '#131118', lightBg: '#f4f1fa' },
+  pink:     { label: '파스텔 핑크', darkBg: '#171114', lightBg: '#faf2f5' },
+  amber:    { label: '웜 앰버', darkBg: '#131210', lightBg: '#f5f3ef' },
+  cobalt:   { label: '코발트 블루', darkBg: '#101318', lightBg: '#f1f4f9' }
+};
+function normalizeAccent(a) {
+  return ACCENT_THEMES[a] ? a : 'teal';
+}
 function applyTheme(mode, accent) {
   const isLight = mode === 'light';
-  const acc = (accent || (state && state.prefs && state.prefs.accent) || 'amber') === 'cobalt' ? 'cobalt' : 'amber';
+  const acc = normalizeAccent(accent || (state && state.prefs && state.prefs.accent) || 'teal');
   document.body.classList.toggle('theme-light', isLight);
-  document.body.classList.toggle('accent-cobalt', acc === 'cobalt');
+  ['lavender', 'pink', 'amber', 'cobalt'].forEach(k => {
+    document.body.classList.toggle('accent-' + k, acc === k);
+  });
   const meta = document.getElementById('meta-theme-color');
-  if (meta) meta.setAttribute('content', isLight ? (acc === 'cobalt' ? '#f1f4f9' : '#f5f3ef') : (acc === 'cobalt' ? '#101318' : '#131210'));
+  const cfg = ACCENT_THEMES[acc];
+  if (meta && cfg) meta.setAttribute('content', isLight ? cfg.lightBg : cfg.darkBg);
 }
 function setThemeMode(mode) {
   state.prefs.theme = mode === 'light' ? 'light' : 'dark';
   saveState();
-  applyTheme(state.prefs.theme, state.prefs.accent || 'amber');
+  applyTheme(state.prefs.theme, state.prefs.accent || 'teal');
   syncSetupUI();
   showToast(state.prefs.theme === 'light' ? '라이트 모드가 적용되었습니다' : '다크 모드가 적용되었습니다');
 }
 function setAccentTheme(accent) {
-  state.prefs.accent = accent === 'cobalt' ? 'cobalt' : 'amber';
+  const acc = normalizeAccent(accent);
+  state.prefs.accent = acc;
+  state.prefs.accentMigratedV09 = true;
   saveState();
-  applyTheme(state.prefs.theme || 'dark', state.prefs.accent);
+  applyTheme(state.prefs.theme || 'dark', acc);
   syncSetupUI();
   renderToday();
-  showToast(state.prefs.accent === 'cobalt' ? '코발트 블루 포인트 컬러가 적용되었습니다' : '웜 앰버(기본) 포인트 컬러가 적용되었습니다');
+  showToast(`${ACCENT_THEMES[acc].label} 테마가 적용되었습니다`);
 }
 function toggleAdvancedSetupPanel() {
   const el = document.getElementById('setup-adv-panel');
@@ -9520,9 +10066,9 @@ function syncSetupUI() {
   const rest = state.prefs.defaultRest || 90, rir = state.prefs.targetRir || 2, autoR = state.prefs.autoNextReps !== false;
   const theme = state.prefs.theme === 'light' ? 'light' : 'dark';
   const ecgSafe = state.prefs.ecgZone2Safe !== false;
-  const accent = state.prefs.accent === 'cobalt' ? 'cobalt' : 'amber';
+  const accent = normalizeAccent(state.prefs.accent || 'teal');
   applyTheme(theme, accent);
-  document.querySelectorAll('#set-accent-seg .seg-b').forEach(b => b.classList.toggle('active', b.dataset.accent === accent));
+  document.querySelectorAll('#set-accent-seg [data-accent]').forEach(b => b.classList.toggle('active', b.dataset.accent === accent));
   const vPill = document.getElementById('setup-ver-pill'); if (vPill) vPill.textContent = 'v' + APP_VERSION;
   const vBadge = document.getElementById('setup-ver-badge'); if (vBadge) vBadge.textContent = 'v' + APP_VERSION;
   const vTxt = document.getElementById('setup-ver-text');
@@ -9605,7 +10151,7 @@ function importBackup(e) {
     try {
       const p = JSON.parse(r.result);
       if (Array.isArray(p.workouts) && Array.isArray(p.routines)) {
-        const mergedPrefs = Object.assign({ defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', accent: 'amber', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: true }, p.prefs || {});
+        const mergedPrefs = Object.assign({ defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', accent: 'teal', accentMigratedV09: true, ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: true }, p.prefs || {});
         mergedPrefs.onboardingDone = true;
         state = Object.assign({ dailyLogs: {}, inbody: JSON.parse(JSON.stringify(CLEAN_DEFAULT_INBODY)), lastOptimizedWeek: null, lastBlockRotation: null }, p, { prefs: mergedPrefs });
         saveState();
@@ -10732,7 +11278,10 @@ const PHRASE_EN = [
   ['⏱ 15초 백그라운드 알림 테스트 (누르고 화면 끄기)', '⏱ 15s Background Alarm Test (Turn Screen Off)'],
   ['화면 · 테마 · 언어', 'Display · Theme · Language'],
   ['포인트 컬러', 'Accent Color'],
-  ['웜 앰버 (기본)', 'Warm Amber (Default)'],
+  ['파스텔 청록 (기본)', 'Pastel Teal (Default)'],
+  ['파스텔 라벤더', 'Pastel Lavender'],
+  ['파스텔 핑크', 'Pastel Pink'],
+  ['웜 앰버', 'Warm Amber'],
   ['코발트 블루', 'Cobalt Blue'],
   ['화면 모드', 'Appearance'],
   ['고급 트레이닝 설정', 'Advanced Training Settings'],
@@ -10997,17 +11546,7 @@ function setAppLang(val) {
   showToast(isEn() ? `Language: ${lbl}` : `언어 설정: ${lbl}`);
 }
 
-// Enhance search matching so English users can search exercises in English too!
-const _origMatchesFilter = typeof matchesFilter === 'function' ? matchesFilter : null;
-if (_origMatchesFilter) {
-  matchesFilter = function(name, filter, q) {
-    if (_origMatchesFilter(name, filter, q)) return true;
-    if (q && EX_EN[name] && EX_EN[name].toLowerCase().includes(q.toLowerCase())) {
-      return _origMatchesFilter(name, filter, '');
-    }
-    return false;
-  };
-}
+// English search matching is handled cleanly inside renderPickerList & renderFreePickerList
 
 // Wrap toast, sheet, and key dynamic renderers to seamlessly apply English translation when active
 (function wrapDynamicRenderersForI18n() {
