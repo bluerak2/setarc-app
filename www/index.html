@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192-v14.png?v=13" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=13" />
-  <title>SETARC v3.1</title>
+  <title>SETARC v3.2</title>
   <style>
     /* =======================================================================
        SETARC v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
@@ -3457,6 +3457,7 @@
           <div>
             <div class="h2" id="vol-week-title">주간 부위별 세트</div>
             <div class="cap" id="vol-week-range">음영 = 적정 범위</div>
+            <div style="margin-top:7px;"><span class="badge b-teal b-txt" id="vol-basis-badge" style="font-size:10.5px;white-space:normal;text-align:left;line-height:1.35;">프로필 맞춤 기준</span></div>
           </div>
           <div style="display:flex;gap:4px;">
             <button class="icon-sq" style="width:30px;height:30px;" onclick="shiftVolWeek(-1)">‹</button>
@@ -3642,7 +3643,7 @@
       <div>
         <h1 class="h1">설정</h1>
       </div>
-      <span class="badge b-muted num" id="setup-ver-pill">v3.1</span>
+      <span class="badge b-muted num" id="setup-ver-pill">v3.2</span>
     </div>
 
     <!-- 0. 프로필 (만 나이 → 40+ 4중 회복 시계) -->
@@ -3907,7 +3908,7 @@
     </nav>
   </div>
 <script>
-const APP_VERSION = '3.1';
+const APP_VERSION = '3.2';
 const APP_BUILD_DATE = '2026.12.12';
 const APP_EDITION = 'free_store'; // 100% Free · Play Store Submission Ready (No Ads, No IAP)
 const LEGAL_URLS = {
@@ -3943,7 +3944,7 @@ function openLegalDocumentSheet(kind) {
         <div class="card" style="background:var(--surface-2);padding:13px 14px;font-size:12.5px;line-height:1.65;color:var(--ink-2);">
           <div><b style="color:var(--ink);">1. 일반 피트니스 참고 목적 (비의료 고지)</b><br/>본 앱에서 제공하는 운동 루틴, 중량·RIR 추천, 체성분 연동 가이드, 수분·단백질 및 유산소 제안은 <b>일반 피트니스 참고용이며 의학적 진단·치료·처방을 대체하지 않습니다.</b></div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">2. 안전 및 책임</b><br/>관절 통증, 어지러움, 심혈관·근골격계 기저질환이 있는 경우 운동을 중단하고 전문 의료진과 상담하세요. 모든 운동 수행의 최종 중량·강도 선택은 사용자 본인의 책임하에 안전하게 진행해야 합니다.</div>
-          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v3.1은 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
+          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v3.2는 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">4. 데이터 백업</b><br/>모든 기록은 기기 내부에만 저장되므로 기기 변경·초기화 전 설정의 JSON 백업 기능을 이용해 직접 보관해 주세요.</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
@@ -4738,6 +4739,150 @@ const MUSCLE_GUIDE = {
   '복근':     { mev: 4, mav: [5, 19], mrv: 20 },
   '척추기립근':{ mev: 2, mav: [3, 9],  mrv: 10 }
 };
+
+/* ================= SETARC v3.2 VOLUME GUIDE START =================
+   1-B. 개인 맞춤 적정 세트 범위 (MEV / MAV / MRV)
+   근거
+   - Pelland 2025 (67개 연구 · 2,000명 메타분석): 주당 세트-반응은 수확체감이며
+     부위당 대략 10~20세트 구간에서 이득이 크고 그 이상은 증가폭이 급감한다.
+     간접 자극은 0.5(Fractional)로 합산해야 실제 자극량에 가깝다.
+   - Schoenfeld / RP 볼륨 가이드: MEV < MAV < MRV, 경력·목적·회복 상태로 조정.
+   - Maeo 2023 삼두 장두 연구: 오버헤드(어깨 굴곡) 자세의 직접 고립 세트가
+     장두 성장에 유리 → 삼두는 복합 간접 합산만으로는 부족할 수 있다.
+   계산 규칙 (투명·결정적)
+   - 운동 경력 beginner  : mev·mav·mrv × 0.72 (mev 하한 3, 주 5~10세트로도 충분)
+   - 만 나이 40세 이상   : mav 상한·mrv × 0.85 (힘줄·관절·회복 시계)
+   - 운동 목적 effective : fatloss ×0.80 / cut 0.85 / strength 0.85 / hypertrophy 1.0
+   - 우선 보강 부위      : mav 상한·mrv +2세트
+   ================= SETARC v3.2 VOLUME GUIDE START ================= */
+const V32_DIRECT_MUSCLES = ['삼두', '이두', '어깨'];
+const V32_DIRECT_DETAIL = { '삼두': '장두·고립 보강', '이두': '고립 보강', '어깨': '측면·후면 보강' };
+const V32_DIRECT_DEFAULT_EX = { '삼두': '케이블 로프 트라이셉 익스텐션', '이두': '베이지안 케이블 컬', '어깨': '원암 케이블 레터럴 레이즈' };
+const V32_MAX_SETS_PER_EX = 4;
+const V32_GUIDE = { beginnerScale: 0.72, age40Scale: 0.85, goalScale: { fatloss: 0.80, cut: 0.85, strength: 0.85, hypertrophy: 1.0 }, focusBonus: 2 };
+const V32_GOAL_LABEL = { fatloss: '감량 집중', cut: '감량·근보존', strength: '근력', hypertrophy: '근비대' };
+
+let _v32GuideCache = { key: '', map: null, prof: null };
+
+function v32GuideKey() {
+  const ib = state.inbody || {};
+  const p = state.prefs || {};
+  return [ib.experience || '-', ib.age || '-', ib.gender || '-', ib.weight || '-', ib.smm || '-', ib.bfp || '-',
+    ib.targetWeight || '-', (ib.history || []).length, p.trainingGoal || 'auto', p.focusArea || 'balanced'].join('|');
+}
+
+function getVolumeProfile() {
+  const key = v32GuideKey();
+  if (_v32GuideCache.key === key && _v32GuideCache.prof) return _v32GuideCache.prof;
+  const ib = state.inbody || {};
+  const experience = ib.experience === 'experienced' ? 'experienced' : 'beginner';
+  const age = Number(ib.age) || 28;
+  let goal = 'hypertrophy', focusMuscles = [], focusShort = '';
+  try {
+    const g = resolveTrainingGoal();
+    if (g && g.effective) goal = g.effective;
+  } catch (e) {}
+  try {
+    const strat = analyzeInbodyStrategy();
+    if (strat && strat.focus) {
+      focusMuscles = (strat.focus.muscles || []).slice();
+      focusShort = strat.focus.short || '';
+    }
+  } catch (e) {}
+  const expScale = experience === 'beginner' ? V32_GUIDE.beginnerScale : 1.0;
+  const goalScale = V32_GUIDE.goalScale[goal] || 1.0;
+  const ageScale = age >= 40 ? V32_GUIDE.age40Scale : 1.0;
+  const prof = {
+    experience, age, age40: age >= 40, goal, focusMuscles, focusShort, expScale, goalScale, ageScale,
+    volumeScale: Math.round(expScale * goalScale * 1000) / 1000,
+    capScale: Math.round(expScale * goalScale * ageScale * 1000) / 1000
+  };
+  _v32GuideCache = { key, map: null, prof };
+  return prof;
+}
+
+function buildUserMuscleGuide() {
+  const prof = getVolumeProfile();
+  const map = {};
+  Object.keys(MUSCLE_GUIDE).forEach(m => {
+    const b = MUSCLE_GUIDE[m];
+    const mevFloor = Math.min(b.mev, prof.experience === 'beginner' ? 3 : 1);
+    const isFocus = (prof.focusMuscles || []).indexOf(m) >= 0;
+    const bonus = isFocus ? V32_GUIDE.focusBonus : 0;
+    const mev = Math.max(mevFloor, Math.round(b.mev * prof.volumeScale));
+    const mavMin = Math.max(mev, Math.round(b.mav[0] * prof.volumeScale));
+    let mavMax = Math.max(mavMin + 1, Math.round(b.mav[1] * prof.capScale));
+    let mrv = Math.max(mavMax + 1, Math.round(b.mrv * prof.capScale));
+    if (isFocus) { mavMax += bonus; mrv += bonus; }
+    map[m] = { mev, mav: [mavMin, mavMax], mrv, focus: isFocus };
+  });
+  return map;
+}
+
+function getMuscleGuideMap() {
+  const key = v32GuideKey();
+  if (_v32GuideCache.key === key && _v32GuideCache.map) return _v32GuideCache.map;
+  const map = buildUserMuscleGuide();
+  _v32GuideCache.map = map;
+  return map;
+}
+
+function getMuscleGuideForUser(muscle) {
+  const map = getMuscleGuideMap();
+  return map[muscle] || MUSCLE_GUIDE[muscle] || null;
+}
+
+function getVolumeBasisLabel() {
+  const prof = getVolumeProfile();
+  const parts = [V32_GOAL_LABEL[prof.goal] || '근비대'];
+  if (prof.experience === 'beginner') parts.push('입문');
+  if (prof.age40) parts.push('만 40세+');
+  if ((prof.focusMuscles || []).length) parts.push(`${prof.focusShort || '우선 부위'} 보강`);
+  return `프로필 · ${parts.join(' · ')} 맞춤 기준`;
+}
+
+/* 직접(주동) 세트만 집계 — 간접 0.5 가중을 뺀 값. 삼두·이두·어깨 과대평가 방지용 */
+function calcDirectMuscleSets(list) {
+  const counts = {};
+  Object.keys(MUSCLE_GUIDE).forEach(m => counts[m] = 0);
+  (list || []).forEach(w => {
+    (w.exercises || []).forEach(ex => {
+      const eff = (ex.sets || []).filter(s => !s.warm && s.done !== false).length;
+      if (!eff) return;
+      const info = getMuscleInfo(ex.name);
+      (info.primary || []).forEach(m => { if (counts[m] !== undefined) counts[m] += eff; });
+    });
+  });
+  Object.keys(counts).forEach(k => counts[k] = Math.round(counts[k] * 10) / 10);
+  return counts;
+}
+
+/* 주 4회 이상 루틴이면 부위당 직접 고립 6세트, 주 2~3회는 4세트를 하한으로 본다 */
+function getDirectSetFloor() {
+  const n = (state.routines || []).length;
+  return n >= 4 ? 6 : 4;
+}
+
+/* 간접 합산이 '적정'이어도 직접 세트가 하한 미만인 부위를 감지 */
+function computeDirectShortfall(totalMap, directMap, guideMap, floor) {
+  const out = [];
+  V32_DIRECT_MUSCLES.forEach(m => {
+    const g = (guideMap && guideMap[m]) || MUSCLE_GUIDE[m] || { mev: 6 };
+    const total = (totalMap && totalMap[m]) || 0;
+    const direct = (directMap && directMap[m]) || 0;
+    const min = Number(floor) || 4;
+    if (total > 0 && total >= g.mev && direct < min) {
+      out.push({
+        muscle: m, label: V32_DIRECT_DETAIL[m] || '고립 보강',
+        total: Math.round(total * 10) / 10, direct: Math.round(direct * 10) / 10,
+        min, mev: g.mev, boosted: 0, addedEx: null
+      });
+    }
+  });
+  return out;
+}
+/* ================== SETARC v3.2 VOLUME GUIDE END ================== */
+
 
 const EXERCISE_DB = {
   // ===== 가슴 (Chest) =====
@@ -5881,8 +6026,8 @@ function renderAnatomySvgHtml(loadMap) {
   window._anaUid = (window._anaUid || 0) + 1;
   const uid = window._anaUid;
   const pf = 'af' + uid + '_', pb = 'ab' + uid + '_';
-  const cf = m => muscleHeatGrad(loadMap[m] || 0, MUSCLE_GUIDE[m]?.mrv || 20, pf);
-  const cb = m => muscleHeatGrad(loadMap[m] || 0, MUSCLE_GUIDE[m]?.mrv || 20, pb);
+  const cf = m => muscleHeatGrad(loadMap[m] || 0, (getMuscleGuideForUser(m) || MUSCLE_GUIDE[m] || {}).mrv || 20, pf);
+  const cb = m => muscleHeatGrad(loadMap[m] || 0, (getMuscleGuideForUser(m) || MUSCLE_GUIDE[m] || {}).mrv || 20, pb);
   const DEFS = (p) => `<defs>
     <linearGradient id="${p}1" x1="0%" y1="0%" x2="100%" y2="14%">
       <stop offset="0%" stop-color="#d9797a"/><stop offset="36%" stop-color="#f7a8a8"/>
@@ -6438,6 +6583,33 @@ function localizeRoutineLabel(v) {
   return t;
 }
 
+/* v3.2 — 기존 저장 루틴 '밀기 B'에 삼두 고립 종목이 없으면 1회성 보강.
+   (밀기 A 푸쉬다운 + 밀기 B 오버헤드 로프 익스텐션 → 장두까지 균형. 플래그로 재실행 방지) */
+function migrateV32Tricep(routines, prefs) {
+  const p = prefs || {};
+  if (p.v32TricepMigrated) return false;
+  let changed = false;
+  try {
+    const isTri = (nm) => ((getMuscleInfo(nm).primary) || []).indexOf('삼두') >= 0;
+    const list = Array.isArray(routines) ? routines : [];
+    const findRt = (re) => list.find(r => r && (re.test(String(r.name || '')) || re.test(String(r.short || ''))));
+    const pushA = findRt(/밀기\s*A/);
+    const pushB = findRt(/밀기\s*B/);
+    const triInA = pushA ? (pushA.exercises || []).filter(e => e && isTri(e.name)).length : 0;
+    const triInB = pushB ? (pushB.exercises || []).filter(e => e && isTri(e.name)).length : 0;
+    if (pushB && triInB === 0 && triInA >= 1) {
+      pushB.exercises = Array.isArray(pushB.exercises) ? pushB.exercises : [];
+      pushB.exercises.push({
+        name: '케이블 로프 트라이셉 익스텐션',
+        sets: [{ w: 17.5, r: 12, warm: false, rir: 2 }, { w: 17.5, r: 12, warm: false, rir: 2 }, { w: 17.5, r: 12, warm: false, rir: 1 }]
+      });
+      changed = true;
+    }
+  } catch (e) {}
+  p.v32TricepMigrated = true;
+  return changed;
+}
+
 function loadState() {
   try {
     let raw = localStorage.getItem(STORAGE_KEY);
@@ -6461,7 +6633,7 @@ function loadState() {
       state.lastOptimizedWeek = p.lastOptimizedWeek || null;
       state.lastBlockRotation = p.lastBlockRotation || null;
       state.pro = Object.assign({ active: false, plan: null, trialEndsAt: null, trialUsed: false }, p.pro || {});
-      state.prefs = Object.assign({ defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', accent: 'cobalt', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto' }, p.prefs || {});
+      state.prefs = Object.assign({ defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', accent: 'cobalt', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto', v32TricepMigrated: false }, p.prefs || {});
       if (!state.prefs.themeMigratedV24) {
         state.prefs.theme = 'dark';
         state.prefs.accent = 'cobalt';
@@ -6487,6 +6659,8 @@ function loadState() {
           });
         return { ...r, name: localizeRoutineLabel(String(r.name || '루틴')), short: r.short ? localizeRoutineLabel(r.short) : r.short, exercises: cleanEx };
       });
+      /* v3.2 — 밀기 B 삼두 고립 1회성 보강 (사용자가 지운 뒤에는 다시 살리지 않음) */
+      migrateV32Tricep(state.routines, state.prefs);
       if (!state.prefs.v15DbWeightFix) {
         const performedExSet = new Set();
         (state.workouts || []).forEach(w => (w.exercises || []).forEach(e => { if (e && e.name) performedExSet.add(e.name); }));
@@ -6537,7 +6711,7 @@ function loadState() {
     lastOptimizedWeek: null,
     lastBlockRotation: null,
     pro: { active: false, plan: null, trialEndsAt: null, trialUsed: false },
-    prefs: { defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', accent: 'cobalt', accentMigratedV09: true, ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto' }
+    prefs: { defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', accent: 'cobalt', accentMigratedV09: true, ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto', v32TricepMigrated: true }
   };
   saveState();
 }
@@ -7627,17 +7801,49 @@ function buildNextWeekOptimization() {
   const { start, end } = getWeekBounds(0);
   const weekW = state.workouts.filter(w => w.date >= start && w.date <= end);
   const weekMuscles = calcMuscleSets(weekW, true);
+  const weekDirect = calcDirectMuscleSets(weekW);
+  const guideMap = getMuscleGuideMap();
   const rdy = evaluateReadiness();
   const ibStrat = analyzeInbodyStrategy();
   const focusMuscles = ibStrat.focus.muscles || [];
+  const weeklySessions = Math.max(2, (state.routines || []).length || 4);
+  const directFloor = getDirectSetFloor();
 
-  const underMEV = Object.entries(MUSCLE_GUIDE).filter(([m, g]) => (weekMuscles[m] || 0) > 0 && (weekMuscles[m] || 0) < g.mev).map(([m]) => m);
-  const overMRV = Object.entries(MUSCLE_GUIDE).filter(([m, g]) => (weekMuscles[m] || 0) >= g.mrv).map(([m]) => m);
+  const underMEV = Object.entries(guideMap).filter(([m, g]) => (weekMuscles[m] || 0) > 0 && (weekMuscles[m] || 0) < g.mev).map(([m]) => m);
+  const overMRV = Object.entries(guideMap).filter(([m, g]) => (weekMuscles[m] || 0) >= g.mrv).map(([m]) => m);
+
+  /* v3.2 — 간접 0.5 가중 합산이 '적정'이어도 직접 고립 세트가 하한 미만인 부위(삼두·이두·어깨) */
+  const underDirect = computeDirectShortfall(weekMuscles, weekDirect, guideMap, directFloor);
 
   const changes = [];
   const nextRoutines = JSON.parse(JSON.stringify(state.routines));
 
-  nextRoutines.forEach(rt => {
+  /* v3.2 — 보강 세트는 단일 세션에 몰리지 않게 '세션 내 해당 부위 세트가 적은 루틴'의 고립 종목에 배분
+     (Pelland 2025: 세션당 정크 볼륨 방지 · 단일 종목 최대 V32_MAX_SETS_PER_EX 세트) */
+  const directTargets = {};
+  underDirect.forEach(d => {
+    let best = null;
+    nextRoutines.forEach((rt, ri) => {
+      const exs = rt.exercises || [];
+      const sessionDirect = exs.reduce((s, ex) => {
+        const pm = getMuscleInfo(ex.name).primary || [];
+        return s + (pm.indexOf(d.muscle) >= 0 ? (ex.sets || []).filter(x => !x.warm).length : 0);
+      }, 0);
+      exs.forEach((ex, ei) => {
+        const pm = getMuscleInfo(ex.name).primary || [];
+        if (pm.length !== 1 || pm[0] !== d.muscle) return;
+        const cnt = (ex.sets || []).filter(x => !x.warm).length;
+        if (cnt >= V32_MAX_SETS_PER_EX) return;
+        const cand = { ri, ei, sessionDirect, cnt };
+        if (!best || cand.sessionDirect < best.sessionDirect
+          || (cand.sessionDirect === best.sessionDirect && (cand.cnt < best.cnt
+            || (cand.cnt === best.cnt && cand.ri < best.ri)))) best = cand;
+      });
+    });
+    if (best) directTargets[d.muscle] = best;
+  });
+
+  nextRoutines.forEach((rt, rtIdx) => {
     rt.exercises.forEach((ex, exIdx) => {
       const work = ex.sets.filter(s => !s.warm), warm = ex.sets.filter(s => s.warm);
       if (!work.length) return;
@@ -7645,7 +7851,8 @@ function buildNextWeekOptimization() {
       const rirRec = getRirRecommendation(ex.name);
       const primaryM = getMuscleInfo(ex.name).primary || [];
       const isFocusEx = focusMuscles.length > 0 && primaryM.some(m => focusMuscles.includes(m));
-      const underMavMax = primaryM.some(m => (weekMuscles[m] || 0) < (MUSCLE_GUIDE[m]?.mav?.[1] || 18));
+      const underMavMax = primaryM.some(m => (weekMuscles[m] || 0) < (guideMap[m]?.mav?.[1] || 18));
+      const directHit = underDirect.filter(d => { const t = directTargets[d.muscle]; return t && t.ri === rtIdx && t.ei === exIdx && !d.boosted; });
 
       let newW = rirRec.weight !== null ? rirRec.weight : curW;
       let newR = rirRec.reps || curR;
@@ -7681,6 +7888,11 @@ function buildNextWeekOptimization() {
 
         if (primaryM.some(m => overMRV.includes(m)) && newCnt > 3) {
           newCnt -= 1; tag += ' · 볼륨 조절(-1세트)';
+        } else if (directHit.length && newCnt < V32_MAX_SETS_PER_EX) {
+          /* v3.2 — 직접 고립 하한 보강: 세션당 몰림 없이 +1세트 (삼두 장두는 오버헤드 고립으로) */
+          newCnt += 1;
+          directHit.forEach(d => { d.boosted += 1; });
+          tag = (tag === '유지' ? '' : tag + ' · ') + directHit.map(d => `${d.muscle} 직접 고립 부족(${d.label})`).join(' · ');
         } else if (isFocusEx && underMavMax && newCnt < 4) {
           newCnt += 1; tag = (tag === '유지' ? '' : tag + ' · ') + `${ibStrat.focus.short} 보강(+1세트)`;
         } else if (primaryM.some(m => underMEV.includes(m)) && newCnt < 4) {
@@ -7696,6 +7908,38 @@ function buildNextWeekOptimization() {
       const endRir = ibStrat.mode === 'protect' ? 1 : Math.max(1, (state.prefs.targetRir||2)-1);
       const baseRir = ibStrat.mode === 'protect' ? 2 : (state.prefs.targetRir||2);
       ex.sets = [...warm, ...Array.from({ length: newCnt }, (_, idx) => ({ w: newW, r: newR, warm: false, rir: idx === newCnt - 1 ? endRir : baseRir }))];
+    });
+  });
+
+  /* v3.2 — 루틴에 고립 종목 자체가 없던 부위는 기본 고립 종목을 3세트로 추가 (세트가 적은 루틴 우선) */
+  underDirect.forEach(d => {
+    if (d.boosted) return;
+    const name = V32_DIRECT_DEFAULT_EX[d.muscle];
+    if (!name) return;
+    const hasIso = nextRoutines.some(rt => (rt.exercises || []).some(ex => {
+      const pm = getMuscleInfo(ex.name).primary || [];
+      return pm.length === 1 && pm[0] === d.muscle;
+    }));
+    if (hasIso) return;
+    const prefRe = d.muscle === '이두' ? /당기기|상체|말단|등/ : (d.muscle === '어깨' ? /밀기|상체|말단|어깨/ : /밀기|상체|말단|가슴/);
+    const muscleSetsIn = (rt) => (rt.exercises || []).reduce((s, ex) => {
+      const pm = getMuscleInfo(ex.name).primary || [];
+      return s + (pm.indexOf(d.muscle) >= 0 ? (ex.sets || []).filter(x => !x.warm).length : 0);
+    }, 0);
+    const pool = nextRoutines.filter(rt => prefRe.test(String(rt.name || '')));
+    const targetRt = (pool.length ? pool : nextRoutines).slice().sort((a, b) => muscleSetsIn(a) - muscleSetsIn(b))[0];
+    if (!targetRt) return;
+    const w = Math.max(0, estimateSmartStarterWeight(name, 12));
+    const finIdx = (targetRt.exercises || []).findIndex(e => /리스트 컬|크런치|레그 레이즈|플랭크/.test(e.name || ''));
+    const exObj = { name, sets: [{ w, r: 12, warm: false, rir: 2 }, { w, r: 12, warm: false, rir: 2 }, { w, r: 12, warm: false, rir: 1 }] };
+    targetRt.exercises = targetRt.exercises || [];
+    if (finIdx >= 0) targetRt.exercises.splice(finIdx, 0, exObj); else targetRt.exercises.push(exObj);
+    d.addedEx = { routine: targetRt.name, name, sets: 3 };
+    changes.push({
+      routine: targetRt.name, name, step: getExerciseStep(name),
+      before: `${targetRt.name} 직접 고립 없음`,
+      after: `${w > 0 ? w + 'kg×' : ''}12회 (3세트)`,
+      tag: `${d.muscle} 직접 고립 부족(${d.label} · 신규)`
     });
   });
 
@@ -7729,7 +7973,7 @@ function buildNextWeekOptimization() {
     }
   }
 
-  return { weekKey: start, completedCount: Object.values(getWeeklySplitStatus()).filter(Boolean).length, underMEV, overMRV, readiness: rdy, ibStrat, postureAdded, changes, nextRoutines };
+  return { weekKey: start, completedCount: Object.values(getWeeklySplitStatus()).filter(Boolean).length, underMEV, overMRV, underDirect, weekDirect, guideMap, directFloor, weeklySessions, readiness: rdy, ibStrat, postureAdded, changes, nextRoutines };
 }
 
 function openNextWeekOptimizerSheet() {
@@ -7743,6 +7987,7 @@ function openNextWeekOptimizerSheet() {
   else notes.push(p.readiness.score <= 65 ? '누적 피로가 높아 회복 보호(-1세트)로 조절했습니다.' : `최근 평균 RIR ${p.readiness.avgRir} 기준, 여유 종목을 자동 증량합니다.`);
   if (ib.focus.key !== 'balanced') notes.push(`우선 보강 부위(${ib.focus.label}) 볼륨을 우선 반영했습니다.`);
   if (p.underMEV.length) notes.push(`부족 부위(${p.underMEV.slice(0,3).join(', ')}) +1세트 보강.`);
+  if (p.underDirect && p.underDirect.length) p.underDirect.forEach(d => notes.push(`${d.muscle} 직접 고립 ${d.direct}세트(주 ${p.weeklySessions}회 기준 하한 ${d.min}세트) → ${d.boosted ? `세션 분산해 +${d.boosted}세트` : (d.addedEx ? `${d.addedEx.routine}에 ${d.addedEx.name} 3세트 추가` : '보강 필요')} 반영.`));
   if (p.overMRV.length) notes.push(`과부하 부위(${p.overMRV.slice(0,3).join(', ')}) -1세트 감량.`);
   if (p.postureAdded) notes.push(`라운드숄더 보강: ${p.postureAdded.routine} 루틴에 ${p.postureAdded.name} 3세트를 자동 추가했습니다.`);
 
@@ -7753,6 +7998,7 @@ function openNextWeekOptimizerSheet() {
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
       <span class="badge ${ib.mode==='protect'?'b-warn':'b-volt'}">${ib.hasInbody ? '체성분' : '체중 추이'} · ${ib.modeLabel}</span>
+      <span class="badge b-teal b-txt">${getVolumeBasisLabel()}</span>
       ${ib.focus.key !== 'balanced' ? `<span class="badge b-teal">우선 부위 · ${ib.focus.short}</span>` : ''}
       ${p.postureAdded ? `<span class="badge b-warn">라운드숄더 · ${p.postureAdded.name}</span>` : (state.prefs.roundShoulderCare !== false ? `<span class="badge b-teal">라운드숄더 보강 ON</span>` : '')}
     </div>
@@ -8611,11 +8857,12 @@ function renderToday() {
   const weekW = state.workouts.filter(w => w.date >= start && w.date <= end);
   const weekSets = weekW.reduce((s, w) => s + calcWorkoutVolume(w).effSets, 0);
   const weekM = calcMuscleSets(weekW, true);
-  const mavCount = Object.entries(MUSCLE_GUIDE).filter(([m, g]) => (weekM[m] || 0) >= g.mev).length;
+  const homeGuide = getMuscleGuideMap();
+  const mavCount = Object.entries(homeGuide).filter(([m, g]) => (weekM[m] || 0) >= g.mev).length;
 
   document.getElementById('bento-week-cnt').textContent = `${weekW.length}회`;
   document.getElementById('bento-week-sets').textContent = weekSets;
-  document.getElementById('bento-mav-note').textContent = `${mavCount}/${Object.keys(MUSCLE_GUIDE).length} 부위 적정 도달`;
+  document.getElementById('bento-mav-note').textContent = `${mavCount}/${Object.keys(homeGuide).length} 부위 적정 도달`;
 
   const dayVols = [];
   for (let i = 0; i < 7; i++) {
@@ -8692,7 +8939,7 @@ function openReadinessSheet() {
     <div class="card" style="margin-bottom:14px;">
       <div class="h2" style="margin-bottom:10px;">최근 7일 누적 부하 상위 부위</div>
       ${topM.length ? topM.map(([m, v]) => {
-        const g = MUSCLE_GUIDE[m]; const pct = Math.min(100, Math.round((v / g.mrv) * 100));
+        const g = getMuscleGuideForUser(m) || MUSCLE_GUIDE[m]; const pct = Math.min(100, Math.round((v / g.mrv) * 100));
         return `<div class="m-row"><div style="display:flex;justify-content:space-between;margin-bottom:5px;"><b style="font-size:13.5px;">${m}</b><span class="cap num">${v} / 최대 ${g.mrv}</span></div><div class="m-track"><div class="m-fill" style="width:${pct}%;background:${pct>=80?'var(--red)':'var(--teal)'};"></div></div></div>`;
       }).join('') : '<div class="sub">최근 7일 기록이 없습니다.</div>'}
     </div>
@@ -8943,7 +9190,7 @@ function recUpcomingRoutines() {
 }
 
 function recMuscleDeficit(m, weekSets) {
-  const g = MUSCLE_GUIDE[m] || { mev: 6, mav: [8, 20], mrv: 22 };
+  const g = getMuscleGuideForUser(m) || { mev: 6, mav: [8, 20], mrv: 22 };
   const cur = weekSets[m] || 0;
   const target = g.mav[0];
   return { cur, target, need: Math.max(0, Math.ceil(target - cur)), ratio: recClamp((target - cur) / Math.max(1, target), 0, 1.15) };
@@ -10997,12 +11244,13 @@ function shiftVolWeek(d) { uiState.volWeekOffset = d === 0 ? 0 : uiState.volWeek
 
 function renderVolumeView() {
   const fatigueMap = calcMuscleRecoveryMap();
+  const guideMap = getMuscleGuideMap();
   document.getElementById('body-svg-wrap').innerHTML = renderAnatomySvgHtml(fatigueMap);
   renderAnatomyChips(fatigueMap);
   updateAnatomyLiveBadge();
   startAnatomyLiveTicker();
   const topEntry = Object.entries(fatigueMap).sort((a, b) => b[1] - a[1])[0];
-  const initialM = (selectedAnatomyMuscle && MUSCLE_GUIDE[selectedAnatomyMuscle])
+  const initialM = (selectedAnatomyMuscle && guideMap[selectedAnatomyMuscle])
     ? selectedAnatomyMuscle
     : (topEntry && topEntry[1] > 0 ? topEntry[0] : '가슴');
   inspectAnatomyMuscle(initialM);
@@ -11010,19 +11258,28 @@ function renderVolumeView() {
   const { start, end } = getWeekBounds(uiState.volWeekOffset);
   const wList = state.workouts.filter(w => w.date >= start && w.date <= end);
   const mSets = calcMuscleSets(wList, true);
+  const dSets = calcDirectMuscleSets(wList);
+  const directFloor = getDirectSetFloor();
   document.getElementById('vol-week-title').textContent = uiState.volWeekOffset === 0 ? '주간 부위별 세트' : `${start.slice(5)} 주간 세트`;
   document.getElementById('vol-week-range').textContent = `${start.slice(5)} ~ ${end.slice(5)} · 음영 = 적정`;
+  const basisEl = document.getElementById('vol-basis-badge');
+  if (basisEl) basisEl.textContent = getVolumeBasisLabel();
 
-  document.getElementById('mev-bars-wrap').innerHTML = Object.entries(MUSCLE_GUIDE).map(([m, g]) => {
+  const guideNote = `<div class="cap" style="margin:0 0 10px;color:var(--ink-3);line-height:1.45;">삼두·이두·어깨는 간접 자극(0.5×) 포함 총합과 <b style="color:var(--ink-2);">직접 세트</b>를 함께 표시합니다. 직접 하한 = 주 ${directFloor}세트</div>`;
+  document.getElementById('mev-bars-wrap').innerHTML = guideNote + Object.entries(guideMap).map(([m, g]) => {
     const v = mSets[m] || 0, scale = g.mrv + 3;
     const pct = Math.min(100, (v / scale) * 100), mavL = (g.mav[0] / scale) * 100, mavW = ((g.mav[1] - g.mav[0]) / scale) * 100;
     const st = v >= g.mrv ? '초과 주의' : v >= g.mev ? '적정' : v > 0 ? `+${Math.ceil(g.mev - v)} 필요` : '미수행';
     const col = v >= g.mrv ? 'var(--red)' : v >= g.mev ? 'var(--teal)' : '#64748b';
+    const tracked = V32_DIRECT_MUSCLES.indexOf(m) >= 0;
+    const dv = dSets[m] || 0;
+    const directTxt = tracked ? ` <span style="color:var(--ink-3);">(직접 ${dv})</span>` : '';
+    const shortTxt = tracked && v > 0 && dv < directFloor ? ` <span class="cap" style="color:#fbbf24;">직접 부족</span>` : '';
     return `
       <div class="m-row">
         <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;">
-          <span style="font-size:13.5px;font-weight:600;">${m} <span class="cap" style="color:${col};">· ${st}</span></span>
-          <span class="cap num">${v} / 적정 ${g.mav[0]}~${g.mav[1]}</span>
+          <span style="font-size:13.5px;font-weight:600;">${m} <span class="cap" style="color:${col};">· ${st}</span>${shortTxt}</span>
+          <span class="cap num">${v}${directTxt} / 적정 ${g.mav[0]}~${g.mav[1]}</span>
         </div>
         <div class="m-track"><div class="m-mav-zone" style="left:${mavL}%;width:${mavW}%;"></div><div class="m-fill" style="width:${pct}%;background:${col};"></div></div>
       </div>`;
@@ -12624,13 +12881,15 @@ function closeSheet() { stopExerciseHeroAnim(); document.getElementById('sheet-b
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 
 function openGuideSheet() {
-  const rows = Object.entries(MUSCLE_GUIDE).map(([m, g]) => `
+  const guideMap = getMuscleGuideMap();
+  const rows = Object.entries(guideMap).map(([m, g]) => `
     <div style="display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:13.5px;">
-      <b>${m}</b><span class="cap">최소 ${g.mev} · <b style="color:var(--volt-text);">적정 ${g.mav[0]}~${g.mav[1]}</b> · 최대 ${g.mrv}</span>
+      <b>${m}${g.focus ? ' <span class="cap" style="color:var(--volt-text);">보강</span>' : ''}</b><span class="cap">최소 ${g.mev} · <b style="color:var(--volt-text);">적정 ${g.mav[0]}~${g.mav[1]}</b> · 최대 ${g.mrv}</span>
     </div>`).join('');
   openSheet(`
     <h3 style="margin:0 0 6px;font-size:19px;font-weight:700;">RIR · 주당 적정 세트 가이드</h3>
-    <p class="sub" style="margin:0 0 12px;"><b>RIR</b>은 세트 종료 시 더 들 수 있는 여유 횟수입니다. 이번 주 RIR과 부위별 세트 결과를 바탕으로 다음 주 루틴을 자동 최적화합니다.</p>
+    <p class="sub" style="margin:0 0 8px;"><b>RIR</b>은 세트 종료 시 더 들 수 있는 여유 횟수입니다. 이번 주 RIR과 부위별 세트 결과를 바탕으로 다음 주 루틴을 자동 최적화합니다.</p>
+    <div style="margin-bottom:12px;"><span class="badge b-teal b-txt">${getVolumeBasisLabel()}</span></div>
     <div class="card" style="padding:4px 14px;margin-bottom:14px;">${rows}</div>
     <button class="btn-out" onclick="closeSheet()">닫기</button>
   `);
