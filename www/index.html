@@ -7308,15 +7308,23 @@ function suggestRoutineDraft() {
   /* 이미 다른 루틴에 있는 종목은 뒤로 (같은 종목 반복보다 새 자극 우선) */
   core = core.filter(n => !usedNames.has(n)).concat(core.filter(n => usedNames.has(n)));
   extra = extra.filter(n => !usedNames.has(n)).concat(extra.filter(n => usedNames.has(n)));
-  const names = [];
-  core.slice(0, 3).forEach(n => names.push(n));
-  while (names.length < 4 && extra.length) names.push(extra.shift());
-  core.slice(3).forEach(n => { if (names.length < 4) names.push(n); });
+  /* 같은 패턴(예: 수직 당기기)만 3개 몰리지 않게 패턴당 1개씩 먼저 고르고, 모자라면 채운다 */
+  const pickDiverse = (list, want) => {
+    const out = [], seen = {};
+    list.forEach(n => {
+      const p = getExercisePattern(n);
+      if (!seen[p]) { seen[p] = 1; out.push(n); }
+    });
+    list.forEach(n => { if (out.length < want && out.indexOf(n) < 0) out.push(n); });
+    return out.slice(0, want);
+  };
+  const names = pickDiverse(core.concat(extra), 4);
   if (!names.length) names.push('덤벨 바이셉 컬');
 
   const exercises = names.map(n => {
     const last = lastLoggedSetFor(n);
-    const w = last ? last.w : (getExerciseEquipType(n) === 'dumbbell' ? 12 : 20);
+    const eq = getExerciseEquipType(n);
+    const w = last ? last.w : (eq === 'bodyweight' ? 0 : (eq === 'dumbbell' ? 12 : 20));
     const r = last ? last.r : 10;
     return { name: n, sets: [{ w, r, rir: 2 }, { w, r, rir: 2 }, { w, r, rir: 1 }] };
   });
