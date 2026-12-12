@@ -1,7 +1,7 @@
 {
   "name": "setarc-android",
-  "version": "4.3.0",
-  "versionCode": 43,
+  "version": "4.4.0",
+  "versionCode": 44,
   "private": true,
   "description": "SETARC v4.3 (forearm filter, instant 2-frame preview at scroll top with 700ms first switch, dedicated 2-frame art for EZ-bar front raise / decline bench / bench dips / diamond push-up / cable kickback / chest-supported rear-delt row, new AB wheel rollout, isometric holds shown as single frame, precise anatomical heatmap paths with color blending, 223-exercise catalog)",
   "scripts": {
