@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "4.2.0",
-  "versionCode": 42,
+  "version": "4.3.0",
+  "versionCode": 43,
   "private": true,
-  "description": "SETARC v4.2 (dedicated 2-frame Bayesian cable curl art, machine-vs-cable starting-weight ratios for rows/flies/biceps/shoulder press, anatomical muscle-recovery heatmap paths with screen blending, full 223-exercise catalog sheet with 2-frame thumbnails, real gym weight units, 7 accent themes)",
+  "description": "SETARC v4.3 (forearm filter, instant 2-frame preview at scroll top with 700ms first switch, dedicated 2-frame art for EZ-bar front raise / decline bench / bench dips / diamond push-up / cable kickback / chest-supported rear-delt row, new AB wheel rollout, isometric holds shown as single frame, precise anatomical heatmap paths with color blending, 223-exercise catalog)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
