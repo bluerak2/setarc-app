@@ -7323,8 +7323,9 @@ function suggestRoutineDraft() {
 
   const exercises = names.map(n => {
     const last = lastLoggedSetFor(n);
+    const bw = /풀업|친업|푸쉬업|딥스|레그 레이즈|크런치|플랭크|행잉|백 익스텐션|글루트 햄|덩키|사이드 플랭크/.test(n);
     const eq = getExerciseEquipType(n);
-    const w = last ? last.w : (eq === 'bodyweight' ? 0 : (eq === 'dumbbell' ? 12 : 20));
+    const w = last ? last.w : (bw ? 0 : (eq === 'dumbbell' ? 12 : 20));
     const r = last ? last.r : 10;
     return { name: n, sets: [{ w, r, rir: 2 }, { w, r, rir: 2 }, { w, r, rir: 1 }] };
   });
