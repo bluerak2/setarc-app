@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "3.8.0",
-  "versionCode": 38,
+  "version": "3.9.0",
+  "versionCode": 39,
   "private": true,
-  "description": "SETARC v3.8 (per-exercise equipment guide sheet behind an info icon on every workout card: 27 internal machines with seat/pad setup + execution cues, free-weight/cable fallback, machine names marked with a subtle underline only; lateral-raise matching fixed so back-row machines no longer surface for side-delt isolation; controlled equipment priority in weekly split generation and next-week auto-planning; 113 dark silhouette illustrations)",
+  "description": "SETARC v3.9 (urgent weight recommendation fix: a routine template that still carried a stale 12kg no longer overrides the 40kg previous record, so session weights, estimated 1RM and the RIR progression banner all derive from the last logged set; completed sets are the only in-session override; swap/add keep previous-record weights; per-exercise equipment guide sheet, weekly split generation, 113 dark silhouette illustrations)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
