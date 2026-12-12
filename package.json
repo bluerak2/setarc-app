@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "3.2.0",
-  "versionCode": 32,
+  "version": "3.3.0",
+  "versionCode": 33,
   "private": true,
-  "description": "SETARC v3.2 (profile-driven MEV/MAV/MRV volume guide by experience/age/goal, direct-vs-fractional set tracking for triceps/biceps/shoulders, direct isolation top-up spread across sessions with 4-set per-exercise cap, one-time 밀기 B triceps migration, 87 dark-silhouette illustrations, Day 1..N Korean split names, 2-6 day tier-list split generator)",
+  "description": "SETARC v3.3 (week start Monday/Sunday option wired through calendar, home week count, weekly sets and next-week auto plan; simplified weekly-sets screen text; regenerated hack squat and shoulder-press family illustrations with clean deltoid-only highlights; smart defaults for new routines; 87 dark silhouette illustrations; Day 1..N split names)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
