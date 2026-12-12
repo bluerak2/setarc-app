@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#eff6f5" id="meta-theme-color" />
+  <meta name="theme-color" content="#101318" id="meta-theme-color" />
   <meta name="color-scheme" content="dark light" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192-v14.png?v=13" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=13" />
-  <title>SETARC v3.5</title>
+  <title>SETARC v3.6</title>
   <style>
     /* =======================================================================
        SETARC v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
@@ -3161,7 +3161,7 @@
 
   </style>
 </head>
-<body>
+<body class="accent-cobalt">
 
   <!-- ==================== 1. TODAY (HOME) TAB ==================== -->
   <main id="page-today" class="page active">
@@ -3643,7 +3643,7 @@
       <div>
         <h1 class="h1">설정</h1>
       </div>
-      <span class="badge b-muted num" id="setup-ver-pill">v3.5</span>
+      <span class="badge b-muted num" id="setup-ver-pill">v3.6</span>
     </div>
 
     <!-- 0. 프로필 (만 나이 → 40+ 4중 회복 시계) -->
@@ -3915,7 +3915,7 @@
     </nav>
   </div>
 <script>
-const APP_VERSION = '3.5';
+const APP_VERSION = '3.6';
 const APP_BUILD_DATE = '2026.12.12';
 const APP_EDITION = 'free_store'; // 100% Free · Play Store Submission Ready (No Ads, No IAP)
 const LEGAL_URLS = {
@@ -3951,7 +3951,7 @@ function openLegalDocumentSheet(kind) {
         <div class="card" style="background:var(--surface-2);padding:13px 14px;font-size:12.5px;line-height:1.65;color:var(--ink-2);">
           <div><b style="color:var(--ink);">1. 일반 피트니스 참고 목적 (비의료 고지)</b><br/>본 앱에서 제공하는 운동 루틴, 중량·RIR 추천, 체성분 연동 가이드, 수분·단백질 및 유산소 제안은 <b>일반 피트니스 참고용이며 의학적 진단·치료·처방을 대체하지 않습니다.</b></div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">2. 안전 및 책임</b><br/>관절 통증, 어지러움, 심혈관·근골격계 기저질환이 있는 경우 운동을 중단하고 전문 의료진과 상담하세요. 모든 운동 수행의 최종 중량·강도 선택은 사용자 본인의 책임하에 안전하게 진행해야 합니다.</div>
-          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v3.5는 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
+          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v3.6는 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">4. 데이터 백업</b><br/>모든 기록은 기기 내부에만 저장되므로 기기 변경·초기화 전 설정의 JSON 백업 기능을 이용해 직접 보관해 주세요.</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
@@ -9370,7 +9370,7 @@ function recInbodyBias(theme, ctx) {
 }
 
 /* =========================================================================
-   SETARC v3.5 OWNED-EQUIPMENT PRIORITY (internal flag only — never shown as a gym name)
+   SETARC v3.6 OWNED-EQUIPMENT PRIORITY (internal flag only — never shown as a gym name)
    실제로 쓰는 기구 27종을 내부 플래그로 두고 추천·스마트 루틴에서 우선 가중치를 준다.
    가중치는 0~100 환산 기준 약 +9.5점(내부 raw +0.95): S프리웨이트(5.0)가 A기구(3.6+0.95)를
    여전히 앞서고, 같은 티어에서는 기구가 먼저 오는 균형점.
@@ -13432,7 +13432,7 @@ const EX_EN = {
   '바디쏘 플랭크': 'Body Saw Plank',
   'V업': 'V-Up',
   '코펜하겐 플랭크': 'Copenhagen Plank',
-  '마운틴 클라이머': 'Mountain Climber',,
+  '마운틴 클라이머': 'Mountain Climber',
   '리니어 로우': 'Linear Row',
   '핵 슬라이드': 'Hack Slide',
   '시티드 레그 프레스': 'Seated Leg Press',
