@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192-v14.png?v=13" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=13" />
-  <title>SETARC v3.7</title>
+  <title>SETARC v3.8</title>
   <style>
     /* =======================================================================
        SETARC v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
@@ -3020,6 +3020,14 @@
       line-height: 1.32;
       word-break: keep-all;
     }
+    /* v3.8 — 내부 27종 기구 이름에만 은근한 밑줄 (다른 사람은 눈치채지 못하게) */
+    .eq-name.eq-own-machine,
+    .eq-own-machine {
+      text-decoration: underline;
+      text-decoration-color: rgba(148, 163, 184, 0.45);
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
     .eq-tip {
       font-size: 12.5px;
       line-height: 1.52;
@@ -3745,7 +3753,7 @@
       <div>
         <h1 class="h1">설정</h1>
       </div>
-      <span class="badge b-muted num" id="setup-ver-pill">v3.7</span>
+      <span class="badge b-muted num" id="setup-ver-pill">v3.8</span>
     </div>
 
     <!-- 0. 프로필 (만 나이 → 40+ 4중 회복 시계) -->
@@ -4017,7 +4025,7 @@
     </nav>
   </div>
 <script>
-const APP_VERSION = '3.7';
+const APP_VERSION = '3.8';
 const APP_BUILD_DATE = '2026.12.12';
 const APP_EDITION = 'free_store'; // 100% Free · Play Store Submission Ready (No Ads, No IAP)
 const LEGAL_URLS = {
@@ -4053,7 +4061,7 @@ function openLegalDocumentSheet(kind) {
         <div class="card" style="background:var(--surface-2);padding:13px 14px;font-size:12.5px;line-height:1.65;color:var(--ink-2);">
           <div><b style="color:var(--ink);">1. 일반 피트니스 참고 목적 (비의료 고지)</b><br/>본 앱에서 제공하는 운동 루틴, 중량·RIR 추천, 체성분 연동 가이드, 수분·단백질 및 유산소 제안은 <b>일반 피트니스 참고용이며 의학적 진단·치료·처방을 대체하지 않습니다.</b></div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">2. 안전 및 책임</b><br/>관절 통증, 어지러움, 심혈관·근골격계 기저질환이 있는 경우 운동을 중단하고 전문 의료진과 상담하세요. 모든 운동 수행의 최종 중량·강도 선택은 사용자 본인의 책임하에 안전하게 진행해야 합니다.</div>
-          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v3.7는 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
+          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v3.8는 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">4. 데이터 백업</b><br/>모든 기록은 기기 내부에만 저장되므로 기기 변경·초기화 전 설정의 JSON 백업 기능을 이용해 직접 보관해 주세요.</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
@@ -4700,7 +4708,7 @@ function getRoundShoulderStatus() {
 
 function pickNextRoundShoulderExercise(existingNames = [], lastExName = null, isBackDay = false) {
   const existSet = new Set(existingNames || []);
-  /* v3.7 — 같은 티어·직접 고립이면 보유 기구(리버스 펙 덱 플라이)를 먼저 */
+  /* v3.8 — 같은 티어·직접 고립이면 내부 27종 기구(리버스 펙 덱 플라이)를 먼저 */
   const order = isBackDay
     ? ['리버스 펙 덱 플라이', '페이스 풀', '리버스 케이블 플라이', '벤트오버 덤벨 리어 델트 레이즈']
     : ['리버스 펙 덱 플라이', '리버스 케이블 플라이', '페이스 풀', '벤트오버 덤벨 리어 델트 레이즈'];
@@ -5935,9 +5943,10 @@ function openWorkoutCelebrationSheet(savedW, newPrList, weekCompleted) {
 }
 
 /* =========================================================================
-   v3.7 — 보유 기구 27종 기반 '이 종목을 어떤 기구로 할까' 안내 (상호·지점명 비노출)
+   v3.8 — 내부 27종 기구 기반 '이 종목을 어떤 기구로 할까' 안내 (상호·지점명 비노출)
    · 각 종목 카드의 ⓘ → openEquipmentGuideSheet()
-   · 1순위: 내가 쓰는 기구 27종 중 이 동작에 가장 잘 맞는 머신 (+ 세팅·수행 팁)
+   · 1순위: 27종 기구 중 이 동작에 가장 잘 맞는 머신 (+ 세팅·수행 팁)
+   · 기구 이름에만 은근한 밑줄(.eq-own-machine)을 줘 화면에는 드러내지 않는다.
    · 2순위: 그 기구가 없을 때의 프리웨이트·케이블 대체
    모든 팁은 "세팅 → 수행" 순서로만 적는다.
    ========================================================================= */
@@ -6017,30 +6026,30 @@ const EQ_STATIONS = [
   { name: '숄더 프레스 머신', alias: [], pat: ['shoulder_press'], mus: ['어깨', '삼두'],
     setup: '시트 높이를 손잡이가 어깨 높이에 오게 맞추고 등받이에 견갑을 붙입니다.',
     cue: '팔꿈치를 살짝 앞으로 두고 위로 밀어 삼두를 수축하고, 내릴 때 어깨가 으쓱 올라가지 않는 높이에서 멈춥니다.' },
-  { name: '바이킹 프레스', alias: [], pat: ['chest_flat_press', 'chest_incline_press'], mus: ['가슴', '어깨'],
-    setup: '원판을 원하는 무게만큼 걸고 시트 높이를 손잡이가 가슴 중앙에 오게 맞춥니다. 발은 앞쪽 발판에 딛습니다.',
-    cue: '팔꿈치를 45도로 두고 안쪽으로 모으듯 밀고, 되돌릴 때 견갑을 뒤로 모아 가슴이 늘어나게 3초 버팁니다.' },
-  { name: '시티드 케이블 로우', alias: [], pat: ['back_lat_row', 'back_lat_iso', 'tricep_pushdown', 'tricep_overhead', 'shoulder_lateral', 'bicep_curl'], mus: ['광배', '승모', '삼두', '이두'],
+  { name: '바이킹 프레스', alias: [], pat: ['shoulder_press'], mus: ['어깨', '삼두'],
+    setup: '원판을 원하는 무게만큼 걸고 그립이 어깨 높이에 오도록 섭니다. 손잡이는 어깨보다 살짝 앞, 발은 어깨 너비로 딛습니다.',
+    cue: '팔꿈치를 살짝 앞으로 두고 머리 위로 밀어 올려 삼두를 수축하고, 내릴 때 어깨가 으쓱 올라가지 않는 높이에서 멈춥니다.' },
+  { name: '시티드 케이블 로우', alias: [], pat: ['back_lat_row', 'back_lat_iso'], mus: ['광배', '승모'],
     setup: '풀리 높이를 명치~배꼽에 두고 발판에 발을 걸어 무릎을 살짝 굽힌 채 앉습니다.',
     cue: '허리를 세우고 팔꿈치를 몸통 옆에 붙여 당기며, 상체 반동 없이 견갑을 모아 1초 유지합니다.' }
 ];
 
-/* 같은 패턴에서 1순위로 보여줄 보유 기구 순서 */
+/* 같은 패턴에서 1순위로 보여줄 기구 순서 */
 const EQ_PATTERN_ORDER = {
-  chest_flat_press: ['바이킹 프레스', '멀티 체스트 프레스 머신', '어시스트 풀 업 & 딥스'],
-  chest_incline_press: ['인클라인 & 숄더 프레스 콤보', '멀티 체스트 프레스 머신', '바이킹 프레스'],
+  chest_flat_press: ['멀티 체스트 프레스 머신', '인클라인 & 숄더 프레스 콤보', '어시스트 풀 업 & 딥스'],
+  chest_incline_press: ['인클라인 & 숄더 프레스 콤보', '멀티 체스트 프레스 머신'],
   chest_decline_press: ['어시스트 풀 업 & 딥스', '멀티 체스트 프레스 머신'],
-  chest_flat_fly: ['펙 덱 플라이 & 리어 델토이드 머신', '시티드 케이블 로우'],
-  chest_incline_fly: ['펙 덱 플라이 & 리어 델토이드 머신', '시티드 케이블 로우'],
+  chest_flat_fly: ['펙 덱 플라이 & 리어 델토이드 머신'],
+  chest_incline_fly: ['펙 덱 플라이 & 리어 델토이드 머신'],
   back_lat_row: ['시티드 로우 머신', '미드 로우 머신', '로우 로우 머신'],
   back_upper_row: ['리니어 로우', '시티드 로우 머신', '하이 로우 머신'],
   back_vertical_pull: ['랫 풀 다운', '어시스트 풀 업 & 딥스', '하이 로우 머신'],
   back_shrug: ['리니어 로우', '미드 로우 머신', '시티드 로우 머신'],
   back_lat_iso: ['시티드 롱풀 머신', '시티드 케이블 로우'],
-  shoulder_press: ['숄더 프레스 머신', '인클라인 & 숄더 프레스 콤보'],
-  shoulder_lateral: ['시티드 레터럴 레이즈 머신', '시티드 케이블 로우'],
-  shoulder_rear: ['펙 덱 플라이 & 리어 델토이드 머신', '리니어 로우'],
-  shoulder_front: ['인클라인 & 숄더 프레스 콤보', '시티드 케이블 로우'],
+  shoulder_press: ['숄더 프레스 머신', '바이킹 프레스', '인클라인 & 숄더 프레스 콤보'],
+  shoulder_lateral: ['시티드 레터럴 레이즈 머신'],
+  shoulder_rear: ['펙 덱 플라이 & 리어 델토이드 머신'],
+  shoulder_front: ['인클라인 & 숄더 프레스 콤보'],
   leg_quad_squat: ['핵 스쿼트', '파워 레그 프레스', 'V스쿼트 머신'],
   leg_quad_unilateral: ['핵 슬라이드', '시티드 레그 프레스'],
   leg_quad_iso: ['머신 레그 익스텐션'],
@@ -6049,12 +6058,38 @@ const EQ_PATTERN_ORDER = {
   leg_glute: ['힙 쓰러스트 머신', '몬스터 글루트 머신', '핵 슬라이드'],
   leg_calf: ['파워 레그 프레스'],
   leg_adductor: ['이너타이 / 아웃타이 머신'],
-  bicep_curl: ['암 컬 머신', '시티드 케이블 로우'],
-  bicep_brachialis: ['암 컬 머신', '시티드 케이블 로우'],
-  tricep_pushdown: ['시티드 케이블 로우', '어시스트 풀 업 & 딥스'],
-  tricep_overhead: ['시티드 케이블 로우', '어시스트 풀 업 & 딥스'],
+  bicep_curl: ['암 컬 머신'],
+  bicep_brachialis: ['암 컬 머신'],
+  tricep_pushdown: ['어시스트 풀 업 & 딥스'],
+  tricep_overhead: ['어시스트 풀 업 & 딥스'],
   tricep_press: ['어시스트 풀 업 & 딥스', '멀티 체스트 프레스 머신']
 };
+
+/* v3.8 — 기구의 주 용도 밖 동작에는 그 머신을 보여주지 않는 가드
+   (예: 측면·전면 삼각근 고립 종목 2순위에 등 로우 머신이 섞이던 문제) */
+const EQ_STATION_DENY = {
+  shoulder_lateral: ['시티드 케이블 로우', '시티드 로우 머신', '미드 로우 머신', '로우 로우 머신',
+                     '리니어 로우', '하이 로우 머신', '시티드 롱풀 머신', '암 컬 머신'],
+  shoulder_front: ['시티드 케이블 로우', '시티드 로우 머신', '미드 로우 머신', '로우 로우 머신',
+                   '리니어 로우', '하이 로우 머신', '시티드 롱풀 머신', '암 컬 머신'],
+  shoulder_rear: ['리니어 로우'],
+  chest_flat_fly: ['시티드 케이블 로우', '시티드 로우 머신', '미드 로우 머신', '로우 로우 머신',
+                   '리니어 로우', '하이 로우 머신', '시티드 롱풀 머신'],
+  chest_incline_fly: ['시티드 케이블 로우', '시티드 로우 머신', '미드 로우 머신', '로우 로우 머신',
+                      '리니어 로우', '하이 로우 머신', '시티드 롱풀 머신'],
+  bicep_curl: ['시티드 케이블 로우', '시티드 로우 머신', '미드 로우 머신', '로우 로우 머신',
+               '리니어 로우', '하이 로우 머신', '시티드 롱풀 머신'],
+  bicep_brachialis: ['시티드 케이블 로우', '시티드 로우 머신', '미드 로우 머신', '로우 로우 머신',
+                     '리니어 로우', '하이 로우 머신', '시티드 롱풀 머신'],
+  tricep_pushdown: ['시티드 케이블 로우', '시티드 로우 머신', '미드 로우 머신', '로우 로우 머신',
+                    '리니어 로우', '하이 로우 머신', '시티드 롱풀 머신'],
+  tricep_overhead: ['시티드 케이블 로우', '시티드 로우 머신', '미드 로우 머신', '로우 로우 머신',
+                    '리니어 로우', '하이 로우 머신', '시티드 롱풀 머신']
+};
+function eqStationDeniedFor(pattern, stationName) {
+  const deny = EQ_STATION_DENY[pattern];
+  return !!(deny && deny.indexOf(stationName) >= 0);
+}
 
 /* 종목별 1순위 고정 (패턴만으로는 순서가 애매한 대표 종목) */
 const EQ_OVERRIDE = {
@@ -6066,25 +6101,25 @@ const EQ_OVERRIDE = {
   '고블릿 스쿼트': ['핵 스쿼트', '파워 레그 프레스'],
   '스미스 스쿼트': ['핵 스쿼트', 'V스쿼트 머신'],
   '펜듈럼 스쿼트': ['핵 스쿼트', 'V스쿼트 머신'],
-  '바벨 벤치 프레스': ['바이킹 프레스', '멀티 체스트 프레스 머신'],
-  '덤벨 벤치 프레스': ['바이킹 프레스', '멀티 체스트 프레스 머신'],
-  '인클라인 벤치 프레스': ['인클라인 & 숄더 프레스 콤보', '바이킹 프레스', '멀티 체스트 프레스 머신'],
+  '바벨 벤치 프레스': ['멀티 체스트 프레스 머신', '인클라인 & 숄더 프레스 콤보'],
+  '덤벨 벤치 프레스': ['멀티 체스트 프레스 머신', '인클라인 & 숄더 프레스 콤보'],
+  '인클라인 벤치 프레스': ['인클라인 & 숄더 프레스 콤보', '멀티 체스트 프레스 머신'],
   '인클라인 덤벨 프레스': ['인클라인 & 숄더 프레스 콤보', '멀티 체스트 프레스 머신'],
   '스미스 인클라인 벤치 프레스': ['인클라인 & 숄더 프레스 콤보', '멀티 체스트 프레스 머신'],
-  '푸쉬업': ['멀티 체스트 프레스 머신', '바이킹 프레스'],
+  '푸쉬업': ['멀티 체스트 프레스 머신', '인클라인 & 숄더 프레스 콤보'],
   '딥스': ['어시스트 풀 업 & 딥스', '멀티 체스트 프레스 머신'],
   '중량 딥스': ['어시스트 풀 업 & 딥스', '멀티 체스트 프레스 머신'],
   '풀업 (턱걸이)': ['어시스트 풀 업 & 딥스', '랫 풀 다운', '하이 로우 머신'],
   '중량 풀업': ['어시스트 풀 업 & 딥스', '랫 풀 다운'],
   '친업 (언더그립 풀업)': ['어시스트 풀 업 & 딥스', '랫 풀 다운'],
   '뉴트럴그립 풀업': ['어시스트 풀 업 & 딥스', '랫 풀 다운'],
-  '덤벨 숄더 프레스': ['숄더 프레스 머신', '인클라인 & 숄더 프레스 콤보'],
-  '스탠딩 덤벨 숄더 프레스': ['숄더 프레스 머신', '인클라인 & 숄더 프레스 콤보'],
-  '바벨 오버헤드 프레스 (밀리터리)': ['숄더 프레스 머신', '인클라인 & 숄더 프레스 콤보'],
-  '시티드 바벨 오버헤드 프레스': ['숄더 프레스 머신', '인클라인 & 숄더 프레스 콤보'],
-  '아놀드 프레스': ['숄더 프레스 머신', '인클라인 & 숄더 프레스 콤보'],
-  '덤벨 레터럴 레이즈': ['시티드 레터럴 레이즈 머신', '시티드 케이블 로우'],
-  '벤트오버 덤벨 리어 델트 레이즈': ['펙 덱 플라이 & 리어 델토이드 머신', '리니어 로우'],
+  '덤벨 숄더 프레스': ['숄더 프레스 머신', '바이킹 프레스', '인클라인 & 숄더 프레스 콤보'],
+  '스탠딩 덤벨 숄더 프레스': ['숄더 프레스 머신', '바이킹 프레스', '인클라인 & 숄더 프레스 콤보'],
+  '바벨 오버헤드 프레스 (밀리터리)': ['숄더 프레스 머신', '바이킹 프레스', '인클라인 & 숄더 프레스 콤보'],
+  '시티드 바벨 오버헤드 프레스': ['숄더 프레스 머신', '바이킹 프레스', '인클라인 & 숄더 프레스 콤보'],
+  '아놀드 프레스': ['숄더 프레스 머신', '바이킹 프레스', '인클라인 & 숄더 프레스 콤보'],
+  '덤벨 레터럴 레이즈': ['시티드 레터럴 레이즈 머신'],
+  '벤트오버 덤벨 리어 델트 레이즈': ['펙 덱 플라이 & 리어 델토이드 머신'],
   '페이스 풀': ['펙 덱 플라이 & 리어 델토이드 머신', '하이 로우 머신'],
   '바벨 루마니안 데드리프트': ['몬스터 글루트 머신', '힙 쓰러스트 머신'],
   '루마니안 데드리프트': ['몬스터 글루트 머신', '힙 쓰러스트 머신'],
@@ -6098,12 +6133,12 @@ const EQ_OVERRIDE = {
   '카프 레이즈': ['파워 레그 프레스', '핵 슬라이드'],
   '스탠딩 카프 레이즈': ['파워 레그 프레스', '핵 슬라이드'],
   '시티드 카프 레이즈': ['파워 레그 프레스'],
-  '바벨 컬': ['암 컬 머신', '시티드 케이블 로우'],
-  '덤벨 바이셉 컬': ['암 컬 머신', '시티드 케이블 로우'],
-  '케이블 트라이셉 푸쉬다운': ['시티드 케이블 로우'],
-  '케이블 로프 푸쉬다운': ['시티드 케이블 로우'],
-  '오버헤드 케이블 트라이셉 익스텐션 I': ['시티드 케이블 로우'],
-  '케이블 로프 트라이셉 익스텐션': ['시티드 케이블 로우'],
+  '바벨 컬': ['암 컬 머신'],
+  '덤벨 바이셉 컬': ['암 컬 머신'],
+  '케이블 트라이셉 푸쉬다운': ['어시스트 풀 업 & 딥스'],
+  '케이블 로프 푸쉬다운': ['어시스트 풀 업 & 딥스'],
+  '오버헤드 케이블 트라이셉 익스텐션 I': ['어시스트 풀 업 & 딥스'],
+  '케이블 로프 트라이셉 익스텐션': ['어시스트 풀 업 & 딥스'],
   '클로즈그립 벤치 프레스': ['어시스트 풀 업 & 딥스', '멀티 체스트 프레스 머신'],
   '벤치 딥스': ['어시스트 풀 업 & 딥스', '멀티 체스트 프레스 머신'],
   '티바 로우': ['리니어 로우', '시티드 로우 머신'],
@@ -6252,7 +6287,7 @@ const EQ_PATTERN_KOR = {
   abs_stability: '코어 · 버티기', abs_flexion: '코어 · 말기', abs_leg_raise: '코어 · 다리 들기'
 };
 
-/* v3.7 — 같은 티어·같은 고립/복합 조건 안에서 '보유 기구 종목'을 우선 선택
+/* v3.8 — 같은 티어·같은 고립/복합 조건 안에서 '내부 기구 종목'을 우선 선택
    (주 운동일수 분할 생성 · 다음 주 자동 세팅의 신규 종목 추가에 공통 적용) */
 const EQ_OWNED_SWAP = {
   '수렴형 머신 체스트 프레스': '체스트 프레스 머신',
@@ -6303,8 +6338,8 @@ const EQ_STATION_DB = {
 };
 function eqStationExName(st) { return EQ_STATION_DB[st.name] || st.name; }
 
-/* v3.7 — 주 2~6회 분할에서 '보유 기구가 한 개도 없는 날'이 생기지 않도록
-   같은 패턴·같은 티어 이상·같은 고립/복합 조건 안에서만 보유 기구로 바꿔 준다. */
+/* v3.8 — 주 2~6회 분할에서 '기구가 한 개도 없는 날'이 생기지 않도록
+   같은 패턴·같은 티어 이상·같은 고립/복합 조건 안에서만 내부 기구로 바꿔 준다. */
 function eqBalanceOwnedRoutines(routines, minOwned) {
   const need = Math.max(1, minOwned || 2);
   const rank = { S: 4, A: 3, B: 2, C: 1 };
@@ -6345,7 +6380,7 @@ function eqBalanceOwnedRoutines(routines, minOwned) {
   return routines;
 }
 
-/* 이 종목을 수행·대체할 수 있는 보유 기구를 우선순위대로 돌려준다 */
+/* 이 종목을 수행·대체할 수 있는 기구를 우선순위대로 돌려준다 */
 function eqStationsForExercise(exName) {
   const own = EQ_STATIONS.filter(st => (st.alias || []).indexOf(exName) >= 0 || st.name === exName);
   const pat = getExercisePattern(exName);
@@ -6354,6 +6389,7 @@ function eqStationsForExercise(exName) {
   const seen = {}, out = [];
   const push = (st, reason) => {
     if (!st || seen[st.name]) return;
+    if (eqStationDeniedFor(pat, st.name)) return;
     seen[st.name] = 1;
     out.push({ station: st, reason: reason });
   };
@@ -6369,7 +6405,7 @@ function eqStationsForExercise(exName) {
   return out.slice(0, 3);
 }
 
-/* 보유 기구로 못 할 때의 2순위 대체 (현재 종목·보유 기구는 제외, 부족하면 같은 패턴에서 자동 보충) */
+/* 기구로 못 할 때의 2순위 대체 (현재 종목·내부 기구는 제외, 부족하면 같은 패턴에서 자동 보충) */
 function eqAltForExercise(exName) {
   const pat = getExercisePattern(exName);
   const owned = {};
@@ -6392,10 +6428,10 @@ function eqAltForExercise(exName) {
 }
 
 function eqReasonLabel(reason) {
-  if (reason === 'own') return '이 종목 그대로 수행할 수 있는 보유 기구';
-  if (reason === 'prefer') return '이 동작에 먼저 권하는 보유 기구';
-  if (reason === 'muscle') return '같은 부위를 쓰는 보유 기구';
-  return '같은 동작 패턴의 보유 기구';
+  if (reason === 'own') return '이 종목 그대로 수행할 수 있는 머신';
+  if (reason === 'prefer') return '이 동작에 먼저 권하는 머신';
+  if (reason === 'muscle') return '같은 부위를 쓰는 머신';
+  return '같은 동작 패턴의 머신';
 }
 
 /* ⓘ — 운동 카드에서 여는 기구 · 대체 머신 안내 시트 */
@@ -6411,8 +6447,7 @@ function openEquipmentGuideSheet(exName) {
     <div class="eq-row">
       <div class="eq-row-head">
         <span class="eq-rank ${i === 0 ? 'top' : ''}">${rankKor(i)}</span>
-        <span class="eq-name">${m.station.name}</span>
-        <span class="badge b-teal" style="font-size:10px;padding:3px 7px;">보유</span>
+        <span class="eq-name eq-own-machine">${m.station.name}</span>
       </div>
       <div class="eq-tip"><span class="eq-tip-lbl">세팅</span>${m.station.setup}</div>
       <div class="eq-tip"><span class="eq-tip-lbl">수행</span>${m.station.cue}</div>
@@ -6438,16 +6473,16 @@ function openEquipmentGuideSheet(exName) {
       <button type="button" class="icon-sq" style="width:30px;height:30px;flex-shrink:0;" onclick="closeSheet()" aria-label="닫기">✕</button>
     </div>
     <div class="card" style="margin-bottom:10px;">
-      <div class="cap" style="color:var(--teal-text);margin-bottom:6px;">${matches.length && matches[0].reason === 'own' ? '보유 기구 · 이 종목 그대로' : '1순위 · 보유 기구 27종'}</div>
+      <div class="cap" style="color:var(--teal-text);margin-bottom:6px;">${matches.length && matches[0].reason === 'own' ? '추천 머신 · 이 종목 그대로' : '1순위 · 추천 머신'}</div>
       ${matches.length
         ? `${matches.length ? `<div class="cap" style="margin:-2px 0 6px;line-height:1.45;">${eqReasonLabel(matches[0].reason)}</div>` : ''}${stationRows}`
-        : `<div class="eq-empty">보유 27종 중 이 동작에 직접 맞는 기구가 없습니다. 아래 대체 동작으로 수행하세요.</div>`}
+        : `<div class="eq-empty">이 동작에 직접 맞는 머신이 없습니다. 아래 대체 동작으로 수행하세요.</div>`}
     </div>
     <div class="card" style="margin-bottom:12px;">
-      <div class="cap" style="color:var(--volt-text);margin-bottom:6px;">2순위 · 프리웨이트·케이블 대체</div>
+      <div class="cap" style="color:var(--volt-text);margin-bottom:6px;">프리웨이트 · 케이블 권장 동작</div>
       ${altRows || '<div class="eq-empty">대체 동작 정보가 없습니다.</div>'}
     </div>
-    <div class="cap" style="margin-bottom:12px;line-height:1.5;">보유 기구를 먼저 보여드립니다. 무게·세트는 이전 기록과 RIR 추천을 그대로 따르세요.</div>
+    <div class="cap" style="margin-bottom:12px;line-height:1.5;">주요 머신과 대체 동작을 함께 보여드립니다. 무게·세트는 이전 기록과 RIR 추천을 그대로 따르세요.</div>
     <div style="display:flex;gap:8px;">
       <button class="btn-out" style="flex:1;" onclick="openExercisePreviewSheet('${escJs(exName)}')">운동 상세 · 일러스트</button>
       <button class="btn-volt" style="flex:1;" onclick="closeSheet()">닫기</button>
@@ -12932,7 +12967,7 @@ function generateRecommendedPlan(draft) {
       }
     }
 
-    /* v3.7 — 같은 티어·같은 고립/복합이면 보유 기구 종목을 우선 선택 */
+    /* v3.8 — 같은 티어·같은 고립/복합이면 내부 기구 종목을 우선 선택 */
     finalName = eqPreferOwnedName(finalName);
 
     const info = getMuscleInfo(finalName);
@@ -13420,7 +13455,7 @@ function generateRecommendedPlan(draft) {
     }
   }
 
-  /* v3.7 — 보유 기구가 빠진 날이 없도록 티어·고립 조건 안에서 보정 */
+  /* v3.8 — 기구가 빠진 날이 없도록 티어·고립 조건 안에서 보정 */
   try { eqBalanceOwnedRoutines(routines, 3); } catch (e) {}
 
   return { splitTitle, splitReason, routines, repCfg, cal };
