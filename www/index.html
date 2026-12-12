@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192-v14.png?v=13" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=13" />
-  <title>SETARC v3.8</title>
+  <title>SETARC v3.9</title>
   <style>
     /* =======================================================================
        SETARC v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
@@ -3069,6 +3069,40 @@
       word-break: keep-all;
       overflow-wrap: break-word;
     }
+    /* SETARC v3.9 — 내 루틴 카드 드래그 순서 변경 */
+    .rt-card { transition: box-shadow 0.15s ease, border-color 0.15s ease, transform 0.15s ease; }
+    .rt-drag-handle {
+      margin-left: auto;
+      flex-shrink: 0;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      cursor: grab;
+      padding: 5px 9px;
+      min-width: 36px;
+      min-height: 30px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-2);
+      color: var(--ink-3);
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+    .rt-drag-handle:active { cursor: grabbing; }
+    .rt-card.rt-card-dragging {
+      position: relative;
+      z-index: 3;
+      transform: scale(1.015);
+      border-color: var(--volt);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.46);
+      opacity: 0.98;
+    }
+    body.rt-order-dragging { cursor: grabbing; }
+    body.rt-order-dragging .rt-card { pointer-events: none; }
+    body.rt-order-dragging .rt-card.rt-card-dragging { pointer-events: auto; }
 
 
     /* SETARC v1.9 Weight-Only & Full InBody Entry Mode */
@@ -3753,7 +3787,7 @@
       <div>
         <h1 class="h1">설정</h1>
       </div>
-      <span class="badge b-muted num" id="setup-ver-pill">v3.8</span>
+      <span class="badge b-muted num" id="setup-ver-pill">v3.9</span>
     </div>
 
     <!-- 0. 프로필 (만 나이 → 40+ 4중 회복 시계) -->
@@ -4025,7 +4059,7 @@
     </nav>
   </div>
 <script>
-const APP_VERSION = '3.8';
+const APP_VERSION = '3.9';
 const APP_BUILD_DATE = '2026.12.12';
 const APP_EDITION = 'free_store'; // 100% Free · Play Store Submission Ready (No Ads, No IAP)
 const LEGAL_URLS = {
@@ -4061,7 +4095,7 @@ function openLegalDocumentSheet(kind) {
         <div class="card" style="background:var(--surface-2);padding:13px 14px;font-size:12.5px;line-height:1.65;color:var(--ink-2);">
           <div><b style="color:var(--ink);">1. 일반 피트니스 참고 목적 (비의료 고지)</b><br/>본 앱에서 제공하는 운동 루틴, 중량·RIR 추천, 체성분 연동 가이드, 수분·단백질 및 유산소 제안은 <b>일반 피트니스 참고용이며 의학적 진단·치료·처방을 대체하지 않습니다.</b></div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">2. 안전 및 책임</b><br/>관절 통증, 어지러움, 심혈관·근골격계 기저질환이 있는 경우 운동을 중단하고 전문 의료진과 상담하세요. 모든 운동 수행의 최종 중량·강도 선택은 사용자 본인의 책임하에 안전하게 진행해야 합니다.</div>
-          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v3.8는 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
+          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v3.9는 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">4. 데이터 백업</b><br/>모든 기록은 기기 내부에만 저장되므로 기기 변경·초기화 전 설정의 JSON 백업 기능을 이용해 직접 보관해 주세요.</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
@@ -5673,6 +5707,109 @@ function routineDayNo(rt, idx) {
 }
 function routineDayLabel(rt, idx) {
   return 'Day ' + routineDayNo(rt, idx);
+}
+
+/* SETARC v3.9 — 내 루틴 카드 드래그 순서 변경 (모바일 터치 · 데스크톱 마우스 공통 Pointer 이벤트)
+   · 핸들(⋮⋮)에서만 드래그가 시작되므로 카드의 시작/편집/삭제 버튼 클릭은 그대로 동작한다.
+   · 드래그 중에는 DOM 카드 순서를 바로 바꿔 보여주고, 놓는 순간 state.routines 순서를 저장해
+     Day 1~N 배지와 홈 화면 루틴 레일이 새 순서로 즉시 재정렬된다. */
+let rtDragState = null;
+
+function rtRoutineCardEls() {
+  const wrap = document.getElementById('train-routine-list');
+  if (!wrap) return [];
+  return Array.from(wrap.querySelectorAll('[data-rt-id]'));
+}
+
+/* 카드 순서(id 배열)를 state.routines 에 반영 → 저장 → 내 루틴 목록·홈 레일 재렌더 */
+function applyRoutineOrder(newIds, movedName) {
+  const list = Array.isArray(state.routines) ? state.routines : [];
+  if (!Array.isArray(newIds) || newIds.length !== list.length || !list.length) return false;
+  const byId = {};
+  list.forEach(r => { if (r && r.id) byId[r.id] = r; });
+  const next = newIds.map(id => byId[id]).filter(Boolean);
+  if (next.length !== list.length) return false;
+  const changed = next.some((r, i) => !list[i] || r.id !== list[i].id);
+  if (!changed) return false;
+  state.routines = next;
+  saveState();
+  try { renderTrainTab(); } catch (e) {}
+  try { renderToday(); } catch (e) {}
+  showToast(`${movedName ? `'${movedName}' → Day ${next.findIndex(r => r.name === movedName) + 1} · ` : ''}루틴 순서 저장 (Day 1~${next.length})`);
+  return true;
+}
+
+/* fromIdx 카드를 toIdx 자리로 옮긴다 (0-based). 성공 시 true */
+function reorderRoutine(fromIdx, toIdx) {
+  const list = Array.isArray(state.routines) ? state.routines : [];
+  const n = list.length;
+  if (n < 2) return false;
+  if (!Number.isInteger(fromIdx) || !Number.isInteger(toIdx)) return false;
+  if (fromIdx < 0 || fromIdx >= n) return false;
+  const target = Math.max(0, Math.min(n - 1, toIdx));
+  if (target === fromIdx) return false;
+  const ids = list.map(r => r.id);
+  const moved = list[fromIdx];
+  const movedId = ids.splice(fromIdx, 1)[0];
+  ids.splice(target, 0, movedId);
+  return applyRoutineOrder(ids, moved ? moved.name : '');
+}
+
+function startRoutineDrag(ev, fromIdx) {
+  if (!ev) return;
+  if (typeof ev.button === 'number' && ev.button !== 0) return;
+  const el = ev.currentTarget;
+  const card = (el && el.closest) ? el.closest('[data-rt-id]') : null;
+  if (!card) return;
+  if (ev.cancelable) ev.preventDefault();
+  ev.stopPropagation();
+  rtDragState = { card, id: card.getAttribute('data-rt-id'), startY: ev.clientY, startX: ev.clientX, dragging: false };
+  card.classList.add('rt-card-dragging');
+  document.body.classList.add('rt-order-dragging');
+  window.addEventListener('pointermove', rtDragMove, { passive: false });
+  window.addEventListener('pointerup', rtDragEnd);
+  window.addEventListener('pointercancel', rtDragEnd);
+}
+
+function rtDragMove(ev) {
+  const st = rtDragState;
+  if (!st) return;
+  if (!st.dragging) {
+    if (Math.abs(ev.clientY - st.startY) < 6) return;
+    st.dragging = true;
+  }
+  if (ev.cancelable) ev.preventDefault();
+  const wrap = document.getElementById('train-routine-list');
+  if (!wrap) return;
+  const others = rtRoutineCardEls().filter(c => c !== st.card);
+  let target = null;
+  for (const c of others) {
+    const r = c.getBoundingClientRect();
+    if (ev.clientY < r.top + r.height / 2) { target = c; break; }
+  }
+  if (target) {
+    if (st.card.nextElementSibling !== target) wrap.insertBefore(st.card, target);
+  } else if (others.length && st.card.previousElementSibling !== others[others.length - 1]) {
+    wrap.insertBefore(st.card, others[others.length - 1].nextSibling);
+  }
+}
+
+function rtDragEnd() {
+  const st = rtDragState;
+  if (!st) return;
+  rtDragState = null;
+  window.removeEventListener('pointermove', rtDragMove);
+  window.removeEventListener('pointerup', rtDragEnd);
+  window.removeEventListener('pointercancel', rtDragEnd);
+  try {
+    st.card.classList.remove('rt-card-dragging');
+    document.body.classList.remove('rt-order-dragging');
+  } catch (e) {}
+  if (!st.dragging) return; // 단순 탭은 아무 것도 하지 않는다
+  const ids = rtRoutineCardEls().map(c => c.getAttribute('data-rt-id'));
+  const moved = (state.routines || []).find(r => r && r.id === st.id);
+  const applied = applyRoutineOrder(ids, moved ? moved.name : '');
+  if (!applied) { try { renderTrainTab(); } catch (e) {} }
 }
 
 function normalizeExName(exName) {
@@ -8457,7 +8594,13 @@ function getRirRecommendation(exName) {
     };
   }
 
-  const baseW = activeSession ? (activeSession.exercises.find(e => e.name === exName)?.sets.filter(s => !s.warm)[0]?.w ?? w) : w;
+  /* v3.9 — 추천 기준 중량은 항상 '직전 실제 기록'의 top 중량(rec.top.w).
+     미시작 드래프트나 잘못된 템플릿 무게(예: 12kg)가 추천 배너를 왜곡하지 않도록,
+     이번 세션에서 이미 완료(done)한 워킹 세트가 있을 때만 그 값을 참고한다. */
+  const doneWorkSet = activeSession
+    ? (activeSession.exercises.find(e => e.name === exName)?.sets || []).filter(s => !s.warm && s.done && Number(s.w) > 0)[0]
+    : null;
+  const baseW = doneWorkSet ? Number(doneWorkSet.w) : w;
   if (isAssistedPullup(exName)) {
     const aStep = step > 0 ? step : 5;
     const lighterAssist = Math.max(0, Math.round((baseW - aStep) * 10) / 10);
@@ -9891,17 +10034,19 @@ function renderTrainTab() {
         <button type="button" class="badge b-volt" id="weekly-days-chip" style="padding:5px 9px;font-size:11px;" onclick="openWeeklyDaysSheet()">주 ${currentWeeklyDays()}회 ▾</button>
         <button type="button" class="cap" style="color:var(--volt-text);font-weight:600;" onclick="openOnboardingTutorial(1)">맞춤 추천 ›</button>
       </div>
-    </div>`;
+    </div>
+    <div class="cap" style="color:var(--ink-3);font-size:11px;margin:-2px 0 6px;">⋮⋮ 핸들을 잡고 위아래로 끌면 루틴 순서(Day 1~N)가 바뀝니다.</div>`;
   document.getElementById('train-routine-list').innerHTML = resumeBanner + trainTopActions + state.routines.map((rt, rtIdx) => {
     const isRec = rt.id === rec.id;
     const eff = rt.exercises.reduce((s, e) => s + e.sets.filter(x => !x.warm).length, 0);
     return `
-      <div class="card" style="${isRec?'border-color:var(--teal-border);':''}">
+      <div class="card rt-card" id="rt-card-${rt.id}" data-rt-id="${rt.id}" data-rt-idx="${rtIdx}" style="${isRec?'border-color:var(--teal-border);':''}">
         <div style="margin-bottom:10px;">
           <div style="display:flex;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap;">
             <span class="rt-card-title">${rt.name}</span>
             <span class="badge b-muted">Day ${rtIdx + 1}</span>
             ${isRec ? `<span class="badge b-volt">추천</span>` : ''}
+            <button type="button" class="rt-drag-handle" title="드래그해서 루틴 순서 변경 (Day 1~N)" aria-label="루틴 순서 변경 손잡이" onpointerdown="startRoutineDrag(event, ${rtIdx})">⋮⋮</button>
           </div>
           <div class="cap" style="color:var(--ink-3);">${rt.exercises.length}종목 · ${eff}세트</div>
         </div>
@@ -10686,7 +10831,7 @@ function launchFreeWorkoutNow(forceEmpty = false) {
   loadSessionDraft(title, exTemplates, freePickDate || todayISO(), '', null, { isFreeWorkout: true });
   showToast(picks.length ? "무게·세트를 확인한 뒤 '운동 시작하기'를 눌러주세요" : "종목을 추가한 뒤 '운동 시작하기'를 눌러주세요");
 }
-function copyWorkoutAsSession(wId) { const w = state.workouts.find(x => x.id === wId); if (w) loadSessionDraft(w.title, w.exercises, todayISO(), `${w.date.slice(5)} 기록 따라하기`, null); }
+function copyWorkoutAsSession(wId) { const w = state.workouts.find(x => x.id === wId); if (w) loadSessionDraft(w.title, w.exercises, todayISO(), `${w.date.slice(5)} 기록 따라하기`, null, { keepTemplateWeights: true }); }
 
 function startCardioOnlySession(dateISO = null) {
   if (activeSession && activeSession.started) {
@@ -10707,6 +10852,9 @@ function startCardioOnlySession(dateISO = null) {
   switchTab('train');
 }
 
+/* v3.9 — 무게 기준 정리
+   · 이전 기록이 있는 종목은 루틴/템플릿에 저장된 낡은 무게보다 '이전 기록 기반 RIR 추천 중량'을 우선한다.
+   · 추천 배너(getRirRecommendation)도 직전 기록 top 중량을 기준으로만 계산한다. */
 function loadSessionDraft(title, exTemplate, dateISO, memo, sourceRtId = null, opts = {}) {
   uiState.lastActiveExIdx = 0;
   uiState.trainListMode = false;
@@ -10722,10 +10870,14 @@ function loadSessionDraft(title, exTemplate, dateISO, memo, sourceRtId = null, o
     exercises: exTemplate.map(ex => {
       const rirRec = getRirRecommendation(ex.name);
       const defW = rirRec.weight !== null ? rirRec.weight : (ex.sets?.[0]?.w ?? 20);
+      /* v3.9 — 이전 기록이 있으면(rirRec.weight !== null) 워킹 세트 무게는 무조건 defW(이전 기록 기반).
+         템플릿·루틴에 저장된 낡은 무게(예: 40×10 기록이 있는데 12kg)가 기준 중량을 덮어쓰지 못하게 한다.
+         opts.keepTemplateWeights === true(명시적 편집·'기록 따라하기')일 때만 템플릿 무게를 그대로 쓴다. */
+      const usePriorW = rirRec.weight !== null && !opts.keepTemplateWeights;
       return {
         name: ex.name,
         ...(ex.postureTag ? { postureTag: ex.postureTag, postureReason: ex.postureReason || '' } : {}),
-        sets: (ex.sets || []).map(s => ({ w: s.warm ? (s.w ?? 0) : (s.w ?? defW), r: s.r ?? 10, warm: !!s.warm, rir: typeof s.rir === 'number' ? s.rir : (state.prefs.targetRir || 2), done: false }))
+        sets: (ex.sets || []).map(s => ({ w: s.warm ? (s.w ?? 0) : (usePriorW ? defW : (s.w ?? defW)), r: s.r ?? 10, warm: !!s.warm, rir: typeof s.rir === 'number' ? s.rir : (state.prefs.targetRir || 2), done: false }))
       };
     })
   };
