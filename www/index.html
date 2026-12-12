@@ -3651,6 +3651,10 @@
         </div>
         <div class="cap" id="set-age-40-state" style="flex:1;line-height:1.55;color:var(--ink-2);"></div>
       </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+        <div class="cap" style="flex:1;color:var(--ink-2);line-height:1.5;">주 운동일수에 맞춰 분할 루틴을 다시 짭니다.</div>
+        <button type="button" class="badge b-volt" style="padding:6px 10px;font-size:11px;" onclick="openWeeklyDaysSheet()">주 <span id="set-weekly-days-val">4</span>회 변경 ›</button>
+      </div>
       <div class="cap" style="margin-top:8px;font-size:10.5px;color:var(--ink-3);line-height:1.55;">만 40세 이상이면 ① 근육 72~96시간 회복 ② 4~6주마다 힘줄·관절 디로딩 ③ 주 1일 완전 휴식 ④ 혈관·대사·수면 팁이 추천 루틴에 자동 반영됩니다.</div>
     </div>
 
@@ -8758,7 +8762,10 @@ function renderTrainTab() {
     </div>
     <div class="train-sec-head">
       <span class="h2">내 루틴</span>
-      <button type="button" class="cap" style="color:var(--volt-text);font-weight:600;" onclick="openOnboardingTutorial(1)">맞춤 추천 ›</button>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" class="badge b-volt" id="weekly-days-chip" style="padding:5px 9px;font-size:11px;" onclick="openWeeklyDaysSheet()">주 ${currentWeeklyDays()}회 ▾</button>
+        <button type="button" class="cap" style="color:var(--volt-text);font-weight:600;" onclick="openOnboardingTutorial(1)">맞춤 추천 ›</button>
+      </div>
     </div>`;
   document.getElementById('train-routine-list').innerHTML = trainTopActions + state.routines.map(rt => {
     const isRec = rt.id === rec.id;
@@ -9039,17 +9046,20 @@ function recDaysAgoISO(iso, todayIso) {
 function recSessionSets(w) {
   return (w.exercises || []).reduce((s, e) => s + (Array.isArray(e.sets) ? e.sets.length : (Number(e.sets) || 0)), 0);
 }
-function recBuildRecoveryClock40(ctx, todayIso) {
+function recBuildRecoveryClock40(ctx, todayIso, is40) {
+  const winD = is40 ? 28 : 56, winMaxD = is40 ? 42 : 84;
   const today = todayIso || todayISO();
   const ws = (state.workouts || []).filter(w => w && w.date);
   const inRange = (d0, d1) => ws.filter(w => { const d = recDaysAgoISO(w.date, today); return d >= d0 && d < d1; });
-  const w7 = inRange(0, 7), w28 = inRange(0, 28), w42 = inRange(0, 42);
+  const w7 = inRange(0, 7), w28 = inRange(0, winD), w42 = inRange(0, winMaxD);
   const trainDays7 = new Set(w7.map(w => w.date)).size;
   const sets7 = w7.reduce((s, w) => s + recSessionSets(w), 0);
-  const setsPrev21 = inRange(7, 28).reduce((s, w) => s + recSessionSets(w), 0) / 3;
+  const setsPrev21 = inRange(7, winD).reduce((s, w) => s + recSessionSets(w), 0) / Math.max(1, (winD - 7) / 7);
   const hardSessions28 = w28.filter(w => (w.exercises || []).some(e => Number(e.rir) <= 1 || Number(e.rir) === 0)).length;
   const deloadRecent = setsPrev21 > 0 && sets7 <= setsPrev21 * 0.6;
-  const deloadNeeded = !deloadRecent && (hardSessions28 >= 8 || w28.length >= 12 || w42.length >= 16);
+  const deloadNeeded = !deloadRecent && (is40
+    ? (hardSessions28 >= 8 || w28.length >= 10)
+    : (hardSessions28 >= 18 || w28.length >= 20 || w42.length >= 30));
   const restDayNeeded = trainDays7 >= 6;
   const muscleFresh = Object.keys(ctx.fatigue || {}).filter(m => (ctx.fatigue[m] || 0) < 25).length;
   const tips = [
@@ -9062,7 +9072,8 @@ function recBuildRecoveryClock40(ctx, todayIso) {
     muscleWindow: '72~96h',
     muscleHoursMin: 72, muscleHoursDefault: 84, muscleHoursMax: 96,
     trainDays7, sets7, hardSessions28, sessions28: w28.length,
-    deloadNeeded, deloadRecent, restDayNeeded, muscleFresh, tips
+    deloadNeeded, deloadRecent, restDayNeeded, muscleFresh, tips,
+    deloadWeeks: is40 ? '4~6주' : '8~12주', deloadWinDays: winD
   };
 }
 
@@ -9075,6 +9086,10 @@ function syncAge40UI() {
   if (st) st.textContent = a >= 40
     ? '40+ 4중 회복 시계 적용 중 (72~96h) · 근육 회복·디로딩·완전 휴식·혈관 팁이 추천에 반영됩니다.'
     : (a > 0 ? '기본 회복 로직 (40세 미만) · 48시간 기준으로 추천합니다.' : '나이를 입력하면 회복 시계가 자동으로 맞춰집니다.');
+  const wd = document.getElementById('set-weekly-days-val');
+  if (wd) wd.textContent = String(currentWeeklyDays());
+  const chip = document.getElementById('weekly-days-chip');
+  if (chip) chip.textContent = `주 ${currentWeeklyDays()}회 ▾`;
   const b = document.getElementById('set-age-40-badge');
   if (b) { b.textContent = a >= 40 ? '40+ 적용 중' : (a > 0 ? `${a}세` : '만 나이'); b.className = 'badge ' + (a >= 40 ? 'b-warn' : 'b-muted'); }
 }
@@ -9127,7 +9142,7 @@ function buildRecommendedWorkout() {
 
   const age40 = Number((state.inbody || {}).age) || 0;
   const is40 = age40 >= 40;
-  const clock40 = is40 ? recBuildRecoveryClock40(ctx, today) : null;
+  const clock40 = recBuildRecoveryClock40(ctx, today, is40);
   ctx.is40 = is40; ctx.age = age40; ctx.clock40 = clock40;
 
   const scored = REC_THEME_DEFS.map(theme => {
@@ -9195,10 +9210,12 @@ function buildRecommendedWorkout() {
   }
 
   const items = mainPicks.map((p, idx) => recBuildItem(p.name, theme, ctx, p.tag, idx === 0));
+  if (clock40.deloadNeeded) items.forEach(it => { it.hint = (it.hint ? it.hint + ' · ' : '') + '디로딩 주간 · 중량 35%↓'; });
 
   const badges = [];
   badges.push({ type: 'ok', text: `회복 완료 · ${theme.short} ${best.recovery}%` });
   if (is40) badges.push({ type: 'ok', text: '40+ 4중 회복 시계 · 72~96h' });
+  if (!is40 && clock40.deloadNeeded) badges.push({ type: 'warn', text: `디로딩 주간 권장 · ${clock40.deloadWeeks} 주기` });
   const tired = Object.keys(fatigue)
     .filter(m => (fatigue[m] || 0) >= 25 && theme.core.indexOf(m) < 0)
     .sort((a, b) => (fatigue[b] || 0) - (fatigue[a] || 0)).slice(0, 2);
@@ -9365,7 +9382,14 @@ function renderRecommendedPanel() {
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;">${badges}</div>
     </div>
-    ${(p.clock40 ? `<div class="card" style="padding:12px 13px;margin:0 0 10px;border-color:rgba(255,138,92,0.42);background:linear-gradient(160deg,rgba(255,138,92,0.14),rgba(255,138,92,0.02));">
+    ${(!p.is40 && p.clock40 && p.clock40.deloadNeeded) ? `<div class="card" style="padding:12px 13px;margin:0 0 10px;border-color:rgba(245,196,84,0.42);background:linear-gradient(160deg,rgba(245,196,84,0.14),rgba(245,196,84,0.02));">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+        <span style="font-size:13px;font-weight:800;color:var(--ink);">디로딩 주간 권장</span>
+        <span class="badge b-warn" style="font-size:10px;padding:3px 7px;">${p.clock40.deloadWeeks} 주기</span>
+      </div>
+      <div class="cap" style="font-size:11px;color:var(--ink-2);line-height:1.55;">최근 ${p.clock40.deloadWinDays}일 훈련 ${p.clock40.sessions28}회 · 최근 7일 디로딩 기록이 없습니다. 5~7일간 <b style="color:var(--ink);">중량 30~40%(약 35%) 낮춰</b> 힘줄·관절·신경계를 회복하세요.</div>
+    </div>` : ''}
+    ${(p.clock40 && p.is40 ? `<div class="card" style="padding:12px 13px;margin:0 0 10px;border-color:rgba(255,138,92,0.42);background:linear-gradient(160deg,rgba(255,138,92,0.14),rgba(255,138,92,0.02));">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px;">
         <span style="font-size:13px;font-weight:800;color:var(--ink);">40+ 4중 회복 시계</span>
         <span class="badge b-warn" style="font-size:10px;padding:3px 7px;">만 ${p.age}세 적용 중 · 72~96h</span>
@@ -11627,6 +11651,66 @@ function calcRecommendedStarterLoad(baseMale70, step, draft, exName = '', isComp
   const ageFactor = (Number(draft.age) || 28) >= 50 ? 0.85 : ((Number(draft.age) || 28) >= 40 ? 0.93 : 1.0);
   const expBoost = (cal && cal.fallbackExp) ? 1.12 : 1.0;
   return snap(baseMale70 * wFactor * gFactor * ageFactor * expBoost);
+}
+
+/* =========================================================================
+   SETARC v2.8 주 운동일수(주 2~6회) 변경 → 분할 루틴 재생성
+   ========================================================================= */
+function currentWeeklyDays() {
+  const ib = state.inbody || {};
+  const n = Number(ib.weeklyDays);
+  if (n >= 2 && n <= 6) return n;
+  const rl = Array.isArray(state.routines) ? state.routines.length : 0;
+  return (rl >= 2 && rl <= 6) ? rl : 4;
+}
+function weeklyDaysDraft(n) {
+  const ib = state.inbody || {};
+  return {
+    gender: ib.gender === 'F' ? 'F' : 'M',
+    age: Number(ib.age) || 28,
+    height: Number(ib.height) || (ib.gender === 'F' ? 162 : 175),
+    weight: Number(ib.weight) || (ib.gender === 'F' ? 55 : 72),
+    weeklyDays: n,
+    goal: state.prefs?.trainingGoal || 'hypertrophy',
+    hasExperience: ib.experience === 'experienced',
+    lifts: ib.lifts || {}
+  };
+}
+function openWeeklyDaysSheet() {
+  const cur = currentWeeklyDays();
+  const opts = [2, 3, 4, 5, 6].map(n => {
+    const on = n === cur;
+    return `<button type="button" class="seg-b ${on ? 'active' : ''}" style="min-height:44px;font-size:13.5px;font-weight:${on ? '800' : '600'};" onclick="applyWeeklyDays(${n})">주 ${n}회</button>`;
+  }).join('');
+  openSheet(`
+    <div style="text-align:left;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+        <h3 style="margin:0;font-size:19px;font-weight:800;">주 운동일수 변경</h3>
+        <span class="badge b-volt">현재 주 ${cur}회</span>
+      </div>
+      <p class="sub" style="margin:0 0 12px;line-height:1.6;">주 몇 회 운동할지 고르면 그 일수에 맞는 <b>분할 루틴이 새로 짜여</b> 내 루틴·추천 운동에 바로 반영됩니다. (${cur === 4 ? '주 4회는 상·하체 2분할' : '일수에 맞춰 무분할·PPL·상하체 등 자동 선택'})</p>
+      <div class="seg" style="grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:12px;">${opts}</div>
+      <div class="cap" style="font-size:10.5px;color:var(--ink-3);line-height:1.55;margin-bottom:12px;">선택하면 기존 루틴 구성이 새 분할로 교체됩니다. 직접 만든 루틴 이름·종목이 사라지므로, 보관이 필요하면 먼저 백업(설정 → 데이터)해 주세요.</div>
+      <button class="btn-out" style="width:100%;" onclick="closeSheet()">닫기</button>
+    </div>`);
+}
+function applyWeeklyDays(n) {
+  n = Number(n);
+  if (!n || n < 2 || n > 6) return;
+  let plan = null;
+  try { plan = generateRecommendedPlan(weeklyDaysDraft(n)); } catch (e) { plan = null; }
+  if (!plan || !Array.isArray(plan.routines) || !plan.routines.length) { showToast('루틴 생성에 실패했습니다. 잠시 후 다시 시도해 주세요'); return; }
+  state.inbody = state.inbody || {};
+  state.inbody.weeklyDays = n;
+  state.routines = plan.routines;
+  saveState();
+  closeSheet();
+  try { recPlan = buildRecommendedWorkout(); } catch (e) {}
+  try { renderToday(); } catch (e) {}
+  try { renderTrainTab(); } catch (e) {}
+  try { if (document.getElementById('fc-rec-body')) renderRecommendedPanel(); } catch (e) {}
+  try { syncSetupUI(); } catch (e) {}
+  showToast(`주 ${n}회 · ${plan.splitTitle} 루틴으로 새로 짰습니다`);
 }
 
 function generateRecommendedPlan(draft) {
