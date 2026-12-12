@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "4.0.0",
-  "versionCode": 40,
+  "version": "4.1.0",
+  "versionCode": 41,
   "private": true,
-  "description": "SETARC v4.0 (live-follow drag reorder: the routine card lifts out of its slot, tracks your finger 1:1 with translate3d while a dashed placeholder marks the drop slot and the page auto-scrolls near the screen edges, then Day 1~N badges and the home rail re-render with the saved order; weekly split generation, 113 dark silhouette illustrations, previous-record weight / estimated 1RM / RIR consistency)",
+  "description": "SETARC v4.1 (real gym weight units: free-weight barbell floor 20kg, Smith machine counterbalanced bar 10kg with plate-calculator bar presets, pin-stack machines locked to 5kg so 11.3kg can never appear; 7 accent themes - blue, cyan, lavender, pink, orange, monochrome, lime; live-follow drag reorder; weekly split generation; 113 dark silhouette illustrations)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
