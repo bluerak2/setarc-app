@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192-v14.png?v=13" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=13" />
-  <title>SETARC v4.0</title>
+  <title>SETARC v4.1</title>
   <style>
     /* =======================================================================
        SETARC v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
@@ -2457,7 +2457,7 @@
       box-shadow: 0 0 0 3px var(--volt-soft);
     }
 
-    /* 5-Theme Swatch Picker Grid in Settings */
+    /* 7-Theme Swatch Picker Grid in Settings (v4.1) */
     .accent-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -2577,6 +2577,355 @@
       --teal-done: rgba(15, 107, 153, 0.09);
       --teal-border: rgba(15, 107, 153, 0.28);
       --on-comp: #ffffff;
+    }
+
+    /* =========================================================================
+       SETARC v4.1 — 7 ACCENT THEMES
+       블루(기본, cobalt) · 시안(cyan) · 라벤더(lavender) · 핑크(pink)
+       · 오렌지(orange) · 모노크롬(mono) · 라임(lime)
+       ========================================================================= */
+    /* 6) ICE CYAN (Dark) */
+    body.accent-cyan {
+      --bg: #0d1416;
+      --bg-2: #111a1d;
+      --surface: #141e22;
+      --surface-grad: linear-gradient(180deg, rgba(226, 247, 255, 0.036) 0%, rgba(226, 247, 255, 0) 100%);
+      --surface-2: #1b272c;
+      --surface-3: #24333a;
+      --cockpit-bg: linear-gradient(180deg, #1b2a30 0%, #131d21 100%);
+      --hud-bg: linear-gradient(180deg, #1b2a30 0%, #131d21 100%);
+      --dock-bg: rgba(16, 24, 27, 0.92);
+
+      --ink: #eef7fa;
+      --ink-2: #aebfc7;
+      --ink-3: #8c9ea6;
+      --border: rgba(226, 247, 255, 0.075);
+      --border-hi: rgba(226, 247, 255, 0.14);
+      --border-strong: rgba(226, 247, 255, 0.13);
+
+      --volt: #22d3ee;
+      --volt-hover: #06b6d4;
+      --volt-text: #67e8f9;
+      --volt-soft: rgba(34, 211, 238, 0.14);
+      --volt-border: rgba(34, 211, 238, 0.34);
+      --on-brand: #08252b;
+
+      --teal: #22d3ee;
+      --teal-text: #67e8f9;
+      --teal-soft: rgba(34, 211, 238, 0.16);
+      --teal-done: rgba(34, 211, 238, 0.13);
+      --teal-border: rgba(34, 211, 238, 0.32);
+      --on-comp: #08252b;
+      --red-text: #f28b94;
+
+      --cal-v1: rgba(34, 211, 238, 0.16);
+      --cal-v2: rgba(34, 211, 238, 0.35);
+      --cal-v3: rgba(34, 211, 238, 0.64);
+      --cal-v4: #22d3ee;
+      --cal-v3-ink: #08252b;
+      --cal-v4-ink: #08252b;
+
+      --shadow-card: 0 1px 0 rgba(226, 247, 255, 0.045) inset, 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+    /* 6-L) ICE CYAN (Light) */
+    body.theme-light.accent-cyan {
+      --bg: #eef8fa;
+      --bg-2: #ffffff;
+      --surface: #ffffff;
+      --surface-grad: none;
+      --surface-2: #e2f0f4;
+      --surface-3: #d3e6ec;
+      --cockpit-bg: #ffffff;
+      --hud-bg: #ffffff;
+      --dock-bg: rgba(255, 255, 255, 0.94);
+
+      --ink: #0d1c21;
+      --ink-2: #3f5760;
+      --ink-3: #566d76;
+      --border: rgba(13, 28, 33, 0.07);
+      --border-hi: #ffffff;
+      --border-strong: rgba(13, 28, 33, 0.13);
+
+      --volt: #0891b2;
+      --volt-hover: #0e7490;
+      --volt-text: #0e7490;
+      --volt-soft: rgba(8, 145, 178, 0.10);
+      --volt-border: rgba(8, 145, 178, 0.28);
+      --on-brand: #ffffff;
+
+      --teal: #0891b2;
+      --teal-text: #0e7490;
+      --teal-soft: rgba(8, 145, 178, 0.10);
+      --teal-done: rgba(8, 145, 178, 0.09);
+      --teal-border: rgba(8, 145, 178, 0.28);
+      --on-comp: #ffffff;
+
+      --cal-v1: rgba(8, 145, 178, 0.14);
+      --cal-v2: rgba(8, 145, 178, 0.34);
+      --cal-v3: rgba(8, 145, 178, 0.66);
+      --cal-v4: #0891b2;
+      --cal-v3-ink: #ffffff;
+      --cal-v4-ink: #ffffff;
+
+      --shadow-card: 0 2px 6px rgba(13, 28, 33, 0.045), 0 8px 22px rgba(13, 28, 33, 0.04);
+    }
+
+    /* 7) CORAL ORANGE (Dark) — 경고/타겟 레드(#ef4444)와 분명히 다른 주황 */
+    body.accent-orange {
+      --bg: #141110;
+      --bg-2: #1a1614;
+      --surface: #1f1a17;
+      --surface-grad: linear-gradient(180deg, rgba(255, 240, 230, 0.036) 0%, rgba(255, 240, 230, 0) 100%);
+      --surface-2: #29221e;
+      --surface-3: #342b25;
+      --cockpit-bg: linear-gradient(180deg, #28201c 0%, #1d1815 100%);
+      --hud-bg: linear-gradient(180deg, #28201c 0%, #1d1815 100%);
+      --dock-bg: rgba(26, 22, 19, 0.92);
+
+      --ink: #f8f1ec;
+      --ink-2: #c6b3a6;
+      --ink-3: #a69184;
+      --border: rgba(255, 240, 230, 0.075);
+      --border-hi: rgba(255, 240, 230, 0.14);
+      --border-strong: rgba(255, 240, 230, 0.13);
+
+      --volt: #fb923c;
+      --volt-hover: #f97316;
+      --volt-text: #fdba74;
+      --volt-soft: rgba(251, 146, 60, 0.15);
+      --volt-border: rgba(251, 146, 60, 0.34);
+      --on-brand: #1a1005;
+
+      --teal: #fb923c;
+      --teal-text: #fdba74;
+      --teal-soft: rgba(251, 146, 60, 0.16);
+      --teal-done: rgba(251, 146, 60, 0.13);
+      --teal-border: rgba(253, 186, 116, 0.32);
+      --on-comp: #1a1005;
+      --red-text: #f48a8a;
+
+      --cal-v1: rgba(251, 146, 60, 0.16);
+      --cal-v2: rgba(251, 146, 60, 0.35);
+      --cal-v3: rgba(251, 146, 60, 0.64);
+      --cal-v4: #fb923c;
+      --cal-v3-ink: #1a1005;
+      --cal-v4-ink: #1a1005;
+
+      --shadow-card: 0 1px 0 rgba(255, 240, 230, 0.045) inset, 0 4px 14px rgba(0, 0, 0, 0.24);
+    }
+    /* 7-L) CORAL ORANGE (Light) */
+    body.theme-light.accent-orange {
+      --bg: #f8f3ef;
+      --bg-2: #ffffff;
+      --surface: #ffffff;
+      --surface-grad: none;
+      --surface-2: #f2e9e2;
+      --surface-3: #e8dbd1;
+      --cockpit-bg: #ffffff;
+      --hud-bg: #ffffff;
+      --dock-bg: rgba(255, 255, 255, 0.94);
+
+      --ink: #1c1512;
+      --ink-2: #54463d;
+      --ink-3: #6d5c51;
+      --border: rgba(28, 21, 18, 0.07);
+      --border-hi: #ffffff;
+      --border-strong: rgba(28, 21, 18, 0.13);
+
+      --volt: #ea580c;
+      --volt-hover: #c2410c;
+      --volt-text: #c2410c;
+      --volt-soft: rgba(234, 88, 12, 0.10);
+      --volt-border: rgba(234, 88, 12, 0.28);
+      --on-brand: #ffffff;
+
+      --teal: #ea580c;
+      --teal-text: #c2410c;
+      --teal-soft: rgba(234, 88, 12, 0.10);
+      --teal-done: rgba(234, 88, 12, 0.09);
+      --teal-border: rgba(234, 88, 12, 0.28);
+      --on-comp: #ffffff;
+
+      --cal-v1: rgba(234, 88, 12, 0.14);
+      --cal-v2: rgba(234, 88, 12, 0.34);
+      --cal-v3: rgba(234, 88, 12, 0.66);
+      --cal-v4: #ea580c;
+      --cal-v3-ink: #ffffff;
+      --cal-v4-ink: #ffffff;
+
+      --shadow-card: 0 2px 6px rgba(28, 21, 18, 0.045), 0 8px 22px rgba(28, 21, 18, 0.04);
+    }
+
+    /* 8) STEEL MONOCHROME (Dark) */
+    body.accent-mono {
+      --bg: #0f1115;
+      --bg-2: #14171c;
+      --surface: #181b21;
+      --surface-grad: linear-gradient(180deg, rgba(232, 238, 246, 0.036) 0%, rgba(232, 238, 246, 0) 100%);
+      --surface-2: #21252c;
+      --surface-3: #2b3038;
+      --cockpit-bg: linear-gradient(180deg, #1f242b 0%, #171a20 100%);
+      --hud-bg: linear-gradient(180deg, #1f242b 0%, #171a20 100%);
+      --dock-bg: rgba(18, 21, 26, 0.92);
+
+      --ink: #f2f4f7;
+      --ink-2: #b7bec9;
+      --ink-3: #939ba7;
+      --border: rgba(232, 238, 246, 0.08);
+      --border-hi: rgba(232, 238, 246, 0.15);
+      --border-strong: rgba(232, 238, 246, 0.14);
+
+      --volt: #cbd5e1;
+      --volt-hover: #b6c2d1;
+      --volt-text: #e2e8f0;
+      --volt-soft: rgba(203, 213, 225, 0.14);
+      --volt-border: rgba(203, 213, 225, 0.34);
+      --on-brand: #0f172a;
+
+      --teal: #94a3b8;
+      --teal-text: #cbd5e1;
+      --teal-soft: rgba(148, 163, 184, 0.16);
+      --teal-done: rgba(148, 163, 184, 0.13);
+      --teal-border: rgba(203, 213, 225, 0.32);
+      --on-comp: #0f172a;
+      --red-text: #f28b94;
+
+      --cal-v1: rgba(203, 213, 225, 0.16);
+      --cal-v2: rgba(203, 213, 225, 0.35);
+      --cal-v3: rgba(203, 213, 225, 0.64);
+      --cal-v4: #cbd5e1;
+      --cal-v3-ink: #0f172a;
+      --cal-v4-ink: #0f172a;
+
+      --shadow-card: 0 1px 0 rgba(232, 238, 246, 0.05) inset, 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+    /* 8-L) STEEL MONOCHROME (Light) */
+    body.theme-light.accent-mono {
+      --bg: #f2f4f7;
+      --bg-2: #ffffff;
+      --surface: #ffffff;
+      --surface-grad: none;
+      --surface-2: #e8ebf0;
+      --surface-3: #dbe0e7;
+      --cockpit-bg: #ffffff;
+      --hud-bg: #ffffff;
+      --dock-bg: rgba(255, 255, 255, 0.94);
+
+      --ink: #12161c;
+      --ink-2: #47505c;
+      --ink-3: #5f6875;
+      --border: rgba(18, 22, 28, 0.07);
+      --border-hi: #ffffff;
+      --border-strong: rgba(18, 22, 28, 0.13);
+
+      --volt: #475569;
+      --volt-hover: #334155;
+      --volt-text: #334155;
+      --volt-soft: rgba(71, 85, 105, 0.10);
+      --volt-border: rgba(71, 85, 105, 0.28);
+      --on-brand: #ffffff;
+
+      --teal: #475569;
+      --teal-text: #334155;
+      --teal-soft: rgba(71, 85, 105, 0.10);
+      --teal-done: rgba(71, 85, 105, 0.09);
+      --teal-border: rgba(71, 85, 105, 0.28);
+      --on-comp: #ffffff;
+
+      --cal-v1: rgba(71, 85, 105, 0.14);
+      --cal-v2: rgba(71, 85, 105, 0.34);
+      --cal-v3: rgba(71, 85, 105, 0.66);
+      --cal-v4: #475569;
+      --cal-v3-ink: #ffffff;
+      --cal-v4-ink: #ffffff;
+
+      --shadow-card: 0 2px 6px rgba(18, 22, 28, 0.045), 0 8px 22px rgba(18, 22, 28, 0.04);
+    }
+
+    /* 9) NEON LIME (Dark) */
+    body.accent-lime {
+      --bg: #101410;
+      --bg-2: #161b16;
+      --surface: #1a201a;
+      --surface-grad: linear-gradient(180deg, rgba(238, 255, 226, 0.036) 0%, rgba(238, 255, 226, 0) 100%);
+      --surface-2: #232a22;
+      --surface-3: #2d362b;
+      --cockpit-bg: linear-gradient(180deg, #212a20 0%, #181d17 100%);
+      --hud-bg: linear-gradient(180deg, #212a20 0%, #181d17 100%);
+      --dock-bg: rgba(19, 24, 18, 0.92);
+
+      --ink: #f3f7ef;
+      --ink-2: #b9c4b2;
+      --ink-3: #96a28e;
+      --border: rgba(238, 255, 226, 0.075);
+      --border-hi: rgba(238, 255, 226, 0.14);
+      --border-strong: rgba(238, 255, 226, 0.13);
+
+      --volt: #a3e635;
+      --volt-hover: #84cc16;
+      --volt-text: #bef264;
+      --volt-soft: rgba(163, 230, 53, 0.14);
+      --volt-border: rgba(163, 230, 53, 0.34);
+      --on-brand: #0f172a;
+
+      --teal: #a3e635;
+      --teal-text: #bef264;
+      --teal-soft: rgba(163, 230, 53, 0.16);
+      --teal-done: rgba(163, 230, 53, 0.13);
+      --teal-border: rgba(190, 242, 100, 0.32);
+      --on-comp: #0f172a;
+      --red-text: #f28b94;
+
+      --cal-v1: rgba(163, 230, 53, 0.16);
+      --cal-v2: rgba(163, 230, 53, 0.35);
+      --cal-v3: rgba(163, 230, 53, 0.64);
+      --cal-v4: #a3e635;
+      --cal-v3-ink: #0f172a;
+      --cal-v4-ink: #0f172a;
+
+      --shadow-card: 0 1px 0 rgba(238, 255, 226, 0.045) inset, 0 4px 14px rgba(0, 0, 0, 0.24);
+    }
+    /* 9-L) NEON LIME (Light) */
+    body.theme-light.accent-lime {
+      --bg: #f3f7ee;
+      --bg-2: #ffffff;
+      --surface: #ffffff;
+      --surface-grad: none;
+      --surface-2: #e9f0e0;
+      --surface-3: #dde7d0;
+      --cockpit-bg: #ffffff;
+      --hud-bg: #ffffff;
+      --dock-bg: rgba(255, 255, 255, 0.94);
+
+      --ink: #161c11;
+      --ink-2: #4a5642;
+      --ink-3: #647058;
+      --border: rgba(22, 28, 17, 0.07);
+      --border-hi: #ffffff;
+      --border-strong: rgba(22, 28, 17, 0.13);
+
+      --volt: #65a30d;
+      --volt-hover: #4d7c0f;
+      --volt-text: #4d7c0f;
+      --volt-soft: rgba(101, 163, 13, 0.10);
+      --volt-border: rgba(101, 163, 13, 0.28);
+      --on-brand: #ffffff;
+
+      --teal: #65a30d;
+      --teal-text: #4d7c0f;
+      --teal-soft: rgba(101, 163, 13, 0.10);
+      --teal-done: rgba(101, 163, 13, 0.09);
+      --teal-border: rgba(101, 163, 13, 0.28);
+      --on-comp: #ffffff;
+
+      --cal-v1: rgba(101, 163, 13, 0.14);
+      --cal-v2: rgba(101, 163, 13, 0.34);
+      --cal-v3: rgba(101, 163, 13, 0.66);
+      --cal-v4: #65a30d;
+      --cal-v3-ink: #ffffff;
+      --cal-v4-ink: #ffffff;
+
+      --shadow-card: 0 2px 6px rgba(22, 28, 17, 0.045), 0 8px 22px rgba(22, 28, 17, 0.04);
     }
 
     .chk-pill.on {
@@ -3803,7 +4152,7 @@
       <div>
         <h1 class="h1">설정</h1>
       </div>
-      <span class="badge b-muted num" id="setup-ver-pill">v4.0</span>
+      <span class="badge b-muted num" id="setup-ver-pill">v4.1</span>
     </div>
 
     <!-- 0. 프로필 (만 나이 → 40+ 4중 회복 시계) -->
@@ -3894,10 +4243,12 @@
       <div class="cap" style="margin-bottom:7px;color:var(--ink);font-weight:600;">포인트 컬러</div>
       <div class="accent-grid" id="set-accent-seg">
         <button type="button" class="accent-swatch-btn span-2" data-accent="cobalt" onclick="setAccentTheme('cobalt')"><span class="swatch-circle" style="background:#3b7af5;"></span><span>블루 (기본)</span><span class="acc-chk">✓</span></button>
-        <button type="button" class="accent-swatch-btn" data-accent="teal" onclick="setAccentTheme('teal')"><span class="swatch-circle" style="background:#6dd5cb;"></span><span>틸</span><span class="acc-chk">✓</span></button>
+        <button type="button" class="accent-swatch-btn" data-accent="cyan" onclick="setAccentTheme('cyan')"><span class="swatch-circle" style="background:#22d3ee;"></span><span>시안</span><span class="acc-chk">✓</span></button>
         <button type="button" class="accent-swatch-btn" data-accent="lavender" onclick="setAccentTheme('lavender')"><span class="swatch-circle" style="background:#bca6f5;"></span><span>라벤더</span><span class="acc-chk">✓</span></button>
         <button type="button" class="accent-swatch-btn" data-accent="pink" onclick="setAccentTheme('pink')"><span class="swatch-circle" style="background:#f2a2bc;"></span><span>핑크</span><span class="acc-chk">✓</span></button>
-        <button type="button" class="accent-swatch-btn" data-accent="amber" onclick="setAccentTheme('amber')"><span class="swatch-circle" style="background:#f5b041;"></span><span>앰버</span><span class="acc-chk">✓</span></button>
+        <button type="button" class="accent-swatch-btn" data-accent="orange" onclick="setAccentTheme('orange')"><span class="swatch-circle" style="background:#fb923c;"></span><span>오렌지</span><span class="acc-chk">✓</span></button>
+        <button type="button" class="accent-swatch-btn" data-accent="mono" onclick="setAccentTheme('mono')"><span class="swatch-circle" style="background:#cbd5e1;"></span><span>모노크롬</span><span class="acc-chk">✓</span></button>
+        <button type="button" class="accent-swatch-btn" data-accent="lime" onclick="setAccentTheme('lime')"><span class="swatch-circle" style="background:#a3e635;"></span><span>라임</span><span class="acc-chk">✓</span></button>
       </div>
 
       <div class="cap" style="margin-bottom:6px;color:var(--ink);font-weight:600;">화면 모드</div>
@@ -4075,7 +4426,7 @@
     </nav>
   </div>
 <script>
-const APP_VERSION = '4.0';
+const APP_VERSION = '4.1';
 const APP_BUILD_DATE = '2026.12.12';
 const APP_EDITION = 'free_store'; // 100% Free · Play Store Submission Ready (No Ads, No IAP)
 const LEGAL_URLS = {
@@ -4111,7 +4462,7 @@ function openLegalDocumentSheet(kind) {
         <div class="card" style="background:var(--surface-2);padding:13px 14px;font-size:12.5px;line-height:1.65;color:var(--ink-2);">
           <div><b style="color:var(--ink);">1. 일반 피트니스 참고 목적 (비의료 고지)</b><br/>본 앱에서 제공하는 운동 루틴, 중량·RIR 추천, 체성분 연동 가이드, 수분·단백질 및 유산소 제안은 <b>일반 피트니스 참고용이며 의학적 진단·치료·처방을 대체하지 않습니다.</b></div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">2. 안전 및 책임</b><br/>관절 통증, 어지러움, 심혈관·근골격계 기저질환이 있는 경우 운동을 중단하고 전문 의료진과 상담하세요. 모든 운동 수행의 최종 중량·강도 선택은 사용자 본인의 책임하에 안전하게 진행해야 합니다.</div>
-          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v4.0은 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
+          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v4.1은 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">4. 데이터 백업</b><br/>모든 기록은 기기 내부에만 저장되므로 기기 변경·초기화 전 설정의 JSON 백업 기능을 이용해 직접 보관해 주세요.</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
@@ -5061,15 +5412,15 @@ const EXERCISE_DB = {
   '스미스 인클라인 벤치 프레스': { primary: ['가슴'], secondary: ['어깨', '삼두'], step: 5, fig: 'incline_smith', cue: '스미스 궤적에 맞춰 윗가슴에 수직 저항이 실리도록 천천히 내렸다 밉니다.' },
   '인클라인 덤벨 프레스': { primary: ['가슴'], secondary: ['어깨', '삼두'], step: 2, fig: 'incline_db', cue: '윗가슴의 긴장을 유지하며 덤벨을 쇄골 위쪽으로 포물선을 그리듯 밀어줍니다.' },
   '디클라인 벤치 프레스': { primary: ['가슴'], secondary: ['삼두'], step: 5, fig: 'decline_bench', cue: '아랫가슴 라인으로 바를 내렸다가 어깨가 말리지 않게 밀어 올립니다.' },
-  '체스트 프레스 머신': { primary: ['가슴'], secondary: ['삼두', '어깨'], step: 2.5, fig: 'chest_press_m', cue: '시트를 손잡이가 가슴 중앙(유두선) 높이에 오게 맞추고 등받이에 견갑을 붙입니다. 손목이 꺾이지 않게 밀어내고, 되돌릴 때 손잡이가 어깨선보다 뒤로 넘어가지 않는 범위에서 3초간 늘립니다.' },
-  '인클라인 체스트 프레스 머신': { primary: ['가슴'], secondary: ['어깨', '삼두'], step: 2.5, fig: 'inc_chest_m', cue: '등받이에 상체를 밀착하고 윗가슴에 집중해 사선 위로 밀어냅니다.' },
-  '펙 플라이 머신': { primary: ['가슴'], secondary: [], step: 2.5, fig: 'pec_fly_m', cue: '시트 높이를 손잡이가 가슴 중앙에 오게 맞추고 팔꿈치를 살짝 굽힌 채 모읍니다. 어깨가 앞으로 말리지 않게 어깨뼈를 뒤로 고정하고, 모은 지점에서 1초 조인 뒤 팔이 뒤로 넘어가지 않는 범위까지 늘립니다.' },
+  '체스트 프레스 머신': { primary: ['가슴'], secondary: ['삼두', '어깨'], step: 5, fig: 'chest_press_m', cue: '시트를 손잡이가 가슴 중앙(유두선) 높이에 오게 맞추고 등받이에 견갑을 붙입니다. 손목이 꺾이지 않게 밀어내고, 되돌릴 때 손잡이가 어깨선보다 뒤로 넘어가지 않는 범위에서 3초간 늘립니다.' },
+  '인클라인 체스트 프레스 머신': { primary: ['가슴'], secondary: ['어깨', '삼두'], step: 5, fig: 'inc_chest_m', cue: '등받이에 상체를 밀착하고 윗가슴에 집중해 사선 위로 밀어냅니다.' },
+  '펙 플라이 머신': { primary: ['가슴'], secondary: [], step: 5, fig: 'pec_fly_m', cue: '시트 높이를 손잡이가 가슴 중앙에 오게 맞추고 팔꿈치를 살짝 굽힌 채 모읍니다. 어깨가 앞으로 말리지 않게 어깨뼈를 뒤로 고정하고, 모은 지점에서 1초 조인 뒤 팔이 뒤로 넘어가지 않는 범위까지 늘립니다.' },
   '덤벨 플라이': { primary: ['가슴'], secondary: [], step: 1, fig: 'db_fly', cue: '이완 하단에서 팔꿈치를 살짝 굽혀 이두·어깨 부담을 줄이고, 모을 때 펴며 가슴 최대 신장·수축을 노립니다. (이완 3초)' },
   '인클라인 덤벨 플라이': { primary: ['가슴'], secondary: ['어깨'], step: 1, fig: 'incline_fly', cue: '30도 경사에서 하단 팔꿈치를 살짝 굽혀 윗가슴을 끝까지 늘리고 2~3초 버티며 내려갑니다.' },
   '케이블 크로스오버': { primary: ['가슴'], secondary: [], step: 2.5, fig: 'cable_cross', cue: '상체를 살짝 숙여 케이블을 가슴 앞에서 모아주며 1초간 수축합니다.' },
   '로우 케이블 플라이': { primary: ['가슴'], secondary: ['어깨'], step: 1.25, fig: 'low_cable_fly', cue: '하단 케이블을 아래에서 쇄골 앞쪽으로 쓸어 올리며 윗가슴을 수축합니다.' },
   '딥스': { primary: ['가슴', '삼두'], secondary: ['어깨'], step: 2.5, fig: 'dips', cue: '상체를 살짝 앞으로 기울여 팔꿈치가 90도가 될 때까지 천천히 내려갑니다.' },
-  '어시스트 딥스': { primary: ['가슴', '삼두'], secondary: ['어깨'], step: 2.5, fig: 'dip_assist', cue: '보조 무게를 설정하고 무릎을 패드에 댄 채 평행봉을 잡습니다. 상체를 세운 상태로 팔꿈치가 90도가 될 때까지 내렸다가, 삼두로 밀어 올려 팔꿈치를 펴 1초 정지합니다.' },
+  '어시스트 딥스': { primary: ['가슴', '삼두'], secondary: ['어깨'], step: 5, fig: 'dip_assist', cue: '보조 무게를 설정하고 무릎을 패드에 댄 채 평행봉을 잡습니다. 상체를 세운 상태로 팔꿈치가 90도가 될 때까지 내렸다가, 삼두로 밀어 올려 팔꿈치를 펴 1초 정지합니다.' },
   '중량 딥스': { primary: ['가슴', '삼두'], secondary: ['어깨'], step: 2.5, fig: 'dip_weight', cue: '벨트에 원판을 걸고 반동 없이 천천히 내려갔다 힘차게 밀어 올립니다.' },
   '푸쉬업': { primary: ['가슴'], secondary: ['삼두', '어깨', '복근'], step: 0, fig: 'pushup', cue: '몸을 일직선으로 유지하며 가슴이 바닥에 스칠 때까지 내렸다 밀어냅니다.' },
   '랜드마인 프레스': { primary: ['가슴', '어깨'], secondary: ['삼두'], step: 5, fig: 'landmine_press', cue: '바벨 끝을 양손으로 잡고 윗가슴에서 사선 위로 밀어 올립니다.' },
@@ -5080,14 +5431,14 @@ const EXERCISE_DB = {
   '중량 풀업': { primary: ['광배'], secondary: ['이두', '전완'], step: 2.5, fig: 'pullup_weight', cue: '딥벨트에 원판을 걸고 반동 없이 견갑 하강부터 시작해 수직으로 당깁니다.' },
   '뉴트럴그립 풀업': { primary: ['광배'], secondary: ['이두', '전완'], step: 0, fig: 'pullup_neutral', cue: '손바닥이 마주 보는 그립으로 어깨 부담을 줄이며 광배를 깊게 수축합니다.' },
   '어시스트 풀 업': { primary: ['광배'], secondary: ['이두', '전완'], step: 5, fig: 'pullup_assist', cue: '보조 카운터웨이트 핀을 빼서 체중을 덜어 주고, 무릎을 패드에 대고 오버핸드로 넓게 잡습니다. 가슴을 바 쪽으로 끌어올린다는 느낌으로 견갑을 먼저 내린 뒤 당기고, 내려갈 때 팔을 완전히 펴 광배를 늘립니다.' },
-  '랫 풀다운': { primary: ['광배'], secondary: ['이두', '승모'], step: 2.5, fig: 'pulldown_wide', cue: '무릎 패드 아래에 허벅지를 고정하고 가슴을 살짝 들어 바를 쇄골 앞까지 당깁니다. 팔이 아니라 팔꿈치를 아래로 찍어 누른다는 느낌으로 광배를 수축하고, 올라갈 때 어깨가 귀까지 올라가지 않게 합니다.' },
-  '언더그립 랫 풀다운': { primary: ['광배'], secondary: ['이두'], step: 2.5, fig: 'pulldown_under', cue: '어깨 너비 언더그립으로 팔꿈치를 몸통 가까이 붙여 하부 광배를 수축합니다.' },
-  '맥그립 랫 풀다운': { primary: ['광배', '승모'], secondary: ['이두'], step: 2.5, fig: 'pulldown_mag', cue: '전완 개입을 줄이는 맥그립으로 광배 중앙~하부를 끝까지 조여줍니다.' },
-  '원암 랫 풀다운': { primary: ['광배'], secondary: ['이두', '승모'], step: 2.5, fig: 'onearm_pulldown', cue: '팔을 올릴 때 몸통을 반대쪽으로 살짝 기울여 광배 하부까지 끝까지 늘리고, 당길 때 같은 쪽으로 약간 접어 수축합니다. (이완 2~3초)' },
-  '와이드 그립 케이블 로우': { primary: ['승모', '광배'], secondary: ['어깨', '이두'], step: 2.5, fig: 'wide_cable_row', cue: '넓은 그립으로 가슴 위~명치 방향으로 수평 외전하며 등 상부와 견갑의 쫀쫀한 수축·신장을 느낍니다.' },
+  '랫 풀다운': { primary: ['광배'], secondary: ['이두', '승모'], step: 5, fig: 'pulldown_wide', cue: '무릎 패드 아래에 허벅지를 고정하고 가슴을 살짝 들어 바를 쇄골 앞까지 당깁니다. 팔이 아니라 팔꿈치를 아래로 찍어 누른다는 느낌으로 광배를 수축하고, 올라갈 때 어깨가 귀까지 올라가지 않게 합니다.' },
+  '언더그립 랫 풀다운': { primary: ['광배'], secondary: ['이두'], step: 5, fig: 'pulldown_under', cue: '어깨 너비 언더그립으로 팔꿈치를 몸통 가까이 붙여 하부 광배를 수축합니다.' },
+  '맥그립 랫 풀다운': { primary: ['광배', '승모'], secondary: ['이두'], step: 5, fig: 'pulldown_mag', cue: '전완 개입을 줄이는 맥그립으로 광배 중앙~하부를 끝까지 조여줍니다.' },
+  '원암 랫 풀다운': { primary: ['광배'], secondary: ['이두', '승모'], step: 5, fig: 'onearm_pulldown', cue: '팔을 올릴 때 몸통을 반대쪽으로 살짝 기울여 광배 하부까지 끝까지 늘리고, 당길 때 같은 쪽으로 약간 접어 수축합니다. (이완 2~3초)' },
+  '와이드 그립 케이블 로우': { primary: ['승모', '광배'], secondary: ['어깨', '이두'], step: 5, fig: 'wide_cable_row', cue: '넓은 그립으로 가슴 위~명치 방향으로 수평 외전하며 등 상부와 견갑의 쫀쫀한 수축·신장을 느낍니다.' },
   '켈소 슈러그': { primary: ['승모'], secondary: ['광배'], step: 5, fig: 'kelso_shrug', cue: '체스트 서포티드 패드에 가슴을 대고 팔꿈치를 편 채 날개뼈(견갑)만 척추 쪽으로 모아 1초 정지합니다. (이완 3초)' },
-  '시티드 케이블 로우': { primary: ['광배', '승모'], secondary: ['이두', '척추기립근'], step: 2.5, fig: 'seated_cable_row', cue: '발판에 양발을 대고 허리를 곧게 세운 채, 팔꿈치를 몸통 옆으로 붙여 그립을 배꼽 쪽으로 당깁니다. 상체 반동 없이 견갑을 모아 1초 정지하고, 되돌릴 때 등이 길게 늘어나게 합니다.' },
-  '시티드 로우 머신': { primary: ['광배', '승모'], secondary: ['이두'], step: 2.5, fig: 'seated_row_m', cue: '가슴 패드에 상체를 고정하고 발판에 발을 겁니다. 팔꿈치를 뒤로 깊게 빼며 손잡이를 배꼽 쪽으로 당겨 광배를 1초 조이고, 어깨가 앞으로 말리는 지점까지 천천히 되돌립니다.' },
+  '시티드 케이블 로우': { primary: ['광배', '승모'], secondary: ['이두', '척추기립근'], step: 5, fig: 'seated_cable_row', cue: '발판에 양발을 대고 허리를 곧게 세운 채, 팔꿈치를 몸통 옆으로 붙여 그립을 배꼽 쪽으로 당깁니다. 상체 반동 없이 견갑을 모아 1초 정지하고, 되돌릴 때 등이 길게 늘어나게 합니다.' },
+  '시티드 로우 머신': { primary: ['광배', '승모'], secondary: ['이두'], step: 5, fig: 'seated_row_m', cue: '가슴 패드에 상체를 고정하고 발판에 발을 겁니다. 팔꿈치를 뒤로 깊게 빼며 손잡이를 배꼽 쪽으로 당겨 광배를 1초 조이고, 어깨가 앞으로 말리는 지점까지 천천히 되돌립니다.' },
   '하이 로우 머신': { primary: ['광배', '승모'], secondary: ['이두'], step: 5, fig: 'high_row_m', cue: '상단 피벗 레버의 손잡이를 머리 위 사선으로 잡고 가슴 패드에 상체를 붙입니다. 팔꿈치를 아래·뒤로 끌어내리듯 당겨 광배 상부와 등 중앙을 수축하고, 손잡이가 다시 위로 올라가는 구간을 끝까지 통제합니다.' },
   '로우 로우 머신': { primary: ['광배', '승모'], secondary: ['이두'], step: 5, fig: 'low_row_m', cue: '가슴 패드에 상체를 대고 발판에 양발을 고정한 채, 손잡이를 허리 옆으로 수평하게 당깁니다. 반동 없이 팔꿈치를 뒤로 보내 광배 하부를 1초 조이고, 어깨가 앞으로 빠지는 지점까지 천천히 되돌립니다.' },
   '티바 로우': { primary: ['광배', '승모'], secondary: ['이두', '척추기립근'], step: 5, fig: 'tbar_row', cue: '고관절을 접어 상체를 고정하고 바를 명치~배꼽 쪽으로 힘차게 당깁니다.' },
@@ -5106,14 +5457,14 @@ const EXERCISE_DB = {
   '스미스 머신 오버헤드 프레스': { primary: ['어깨'], secondary: ['삼두'], step: 5, fig: 'smith_ohp_stand', cue: '전완이 바닥과 수직이 되도록 유지하며 전면·측면 삼각근으로 밀어냅니다.' },
   '덤벨 숄더 프레스': { primary: ['어깨'], secondary: ['삼두'], step: 2, fig: 'db_sp', cue: '귀 높이에서 덤벨을 수직으로 밀되 상단에서 과하게 부딪히지 않게 유지합니다.' },
   '아놀드 프레스': { primary: ['어깨'], secondary: ['삼두'], step: 2, fig: 'arnold_press', cue: '손바닥이 얼굴을 향한 상태에서 회전하며 밀어 올려 전면·측면 어깨를 고루 자극합니다.' },
-  '숄더 프레스 머신': { primary: ['어깨'], secondary: ['삼두'], step: 2.5, fig: 'machine_sp', cue: '손잡이가 귀 높이에 오게 시트를 맞추고 등받이에 허리를 붙입니다. 손목이 꺾이지 않게 수직으로 밀어 올리고, 내릴 때 어깨가 으쓱 올라가지 않는 높이에서 멈춥니다.' },
-  '머신 레터럴 레이즈': { primary: ['어깨'], secondary: ['승모'], step: 2.5, fig: 'lat_machine', cue: '시트 높이를 어깨 축과 손잡이 축이 맞게 조절하고 팔꿈치를 살짝 굽힙니다. 승모 힘을 빼고 팔꿈치로 옆 벽을 민다는 느낌으로 어깨 높이까지만 올린 뒤 1초 정지합니다.' },
+  '숄더 프레스 머신': { primary: ['어깨'], secondary: ['삼두'], step: 5, fig: 'machine_sp', cue: '손잡이가 귀 높이에 오게 시트를 맞추고 등받이에 허리를 붙입니다. 손목이 꺾이지 않게 수직으로 밀어 올리고, 내릴 때 어깨가 으쓱 올라가지 않는 높이에서 멈춥니다.' },
+  '머신 레터럴 레이즈': { primary: ['어깨'], secondary: ['승모'], step: 5, fig: 'lat_machine', cue: '시트 높이를 어깨 축과 손잡이 축이 맞게 조절하고 팔꿈치를 살짝 굽힙니다. 승모 힘을 빼고 팔꿈치로 옆 벽을 민다는 느낌으로 어깨 높이까지만 올린 뒤 1초 정지합니다.' },
   '덤벨 레터럴 레이즈': { primary: ['어깨'], secondary: ['승모'], step: 1, fig: 'lat_db', cue: '팔을 살짝 앞으로(견갑면) 둔 상태에서 덤벨을 멀리 던지듯 측면으로 들어올립니다.' },
   '케이블 레터럴 레이즈': { primary: ['어깨'], secondary: [], step: 1.25, fig: 'lat_cable', cue: '하단 케이블의 지속 저항을 느끼며 한 팔씩 천천히 측면 삼각근을 수축합니다.' },
   '이지바 프론트 레이즈': { primary: ['어깨'], secondary: [], step: 5, fig: 'front_ez', cue: '반동을 줄이고 전면 삼각근으로 바를 눈높이까지 천천히 들어 올립니다.' },
   '덤벨 프론트 레이즈': { primary: ['어깨'], secondary: [], step: 1, fig: 'front_db', cue: '양팔 또는 교대로 덤벨을 정면 어깨 높이까지 천천히 들어 올립니다.' },
   '플레이트 프론트 레이즈': { primary: ['어깨'], secondary: [], step: 2.5, fig: 'front_plate', cue: '원판 양옆을 잡고 팔을 뻗어 눈높이까지 올리며 전면 어깨에 집중합니다.' },
-  '리버스 펙 덱 플라이': { primary: ['어깨'], secondary: ['승모'], step: 2.5, fig: 'rev_pec', cue: '가슴을 패드에 대고 앉아 손잡이를 잡고, 팔을 바깥·뒤로 길게 벌려 후면 삼각근을 수축합니다. 승모가 개입해 어깨가 으쓱 올라가지 않게 하고, 돌아올 때 3초간 버티며 늘려줍니다.' },
+  '리버스 펙 덱 플라이': { primary: ['어깨'], secondary: ['승모'], step: 5, fig: 'rev_pec', cue: '가슴을 패드에 대고 앉아 손잡이를 잡고, 팔을 바깥·뒤로 길게 벌려 후면 삼각근을 수축합니다. 승모가 개입해 어깨가 으쓱 올라가지 않게 하고, 돌아올 때 3초간 버티며 늘려줍니다.' },
   '펙 덱 리어 델트': { primary: ['어깨'], secondary: ['승모'], step: 2.5, fig: 'rev_pec2', cue: '손목을 곧게 펴고 후면 삼각근의 긴장을 유지하며 천천히 되돌아옵니다.' },
   '벤트오버 덤벨 리어 델트 레이즈': { primary: ['어깨'], secondary: ['승모'], step: 1, fig: 'bent_rear', cue: '상체를 깊게 숙이고 팔을 옆뒤로 벌려 후면 삼각근만 고립해 수축합니다.' },
   '리버스 케이블 플라이': { primary: ['어깨'], secondary: ['승모'], step: 1.25, fig: 'rev_cable', cue: '상단 케이블을 교차해 잡고 대각선 뒤로 벌리며 후면 어깨를 자극합니다.' },
@@ -5136,7 +5487,7 @@ const EXERCISE_DB = {
   '덤벨 런지': { primary: ['대퇴사두', '엉덩이'], secondary: ['햄스트링'], step: 2, fig: 'db_lunge', cue: '양손에 덤벨을 들고 한 발씩 앞으로 내디뎌 양 무릎이 90도가 되게 앉습니다.' },
   '워킹 런지': { primary: ['대퇴사두', '엉덩이'], secondary: ['햄스트링'], step: 2, fig: 'walk_lunge', cue: '상체를 세우고 앞발 뒤꿈치로 바닥을 밀어내며 앞으로 걸어 나갑니다.' },
   '스텝 업': { primary: ['엉덩이', '대퇴사두'], secondary: ['햄스트링'], step: 2, fig: 'step_up', cue: '박스 위에 한 발을 올리고 뒷발 반동 없이 앞다리 둔근 힘으로 올라섭니다.' },
-  '머신 레그 익스텐션': { primary: ['대퇴사두'], secondary: [], step: 2.5, fig: 'leg_ext', cue: '무릎 회전축과 머신 축을 맞추고 발목 패드를 정강이 하단에 겁니다. 엉덩이를 붙인 채 발끝을 당겨 대퇴사두로 끝까지 펴고 1초 정지, 내릴 때 2~3초 천천히 버팁니다.' },
+  '머신 레그 익스텐션': { primary: ['대퇴사두'], secondary: [], step: 5, fig: 'leg_ext', cue: '무릎 회전축과 머신 축을 맞추고 발목 패드를 정강이 하단에 겁니다. 엉덩이를 붙인 채 발끝을 당겨 대퇴사두로 끝까지 펴고 1초 정지, 내릴 때 2~3초 천천히 버팁니다.' },
   '레그 익스텐션': { primary: ['대퇴사두'], secondary: [], step: 2.5, fig: 'leg_ext', cue: '엉덩이가 뜨지 않게 손잡이를 잡고 대퇴사두를 끝까지 쥐어짜줍니다.' },
   '컨벤셔널 데드리프트': { primary: ['햄스트링', '엉덩이', '척추기립근'], secondary: ['광배', '승모', '전완'], step: 5, fig: 'deadlift_conv', cue: '정강이에 바벨을 붙이고 복압을 채운 뒤 바닥을 발로 밀어내며 수직으로 뽑아 올립니다.' },
   '스모 데드리프트': { primary: ['엉덩이', '대퇴사두', '햄스트링'], secondary: ['척추기립근', '전완'], step: 5, fig: 'deadlift_sumo', cue: '발을 넓게 벌리고 발끝을 바깥으로 열어 상체를 세운 채 수직으로 들어 올립니다.' },
@@ -5146,9 +5497,9 @@ const EXERCISE_DB = {
   '덤벨 루마니안 데드리프트': { primary: ['햄스트링', '엉덩이'], secondary: ['척추기립근'], step: 2, fig: 'rdl_db', cue: '덤벨을 허벅지 옆~앞으로 스치듯 내리며 햄스트링의 깊은 신전을 느낍니다.' },
   '굿모닝': { primary: ['햄스트링', '척추기립근'], secondary: ['엉덩이'], step: 5, fig: 'goodmorning', cue: '바벨을 등에 메고 가슴을 연 채 고관절을 접어 햄스트링의 깊은 신장 저항을 느낍니다.' },
   '글루트 햄 레이즈': { primary: ['햄스트링', '엉덩이'], secondary: ['척추기립근'], step: 0, fig: 'ghr', cue: '상체를 일직선으로 유지하며 햄스트링으로 3초간 버티며 내려갔다 뒤꿈치로 패드를 밀며 올라옵니다.' },
-  '머신 시티드 레그 컬': { primary: ['햄스트링'], secondary: [], step: 2.5, fig: 'seated_curl', cue: '고관절이 접힌 앉은 자세로 허벅지 패드를 꽉 누르고, 등받이에 허리를 붙인 채 뒤꿈치로 패드를 감아올립니다. 수축 지점에서 2초 버티고 3초간 천천히 펴서 햄스트링을 최대한 늘립니다.' },
-  '시티드 레그 컬': { primary: ['햄스트링'], secondary: [], step: 2.5, fig: 'seated_curl', cue: '앉은 자세에서 햄스트링 최대 신장을 유지하며 2~3초 천천히 펴고 강하게 감아올립니다.' },
-  '라잉 레그 컬': { primary: ['햄스트링'], secondary: [], step: 2.5, fig: 'lying_curl', cue: '엎드려 무릎이 머신 축에 오게 하고 발목 패드를 걸어 뒤꿈치를 엉덩이 쪽으로 감아올립니다. 골반이 뜨지 않게 복부에 힘을 주고, 수축 1초·이완 3초로 통제합니다.' },
+  '머신 시티드 레그 컬': { primary: ['햄스트링'], secondary: [], step: 5, fig: 'seated_curl', cue: '고관절이 접힌 앉은 자세로 허벅지 패드를 꽉 누르고, 등받이에 허리를 붙인 채 뒤꿈치로 패드를 감아올립니다. 수축 지점에서 2초 버티고 3초간 천천히 펴서 햄스트링을 최대한 늘립니다.' },
+  '시티드 레그 컬': { primary: ['햄스트링'], secondary: [], step: 5, fig: 'seated_curl', cue: '앉은 자세에서 햄스트링 최대 신장을 유지하며 2~3초 천천히 펴고 강하게 감아올립니다.' },
+  '라잉 레그 컬': { primary: ['햄스트링'], secondary: [], step: 5, fig: 'lying_curl', cue: '엎드려 무릎이 머신 축에 오게 하고 발목 패드를 걸어 뒤꿈치를 엉덩이 쪽으로 감아올립니다. 골반이 뜨지 않게 복부에 힘을 주고, 수축 1초·이완 3초로 통제합니다.' },
   '스탠딩 레그 컬': { primary: ['햄스트링'], secondary: [], step: 2.5, fig: 'standing_curl', cue: '한 다리씩 골반을 고정하고 반동 없이 뒤꿈치를 엉덩이 쪽으로 감아올립니다.' },
   '힙 쓰러스트': { primary: ['엉덩이'], secondary: ['햄스트링'], step: 5, fig: 'hip_thrust_bb', cue: '턱을 당긴 채 뒤꿈치로 밀어 골반을 수평까지 들어 올리며 둔근을 강하게 수축합니다.' },
   '힙 쓰러스트 머신': { primary: ['엉덩이'], secondary: ['햄스트링'], step: 5, fig: 'hip_thrust_m', cue: '등 상부를 패드에 대고 힙 패드·벨트를 골반에 밀착한 뒤, 발판에 양발을 어깨너비로 두고 무릎을 90도로 굽힙니다. 뒤꿈치로 밀어 골반을 수평까지 올려 둔근을 1초 조이고, 내릴 때 허리가 꺾이지 않게 천천히 내립니다.' },
@@ -5164,7 +5515,7 @@ const EXERCISE_DB = {
   '바벨 컬 (이지바)': { primary: ['이두'], secondary: ['전완'], step: 5, fig: 'ez_curl', cue: '손목 부담이 적은 이지바로 팔꿈치가 뒤로 빠지지 않게 유지하며 수축합니다.' },
   '덤벨 바이셉 컬': { primary: ['이두'], secondary: ['전완'], step: 1, fig: 'db_curl', cue: '팔꿈치를 옆구리에 고정하고 새끼손가락을 살짝 바깥으로 돌리며 수축합니다.' },
   '인클라인 덤벨 컬': { primary: ['이두'], secondary: ['전완'], step: 1, fig: 'incline_curl', cue: '팔을 몸통 뒤로 두고 팔꿈치 뒤 패드에 가볍게 기대면 신장 구간 저항이 극대화됩니다. (이완 3초)' },
-  '프리처 컬 머신': { primary: ['이두'], secondary: ['전완'], step: 2.5, fig: 'preacher_m', cue: '겨드랑이를 패드 상단에 밀착하고 반동 없이 이두근으로만 끝까지 접어줍니다.' },
+  '프리처 컬 머신': { primary: ['이두'], secondary: ['전완'], step: 5, fig: 'preacher_m', cue: '겨드랑이를 패드 상단에 밀착하고 반동 없이 이두근으로만 끝까지 접어줍니다.' },
   '이지바 프리처 컬': { primary: ['이두'], secondary: ['전완'], step: 5, fig: 'preacher_ez', cue: '프리처 벤치에 팔을 고정해 이두 하부~중앙의 팽팽한 긴장을 유지합니다.' },
   '컨센트레이션 컬': { primary: ['이두'], secondary: [], step: 1, fig: 'concentration', cue: '팔꿈치를 허벅지 안쪽에 대고 완전히 고립한 채 이두 봉우리를 짜냅니다.' },
   '스파이더 컬': { primary: ['이두'], secondary: ['전완'], step: 1, fig: 'spider_curl', cue: '인클라인 벤치에 가슴을 대고 엎드려 수축 정점에서 이두에 최대 부하를 줍니다.' },
@@ -5194,9 +5545,9 @@ const EXERCISE_DB = {
   '버티컬 레그 레이즈': { primary: ['복근'], secondary: [], step: 0, fig: 'vert_leg', cue: '다리만 들지 말고 골반을 가슴 쪽으로 말아 올린다는 느낌으로 하복부를 수축합니다.' },
   '캡틴스 체어 레그 레이즈': { primary: ['복근'], secondary: [], step: 0, fig: 'captains', cue: '등받이에 허리를 밀착하고 반동 없이 무릎·다리를 천천히 말아 올립니다.' },
   '라잉 레그 레이즈': { primary: ['복근'], secondary: [], step: 0, fig: 'lying_leg', cue: '허리가 바닥에서 뜨지 않게 누른 채 다리를 천천히 내렸다 올립니다.' },
-  '케이블 크런치': { primary: ['복근'], secondary: [], step: 2.5, fig: 'cable_crunch', cue: '엉덩이를 고정한 채 명치를 배꼽 쪽으로 말아주며 복직근을 수축합니다.' },
+  '케이블 크런치': { primary: ['복근'], secondary: [], step: 5, fig: 'cable_crunch', cue: '엉덩이를 고정한 채 명치를 배꼽 쪽으로 말아주며 복직근을 수축합니다.' },
   '크런치': { primary: ['복근'], secondary: [], step: 0, fig: 'crunch', cue: '허리는 바닥에 붙이고 날개뼈가 떨어질 정도만 상체를 둥글게 말아 올립니다.' },
-  '머신 크런치': { primary: ['복근'], secondary: [], step: 2.5, fig: 'machine_crunch', cue: '팔 힘이 아닌 복근으로 상체를 둥글게 말아 내리며 수축합니다.' },
+  '머신 크런치': { primary: ['복근'], secondary: [], step: 5, fig: 'machine_crunch', cue: '팔 힘이 아닌 복근으로 상체를 둥글게 말아 내리며 수축합니다.' },
   '디클라인 크런치': { primary: ['복근'], secondary: [], step: 0, fig: 'decline_crunch', cue: '경사 벤치에서 발을 고정하고 상체를 천천히 내렸다 복근 힘으로 말아 올립니다.' },
   '바이시클 크런치': { primary: ['복근'], secondary: [], step: 0, fig: 'bicycle', cue: '반대쪽 팔꿈치와 무릎을 교차하며 복직근과 복사근을 동시에 자극합니다.' },
   '플랭크': { primary: ['복근', '척추기립근'], secondary: [], step: 0, fig: 'plank', cue: '머리부터 발뒤꿈치까지 일직선을 유지하며 복부와 엉덩이에 계속 힘을 줍니다.' },
@@ -5206,7 +5557,7 @@ const EXERCISE_DB = {
   '백 익스텐션': { primary: ['척추기립근'], secondary: ['엉덩이', '햄스트링'], step: 2.5, fig: 'back_ext', cue: '허리를 과신전하지 말고 일직선까지만 올라오며 엉덩이와 기립근을 조입니다.' },
   // ===== v1.4 추가 종목 (Claude + GPT 2026 근거 기반 한국 헬스장 실전 티어 반영) =====
   '인클라인 바벨 벤치 프레스': { primary: ['가슴'], secondary: ['어깨', '삼두'], step: 5, fig: 'incline_bb', cue: '30도 경사 벤치에서 쇄골 아래 윗가슴 라인으로 바벨을 컨트롤해 내렸다 밀어 올립니다.' },
-  '수렴형 머신 체스트 프레스': { primary: ['가슴'], secondary: ['삼두', '어깨'], step: 2.5, fig: 'chest_press_m', cue: '안으로 모아지는 수렴 궤적을 따라 어깨를 내리고 대흉근을 끝까지 신장·수축합니다. (해머/플레이트 로디드)' },
+  '수렴형 머신 체스트 프레스': { primary: ['가슴'], secondary: ['삼두', '어깨'], step: 5, fig: 'chest_press_m', cue: '안으로 모아지는 수렴 궤적을 따라 어깨를 내리고 대흉근을 끝까지 신장·수축합니다. (해머/플레이트 로디드)' },
   '시티드 케이블 체스트 플라이': { primary: ['가슴'], secondary: ['어깨'], step: 2.5, fig: 'cable_cross', cue: '벤치에 등을 고정해 흔들림을 없애고, 케이블로 대흉근 최대 신장 구간부터 안쪽까지 일정한 장력으로 모아줍니다.' },
   '케이블 프레스 어라운드': { primary: ['가슴'], secondary: ['어깨'], step: 1.25, fig: 'cable_cross', cue: '한 팔씩 케이블을 몸통 중앙 너머까지 밀어 모아 대흉근 안쪽 최대 수축을 이끌어냅니다.' },
   '디클라인 덤벨 프레스': { primary: ['가슴'], secondary: ['삼두'], step: 2, fig: 'decline_bench', cue: '디클라인 벤치에서 하부 가슴 라인으로 덤벨을 깊게 내렸다 수직으로 밀어 올립니다.' },
@@ -5214,8 +5565,8 @@ const EXERCISE_DB = {
   '중량 푸쉬업': { primary: ['가슴'], secondary: ['삼두', '어깨', '복근'], step: 2.5, fig: 'pushup', cue: '등에 원판이나 중량 조끼를 얹고 코어를 일직선으로 유지하며 가슴에 강한 부하를 줍니다.' },
   '하이투로우 케이블 플라이': { primary: ['가슴'], secondary: ['어깨'], step: 2.5, fig: 'cable_cross', cue: '상단 케이블을 대각선 아래 배꼽 앞쪽으로 모아 하부 대흉근을 집중 수축합니다.' },
   '플로어 프레스': { primary: ['가슴', '삼두'], secondary: ['어깨'], step: 5, fig: 'barbell_bench', cue: '바닥에 누워 팔꿈치가 바닥에 닿을 때까지만 내려 어깨 부담을 줄이고 중간~상단 밀기 힘을 키웁니다.' },
-  '뉴트럴 그립 랫 풀다운': { primary: ['광배'], secondary: ['이두', '승모'], step: 2.5, fig: 'pulldown_mag', cue: '손바닥이 마주 보는 뉴트럴(패러렐) 그립으로 팔꿈치를 몸통 앞쪽 아래로 찍어 내려 광배를 깊게 자극합니다.' },
-  '하프 닐링 원암 랫 풀다운': { primary: ['광배'], secondary: ['이두', '복근'], step: 2.5, fig: 'onearm_pulldown', cue: '한쪽 무릎을 꿇고 케이블을 대각선 위에서 옆구리로 당겨 광배 최대 신장과 수축을 정밀하게 공략합니다.' },
+  '뉴트럴 그립 랫 풀다운': { primary: ['광배'], secondary: ['이두', '승모'], step: 5, fig: 'pulldown_mag', cue: '손바닥이 마주 보는 뉴트럴(패러렐) 그립으로 팔꿈치를 몸통 앞쪽 아래로 찍어 내려 광배를 깊게 자극합니다.' },
+  '하프 닐링 원암 랫 풀다운': { primary: ['광배'], secondary: ['이두', '복근'], step: 5, fig: 'onearm_pulldown', cue: '한쪽 무릎을 꿇고 케이블을 대각선 위에서 옆구리로 당겨 광배 최대 신장과 수축을 정밀하게 공략합니다.' },
   '원암 덤벨 로우': { primary: ['광배', '승모'], secondary: ['이두'], step: 2, fig: 'seal_row', cue: '벤치에 한 손과 무릎을 고정해 허리 부담을 줄이고, 덤벨을 골반 방향으로 호를 그리듯 당깁니다.' },
   '메도우즈 로우': { primary: ['광배', '승모'], secondary: ['이두', '어깨'], step: 5, fig: 'tbar_row', cue: '랜드마인(바벨 코너) 바 끝을 오버그립으로 잡고 한 팔씩 사선 뒤로 당겨 등 상부와 광배를 강하게 자극합니다.' },
   '크로스바디 랫 풀어라운드': { primary: ['광배'], secondary: ['이두'], step: 2.5, fig: 'onearm_pulldown', cue: '케이블을 몸 앞을 가로질러 대각선으로 당겨 광배근의 주행 방향과 정확히 일치하는 신장·수축을 만듭니다.' },
@@ -5257,7 +5608,7 @@ const EXERCISE_DB = {
   '덤벨 프리처 컬': { primary: ['이두'], secondary: ['전완'], step: 1, fig: 'preacher_ez', cue: '프리처 패드에 한 팔씩 겨드랑이를 고정하고 이완 하단까지 천천히 늘렸다 이두 힘으로만 감아올립니다.' },
   '프리처 해머 컬': { primary: ['이두', '전완'], secondary: [], step: 1, fig: 'preacher_ez', cue: '프리처 벤치에서 뉴트럴(해머) 그립으로 수행해 반동 없이 상완근과 완요골근을 두껍게 키웁니다.' },
   '크로스바디 해머 컬': { primary: ['이두', '전완'], secondary: [], step: 1, fig: 'hammer_db', cue: '덤벨을 반대쪽 가슴 앞쪽으로 대각선으로 감아 올려 상완근과 전완 외측을 집중 공략합니다.' },
-  '바이셉스 컬 머신': { primary: ['이두'], secondary: ['전완'], step: 2.5, fig: 'preacher_m', cue: '겨드랑이를 패드 상단에 밀착하고 팔꿈치를 회전축에 맞춥니다. 어깨를 고정한 채 이두로만 감아올려 1초 조이고, 내릴 때 팔꿈치가 완전히 펴지기 직전까지 3초간 버팁니다.' },
+  '바이셉스 컬 머신': { primary: ['이두'], secondary: ['전완'], step: 5, fig: 'preacher_m', cue: '겨드랑이를 패드 상단에 밀착하고 팔꿈치를 회전축에 맞춥니다. 어깨를 고정한 채 이두로만 감아올려 1초 조이고, 내릴 때 팔꿈치가 완전히 펴지기 직전까지 3초간 버팁니다.' },
   '라잉 덤벨 컬': { primary: ['이두'], secondary: ['전완'], step: 1, fig: 'incline_curl', cue: '벤치에 누워 팔을 아래로 늘어뜨린 상태에서 감아 올려 이두 신장 구간에 강한 저항을 겁니다.' },
   '조트만 컬': { primary: ['이두', '전완'], secondary: [], step: 1, fig: 'db_curl', cue: '올릴 때는 언더그립으로 이두를 수축하고, 상단에서 오버그립으로 돌려 천천히 내리며 전완까지 자극합니다.' },
   '드래그 컬': { primary: ['이두'], secondary: ['전완'], step: 2.5, fig: 'bb_curl', cue: '바벨을 몸통에 스치듯 붙인 채 팔꿈치를 뒤로 빼며 끌어올려 전면 어깨 개입을 줄입니다.' },
@@ -5266,7 +5617,7 @@ const EXERCISE_DB = {
   '덤벨 스컬 크러셔': { primary: ['삼두'], secondary: [], step: 1, fig: 'skullcrusher', cue: '양손 덤벨로 팔꿈치 각도를 자연스럽게 유지하며 귀 옆까지 깊게 내렸다 펴 삼두 전체를 자극합니다.' },
   '스미스 JM 프레스': { primary: ['삼두'], secondary: ['가슴'], step: 5, fig: 'close_bench', cue: '클로즈그립 벤치와 스컬크러셔의 중간 궤적으로 턱~목 위로 내렸다 밀어 삼두에 고중량 과부하를 줍니다.' },
   '케이블 트라이셉 킥백': { primary: ['삼두'], secondary: [], step: 1.25, fig: 'db_kickback', cue: '덤벨과 달리 수축 끝 지점까지 일정한 케이블 장력이 걸려 삼두 장두·외측두 최대 수축에 유리합니다.' },
-  '머신 딥스': { primary: ['삼두', '가슴'], secondary: ['어깨'], step: 2.5, fig: 'dip_assist', cue: '시트에 앉아 상체를 곧게 세우고 손잡이를 아래로 밀어 어깨 부담 없이 삼두를 집중 공략합니다.' },
+  '머신 딥스': { primary: ['삼두', '가슴'], secondary: ['어깨'], step: 5, fig: 'dip_assist', cue: '시트에 앉아 상체를 곧게 세우고 손잡이를 아래로 밀어 어깨 부담 없이 삼두를 집중 공략합니다.' },
   '벤치 딥스': { primary: ['삼두'], secondary: ['어깨'], step: 0, fig: 'dips', cue: '벤치 끝에 손을 짚고 내려갔다 밀어 올립니다. 어깨가 앞쪽으로 말리지 않게 적정 깊이만 사용하세요.' },
   '다이아몬드 푸쉬업': { primary: ['삼두'], secondary: ['가슴', '어깨'], step: 0, fig: 'pushup', cue: '양손 엄지와 검지로 다이아몬드 모양을 만들고 팔꿈치를 몸통 가까이 붙여 삼두 힘으로 밀어냅니다.' },
   '리버스 그립 푸쉬다운': { primary: ['삼두'], secondary: [], step: 2.5, fig: 'tri_push_bar', cue: '언더그립(손바닥이 위)으로 케이블 바를 아래로 밀어 삼두 내측두를 집중 자극합니다.' },
@@ -5285,11 +5636,11 @@ const EXERCISE_DB = {
   // ===== v3.5 추가 — 실제 헬스장 플레이트/핀 로드 기구 =====
   '리니어 로우': { primary: ['광배', '승모'], secondary: ['이두'], step: 5, fig: 'linear_row', cue: '레일 위 캐리지를 따라 두 손잡이를 가슴 옆~배꼽으로 수평하게 당깁니다. 무릎 패드에 한쪽 무릎을 대고 발판에 반대발을 고정해 허리 부담을 줄이고, 날개뼈를 아래로 모아 1초 정지한 뒤 천천히 되돌립니다.' },
   '핵 슬라이드': { primary: ['대퇴사두'], secondary: ['엉덩이'], step: 5, fig: 'hack_slide', cue: '등·골반을 경사 등판에 완전히 밀착하고 어깨 패드 아래에 몸을 고정한 채, 발판에 양발을 어깨너비로 나란히 둡니다. 숨을 내쉬며 무릎을 펴 올라가고, 들이쉬며 무릎이 발끝 방향으로 향하게 허리가 말리기 전까지 내려갑니다.' },
-  '시티드 레그 프레스': { primary: ['대퇴사두'], secondary: ['엉덩이'], step: 2.5, fig: 'seated_leg_press', cue: '등을 등받이에 붙이고 시트를 허리·골반이 밀착되는 깊이로 맞춘 뒤, 발판 중앙에 양발을 어깨너비로 둡니다. 발뒤꿈치로 발판을 밀어 무릎을 펴되 끝에서 완전히 잠그지 말고, 되돌릴 때 3초간 버티며 대퇴사두를 늘려줍니다.' },
+  '시티드 레그 프레스': { primary: ['대퇴사두'], secondary: ['엉덩이'], step: 5, fig: 'seated_leg_press', cue: '등을 등받이에 붙이고 시트를 허리·골반이 밀착되는 깊이로 맞춘 뒤, 발판 중앙에 양발을 어깨너비로 둡니다. 발뒤꿈치로 발판을 밀어 무릎을 펴되 끝에서 완전히 잠그지 말고, 되돌릴 때 3초간 버티며 대퇴사두를 늘려줍니다.' },
   '몬스터 글루트 머신': { primary: ['엉덩이'], secondary: [], step: 5, fig: 'monster_glute', cue: '등을 세우고 앉아 양발을 발판에 고정한 뒤, 무릎 바깥 패드를 힘으로 벌려 엉덩이 바깥쪽(중둔근)을 수축합니다. 상체를 젖히거나 반동을 쓰지 말고, 벌린 지점에서 1초 정지 후 천천히 모아줍니다.' },
   '바이킹 프레스': { primary: ['어깨'], secondary: ['삼두'], step: 5, fig: 'viking_press', cue: '양발을 어깨너비로 두고 서서 두 레버 손잡이를 가슴 높이에서 잡고, 복부에 힘을 준 채 사선 위로 밀어 올립니다. 내릴 때 손잡이가 어깨 높이 아래로 떨어지지 않게 컨트롤해 어깨 긴장을 유지합니다.' },
-  '미드 로우 머신': { primary: ['광배', '승모'], secondary: ['이두'], step: 2.5, fig: 'mid_row_m', cue: '가슴 패드에 상체를 붙이고 손잡이가 명치 높이에 오게 시트를 맞춥니다. 수직 손잡이를 팔꿈치로 뒤 벽을 민다는 느낌으로 당겨 등 중앙을 1초 조인 뒤, 날개뼈가 앞으로 늘어나는 지점까지 천천히 되돌립니다.' },
-  '시티드 롱풀 머신': { primary: ['광배'], secondary: ['이두', '승모'], step: 2.5, fig: 'seated_long_pull', cue: '등받이에 상체를 고정하고 머리 위 앞쪽의 긴 손잡이를 잡아 팔을 길게 뻗습니다. 팔꿈치를 옆구리 아래로 끌어내리듯 가슴 옆까지 당기고, 광배가 길게 늘어난 시작 자세로 2초간 버티며 돌아갑니다.' },
+  '미드 로우 머신': { primary: ['광배', '승모'], secondary: ['이두'], step: 5, fig: 'mid_row_m', cue: '가슴 패드에 상체를 붙이고 손잡이가 명치 높이에 오게 시트를 맞춥니다. 수직 손잡이를 팔꿈치로 뒤 벽을 민다는 느낌으로 당겨 등 중앙을 1초 조인 뒤, 날개뼈가 앞으로 늘어나는 지점까지 천천히 되돌립니다.' },
+  '시티드 롱풀 머신': { primary: ['광배'], secondary: ['이두', '승모'], step: 5, fig: 'seated_long_pull', cue: '등받이에 상체를 고정하고 머리 위 앞쪽의 긴 손잡이를 잡아 팔을 길게 뻗습니다. 팔꿈치를 옆구리 아래로 끌어내리듯 가슴 옆까지 당기고, 광배가 길게 늘어난 시작 자세로 2초간 버티며 돌아갑니다.' },
   '인클라인 숄더 프레스 콤보': { primary: ['어깨', '가슴'], secondary: ['삼두'], step: 2.5, fig: 'incline_shoulder_combo', cue: '등받이에 상체를 붙이고 손잡이가 어깨 옆~쇄골 높이에 오게 시트를 맞춥니다. 손목이 꺾이지 않게 사선 위로 밀어 올리고, 내릴 때 어깨가 으쓱 올라가지 않는 범위에서 천천히 멈춥니다.' },
 };
 
@@ -6123,9 +6474,53 @@ function openRirExplainSheet() {
 
 let plateCalcTargetKg = 60;
 let plateCalcBarKg = 20;
-function openPlateCalcSheet(targetKg, barKg) {
-  plateCalcTargetKg = Math.max(0, Number(targetKg) || 60);
-  if (typeof barKg === 'number') plateCalcBarKg = barKg;
+let plateCalcBarKey = 'free20';
+let plateCalcExName = '';
+const PLATE_BAR_PRESETS = [
+  { key: 'free20', kg: 20, label: '표준 바벨 20kg' },
+  { key: 'smith10', kg: 10, label: '스미스(균형추) 10kg' },
+  { key: 'smith15', kg: 15, label: '스미스 15kg' },
+  { key: 'smith20', kg: 20, label: '무거운 스미스 20kg' },
+  { key: 'ez10', kg: 10, label: 'EZ바 10kg' }
+];
+function getPlateCalcMinTarget() {
+  if (isFreeBarbellEx(plateCalcExName)) return Math.max(plateCalcBarKg, FREE_BARBELL_MIN_KG);
+  return plateCalcBarKg;
+}
+function openPlateCalcSheet(targetKg, barKg, exName) {
+  plateCalcExName = (typeof exName === 'string') ? exName : '';
+  if (typeof barKg === 'number' && barKg > 0) {
+    plateCalcBarKg = barKg;
+    plateCalcBarKey = isSmithMachineEx(plateCalcExName) ? ('smith' + (barKg === 15 || barKg === 20 ? barKg : 10)) : 'free20';
+  } else if (isSmithMachineEx(plateCalcExName)) {
+    plateCalcBarKg = getSmithBarKg();
+    plateCalcBarKey = 'smith' + plateCalcBarKg;
+  } else if (/이지바|EZ바/.test(plateCalcExName)) {
+    plateCalcBarKg = 10;
+    plateCalcBarKey = 'ez10';
+  } else {
+    plateCalcBarKg = FREE_BARBELL_MIN_KG;
+    plateCalcBarKey = 'free20';
+  }
+  const minT = getPlateCalcMinTarget();
+  const t = Number(targetKg);
+  plateCalcTargetKg = Math.max(minT, isFinite(t) && t > 0 ? Math.round(t * 10) / 10 : minT + 20);
+  renderPlateCalcSheet();
+}
+function selectPlateBarPreset(key) {
+  const pr = PLATE_BAR_PRESETS.find(p => p.key === key);
+  if (!pr) return;
+  plateCalcBarKg = pr.kg;
+  plateCalcBarKey = pr.key;
+  if (pr.key.indexOf('smith') === 0) { try { setSmithBarKg(pr.kg); } catch (e) {} }
+  const minT = getPlateCalcMinTarget();
+  if (!(plateCalcTargetKg > minT)) plateCalcTargetKg = minT;
+  renderPlateCalcSheet();
+}
+function setPlateCalcTarget(v) {
+  const minT = getPlateCalcMinTarget();
+  const t = Number(v);
+  plateCalcTargetKg = Math.max(minT, isFinite(t) ? t : minT);
   renderPlateCalcSheet();
 }
 function renderPlateCalcSheet() {
@@ -6150,21 +6545,26 @@ function renderPlateCalcSheet() {
   const sideHtml = picked.length
     ? picked.map(p => `<div class="plate-disc" style="width:${p.w>=10?18:15}px;height:${p.h}px;background:${p.c};">${p.w}</div>`).join('')
     : `<span class="cap">빈 바벨 (${plateCalcBarKg}kg)</span>`;
+  const minT = getPlateCalcMinTarget();
+  const kindNote = isFreeBarbellEx(plateCalcExName)
+    ? `프리웨이트 올림픽 바벨 · 최저 ${FREE_BARBELL_MIN_KG}kg`
+    : (isSmithMachineEx(plateCalcExName) ? `스미스 머신 · 기본 ${SMITH_BAR_DEFAULT_KG}kg(균형추)` : '기종에 맞게 빈 바 무게를 고르세요');
   openSheet(`
     <div style="text-align:left;">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
         <h3 style="margin:0;font-size:19px;font-weight:700;">원판 계산기</h3>
         <span class="badge b-volt num">총 ${actualTotal}kg</span>
       </div>
-      <p class="sub" style="margin:0 0 12px;">바벨 한쪽에 끼울 원판 조합을 자동으로 계산해 드립니다.</p>
+      <p class="sub" style="margin:0 0 10px;">바벨 한쪽에 끼울 원판 조합을 자동으로 계산해 드립니다.<br/><span class="cap">${kindNote}</span></p>
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
         <span class="cap" style="font-weight:600;color:var(--ink);">목표 중량</span>
-        <input type="number" step="2.5" value="${plateCalcTargetKg}" onchange="plateCalcTargetKg=Math.max(0,Number(this.value)||0);renderPlateCalcSheet();"
+        <input type="number" step="2.5" min="${minT}" value="${plateCalcTargetKg}" onchange="setPlateCalcTarget(this.value)"
           class="num-in" style="width:110px;text-align:center;" />
         <span class="cap">kg</span>
       </div>
-      <div class="seg" style="grid-template-columns:repeat(3,1fr);margin-bottom:12px;">
-        ${[20, 15, 10].map(b => `<button type="button" class="seg-b ${plateCalcBarKg===b?'active':''}" onclick="plateCalcBarKg=${b};renderPlateCalcSheet();">${b===20?'20kg 표준바':(b===15?'15kg 바':'10kg 스미스')}</button>`).join('')}
+      <div class="cap" style="font-weight:600;color:var(--ink);margin-bottom:6px;">빈 바 무게</div>
+      <div class="seg" style="grid-template-columns:repeat(2,1fr);gap:5px;margin-bottom:12px;">
+        ${PLATE_BAR_PRESETS.map(pr => `<button type="button" class="seg-b ${plateCalcBarKey===pr.key?'active':''}" style="min-height:38px;font-size:11px;font-weight:700;padding:6px 4px;" onclick="selectPlateBarPreset('${pr.key}')">${pr.label}</button>`).join('')}
       </div>
       <div class="plate-bar-viz">
         <div style="width:36px;height:10px;border-radius:4px 0 0 4px;background:#64748b;"></div>
@@ -6647,7 +7047,7 @@ function eqBalanceOwnedRoutines(routines, minOwned) {
           const pt = getMuscleInfo(nm).primary || [];
           if (!ps.some(m => pt.indexOf(m) >= 0)) continue;
           if ((ps.length === 1) !== (pt.length === 1)) continue;
-          exs[i] = { name: nm, sets: (cur.sets || []).map(s => Object.assign({}, s)) };
+          exs[i] = { name: nm, sets: (cur.sets || []).map(s => Object.assign({}, s, { w: normalizeExerciseWeight(nm, s.w) })) };
           swapped = true;
         }
       }
@@ -7647,6 +8047,8 @@ function loadState() {
       state.pro = Object.assign({ active: false, plan: null, trialEndsAt: null, trialUsed: false }, p.pro || {});
       state.prefs = Object.assign({ defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', accent: 'cobalt', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto', v32TricepMigrated: false, weekStart: 'mon' }, p.prefs || {});
       state.prefs.weekStart = state.prefs.weekStart === 'sun' ? 'sun' : 'mon'; /* v3.3 */
+      /* v4.1 — 포인트 컬러 개편: 틸→시안, 앰버→오렌지 */
+      state.prefs.accent = normalizeAccent(state.prefs.accent || 'cobalt');
       if (!state.prefs.themeMigratedV24) {
         state.prefs.theme = 'dark';
         state.prefs.accent = 'cobalt';
@@ -7674,6 +8076,7 @@ function loadState() {
       });
       /* v3.2 — 밀기 B 삼두 고립 1회성 보강 (사용자가 지운 뒤에는 다시 살리지 않음) */
       migrateV32Tricep(state.routines, state.prefs);
+      migrateV41WeightUnits(state.routines, state.prefs);
       if (!state.prefs.v15DbWeightFix) {
         const performedExSet = new Set();
         (state.workouts || []).forEach(w => (w.exercises || []).forEach(e => { if (e && e.name) performedExSet.add(e.name); }));
@@ -8444,7 +8847,7 @@ function toggleEditRtWarm(idx) {
     ex.sets = ex.sets.filter(s => !s.warm);
   } else {
     const workW = ex.sets[0]?.w || 20;
-    const ww = workW > 0 ? Math.max(10, Math.round((workW * 0.5) / 2.5) * 2.5) : 0;
+    const ww = workW > 0 ? calcWarmupWeightKg(ex.name, workW) : getExerciseMinWeightKg(ex.name);
     ex.sets.unshift({ w: ww, r: 10, warm: true, rir: 4 });
   }
   renderRoutineEditorSheet();
@@ -8575,7 +8978,7 @@ function getBaseMale70StarterWeight(exName) {
 
 function estimateSmartStarterWeight(exName, targetReps = 10) {
   const info = getMuscleInfo(exName);
-  const step = info.step !== undefined ? info.step : 2.5;
+  const step = getExerciseStepKg(exName);
   const spec = getBaseMale70StarterWeight(exName);
   if (spec.base === 0 || step === 0) return 0;
   const ib = (state && state.inbody) ? state.inbody : CLEAN_DEFAULT_INBODY;
@@ -8587,7 +8990,7 @@ function estimateSmartStarterWeight(exName, targetReps = 10) {
     lifts: ib.lifts || {}
   };
   const cal = typeof computeOnboardingStrengthCalibration === 'function' ? computeOnboardingStrengthCalibration(draft) : null;
-  return calcRecommendedStarterLoad(spec.base, step, draft, exName, spec.compound, targetReps, cal);
+  return normalizeExerciseWeight(exName, calcRecommendedStarterLoad(spec.base, step, draft, exName, spec.compound, targetReps, cal));
 }
 
 function calcWorkoutVolume(w) {
@@ -8687,7 +9090,115 @@ function getLastExerciseRecord(exName) {
   return null;
 }
 
+/* =========================================================================
+   SETARC v4.1 — 실제 헬스장 무게 단위
+   · 프리웨이트 올림픽 바벨: 빈 바 20kg → 웜업·최저 20kg 하한
+   · 스미스 머신: 카운터밸런스(균형추) 상업용 기종 기준 10kg 기본 바 무게
+   · 핀 머신(스택): 5kg 단위 고정 → 11.3kg 같은 소수점 금지
+   ========================================================================= */
+const FREE_BARBELL_MIN_KG = 20;
+const SMITH_BAR_MIN_KG = 10;
+const SMITH_BAR_DEFAULT_KG = 10;
+const PIN_MACHINE_STEP_KG = 5;
+const PIN_MACHINE_EX = new Set([
+  '바이셉스 컬 머신', '프리처 컬 머신', '머신 레터럴 레이즈', '숄더 프레스 머신',
+  '체스트 프레스 머신', '수렴형 머신 체스트 프레스', '인클라인 체스트 프레스 머신',
+  '펙 플라이 머신', '리버스 펙 덱 플라이', '랫 풀다운', '뉴트럴 그립 랫 풀다운',
+  '언더그립 랫 풀다운', '맥그립 랫 풀다운', '원암 랫 풀다운', '하프 닐링 원암 랫 풀다운',
+  '시티드 케이블 로우', '와이드 그립 케이블 로우', '시티드 로우 머신', '시티드 롱풀 머신',
+  '미드 로우 머신', '아이소레터럴 로우 머신', '머신 레그 익스텐션', '머신 시티드 레그 컬',
+  '시티드 레그 컬', '라잉 레그 컬', '시티드 레그 프레스', '힙 어브덕션 머신 (아웃타이)',
+  '힙 어덕션 머신 (이너타이)', '어시스트 풀 업', '어시스트 딥스', '케이블 크런치',
+  '머신 크런치', '머신 딥스', '머신 슈러그'
+]);
+function isSmithMachineEx(exName) { return /스미스/.test(String(exName || '')); }
+/* 핀(스택) 머신 판별 — 이름에 '머신'이 있거나, 스택식 랫 풀다운·케이블 로우·케이블 크런치 계열 */
+function isPinMachineEx(exName) {
+  const n = String(exName || '').trim();
+  if (!n) return false;
+  if (isSmithMachineEx(n)) return false;
+  if (PIN_MACHINE_EX.has(n)) return true;
+  if (n.indexOf('머신') >= 0) return true;
+  const c = n.replace(/\s+/g, '');
+  return /랫풀다운|시티드케이블로우|와이드그립케이블로우|케이블크런치|어시스트풀업|어시스트딥스/.test(c);
+}
+/* 프리웨이트 올림픽 바벨 (덤벨·케이블·머신·스미스·고블릿·불가리안·EZ바 제외) */
+function isFreeBarbellEx(exName) {
+  const n = String(exName || '').trim();
+  if (!n) return false;
+  if (isSmithMachineEx(n) || isPinMachineEx(n)) return false;
+  if (/덤벨|케이블|고블릿|불가리안|이지바|EZ바|에즈바|티바|트랩바|랜드마인|메도우즈|핵 스쿼트|레그 프레스|V스쿼트|스컬 크러셔|프리처/.test(n)) return false;
+  return /바벨|밀리터리|오버헤드 프레스|벤치 프레스|스쿼트|데드리프트|루마니안|굿모닝|힙 쓰러스트|펜들레이|로우|컬|프레스/.test(n);
+}
+function getExerciseStepKg(exName) {
+  if (isPinMachineEx(exName)) return PIN_MACHINE_STEP_KG;
+  const info = getMuscleInfo(exName) || {};
+  const step = info.step !== undefined ? Number(info.step) : 2.5;
+  return isFinite(step) ? step : 2.5;
+}
+function getExerciseMinWeightKg(exName) {
+  if (isFreeBarbellEx(exName)) return FREE_BARBELL_MIN_KG;
+  if (isSmithMachineEx(exName)) return SMITH_BAR_MIN_KG;
+  if (isPinMachineEx(exName)) return PIN_MACHINE_STEP_KG;
+  return 0;
+}
+/* 모든 무게가 지나가는 단일 관문 — 핀 머신 5kg 배수 · 바벨 20kg / 스미스 10kg 하한 */
+function normalizeExerciseWeight(exName, rawW) {
+  const w = Number(rawW);
+  const min = getExerciseMinWeightKg(exName);
+  /* 0kg(맨몸·무게 없음)은 그대로 0 — 단, 바벨/스미스는 빈 바 무게가 곧 최저 */
+  if (!isFinite(w) || w <= 0) return (isFreeBarbellEx(exName) || isSmithMachineEx(exName)) ? min : 0;
+  if (isPinMachineEx(exName)) return Math.max(PIN_MACHINE_STEP_KG, Math.round(w / PIN_MACHINE_STEP_KG) * PIN_MACHINE_STEP_KG);
+  const st = getExerciseStepKg(exName);
+  const step = st > 0 ? st : 2.5;
+  const snapped = Math.round(w / step) * step;
+  return Math.max(min, Math.round(snapped * 10) / 10);
+}
+/* 웜업 세트 무게 — 본세트의 50%, 단 단위·하한(바벨 20kg·스미스 10kg·핀 5kg) 준수 */
+function calcWarmupWeightKg(exName, workW) {
+  const w = Number(workW) || 0;
+  const min = getExerciseMinWeightKg(exName);
+  if (w <= 0) return (isFreeBarbellEx(exName) || isSmithMachineEx(exName)) ? min : 0;
+  if (isPinMachineEx(exName)) return Math.max(PIN_MACHINE_STEP_KG, Math.round((w * 0.5) / PIN_MACHINE_STEP_KG) * PIN_MACHINE_STEP_KG);
+  const st = getExerciseStepKg(exName);
+  const step = st > 0 ? st : 2.5;
+  const half = Math.max(step, Math.round((w * 0.5) / step) * step);
+  return Math.max(min, Math.round(half * 10) / 10);
+}
+function getSmithBarKg() {
+  const v = Number(state && state.prefs ? state.prefs.smithBarKg : NaN);
+  return [10, 15, 20].indexOf(v) >= 0 ? v : SMITH_BAR_DEFAULT_KG;
+}
+function setSmithBarKg(kg) {
+  const v = Number(kg);
+  try {
+    state.prefs.smithBarKg = [10, 15, 20].indexOf(v) >= 0 ? v : SMITH_BAR_DEFAULT_KG;
+    saveState();
+  } catch (e) {}
+}
+/* v4.1 1회성 마이그레이션 — 저장된 루틴의 11.3kg 같은 값도 5kg/20kg/10kg 단위로 정리 */
+function migrateV41WeightUnits(routines, prefs) {
+  const p = prefs || {};
+  if (p.v41WeightUnits) return 0;
+  let count = 0;
+  (Array.isArray(routines) ? routines : []).forEach(rt => {
+    ((rt && rt.exercises) || []).forEach(ex => {
+      if (!ex || !ex.name) return;
+      (ex.sets || []).forEach(s => {
+        if (!s || typeof s !== 'object' || !('w' in s)) return;
+        const w = Number(s.w);
+        if (!isFinite(w) || w <= 0) return;
+        const nw = normalizeExerciseWeight(ex.name, w);
+        if (nw !== w) { s.w = nw; count++; }
+      });
+    });
+  });
+  p.v41WeightUnits = true;
+  return count;
+}
+
 function getExerciseStep(exName) {
+  if (isPinMachineEx(exName)) return PIN_MACHINE_STEP_KG;
   state.prefs.stepOverrides = state.prefs.stepOverrides || {};
   if (state.prefs.stepOverrides[exName] !== undefined) return Number(state.prefs.stepOverrides[exName]);
   const info = getMuscleInfo(exName);
@@ -8707,6 +9218,7 @@ function setExerciseStep(exName, stepVal, refreshOptimizer = false) {
 }
 
 function toggleOptimizerExStep(exName) {
+  if (isPinMachineEx(exName)) { showToast('핀 머신은 5kg 단위로 고정됩니다'); return; }
   const cur = getExerciseStep(exName);
   const next = cur >= 5 ? 2.5 : 5;
   setExerciseStep(exName, next, true);
@@ -8943,7 +9455,7 @@ function buildNextWeekOptimization() {
 
   nextRoutines.forEach((rt, rtIdx) => {
     rt.exercises.forEach((ex, exIdx) => {
-      const work = ex.sets.filter(s => !s.warm), warm = ex.sets.filter(s => s.warm);
+      const work = ex.sets.filter(s => !s.warm), warm = ex.sets.filter(s => s.warm).map(s => Object.assign({}, s, { w: normalizeExerciseWeight(ex.name, s.w) }));
       if (!work.length) return;
       const curW = work[0].w, curR = work[0].r, curCnt = work.length;
       const rirRec = getRirRecommendation(ex.name);
@@ -8952,7 +9464,7 @@ function buildNextWeekOptimization() {
       const underMavMax = primaryM.some(m => (weekMuscles[m] || 0) < (guideMap[m]?.mav?.[1] || 18));
       const directHit = underDirect.filter(d => { const t = directTargets[d.muscle]; return t && t.ri === rtIdx && t.ei === exIdx && !d.boosted; });
 
-      let newW = rirRec.weight !== null ? rirRec.weight : curW;
+      let newW = normalizeExerciseWeight(ex.name, rirRec.weight !== null ? rirRec.weight : curW);
       let newR = rirRec.reps || curR;
       let newCnt = curCnt;
       let tag = '유지';
@@ -9000,6 +9512,7 @@ function buildNextWeekOptimization() {
         }
       }
 
+      newW = normalizeExerciseWeight(ex.name, newW);
       if (newW !== curW || newR !== curR || newCnt !== curCnt) {
         changes.push({ routine: rt.name, name: ex.name, step: rirRec.step, before: `${curW > 0 ? curW + 'kg×' : ''}${curR}회 (${curCnt}세트)`, after: `${newW > 0 ? newW + 'kg×' : ''}${newR}회 (${newCnt}세트)`, tag });
       }
@@ -9027,7 +9540,7 @@ function buildNextWeekOptimization() {
     const pool = nextRoutines.filter(rt => prefRe.test(String(rt.name || '')));
     const targetRt = (pool.length ? pool : nextRoutines).slice().sort((a, b) => muscleSetsIn(a) - muscleSetsIn(b))[0];
     if (!targetRt) return;
-    const w = Math.max(0, estimateSmartStarterWeight(name, 12));
+    const w = normalizeExerciseWeight(name, Math.max(0, estimateSmartStarterWeight(name, 12)));
     const finIdx = (targetRt.exercises || []).findIndex(e => /리스트 컬|크런치|레그 레이즈|플랭크/.test(e.name || ''));
     const exObj = { name, sets: [{ w, r: 12, warm: false, rir: 2 }, { w, r: 12, warm: false, rir: 2 }, { w, r: 12, warm: false, rir: 1 }] };
     targetRt.exercises = targetRt.exercises || [];
@@ -9053,7 +9566,7 @@ function buildNextWeekOptimization() {
       if (targetRt) {
         const rsSt = getRoundShoulderStatus();
         const picked = pickNextRoundShoulderExercise(targetRt.exercises.map(e => e.name), rsSt.lastExName, targetRt.name.includes('등'));
-        const newSets = buildRoundShoulderDefaultSets(picked, 3).map(({ w, r, warm, rir }) => ({ w, r, warm, rir }));
+        const newSets = buildRoundShoulderDefaultSets(picked, 3).map(({ w, r, warm, rir }) => ({ w: normalizeExerciseWeight(picked, w), r, warm, rir }));
         const finIdx = targetRt.exercises.findIndex(e => /리스트 컬|크런치|레그 레이즈|플랭크/.test(e.name || ''));
         const newExObj = { name: picked, sets: newSets };
         if (finIdx >= 0) targetRt.exercises.splice(finIdx, 0, newExObj);
@@ -10886,7 +11399,7 @@ function launchRecommendedWorkout() {
     const sets = [];
     const w = Number(it.weight) || 0;
     if (idx === 0 && w > 0) {
-      const warm = Math.max(2.5, Math.round((w * 0.5) / 2.5) * 2.5);
+      const warm = calcWarmupWeightKg(it.name, w);
       sets.push({ w: warm, r: 10, warm: true, rir: 4 });
     }
     for (let i = 0; i < it.sets; i++) sets.push({ w, r: it.reps, rir: it.rir });
@@ -11017,7 +11530,10 @@ function loadSessionDraft(title, exTemplate, dateISO, memo, sourceRtId = null, o
       return {
         name: ex.name,
         ...(ex.postureTag ? { postureTag: ex.postureTag, postureReason: ex.postureReason || '' } : {}),
-        sets: (ex.sets || []).map(s => ({ w: s.warm ? (s.w ?? 0) : (usePriorW ? defW : (s.w ?? defW)), r: s.r ?? 10, warm: !!s.warm, rir: typeof s.rir === 'number' ? s.rir : (state.prefs.targetRir || 2), done: false }))
+        sets: (ex.sets || []).map(s => ({
+          w: normalizeExerciseWeight(ex.name, s.warm ? (s.w ?? 0) : (usePriorW ? defW : (s.w ?? defW))),
+          r: s.r ?? 10, warm: !!s.warm, rir: typeof s.rir === 'number' ? s.rir : (state.prefs.targetRir || 2), done: false
+        }))
       };
     })
   };
@@ -11175,7 +11691,7 @@ function renderSessionStudio() {
         <div class="ex-card-actions">
           <div class="ex-act-left">
             <button type="button" onclick="openExercisePickerSheet('swap', ${ei})" class="badge b-teal ex-act-btn">교체</button>
-            ${isBarbellType ? `<button type="button" class="badge b-muted ex-act-btn" onclick="event.stopPropagation();openPlateCalcSheet(${firstWorkW}, ${ex.name.includes('스미스')?10:20})">원판 계산</button>` : ''}
+            ${isBarbellType ? `<button type="button" class="badge b-muted ex-act-btn" onclick="event.stopPropagation();openPlateCalcSheet(${firstWorkW}, null, '${escJs(ex.name)}')">원판 계산</button>` : ''}
           </div>
           <div class="ex-act-right">
             ${ei > 0 ? `<button type="button" onclick="moveLiveEx(${ei},-1)" class="icon-sq" style="width:30px;height:32px;" aria-label="위로 이동">▲</button>` : ''}
@@ -11219,7 +11735,7 @@ function renderSessionStudio() {
             return `
               <div class="set-row ${s.done ? 'is-done' : isNextRow ? 'is-next' : ''}">
                 <button class="set-idx ${s.warm?'warm':''}" onclick="toggleWarm(${ei},${si})">${s.warm ? 'W' : wIdx}</button>
-                <input class="num-in" type="number" step="0.5" value="${s.w}" oninput="activeSession.exercises[${ei}].sets[${si}].w=Number(this.value);saveActiveSession();" onchange="renderSessionStudio();" />
+                <input class="num-in" type="number" step="${isPinMachineEx(ex.name) ? 5 : (isFreeBarbellEx(ex.name) ? 2.5 : 0.5)}" min="${getExerciseMinWeightKg(ex.name)}" value="${s.w}" oninput="activeSession.exercises[${ei}].sets[${si}].w=Number(this.value);saveActiveSession();" onchange="activeSession.exercises[${ei}].sets[${si}].w=normalizeExerciseWeight('${escJs(ex.name)}', activeSession.exercises[${ei}].sets[${si}].w);renderSessionStudio();" />
                 <input class="num-in" type="number" value="${s.r}" oninput="activeSession.exercises[${ei}].sets[${si}].r=Number(this.value);saveActiveSession();" onchange="renderSessionStudio();" />
                 <div class="rir-box"><button onclick="stepRir(${ei},${si},-1)">−</button><span>R${s.rir}</span><button onclick="stepRir(${ei},${si},1)">+</button></div>
                 <button class="chk-pill ${s.done ? 'on' : (!started ? 'standby' : '')}" onclick="toggleSetDone(${ei},${si})">
@@ -11444,7 +11960,7 @@ function applyProgressionChoice(ei, w, r, lbl) {
   if (!activeSession || !activeSession.exercises[ei]) return;
   activeSession.exercises[ei].sets.forEach(s => {
     if (!s.warm) {
-      if (typeof w === 'number' && w >= 0) s.w = w;
+      if (typeof w === 'number' && w >= 0) s.w = normalizeExerciseWeight(activeSession.exercises[ei].name, w);
       if (typeof r === 'number' && r > 0) s.r = r;
     }
   });
@@ -11458,7 +11974,14 @@ function moveLiveEx(ei, d) { const ni = ei + d; if (ni < 0 || ni >= activeSessio
 function toggleWarm(ei, si) { activeSession.exercises[ei].sets[si].warm = !activeSession.exercises[ei].sets[si].warm; renderSessionStudio(); updateStickyActionBar(); }
 function stepRir(ei, si, d) { const s = activeSession.exercises[ei].sets[si]; s.rir = Math.max(0, Math.min(4, (typeof s.rir === 'number' ? s.rir : 2) + d)); renderSessionStudio(); updateStickyActionBar(); showToast(getRirShortMeaning(s.rir)); }
 function addSet(ei) { const a = activeSession.exercises[ei].sets, l = a[a.length - 1] || { w: 20, r: 10, rir: 2 }; a.push({ w: l.w, r: l.r, warm: false, rir: l.rir, done: false }); renderSessionStudio(); updateStickyActionBar(); }
-function addWarmupSet(ei) { const a = activeSession.exercises[ei].sets, bw = a[0]?.w ? Math.max(10, Math.round((a[0].w*0.5)/2.5)*2.5) : 20; a.unshift({ w: bw, r: 10, warm: true, rir: 4, done: false }); renderSessionStudio(); updateStickyActionBar(); }
+function addWarmupSet(ei) {
+  const ex = activeSession.exercises[ei], a = ex.sets;
+  const firstWork = a.find(s => !s.warm) || a[0];
+  const baseW = Number(firstWork && firstWork.w) || 0;
+  const bw = calcWarmupWeightKg(ex.name, baseW) || getExerciseMinWeightKg(ex.name) || 20;
+  a.unshift({ w: bw, r: 10, warm: true, rir: 4, done: false });
+  renderSessionStudio(); updateStickyActionBar();
+}
 function removeSet(ei, si) { const a = activeSession.exercises[ei].sets; if (a.length > 1) { a.splice(si, 1); renderSessionStudio(); updateStickyActionBar(); } }
 function removeLiveEx(ei) { activeSession.exercises.splice(ei, 1); renderSessionStudio(); updateStickyActionBar(); }
 function copyLastRecordToEx(ei) { const ex = activeSession.exercises[ei], prev = getLastExerciseRecord(ex.name); if (!prev) { showToast('이전 기록이 없는 종목입니다'); return; } ex.sets = prev.sets.map(s => ({ w: s.w, r: s.r, warm: false, rir: s.rir ?? 2, done: false })); renderSessionStudio(); updateStickyActionBar(); showToast(`${prev.date.slice(5)} 기록 복사됨`); }
@@ -12161,7 +12684,7 @@ function selectPickedEx(name) {
   name = (name || '').trim(); if (!name) return;
   const rec = getRirRecommendation(name), prev = getLastExerciseRecord(name);
   const r = prev ? prev.top.r : 10;
-  const w = rec.weight !== null ? rec.weight : estimateSmartStarterWeight(name, r);
+  const w = normalizeExerciseWeight(name, rec.weight !== null ? rec.weight : estimateSmartStarterWeight(name, r));
 
   if (pMode === 'routine_add' && editRtDraft) {
     editRtDraft.exercises.push({ name, sets: [{w,r,rir:2},{w,r,rir:2},{w,r,rir:1}] });
@@ -12750,20 +13273,25 @@ function setTargetRir(r) { state.prefs.targetRir = r; saveState(); syncSetupUI()
 function setMachineStep(s) { state.prefs.machineStep = Number(s) === 5 ? 5 : 2.5; saveState(); syncSetupUI(); if (activeSession) renderSessionStudio(); showToast(`머신·케이블 기본 증량 단위: ${state.prefs.machineStep}kg`); }
 function setAutoNextReps(on) { state.prefs.autoNextReps = !!on; saveState(); syncSetupUI(); showToast(on ? '첫 세트 여력 부족 시 다음 세트 횟수 자동 조절 ON' : '다음 세트 횟수 자동 조절 OFF'); }
 const ACCENT_THEMES = {
-  teal:     { label: '틸', darkBg: '#0f1516', lightBg: '#eff6f5' },
+  cobalt:   { label: '블루', darkBg: '#101318', lightBg: '#f1f4f9' },
+  cyan:     { label: '시안', darkBg: '#0d1416', lightBg: '#eef8fa' },
   lavender: { label: '라벤더', darkBg: '#131118', lightBg: '#f4f1fa' },
   pink:     { label: '핑크', darkBg: '#171114', lightBg: '#faf2f5' },
-  amber:    { label: '앰버', darkBg: '#131210', lightBg: '#f5f3ef' },
-  cobalt:   { label: '블루', darkBg: '#101318', lightBg: '#f1f4f9' }
+  orange:   { label: '오렌지', darkBg: '#141110', lightBg: '#f8f3ef' },
+  mono:     { label: '모노크롬', darkBg: '#0f1115', lightBg: '#f2f4f7' },
+  lime:     { label: '라임', darkBg: '#101410', lightBg: '#f3f7ee' }
 };
+/* v4.1 — 예전 저장값(teal·amber)은 자연스럽게 새 이름으로 매핑 */
+const ACCENT_ALIAS = { teal: 'cyan', amber: 'orange' };
 function normalizeAccent(a) {
-  return ACCENT_THEMES[a] ? a : 'cobalt';
+  const k = ACCENT_ALIAS[a] || a;
+  return ACCENT_THEMES[k] ? k : 'cobalt';
 }
 function applyTheme(mode, accent) {
   const isLight = mode !== 'dark';
   const acc = normalizeAccent(accent || (state && state.prefs && state.prefs.accent) || 'cobalt');
   document.body.classList.toggle('theme-light', isLight);
-  ['lavender', 'pink', 'amber', 'cobalt'].forEach(k => {
+  ['cyan', 'lavender', 'pink', 'orange', 'mono', 'lime', 'cobalt'].forEach(k => {
     document.body.classList.toggle('accent-' + k, acc === k);
   });
   const meta = document.getElementById('meta-theme-color');
@@ -12826,7 +13354,7 @@ function syncSetupUI() {
   const rest = state.prefs.defaultRest || 90, rir = state.prefs.targetRir || 2, autoR = state.prefs.autoNextReps !== false;
   const theme = state.prefs.theme === 'dark' ? 'dark' : 'light';
   const ecgSafe = state.prefs.ecgZone2Safe !== false;
-  const accent = normalizeAccent(state.prefs.accent || 'teal');
+  const accent = normalizeAccent(state.prefs.accent || 'cobalt');
   applyTheme(theme, accent);
   document.querySelectorAll('#set-accent-seg [data-accent]').forEach(b => b.classList.toggle('active', b.dataset.accent === accent));
   const vPill = document.getElementById('setup-ver-pill'); if (vPill) vPill.textContent = 'v' + APP_VERSION;
@@ -13265,7 +13793,7 @@ function generateRecommendedPlan(draft) {
     const info = getMuscleInfo(finalName);
     const step = info.step || 2.5;
     const reps = finalBase === 0 ? 12 : (isCompound ? repCfg.comp : repCfg.iso);
-    const w = calcRecommendedStarterLoad(finalBase, step, draft, finalName, isCompound, reps, cal);
+    const w = normalizeExerciseWeight(finalName, calcRecommendedStarterLoad(finalBase, step, draft, finalName, isCompound, reps, cal));
 
     let cnt = isCompound ? (isSenior ? Math.min(3, repCfg.setsComp) : repCfg.setsComp) : repCfg.setsIso;
     if (cal && !isSenior) {
@@ -13281,7 +13809,7 @@ function generateRecommendedPlan(draft) {
 
     const sets = [];
     if (hasWarm && w > 0) {
-      const ww = Math.max(step, Math.round((w * 0.55) / step) * step);
+      const ww = calcWarmupWeightKg(finalName, w);
       sets.push({ w: ww, r: 8, warm: true, rir: 4 });
     }
     for (let i = 0; i < cnt; i++) {
