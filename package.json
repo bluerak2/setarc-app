@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "3.1.0",
-  "versionCode": 31,
+  "version": "3.2.0",
+  "versionCode": 32,
   "private": true,
-  "description": "SETARC v3.1 (87 dark-silhouette illustrations, rebuilt overhead cable rope triceps extension, single-row Day 1..N routine rail, Korean split names Push/Pull/Legs -> 밀기/당기기/하체 with localStorage migration, Day-order routine editor, 2-6 day tier-list split generator with 40+ variant, recommended workout tab, recovery heatmap)",
+  "description": "SETARC v3.2 (profile-driven MEV/MAV/MRV volume guide by experience/age/goal, direct-vs-fractional set tracking for triceps/biceps/shoulders, direct isolation top-up spread across sessions with 4-set per-exercise cap, one-time 밀기 B triceps migration, 87 dark-silhouette illustrations, Day 1..N Korean split names, 2-6 day tier-list split generator)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
