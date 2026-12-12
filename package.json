@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "3.7.0",
-  "versionCode": 37,
+  "version": "3.8.0",
+  "versionCode": 38,
   "private": true,
-  "description": "SETARC v3.7 (per-exercise equipment guide sheet behind an info icon on every workout card: owned 27 machines first with seat/pad setup + execution cues, free-weight/cable fallback; owned equipment prioritized in weekly split generation and next-week auto-planning; machine cues; 113 dark silhouette illustrations)",
+  "description": "SETARC v3.8 (per-exercise equipment guide sheet behind an info icon on every workout card: 27 internal machines with seat/pad setup + execution cues, free-weight/cable fallback, machine names marked with a subtle underline only; lateral-raise matching fixed so back-row machines no longer surface for side-delt isolation; controlled equipment priority in weekly split generation and next-week auto-planning; 113 dark silhouette illustrations)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
