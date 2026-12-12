@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192-v14.png?v=13" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=13" />
-  <title>SETARC v4.6</title>
+  <title>SETARC v4.7</title>
   <style>
     /* =======================================================================
        SETARC v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
@@ -4237,7 +4237,7 @@
       <div>
         <h1 class="h1">설정</h1>
       </div>
-      <span class="badge b-muted num" id="setup-ver-pill">v4.6</span>
+      <span class="badge b-muted num" id="setup-ver-pill">v4.7</span>
     </div>
 
     <!-- 0. 프로필 (만 나이 → 40+ 4중 회복 시계) -->
@@ -4516,7 +4516,7 @@
     </nav>
   </div>
 <script>
-const APP_VERSION = '4.6';
+const APP_VERSION = '4.7';
 const APP_BUILD_DATE = '2026.12.13';
 const APP_EDITION = 'free_store'; // 100% Free · Play Store Submission Ready (No Ads, No IAP)
 const LEGAL_URLS = {
@@ -9254,13 +9254,14 @@ function isPerHandDumbbellEx(exName) {
   // Single dumbbell held with both hands (NOT per-hand)
   if (/고블릿 스쿼트|덤벨 풀오버/.test(n)) return false;
   if (n === '덤벨 오버헤드 트라이셉 익스텐션') return false;
-  return /덤벨|크록|조트만|파머스|불가리안 스플릿 스쿼트|워킹 런지|스텝 업|커시 런지/.test(n)
+  /* v4.7 — 이름에 '덤벨'이 없는 덤벨 종목(아놀드 프레스·컨센트레이션 컬 등)도 한 손 무게 기준으로 인정 */
+  return /덤벨|크록|조트만|파머스|불가리안 스플릿 스쿼트|워킹 런지|스텝 업|커시 런지|아놀드 프레스|컨센트레이션|스파이더 컬|프리처 해머|크로스바디 해머|인클라인 벤치 리버스 플라이|체스트 서포티드 리어 델트 로우|해머 컬|리버스 플라이/.test(n)
     && !/바벨|스미스|케이블|머신|랫 풀다운|펙 플라이/.test(n);
 }
 
 function isBilateralTwoDumbbellEx(exName) {
   if (!isPerHandDumbbellEx(exName)) return false;
-  return !/원암|싱글|컨센트레이션|크록/.test(String(exName || ''));
+  return !/원암|싱글|컨센트레이션|크록|프리처/.test(String(exName || ''));   /* v4.7 — 덤벨 프리처 컬은 한 팔씩 */
 }
 
 function getEffectiveSetLoadKg(exName, rawW) {
@@ -9605,7 +9606,8 @@ function isFreeBarbellEx(exName) {
   if (!raw) return false;
   const n = getCanonicalExName(raw);
   if (isSmithMachineEx(n) || isPinMachineEx(n) || isFixedBarbellEx(n)) return false;
-  if (/덤벨|케이블|고블릿|불가리안|이지바|EZ바|에즈바|티바|트랩바|랜드마인|메도우즈|핵 스쿼트|레그 프레스|V스쿼트|스컬 크러셔|프리처/.test(n)) return false;
+  /* v4.7 — 비바벨 종목이 '컬/프레스/로우/스쿼트' 문자열 때문에 20kg 바벨로 오분류되던 문제 */
+  if (/덤벨|케이블|고블릿|불가리안|이지바|EZ바|에즈바|티바|트랩바|랜드마인|메도우즈|핵 스쿼트|레그 프레스|레그프레스|V스쿼트|스컬 크러셔|프리처|아놀드|컨센트레이션|스파이더|조트만|크로스바디|크록|체스트 서포티드|버티컬|인버티드|시시 스쿼트|노르딕|싱글 레그|펜듈럼|리니어|바이킹|팰로프|파머스/.test(n)) return false;
   return /바벨|밀리터리|오버헤드 프레스|벤치 프레스|스쿼트|데드리프트|루마니안|굿모닝|힙 쓰러스트|펜들레이|로우|컬|프레스/.test(n);
 }
 function getExerciseStepKg(exName) {
@@ -10099,7 +10101,13 @@ function buildNextWeekOptimization() {
       }
       const endRir = ibStrat.mode === 'protect' ? 1 : Math.max(1, (state.prefs.targetRir || 2) - 1);
       const baseRir = ibStrat.mode === 'protect' ? 2 : (state.prefs.targetRir || 2);
-      ex.sets = warm.concat(Array.from({ length: newCnt }, function(_, idx) {
+      /* v4.7 — 본세트 중량이 바뀌면 워밍업 세트도 같은 비율로 다시 계산(어시스트 포함) */
+      const warmRecalc = warm.map(function(ws) {
+        const ratio = curW > 0 ? (Number(ws.w) || 0) / curW : 0;
+        const targetW = ratio > 0 ? newW * ratio : calcWarmupWeightKg(ex.name, newW);
+        return Object.assign({}, ws, { w: normalizeExerciseWeight(ex.name, targetW) });
+      });
+      ex.sets = warmRecalc.concat(Array.from({ length: newCnt }, function(_, idx) {
         return { w: newW, r: newR, warm: false, rir: idx === newCnt - 1 ? endRir : baseRir };
       }));
     });
@@ -13552,11 +13560,14 @@ function renderCalendarView() {
               </div>
               <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;">
                 ${(ex.sets || []).map(s => {
-                  /* v4.6 — 어시스트는 '보조 30kg×10', 0kg 완료는 '맨몸(0kg)×10' 으로 명확히 표기 */
+                  /* v4.6 — 어시스트는 '보조 30kg×10', 0kg 완료는 '맨몸(0kg)×10' 으로 명확히 표기
+                     v4.7 — 버티는(시간형) 종목은 무게 표기 없이 '60초'로, 어시스트 0kg은 '맨몸(0kg)'으로 */
                   const _as = isAssistedPullup(ex.name);
                   const _w = Number(s.w) || 0;
-                  const _load = _as ? `보조 ${_w}kg×` : (_w > 0 ? `${_w}×` : '맨몸(0kg)×');
-                  return `<span class="badge ${s.warm?'b-muted':'b-teal'} num" style="font-size:11px;padding:2px 7px;">${s.warm?'W ':''}${_load}${s.r}${ex.name==='플랭크'?'초':''}${!s.warm&&typeof s.rir==='number'?' · R'+s.rir:''}</span>`;
+                  const _time = isIsometricHold(ex.name);
+                  const _load = _time ? '' : (_as ? (_w > 0 ? `보조 ${_w}kg×` : '맨몸(0kg)×') : (_w > 0 ? `${_w}×` : '맨몸(0kg)×'));
+                  const _unit = _time ? '초' : (ex.name === '플랭크' ? '초' : '');
+                  return `<span class="badge ${s.warm?'b-muted':'b-teal'} num" style="font-size:11px;padding:2px 7px;">${s.warm?'W ':''}${_load}${s.r}${_unit}${!s.warm&&typeof s.rir==='number'?' · R'+s.rir:''}</span>`;
                 }).join('')}
               </div>
             </div>
@@ -14142,6 +14153,10 @@ function importBackup(e) {
         );
         state.inbody = Object.assign(JSON.parse(JSON.stringify(CLEAN_DEFAULT_INBODY)), state.inbody || {});
         if (Array.isArray(state.inbody.history) && state.inbody.history.length) { syncLatestInbodyFromHistory(); }
+        /* v4.7 — 구버전 백업 복원 직후에도 종목명·무게 단위 마이그레이션을 적용 */
+        try { migrateV32Tricep(state.routines, state.prefs); } catch (e) {}
+        try { migrateV41WeightUnits(state.routines, state.prefs); } catch (e) {}
+        try { migrateV44CanonicalNames(state); } catch (e) {}
         saveState();
         applyTheme(state.prefs.theme, state.prefs.accent);
         closeOnboardingTutorial(true);
