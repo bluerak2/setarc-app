@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "3.5.0",
-  "versionCode": 35,
+  "version": "3.6.0",
+  "versionCode": 36,
   "private": true,
-  "description": "SETARC v3.5 (real gym machine guides: linear row, hack slide, seated leg press, monster glute, viking press, mid row, seated long pull, incline shoulder press combo and 22 refined machine cues; owned-equipment priority in recommendations; 113 dark silhouette illustrations)",
+  "description": "SETARC v3.6 (real gym machine guides: linear row, hack slide, seated leg press, monster glute, viking press, mid row, seated long pull, incline shoulder press combo and 22 refined machine cues; owned-equipment priority in recommendations; 113 dark silhouette illustrations)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
