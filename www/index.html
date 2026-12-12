@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192-v14.png?v=13" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=13" />
-  <title>SETARC v3.9</title>
+  <title>SETARC v4.0</title>
   <style>
     /* =======================================================================
        SETARC v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
@@ -3069,8 +3069,7 @@
       word-break: keep-all;
       overflow-wrap: break-word;
     }
-    /* SETARC v3.9 — 내 루틴 카드 드래그 순서 변경 */
-    .rt-card { transition: box-shadow 0.15s ease, border-color 0.15s ease, transform 0.15s ease; }
+    /* SETARC v4.0 — 내 루틴 손가락 추적(Live-Follow) 드래그 순서 변경 */
     .rt-drag-handle {
       margin-left: auto;
       flex-shrink: 0;
@@ -3092,17 +3091,34 @@
       letter-spacing: -1px;
     }
     .rt-drag-handle:active { cursor: grabbing; }
+    /* 원래 카드가 있던 자리에 남는 빈 자리 표시자 (은은한 점선 + 반투명) */
+    .rt-drag-placeholder {
+      display: block;
+      margin: 0 0 14px;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 16px;
+      background: rgba(127, 127, 127, 0.07);
+      box-sizing: border-box;
+      pointer-events: none;
+    }
+    /* 손가락을 따라다니는 카드 — position:fixed + transform 만 갱신해서 지연 0 */
     .rt-card.rt-card-dragging {
-      position: relative;
-      z-index: 3;
-      transform: scale(1.015);
+      position: fixed;
+      z-index: 999;
+      margin: 0;
+      pointer-events: none;
+      transition: none;
+      transform: scale(1.02);
+      transform-origin: 50% 50%;
       border-color: var(--volt);
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.46);
-      opacity: 0.98;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.5);
+      opacity: 0.99;
+      will-change: transform;
+      touch-action: none;
+      box-sizing: border-box;
     }
     body.rt-order-dragging { cursor: grabbing; }
-    body.rt-order-dragging .rt-card { pointer-events: none; }
-    body.rt-order-dragging .rt-card.rt-card-dragging { pointer-events: auto; }
+    body.rt-order-dragging, body.rt-order-dragging * { user-select: none; -webkit-user-select: none; }
 
 
     /* SETARC v1.9 Weight-Only & Full InBody Entry Mode */
@@ -3787,7 +3803,7 @@
       <div>
         <h1 class="h1">설정</h1>
       </div>
-      <span class="badge b-muted num" id="setup-ver-pill">v3.9</span>
+      <span class="badge b-muted num" id="setup-ver-pill">v4.0</span>
     </div>
 
     <!-- 0. 프로필 (만 나이 → 40+ 4중 회복 시계) -->
@@ -4059,7 +4075,7 @@
     </nav>
   </div>
 <script>
-const APP_VERSION = '3.9';
+const APP_VERSION = '4.0';
 const APP_BUILD_DATE = '2026.12.12';
 const APP_EDITION = 'free_store'; // 100% Free · Play Store Submission Ready (No Ads, No IAP)
 const LEGAL_URLS = {
@@ -4095,7 +4111,7 @@ function openLegalDocumentSheet(kind) {
         <div class="card" style="background:var(--surface-2);padding:13px 14px;font-size:12.5px;line-height:1.65;color:var(--ink-2);">
           <div><b style="color:var(--ink);">1. 일반 피트니스 참고 목적 (비의료 고지)</b><br/>본 앱에서 제공하는 운동 루틴, 중량·RIR 추천, 체성분 연동 가이드, 수분·단백질 및 유산소 제안은 <b>일반 피트니스 참고용이며 의학적 진단·치료·처방을 대체하지 않습니다.</b></div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">2. 안전 및 책임</b><br/>관절 통증, 어지러움, 심혈관·근골격계 기저질환이 있는 경우 운동을 중단하고 전문 의료진과 상담하세요. 모든 운동 수행의 최종 중량·강도 선택은 사용자 본인의 책임하에 안전하게 진행해야 합니다.</div>
-          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v3.9는 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
+          <div style="margin-top:8px;"><b style="color:var(--ink);">3. 완전 무료 제공</b><br/>SETARC v4.0은 광고 및 인앱결제 없이 모든 기능을 무료로 제공합니다.</div>
           <div style="margin-top:8px;"><b style="color:var(--ink);">4. 데이터 백업</b><br/>모든 기록은 기기 내부에만 저장되므로 기기 변경·초기화 전 설정의 JSON 백업 기능을 이용해 직접 보관해 주세요.</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
@@ -5709,16 +5725,53 @@ function routineDayLabel(rt, idx) {
   return 'Day ' + routineDayNo(rt, idx);
 }
 
-/* SETARC v3.9 — 내 루틴 카드 드래그 순서 변경 (모바일 터치 · 데스크톱 마우스 공통 Pointer 이벤트)
-   · 핸들(⋮⋮)에서만 드래그가 시작되므로 카드의 시작/편집/삭제 버튼 클릭은 그대로 동작한다.
-   · 드래그 중에는 DOM 카드 순서를 바로 바꿔 보여주고, 놓는 순간 state.routines 순서를 저장해
-     Day 1~N 배지와 홈 화면 루틴 레일이 새 순서로 즉시 재정렬된다. */
+/* SETARC v4.0 — 내 루틴 카드 손가락 추적(Live-Follow) 드래그 순서 변경
+   · 핸들(.rt-drag-handle)에서만 시작한다. 핸들은 touch-action:none 이라 페이지 스크롤과
+     충돌하지 않고, 가능하면 setPointerCapture 로 손가락이 카드 밖으로 나가도 이벤트를 계속 받는다.
+   · pointerdown: 원래 카드의 rect 를 재고, 그 자리에 같은 높이의 자리 표시자(.rt-drag-placeholder)를
+     두고, 카드 자체는 position:fixed 로 띄워 손가락을 1:1 로 따라가게 한다.
+   · pointermove: transform: translate3d(0, dy, 0) scale(1.02) 만 갱신(transition:none → 지연 0).
+     드래그 카드의 중심이 다른 카드의 중점을 넘으면 자리 표시자를 그 위치로 옮긴다.
+     화면 위·아래 60px 안으로 끌면 페이지도 부드럽게 따라 스크롤된다.
+   · pointerup/pointercancel: 자리 표시자 위치에 카드를 내려놓고 인라인 스타일·표시자를 정리한 뒤
+     state.routines 순서를 저장(saveState) → renderTrainTab() + renderToday() 로
+     Day 1~N 배지와 홈 화면 루틴 레일을 즉시 갱신한다. */
 let rtDragState = null;
+const RT_DRAG_EDGE = 60;        // 화면 상·하단 자동 스크롤 영역(px)
+const RT_DRAG_MAX_SPEED = 22;   // 프레임당 최대 스크롤(px)
+const RT_DRAG_STEP = 6;         // 이만큼 움직여야 순서 변경으로 인정 (단순 탭 보호)
 
 function rtRoutineCardEls() {
   const wrap = document.getElementById('train-routine-list');
   if (!wrap) return [];
   return Array.from(wrap.querySelectorAll('[data-rt-id]'));
+}
+
+/* 다른 카드들의 중점 목록(mids, 문서 순서)과 드래그 카드 중심 y → 삽입 위치(0..n) */
+function rtDragInsertIndex(mids, centerY) {
+  if (!Array.isArray(mids) || !mids.length) return 0;
+  for (let i = 0; i < mids.length; i++) { if (centerY < mids[i]) return i; }
+  return mids.length;
+}
+
+/* 화면 가장자리 자동 스크롤 속도(px/frame): 위쪽은 음수, 아래쪽은 양수, 가운데는 0 */
+function rtDragScrollSpeed(y, viewportH, edge, maxSpeed) {
+  const e = typeof edge === 'number' ? edge : RT_DRAG_EDGE;
+  const m = typeof maxSpeed === 'number' ? maxSpeed : RT_DRAG_MAX_SPEED;
+  if (typeof y !== 'number' || typeof viewportH !== 'number') return 0;
+  if (y < e) return -Math.min(m, Math.max(1, Math.round((e - y) / 2.5)));
+  if (y > viewportH - e) return Math.min(m, Math.max(1, Math.round((y - (viewportH - e)) / 2.5)));
+  return 0;
+}
+
+/* 자리 표시자를 포함한 현재 DOM 순서 → 루틴 id 배열 (드래그 카드는 표시자 자리에 들어간다) */
+function rtIdsWithPlaceholder(entries, draggedId) {
+  const out = [];
+  (entries || []).forEach(e => {
+    const id = (e && e.placeholder) ? draggedId : (e && e.id ? e.id : '');
+    if (id) out.push(id);
+  });
+  return out;
 }
 
 /* 카드 순서(id 배열)를 state.routines 에 반영 → 저장 → 내 루틴 목록·홈 레일 재렌더 */
@@ -5735,11 +5788,12 @@ function applyRoutineOrder(newIds, movedName) {
   saveState();
   try { renderTrainTab(); } catch (e) {}
   try { renderToday(); } catch (e) {}
-  showToast(`${movedName ? `'${movedName}' → Day ${next.findIndex(r => r.name === movedName) + 1} · ` : ''}루틴 순서 저장 (Day 1~${next.length})`);
+  const movedIdx = movedName ? next.findIndex(r => r.name === movedName) : -1;
+  showToast(`${movedIdx >= 0 ? `'${movedName}' → Day ${movedIdx + 1} · ` : ''}루틴 순서 저장 (Day 1~${next.length})`);
   return true;
 }
 
-/* fromIdx 카드를 toIdx 자리로 옮긴다 (0-based). 성공 시 true */
+/* fromIdx 카드를 toIdx 자리로 옮긴다 (0-based). 성공 시 true — v3.9 API 그대로 유지 */
 function reorderRoutine(fromIdx, toIdx) {
   const list = Array.isArray(state.routines) ? state.routines : [];
   const n = list.length;
@@ -5756,57 +5810,143 @@ function reorderRoutine(fromIdx, toIdx) {
 }
 
 function startRoutineDrag(ev, fromIdx) {
-  if (!ev) return;
+  if (!ev || rtDragState) return;
   if (typeof ev.button === 'number' && ev.button !== 0) return;
+  if (ev.isPrimary === false) return;
   const el = ev.currentTarget;
   const card = (el && el.closest) ? el.closest('[data-rt-id]') : null;
-  if (!card) return;
+  const wrap = document.getElementById('train-routine-list');
+  if (!card || !wrap || !wrap.contains(card)) return;
   if (ev.cancelable) ev.preventDefault();
-  ev.stopPropagation();
-  rtDragState = { card, id: card.getAttribute('data-rt-id'), startY: ev.clientY, startX: ev.clientX, dragging: false };
+  if (ev.stopPropagation) ev.stopPropagation();
+
+  const rect = card.getBoundingClientRect();
+  /* 1) 원래 자리에 같은 높이의 빈 자리 표시자 */
+  const ph = document.createElement('div');
+  ph.className = 'rt-drag-placeholder';
+  ph.setAttribute('data-rt-placeholder', '1');
+  ph.style.height = rect.height + 'px';
+  try {
+    const cs = getComputedStyle(card);
+    if (cs && cs.marginBottom) ph.style.marginBottom = cs.marginBottom;
+  } catch (e) {}
+  const parent = card.parentNode;
+  parent.insertBefore(ph, card);
+
+  /* 2) 카드 자체는 화면에 고정해 띄운다 (손가락을 그대로 따라오게).
+     #page-train 처럼 transform 이 걸린 조상이 있으면 position:fixed 의 기준이 그 조상이 되므로,
+     드래그 중인 카드는 body 로 옮겨 뷰포트 좌표 그대로 움직이게 한다. */
+  document.body.appendChild(card);
   card.classList.add('rt-card-dragging');
+  card.style.position = 'fixed';
+  card.style.left = rect.left + 'px';
+  card.style.top = rect.top + 'px';
+  card.style.width = rect.width + 'px';
+  card.style.height = rect.height + 'px';
+  card.style.margin = '0';
+  card.style.zIndex = '999';
+  card.style.pointerEvents = 'none';
+  card.style.transition = 'none';
+  card.style.willChange = 'transform';
+  card.style.transform = 'translate3d(0, 0, 0) scale(1.02)';
+
   document.body.classList.add('rt-order-dragging');
+  if (el && el.setPointerCapture && ev.pointerId !== undefined && ev.pointerId !== null) {
+    try { el.setPointerCapture(ev.pointerId); } catch (e) {}
+  }
+
+  rtDragState = {
+    card, ph, handle: el, id: card.getAttribute('data-rt-id'), fromIdx: fromIdx,
+    rect, startY: ev.clientY, startX: ev.clientX, y: ev.clientY, dy: 0,
+    moved: false, raf: 0, pointerId: ev.pointerId
+  };
   window.addEventListener('pointermove', rtDragMove, { passive: false });
   window.addEventListener('pointerup', rtDragEnd);
   window.addEventListener('pointercancel', rtDragEnd);
+  rtDragScrollLoop();
+}
+
+/* 드래그 카드 중심을 기준으로 자리 표시자를 다시 배치 */
+function rtDragReposition() {
+  const st = rtDragState;
+  if (!st || !st.ph) return;
+  const wrap = document.getElementById('train-routine-list');
+  if (!wrap) return;
+  const r = st.rect;
+  const centerY = r.top + st.dy + r.height / 2;
+  const others = Array.from(wrap.querySelectorAll('[data-rt-id]')).filter(c => c !== st.card);
+  const mids = others.map(c => { const b = c.getBoundingClientRect(); return b.top + b.height / 2; });
+  const idx = rtDragInsertIndex(mids, centerY);
+  const before = others[idx] || null;
+  if (before) {
+    if (st.ph.nextElementSibling !== before) wrap.insertBefore(st.ph, before);
+  } else if (others.length) {
+    const last = others[others.length - 1];
+    if (st.ph.previousElementSibling !== last) wrap.insertBefore(st.ph, last.nextSibling);
+  }
 }
 
 function rtDragMove(ev) {
   const st = rtDragState;
   if (!st) return;
-  if (!st.dragging) {
-    if (Math.abs(ev.clientY - st.startY) < 6) return;
-    st.dragging = true;
-  }
+  if (ev.pointerId !== undefined && st.pointerId !== undefined && ev.pointerId !== st.pointerId) return;
   if (ev.cancelable) ev.preventDefault();
-  const wrap = document.getElementById('train-routine-list');
-  if (!wrap) return;
-  const others = rtRoutineCardEls().filter(c => c !== st.card);
-  let target = null;
-  for (const c of others) {
-    const r = c.getBoundingClientRect();
-    if (ev.clientY < r.top + r.height / 2) { target = c; break; }
+  st.y = ev.clientY;
+  st.dy = ev.clientY - st.startY;
+  if (!st.moved && (Math.abs(st.dy) >= RT_DRAG_STEP || Math.abs(ev.clientX - st.startX) >= RT_DRAG_STEP)) st.moved = true;
+  st.card.style.transform = `translate3d(0, ${st.dy}px, 0) scale(1.02)`;
+  rtDragReposition();
+}
+
+/* 화면 상·하단 60px 안에서는 프레임마다 스크롤하며 표시자 위치도 다시 계산 */
+function rtDragScrollLoop() {
+  const st = rtDragState;
+  if (!st) return;
+  const v = rtDragScrollSpeed(st.y, window.innerHeight);
+  if (v) {
+    const before = window.scrollY;
+    window.scrollBy(0, v);
+    if (window.scrollY !== before) rtDragReposition();
   }
-  if (target) {
-    if (st.card.nextElementSibling !== target) wrap.insertBefore(st.card, target);
-  } else if (others.length && st.card.previousElementSibling !== others[others.length - 1]) {
-    wrap.insertBefore(st.card, others[others.length - 1].nextSibling);
-  }
+  st.raf = requestAnimationFrame(rtDragScrollLoop);
 }
 
 function rtDragEnd() {
   const st = rtDragState;
   if (!st) return;
   rtDragState = null;
+  try { if (st.raf) cancelAnimationFrame(st.raf); } catch (e) {}
   window.removeEventListener('pointermove', rtDragMove);
   window.removeEventListener('pointerup', rtDragEnd);
   window.removeEventListener('pointercancel', rtDragEnd);
+
+  /* 자리 표시자가 놓인 자리를 최종 순서로 확정 */
+  const wrap = document.getElementById('train-routine-list');
+  const entries = [];
+  if (wrap) {
+    Array.from(wrap.children).forEach(el => {
+      if (el === st.ph) entries.push({ placeholder: true });
+      else if (el === st.card) return;               // 고정된 드래그 카드는 순서 계산에서 제외
+      else if (el.getAttribute && el.getAttribute('data-rt-id')) entries.push({ id: el.getAttribute('data-rt-id') });
+    });
+  }
+  const ids = rtIdsWithPlaceholder(entries, st.id);
+
+  /* 인라인 스타일·자리 표시자 정리 */
   try {
     st.card.classList.remove('rt-card-dragging');
+    ['position', 'left', 'top', 'width', 'height', 'margin', 'zIndex', 'pointerEvents', 'transition', 'willChange', 'transform'].forEach(k => { st.card.style[k] = ''; });
     document.body.classList.remove('rt-order-dragging');
+    if (st.ph && st.ph.parentNode) {
+      st.ph.parentNode.insertBefore(st.card, st.ph.nextSibling);   // 목록으로 되돌린 뒤 표시자 제거
+      st.ph.parentNode.removeChild(st.ph);
+    }
+    if (st.handle && st.handle.releasePointerCapture && st.pointerId !== undefined && st.pointerId !== null) {
+      try { st.handle.releasePointerCapture(st.pointerId); } catch (e) {}
+    }
   } catch (e) {}
-  if (!st.dragging) return; // 단순 탭은 아무 것도 하지 않는다
-  const ids = rtRoutineCardEls().map(c => c.getAttribute('data-rt-id'));
+
+  if (!st.moved || !ids.length) { try { renderTrainTab(); } catch (e) {} return; }
   const moved = (state.routines || []).find(r => r && r.id === st.id);
   const applied = applyRoutineOrder(ids, moved ? moved.name : '');
   if (!applied) { try { renderTrainTab(); } catch (e) {} }
@@ -10035,7 +10175,7 @@ function renderTrainTab() {
         <button type="button" class="cap" style="color:var(--volt-text);font-weight:600;" onclick="openOnboardingTutorial(1)">맞춤 추천 ›</button>
       </div>
     </div>
-    <div class="cap" style="color:var(--ink-3);font-size:11px;margin:-2px 0 6px;">⋮⋮ 핸들을 잡고 위아래로 끌면 루틴 순서(Day 1~N)가 바뀝니다.</div>`;
+    <div class="cap" style="color:var(--ink-3);font-size:11px;margin:-2px 0 6px;">⋮⋮ 핸들을 잡고 위아래로 끌면 카드가 손가락을 따라오며 루틴 순서(Day 1~N)가 바뀝니다.</div>`;
   document.getElementById('train-routine-list').innerHTML = resumeBanner + trainTopActions + state.routines.map((rt, rtIdx) => {
     const isRec = rt.id === rec.id;
     const eff = rt.exercises.reduce((s, e) => s + e.sets.filter(x => !x.warm).length, 0);
