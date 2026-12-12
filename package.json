@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "3.4.0",
-  "versionCode": 34,
+  "version": "3.5.0",
+  "versionCode": 35,
   "private": true,
-  "description": "SETARC v3.4 (wide-grip cable row, leg press, one-arm lat pulldown, half-kneeling one-arm pulldown, MAG-grip pulldown, undergrip pulldown, high-row machine, one-arm reverse fly, one-arm dumbbell overhead extension, undergrip chin-up, single-leg RDL/thrust/calf raise and incline dumbbell seal row regenerated; 99 dark silhouette illustrations; Day 1..N split names; week start Monday/Sunday)",
+  "description": "SETARC v3.5 (real gym machine guides: linear row, hack slide, seated leg press, monster glute, viking press, mid row, seated long pull, incline shoulder press combo and 22 refined machine cues; owned-equipment priority in recommendations; 113 dark silhouette illustrations)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
