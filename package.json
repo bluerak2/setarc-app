@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "2.9.0",
-  "versionCode": 29,
+  "version": "3.0.0",
+  "versionCode": 30,
   "private": true,
-  "description": "SETARC v2.9 (weekly training-days sync across all UI, home \"my routines\" always opens the routine list, detail-sheet start/end 2-frame animation, dark-silhouette illustrations with target-muscle highlight, recommended workout tab)",
+  "description": "SETARC v3.0 (87 dark-silhouette illustrations incl. seated cable fly / single-arm cable raises / chest-supported Kelso shrug, start-end 2-frame animation, Day 1..N routine labels, 2-6 day tier-list split generator with 40+ variant, recommended workout tab, recovery heatmap)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
