@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "4.1.0",
-  "versionCode": 41,
+  "version": "4.2.0",
+  "versionCode": 42,
   "private": true,
-  "description": "SETARC v4.1 (real gym weight units: free-weight barbell floor 20kg, Smith machine counterbalanced bar 10kg with plate-calculator bar presets, pin-stack machines locked to 5kg so 11.3kg can never appear; 7 accent themes - blue, cyan, lavender, pink, orange, monochrome, lime; live-follow drag reorder; weekly split generation; 113 dark silhouette illustrations)",
+  "description": "SETARC v4.2 (dedicated 2-frame Bayesian cable curl art, machine-vs-cable starting-weight ratios for rows/flies/biceps/shoulder press, anatomical muscle-recovery heatmap paths with screen blending, full 223-exercise catalog sheet with 2-frame thumbnails, real gym weight units, 7 accent themes)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
