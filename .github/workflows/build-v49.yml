@@ -1,0 +1,58 @@
+name: Build SETARC v4.9 APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Fetch published web build
+        run: |
+          curl -fsSL https://bluerak2.github.io/setarc-web/index.html -o www/index.html
+          curl -fsSL https://bluerak2.github.io/setarc-web/manifest.json -o www/manifest.json
+      - name: Setup Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Read app version from package.json
+        id: ver
+        run: |
+          VER=$(node -p "require('./package.json').version.replace(/\.0$/, '')")
+          echo "app_ver=$VER" >> $GITHUB_OUTPUT
+      - name: Install Capacitor dependencies
+        run: npm install
+      - name: Generate Android project and apply SETARC plugin
+        run: |
+          npx cap add android
+          node scripts/patch-android.mjs
+          npx cap sync android
+      - name: Build installable Android APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Rename APK output with dynamic version
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk "SETARC-v${{ steps.ver.outputs.app_ver }}-android.apk"
+      - name: Upload SETARC APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SETARC-v${{ steps.ver.outputs.app_ver }}-APK
+          path: SETARC-v${{ steps.ver.outputs.app_ver }}-android.apk
+          retention-days: 30
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view "v${{ steps.ver.outputs.app_ver }}" >/dev/null 2>&1 || gh release create "v${{ steps.ver.outputs.app_ver }}" "SETARC-v${{ steps.ver.outputs.app_ver }}-android.apk" --title "SETARC v${{ steps.ver.outputs.app_ver }}" --notes "SETARC v4.9 - cable upright row END frame: cable wire line restored"
+
