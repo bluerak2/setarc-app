@@ -1,4 +1,4 @@
-name: Build SETARC v4.9 APK
+name: Build SETARC APK
 
 on:
   workflow_dispatch:
@@ -56,5 +56,4 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release view "v${{ steps.ver.outputs.app_ver }}" >/dev/null 2>&1 || gh release create "v${{ steps.ver.outputs.app_ver }}" "SETARC-v${{ steps.ver.outputs.app_ver }}-android.apk" --title "SETARC v${{ steps.ver.outputs.app_ver }}" --notes "SETARC v4.9 - cable upright row END frame: cable wire line restored"
-
+          gh release view "v${{ steps.ver.outputs.app_ver }}" >/dev/null 2>&1 || gh release create "v${{ steps.ver.outputs.app_ver }}" "SETARC-v${{ steps.ver.outputs.app_ver }}-android.apk" --title "SETARC v${{ steps.ver.outputs.app_ver }}" --notes "SETARC v${{ steps.ver.outputs.app_ver }} - automatic Android APK build from ${{ github.sha }}"
