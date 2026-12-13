@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.6.0",
-  "versionCode": 56,
+  "version": "5.7.0",
+  "versionCode": 57,
   "private": true,
-  "description": "SETARC v5.6 (heatmap arm/torso transparency, corrected FRONT figure, rebuilt muscle paths incl. calves, 4-tab nav, favourites filter, collapsible cardio/memo, plus v5.5/v5.6 review fixes)",
+  "description": "SETARC v5.7 (bug-fix release: bottom nav 4 tabs share the full width - leftover 6-column grid removed, set row/header columns rebalanced so 2-3 digit weights and click targets fit, recovery heatmap front/back figures stay inside their card on narrow phones, cardio+weight finish dialog particle fix)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
