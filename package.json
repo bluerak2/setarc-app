@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.10.0",
-  "versionCode": 510,
+  "version": "5.11.0",
+  "versionCode": 511,
   "private": true,
-  "description": "SETARC v5.10 (pure anatomical vector SVG recovery heatmap for FRONT/BACK with curved muscle segments, removed the settings-tab exercise-list button, estimated routine duration on routine and today cards)",
+  "description": "SETARC v5.11 (all 261 exercise illustrations redrawn as crisp white line-art with magenta-key transparency, pistachio sage-mint accent theme, redesigned anatomical vector heatmap)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
