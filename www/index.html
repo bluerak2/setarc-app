@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192-v14.png?v=13" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=13" />
-  <title>SETARC v4.7</title>
+  <title>SETARC v4.8</title>
   <style>
     /* =======================================================================
        SETARC v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
@@ -4237,7 +4237,7 @@
       <div>
         <h1 class="h1">설정</h1>
       </div>
-      <span class="badge b-muted num" id="setup-ver-pill">v4.7</span>
+      <span class="badge b-muted num" id="setup-ver-pill">v4.8</span>
     </div>
 
     <!-- 0. 프로필 (만 나이 → 40+ 4중 회복 시계) -->
@@ -4516,7 +4516,7 @@
     </nav>
   </div>
 <script>
-const APP_VERSION = '4.7';
+const APP_VERSION = '4.8';
 const APP_BUILD_DATE = '2026.12.13';
 const APP_EDITION = 'free_store'; // 100% Free · Play Store Submission Ready (No Ads, No IAP)
 const LEGAL_URLS = {
@@ -9261,7 +9261,7 @@ function isPerHandDumbbellEx(exName) {
 
 function isBilateralTwoDumbbellEx(exName) {
   if (!isPerHandDumbbellEx(exName)) return false;
-  return !/원암|싱글|컨센트레이션|크록|프리처/.test(String(exName || ''));   /* v4.7 — 덤벨 프리처 컬은 한 팔씩 */
+  return !/원암|싱글|컨센트레이션|크록|프리처|린어웨이/.test(String(exName || ''));   /* v4.7~8 — 한 팔 종목은 ×2 계산 제외 */
 }
 
 function getEffectiveSetLoadKg(exName, rawW) {
@@ -10103,6 +10103,10 @@ function buildNextWeekOptimization() {
       const baseRir = ibStrat.mode === 'protect' ? 2 : (state.prefs.targetRir || 2);
       /* v4.7 — 본세트 중량이 바뀌면 워밍업 세트도 같은 비율로 다시 계산(어시스트 포함) */
       const warmRecalc = warm.map(function(ws) {
+        /* v4.8 — 어시스트는 보조 무게가 낮을수록 고강도라 비율 곱이 역방향이 된다 → 보조 무게 기준으로 재계산 */
+        if (isAssist) {
+          return Object.assign({}, ws, { w: normalizeExerciseWeight(ex.name, calcWarmupWeightKg(ex.name, newW)) });
+        }
         const ratio = curW > 0 ? (Number(ws.w) || 0) / curW : 0;
         const targetW = ratio > 0 ? newW * ratio : calcWarmupWeightKg(ex.name, newW);
         return Object.assign({}, ws, { w: normalizeExerciseWeight(ex.name, targetW) });
@@ -13565,7 +13569,8 @@ function renderCalendarView() {
                   const _as = isAssistedPullup(ex.name);
                   const _w = Number(s.w) || 0;
                   const _time = isIsometricHold(ex.name);
-                  const _load = _time ? '' : (_as ? (_w > 0 ? `보조 ${_w}kg×` : '맨몸(0kg)×') : (_w > 0 ? `${_w}×` : '맨몸(0kg)×'));
+                  /* v4.8 — 무게가 있는 정적 종목(파머스 워크·웨이티드 홀드)은 무게를 유지하고, 맨몸 정적만 '초'만 표기 */
+                  const _load = _as ? (_w > 0 ? `보조 ${_w}kg×` : '맨몸(0kg)×') : (_w > 0 ? `${_w}×` : (_time ? '' : '맨몸(0kg)×'));
                   const _unit = _time ? '초' : (ex.name === '플랭크' ? '초' : '');
                   return `<span class="badge ${s.warm?'b-muted':'b-teal'} num" style="font-size:11px;padding:2px 7px;">${s.warm?'W ':''}${_load}${s.r}${_unit}${!s.warm&&typeof s.rir==='number'?' · R'+s.rir:''}</span>`;
                 }).join('')}
