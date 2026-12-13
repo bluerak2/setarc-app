@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.8.0",
-  "versionCode": 58,
+  "version": "5.9.0",
+  "versionCode": 59,
   "private": true,
-  "description": "SETARC v5.8 (v5.7 layout fixes + Gemini review minors: favourites-first ordering in the free-workout picker, train sub-segment active sync on direct render, next-set bar expands the collapsed exercise card)",
+  "description": "SETARC v5.9 (v5.7 layout fixes + v5.8 review minors + directMap key correction for 랫 풀다운)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
