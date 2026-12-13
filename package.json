@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.3.0",
-  "versionCode": 53,
+  "version": "5.4.0",
+  "versionCode": 54,
   "private": true,
-  "description": "SETARC v5.3 (high-contrast screen-blended recovery heatmap with clickable muscle segments, Bumpit-style compact day list with tap-to-expand set logging, assist-aware summaries, cable rope illustrations, 5-lift 1RM onboarding, weekly 1-7 day splits)",
+  "description": "SETARC v5.4 (transparent arm/torso gaps on the recovery heatmap figures, corrected FRONT figure, rebuilt muscle-segment coordinates for every part incl. calves, 4-tab navigation, favourite filter in the exercise picker, collapsible cardio and session memo, lighter home and workout header)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
