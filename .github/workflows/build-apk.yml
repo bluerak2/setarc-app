@@ -2,6 +2,8 @@ name: Build SETARC v4.9 APK
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
   contents: write
