@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.12.0",
-  "versionCode": 512,
+  "version": "5.13.0",
+  "versionCode": 513,
   "private": true,
-  "description": "SETARC v5.12 (in-house original anatomical vector heatmap: 23.8 deg arm abduction, V-taper, 46 front / 38 back segments; weekly per-muscle set list hides inner-thigh/calf rows; cyan->green theme label)",
+  "description": "SETARC v5.13 (heatmap rebuilt as a precise vector trace of the 9272 reference: arms-down stance, exact silhouette and muscle cell boundaries; 14 data-muscle keys kept; home summary no longer appends \"· +extra exercise name\")",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
