@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.7.0",
-  "versionCode": 57,
+  "version": "5.8.0",
+  "versionCode": 58,
   "private": true,
-  "description": "SETARC v5.7 (bug-fix release: bottom nav 4 tabs share the full width - leftover 6-column grid removed, set row/header columns rebalanced so 2-3 digit weights and click targets fit, recovery heatmap front/back figures stay inside their card on narrow phones, cardio+weight finish dialog particle fix)",
+  "description": "SETARC v5.8 (v5.7 layout fixes + Gemini review minors: favourites-first ordering in the free-workout picker, train sub-segment active sync on direct render, next-set bar expands the collapsed exercise card)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
