@@ -1,7 +1,7 @@
 {
   "name": "setarc-android",
-  "version": "5.13.0",
-  "versionCode": 513,
+"version": "5.14.0",
+"versionCode": 514,
   "private": true,
   "description": "SETARC v5.13 (heatmap rebuilt as a precise vector trace of the 9272 reference: arms-down stance, exact silhouette and muscle cell boundaries; 14 data-muscle keys kept; home summary no longer appends \"· +extra exercise name\")",
   "scripts": {
