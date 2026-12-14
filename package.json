@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.16.0",
-  "versionCode": 516,
+  "version": "5.17.0",
+  "versionCode": 517,
   "private": true,
-  "description": "SETARC v5.16 (4-week accessory rotation now hides the card once applied and blocks re-applying; tired-mode toggle shows guidance under the button; no illustration, heatmap, or other feature changes)",
+  "description": "SETARC v5.17 (long-press and drag an exercise card in today worklist to reorder it; numbering, expanded card and saved session stay in sync; no illustration, heatmap, or other feature changes)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
