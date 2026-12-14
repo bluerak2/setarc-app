@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-"version": "5.15.0",
-"versionCode": 515,
+  "version": "5.16.0",
+  "versionCode": 516,
   "private": true,
-"description": "SETARC v5.15 (color theme name only: 그린 → 세이지; internal theme key cyan and pistachio hex kept; no other UI, heatmap, illustration or feature changes)",
+  "description": "SETARC v5.16 (4-week accessory rotation now hides the card once applied and blocks re-applying; tired-mode toggle shows guidance under the button; no illustration, heatmap, or other feature changes)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
