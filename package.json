@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.18.0",
-  "versionCode": 518,
+  "version": "5.19.0",
+  "versionCode": 519,
   "private": true,
-  "description": "SETARC v5.18 (ghost-clone long-press drag so the source card is never detached from the list; touchmove and contextmenu blocked; fixes pointercancel on Android; no illustration, heatmap, or other feature changes)",
+  "description": "SETARC v5.19 (rest timer notification second line now shows the next set instead of the rest reason; no other UI or feature changes)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
