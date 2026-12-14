@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-"version": "5.14.0",
-"versionCode": 514,
+"version": "5.15.0",
+"versionCode": 515,
   "private": true,
-  "description": "SETARC v5.13 (heatmap rebuilt as a precise vector trace of the 9272 reference: arms-down stance, exact silhouette and muscle cell boundaries; 14 data-muscle keys kept; home summary no longer appends \"· +extra exercise name\")",
+"description": "SETARC v5.15 (color theme name only: 그린 → 세이지; internal theme key cyan and pistachio hex kept; no other UI, heatmap, illustration or feature changes)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
