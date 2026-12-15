@@ -56,4 +56,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release view "v${{ steps.ver.outputs.app_ver }}" >/dev/null 2>&1 || gh release create "v${{ steps.ver.outputs.app_ver }}" "SETARC-v${{ steps.ver.outputs.app_ver }}-android.apk" --title "SETARC v${{ steps.ver.outputs.app_ver }}" --notes "SETARC v${{ steps.ver.outputs.app_ver }} - automatic Android APK build from ${{ github.sha }}"
+          VER="${{ steps.ver.outputs.app_ver }}"
+          APK="SETARC-v$VER-android.apk"
+          # 같은 버전을 다시 빌드하면 릴리즈 자산만 교체한다(태그·릴리즈는 유지)
+          if gh release view "v$VER" >/dev/null 2>&1; then
+            gh release upload "v$VER" "$APK" --clobber
+          else
+            gh release create "v$VER" "$APK" --title "SETARC v$VER" --notes "SETARC v$VER - automatic Android APK build from ${{ github.sha }}"
+          fi
