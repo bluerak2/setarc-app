@@ -1,10 +1,11 @@
 {
   "name": "setarc-android",
-  "version": "5.29.0",
-  "versionCode": 529,
+  "version": "5.30.0",
+  "versionCode": 530,
   "private": true,
-  "description": "SETARC v5.29 (Amuse Bora 27-machine matched art, Day chip select/drag, static thumbnails)",
+  "description": "SETARC v5.30 (tempo 4-frame art for all exercises, watermark clean, inline recommended buttons)",
   "scripts": {"setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android", "sync:android": "node scripts/patch-android.mjs && npx cap sync android"},
   "dependencies": {"@capacitor/android": "6.1.2", "@capacitor/core": "6.1.2"},
   "devDependencies": {"@capacitor/cli": "6.1.2"}
 }
+
