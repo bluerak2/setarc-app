@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.36.0",
-  "versionCode": 536,
+  "version": "5.37.0",
+  "versionCode": 537,
   "private": true,
-  "description": "SETARC v5.36 (remove verbose guidance texts + birth date to full age auto calculation)",
+  "description": "SETARC v5.37 (birth date year/month/day wheel dial picker)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
