@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.34.0",
-  "versionCode": 534,
+  "version": "5.35.0",
+  "versionCode": 535,
   "private": true,
-  "description": "SETARC v5.34 (home CTA View Routine, rest-complete toast while typing)",
+  "description": "SETARC v5.35 (reverse cable crossover illustration correction, rear-view top pulleys 2 frames)",
   "scripts": {"setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android", "sync:android": "node scripts/patch-android.mjs && npx cap sync android"},
   "dependencies": {"@capacitor/android": "6.1.2", "@capacitor/core": "6.1.2"},
   "devDependencies": {"@capacitor/cli": "6.1.2"}
