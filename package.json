@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.38.0",
-  "versionCode": 538,
+  "version": "5.39.0",
+  "versionCode": 539,
   "private": true,
-  "description": "SETARC v5.38 (drop man from age labels, remove duplicate profile age badge)",
+  "description": "SETARC v5.39 (free weight vs machine ratio by goal/body/age/sex, session order, weekly-days 1st/2nd/3rd recommendation, profile badge cleanup)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
