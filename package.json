@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.41.0",
-  "versionCode": 541,
+  "version": "5.42.0",
+  "versionCode": 542,
   "private": true,
-  "description": "SETARC v5.41 (auto-mode target-weight-linked cut maintenance with safe body-fat floor)",
+  "description": "SETARC v5.42 (body composition history chart view: metric cards, missing-value filtering, tooltip)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
