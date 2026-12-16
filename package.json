@@ -1,11 +1,10 @@
 {
   "name": "setarc-android",
-  "version": "5.30.0",
-  "versionCode": 530,
+  "version": "5.31.0",
+  "versionCode": 531,
   "private": true,
-  "description": "SETARC v5.30 (tempo 4-frame art for all exercises, watermark clean, inline recommended buttons)",
+  "description": "SETARC v5.31 (clean 2-frame art back, high-res art from original sheets, completed-exercise badges)",
   "scripts": {"setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android", "sync:android": "node scripts/patch-android.mjs && npx cap sync android"},
   "dependencies": {"@capacitor/android": "6.1.2", "@capacitor/core": "6.1.2"},
   "devDependencies": {"@capacitor/cli": "6.1.2"}
 }
-
