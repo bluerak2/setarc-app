@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.32.0",
-  "versionCode": 532,
+  "version": "5.33.0",
+  "versionCode": 533,
   "private": true,
-  "description": "SETARC v5.32 (today capsule border fix, 6 redrawn exercise arts, stretch-card check)",
+  "description": "SETARC v5.33 (stretch sheet cleanup, train nav & banner priority, rest bar tap safety, light ink-3 contrast)",
   "scripts": {"setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android", "sync:android": "node scripts/patch-android.mjs && npx cap sync android"},
   "dependencies": {"@capacitor/android": "6.1.2", "@capacitor/core": "6.1.2"},
   "devDependencies": {"@capacitor/cli": "6.1.2"}
