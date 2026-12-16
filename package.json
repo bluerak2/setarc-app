@@ -1,10 +1,19 @@
 {
   "name": "setarc-android",
-  "version": "5.35.0",
-  "versionCode": 535,
+  "version": "5.36.0",
+  "versionCode": 536,
   "private": true,
-  "description": "SETARC v5.35 (reverse cable crossover illustration correction, rear-view top pulleys 2 frames)",
-  "scripts": {"setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android", "sync:android": "node scripts/patch-android.mjs && npx cap sync android"},
-  "dependencies": {"@capacitor/android": "6.1.2", "@capacitor/core": "6.1.2"},
-  "devDependencies": {"@capacitor/cli": "6.1.2"}
+  "description": "SETARC v5.36 (remove verbose guidance texts + birth date to full age auto calculation)",
+  "scripts": {
+    "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
+    "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "6.1.2",
+    "@capacitor/core": "6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.1.2"
+  }
 }
+
