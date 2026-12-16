@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.37.0",
-  "versionCode": 537,
+  "version": "5.38.0",
+  "versionCode": 538,
   "private": true,
-  "description": "SETARC v5.37 (birth date year/month/day wheel dial picker)",
+  "description": "SETARC v5.38 (drop man from age labels, remove duplicate profile age badge)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
@@ -16,4 +16,5 @@
     "@capacitor/cli": "6.1.2"
   }
 }
+
 
