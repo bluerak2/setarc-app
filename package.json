@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.40.0",
-  "versionCode": 540,
+  "version": "5.41.0",
+  "versionCode": 541,
   "private": true,
-  "description": "SETARC v5.40 (auto experience promotion, detraining/muscle-memory return, weekly-days rank summary, 2-button start bar)",
+  "description": "SETARC v5.41 (auto-mode target-weight-linked cut maintenance with safe body-fat floor)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
@@ -16,5 +16,6 @@
     "@capacitor/cli": "6.1.2"
   }
 }
+
 
 
