@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.33.0",
-  "versionCode": 533,
+  "version": "5.34.0",
+  "versionCode": 534,
   "private": true,
-  "description": "SETARC v5.33 (stretch sheet cleanup, train nav & banner priority, rest bar tap safety, light ink-3 contrast)",
+  "description": "SETARC v5.34 (home CTA View Routine, rest-complete toast while typing)",
   "scripts": {"setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android", "sync:android": "node scripts/patch-android.mjs && npx cap sync android"},
   "dependencies": {"@capacitor/android": "6.1.2", "@capacitor/core": "6.1.2"},
   "devDependencies": {"@capacitor/cli": "6.1.2"}
