@@ -17,7 +17,7 @@ if (!fs.existsSync(androidMain)) {
 fs.mkdirSync(pkgDir, { recursive: true });
 
 // 1. Copy Native Java Plugin, Foreground Service, and MainActivity
-for (const file of ['MainActivity.java', 'SetarcRestPlugin.java', 'SetarcThemePlugin.java', 'RestTimerService.java', 'RestAlarmReceiver.java']) {
+for (const file of ['MainActivity.java', 'SetarcRestPlugin.java', 'SetarcThemePlugin.java', 'RestTimerService.java', 'RestAlarmReceiver.java', 'SetarcWidgetPlugin.java', 'SetarcWidgetProvider.java']) {
   const src = path.join(root, 'native-android', file);
   const dst = path.join(pkgDir, file);
   fs.copyFileSync(src, dst);
@@ -65,6 +65,25 @@ if (!manifest.includes('RestTimerService')) {
   manifest = manifest.replace('</application>', serviceBlock);
 }
 
+// v5.47 — 홈 화면 2×2 위젯(AppWidgetProvider) 등록
+if (!manifest.includes('SetarcWidgetProvider')) {
+  const widgetBlock = `
+        <receiver
+            android:name=".SetarcWidgetProvider"
+            android:enabled="true"
+            android:exported="true"
+            android:label="@string/setarc_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/setarc_widget_info" />
+        </receiver>
+    </application>`;
+  manifest = manifest.replace('</application>', widgetBlock);
+}
+
 fs.writeFileSync(manifestPath, manifest, 'utf-8');
 console.log('Patched AndroidManifest.xml');
 
@@ -73,6 +92,20 @@ const resDir = path.join(androidMain, 'res');
 const drawableDir = path.join(resDir, 'drawable');
 fs.mkdirSync(drawableDir, { recursive: true });
 fs.copyFileSync(path.join(root, 'www', 'badge-96.png'), path.join(drawableDir, 'ic_stat_setarc.png'));
+
+// 3-b. v5.47 — 홈 화면 2×2 위젯 리소스(layout · xml · drawable · values/values-night) 복사
+function copyDir(srcDir, dstDir) {
+  if (!fs.existsSync(srcDir)) return;
+  fs.mkdirSync(dstDir, { recursive: true });
+  for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
+    const src = path.join(srcDir, entry.name);
+    const dst = path.join(dstDir, entry.name);
+    if (entry.isDirectory()) copyDir(src, dst);
+    else fs.copyFileSync(src, dst);
+  }
+}
+copyDir(path.join(root, 'native-android', 'widget', 'res'), resDir);
+console.log('Copied widget resources into', resDir);
 
 const mipmapFolders = ['mipmap-mdpi', 'mipmap-hdpi', 'mipmap-xhdpi', 'mipmap-xxhdpi', 'mipmap-xxxhdpi'];
 const icon192 = path.join(root, 'www', 'icon-192-v14.png');

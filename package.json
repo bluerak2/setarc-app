@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.46.0",
-  "versionCode": 546,
+  "version": "5.47.0",
+  "versionCode": 547,
   "private": true,
-  "description": "SETARC v5.46 (day chip preview, train title rule, compact muscle sets, forearm work)",
+  "description": "SETARC v5.47 (android 2x2 home widget)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
@@ -16,7 +16,3 @@
     "@capacitor/cli": "6.1.2"
   }
 }
-
-
-
-

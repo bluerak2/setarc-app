@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SETARC v5.47 — 2×2 홈 화면 위젯 정보
+     minWidth/minHeight 110dp 는 안드로이드 권장값(2칸 = 70×2-30)이고,
+     targetCellWidth/Height 는 Android 12+ 에서 정확히 2×2 로 놓이게 한다. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="110dp"
+    android:minHeight="110dp"
+    android:targetCellWidth="2"
+    android:targetCellHeight="2"
+    android:maxResizeWidth="250dp"
+    android:maxResizeHeight="250dp"
+    android:resizeMode="none"
+    android:updatePeriodMillis="1800000"
+    android:initialLayout="@layout/setarc_widget"
+    android:previewLayout="@layout/setarc_widget"
+    android:widgetCategory="home_screen"
+    android:description="@string/setarc_widget_description" />
