@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.49.0",
-  "versionCode": 549,
+  "version": "5.50.0",
+  "versionCode": 550,
   "private": true,
-  "description": "SETARC v5.49 (chest/back angle balance, big5 auto-record, sheet bottom inset)",
+  "description": "SETARC v5.50 (design pass: type floor, solid bars, focus ring, reduced motion)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
