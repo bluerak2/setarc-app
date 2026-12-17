@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.44.0",
-  "versionCode": 544,
+  "version": "5.45.0",
+  "versionCode": 545,
   "private": true,
-  "description": "SETARC v5.44 (detail-only exercise screen, rest bar restore, equipment guide scroll)",
+  "description": "SETARC v5.45 (bigger weekly capsules, no clipping)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
