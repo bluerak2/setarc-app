@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- SETARC v5.48 — 홈 화면 2×2 위젯 레이아웃
+<!-- SETARC v5.49 — 홈 화면 2×2 위젯 레이아웃
      앱이 넘겨 준 요약 한 장을 그대로 그린다. 값은 SetarcWidgetProvider 가 RemoteViews 로 채운다.
      v5.48: 글자를 키우고(제목 20sp) 위(상태·제목·메타·종목) — 가운데(월~일) — 아래(다음/수분)
             세 덩어리를 weight 여백으로 나눠 2×2 카드 높이를 고르게 채운다.
+     v5.49: 빈 여백용 TextView 2개에 importantForAccessibility="no" 를 줘
+            스크린리더가 빈 칸을 읽지 않게 한다(v5.48 Gemini 제안).
      주의: RemoteViews 는 Space·View 태그를 허용하지 않아, 여백은 빈 TextView(weight)로 만든다. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/sw_root"
@@ -89,7 +91,8 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:minHeight="6dp"
-        android:includeFontPadding="false" />
+        android:includeFontPadding="false"
+        android:importantForAccessibility="no" />
 
     <LinearLayout
         android:id="@+id/sw_week"
@@ -182,7 +185,8 @@
         android:layout_height="0dp"
         android:layout_weight="1"
         android:minHeight="6dp"
-        android:includeFontPadding="false" />
+        android:includeFontPadding="false"
+        android:importantForAccessibility="no" />
 
     <TextView
         android:id="@+id/sw_foot"
