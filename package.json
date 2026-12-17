@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.42.0",
-  "versionCode": 542,
+  "version": "5.43.0",
+  "versionCode": 543,
   "private": true,
-  "description": "SETARC v5.42 (body composition history chart view: metric cards, missing-value filtering, tooltip)",
+  "description": "SETARC v5.43 (progressive overload nudge, post-workout home card, tactile feedback, concentric radius and numeric type scale)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
