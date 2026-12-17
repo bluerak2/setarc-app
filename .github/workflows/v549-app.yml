@@ -1,0 +1,22 @@
+name: SETARC v5.49 native
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply v5.49 widget + package
+        run: |
+          set -e
+          tar -xzf v5-49-app-payload.tgz -C .
+          grep -c importantForAccessibility native-android/widget/res/layout/setarc_widget.xml
+          python3 -c "import json;d=json.load(open('package.json'));print('pkg', d['version'], d['versionCode'])"
+          rm -f v5-49-app-payload.tgz
+          git rm -q .github/workflows/v549-app.yml || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "SETARC v5.49 (widget importantForAccessibility, package 5.49.0/549)" && git push)
