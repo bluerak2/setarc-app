@@ -20,7 +20,10 @@ import java.util.Date;
 import java.util.Locale;
 
 /**
- * SETARC v5.47 — 홈 화면 2×2 위젯.
+ * SETARC v5.48 — 홈 화면 2×2 위젯.
+ *
+ * v5.48: 제목·글자를 키우고(제목 20sp) 위/가운데/아래를 weight 여백으로 고르게 채운다.
+ *        운동 전·진행 중이면 오늘 종목 목록(sw_ex_list)을 한 줄 더 보여 주고, 완료 상태에서는 숨긴다.
  *
  * 앱(WebView)이 SetarcWidgetPlugin 으로 넘긴 요약 JSON 을 SharedPreferences 에서 읽어
  * RemoteViews 로 그린다. 문구·숫자는 앱이 만든 문자열을 그대로 쓴다(앱과 위젯이 어긋나지 않게).
@@ -129,6 +132,7 @@ public class SetarcWidgetProvider extends AppWidgetProvider {
             v.setTextViewText(R.id.sw_meta, "운동 기록을 불러오면 여기에 오늘 루틴이 표시됩니다");
             v.setTextViewText(R.id.sw_foot, "탭해서 열기");
             v.setViewVisibility(R.id.sw_week, View.GONE);
+            v.setViewVisibility(R.id.sw_ex_list, View.GONE); /* v5.48 — 자료 없음 = 종목 줄 숨김 */
             v.setTextColor(R.id.sw_head, accent);
             v.setTextColor(R.id.sw_badge, dime);
             v.setTextColor(R.id.sw_title, ink);
@@ -159,6 +163,17 @@ public class SetarcWidgetProvider extends AppWidgetProvider {
         v.setTextColor(R.id.sw_title, ink);
         v.setTextViewText(R.id.sw_meta, safe(p, "meta"));
         v.setTextColor(R.id.sw_meta, dim);
+
+        /* v5.48 — 오늘 할 종목 한 줄(운동 전·진행 중). 오늘 완료 상태에서는 앱이 빈 문자열을 보내
+           이 줄을 숨기고, 남는 높이는 두 개의 weight 여백이 나눠 가진다. */
+        String exList = safe(p, "exList");
+        if (exList.trim().isEmpty()) {
+            v.setViewVisibility(R.id.sw_ex_list, View.GONE);
+        } else {
+            v.setViewVisibility(R.id.sw_ex_list, View.VISIBLE);
+            v.setTextViewText(R.id.sw_ex_list, exList);
+            v.setTextColor(R.id.sw_ex_list, dim);
+        }
 
         JSONArray week = p.optJSONArray("week");
         JSONArray labels = p.optJSONArray("weekLabels");

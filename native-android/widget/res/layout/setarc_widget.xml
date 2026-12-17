@@ -1,15 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- SETARC v5.47 — 홈 화면 2×2 위젯 레이아웃
-     앱이 넘겨 준 요약 한 장을 그대로 그린다. 값은 SetarcWidgetProvider 가 RemoteViews 로 채운다. -->
+<!-- SETARC v5.48 — 홈 화면 2×2 위젯 레이아웃
+     앱이 넘겨 준 요약 한 장을 그대로 그린다. 값은 SetarcWidgetProvider 가 RemoteViews 로 채운다.
+     v5.48: 글자를 키우고(제목 20sp) 위(상태·제목·메타·종목) — 가운데(월~일) — 아래(다음/수분)
+            세 덩어리를 weight 여백으로 나눠 2×2 카드 높이를 고르게 채운다.
+     주의: RemoteViews 는 Space·View 태그를 허용하지 않아, 여백은 빈 TextView(weight)로 만든다. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/sw_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:paddingStart="14dp"
-    android:paddingEnd="14dp"
-    android:paddingTop="12dp"
-    android:paddingBottom="12dp"
+    android:paddingStart="15dp"
+    android:paddingEnd="15dp"
+    android:paddingTop="14dp"
+    android:paddingBottom="14dp"
     android:background="@drawable/setarc_widget_bg"
     android:gravity="top">
 
@@ -28,7 +31,7 @@
             android:maxLines="1"
             android:ellipsize="end"
             android:textColor="@color/setarc_widget_dime"
-            android:textSize="10.5sp"
+            android:textSize="12sp"
             android:letterSpacing="0.04"
             android:includeFontPadding="false" />
 
@@ -39,7 +42,7 @@
             android:maxLines="1"
             android:ellipsize="end"
             android:textColor="@color/setarc_widget_dim"
-            android:textSize="10sp"
+            android:textSize="12sp"
             android:includeFontPadding="false" />
     </LinearLayout>
 
@@ -47,31 +50,51 @@
         android:id="@+id/sw_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
+        android:layout_marginTop="6dp"
         android:maxLines="2"
         android:ellipsize="end"
         android:textColor="@color/setarc_widget_ink"
-        android:textSize="16sp"
+        android:textSize="20sp"
         android:textStyle="bold"
-        android:lineSpacingExtra="1dp"
+        android:lineSpacingExtra="2dp"
         android:includeFontPadding="false" />
 
     <TextView
         android:id="@+id/sw_meta"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="3dp"
+        android:layout_marginTop="4dp"
         android:maxLines="1"
         android:ellipsize="end"
         android:textColor="@color/setarc_widget_dim"
-        android:textSize="10.5sp"
+        android:textSize="12.5sp"
+        android:includeFontPadding="false" />
+
+    <!-- v5.48 — 오늘 할 종목(운동 전·진행 중에만). 완료 상태에서는 앱이 빈 문자열을 보내 GONE. -->
+    <TextView
+        android:id="@+id/sw_ex_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:maxLines="2"
+        android:ellipsize="end"
+        android:textColor="@color/setarc_widget_dim"
+        android:textSize="12sp"
+        android:lineSpacingExtra="1dp"
+        android:includeFontPadding="false" />
+
+    <!-- 위 여백 — RemoteViews 는 Space 태그를 못 쓰므로 빈 TextView 로 weight 를 준다 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:minHeight="6dp"
         android:includeFontPadding="false" />
 
     <LinearLayout
         android:id="@+id/sw_week"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="9dp"
         android:orientation="horizontal"
         android:baselineAligned="false">
 
@@ -82,7 +105,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:maxLines="1"
-            android:textSize="10.5sp"
+            android:textSize="12.5sp"
             android:textColor="@color/setarc_widget_dim"
             android:includeFontPadding="false" />
 
@@ -93,7 +116,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:maxLines="1"
-            android:textSize="10.5sp"
+            android:textSize="12.5sp"
             android:textColor="@color/setarc_widget_dim"
             android:includeFontPadding="false" />
 
@@ -104,7 +127,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:maxLines="1"
-            android:textSize="10.5sp"
+            android:textSize="12.5sp"
             android:textColor="@color/setarc_widget_dim"
             android:includeFontPadding="false" />
 
@@ -115,7 +138,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:maxLines="1"
-            android:textSize="10.5sp"
+            android:textSize="12.5sp"
             android:textColor="@color/setarc_widget_dim"
             android:includeFontPadding="false" />
 
@@ -126,7 +149,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:maxLines="1"
-            android:textSize="10.5sp"
+            android:textSize="12.5sp"
             android:textColor="@color/setarc_widget_dim"
             android:includeFontPadding="false" />
 
@@ -137,7 +160,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:maxLines="1"
-            android:textSize="10.5sp"
+            android:textSize="12.5sp"
             android:textColor="@color/setarc_widget_dim"
             android:includeFontPadding="false" />
 
@@ -148,19 +171,26 @@
             android:layout_weight="1"
             android:gravity="center"
             android:maxLines="1"
-            android:textSize="10.5sp"
+            android:textSize="12.5sp"
             android:textColor="@color/setarc_widget_dim"
             android:includeFontPadding="false" />
     </LinearLayout>
+
+    <!-- 아래 여백 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:minHeight="6dp"
+        android:includeFontPadding="false" />
 
     <TextView
         android:id="@+id/sw_foot"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="7dp"
         android:maxLines="1"
         android:ellipsize="end"
         android:textColor="@color/setarc_widget_dim"
-        android:textSize="10.5sp"
+        android:textSize="12.5sp"
         android:includeFontPadding="false" />
 </LinearLayout>
