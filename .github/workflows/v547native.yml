@@ -1,0 +1,25 @@
+name: SETARC v5.47 native
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add 2x2 widget native files
+        run: |
+          set -e
+          curl -fsSL "https://tmpfiles.org/dl/wGA4GhwMlsqR/appfiles.tgz" -o p.html
+          L=$(grep -oE 'https://tmpfiles.org/dl/[^"?]+' p.html | head -1)
+          curl -fsSL "$L" -o /tmp/a.tgz
+          tar -tzf /tmp/a.tgz | head -20
+          tar -xzf /tmp/a.tgz -C .
+          rm -rf "native-android/widget/res/{layout,xml,values,values-night,drawable,drawable-v31}" || true
+          ls native-android/widget/res
+          grep -c SetarcWidgetProvider scripts/patch-android.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "SETARC v5.47 (android 2x2 home widget: AppWidgetProvider + bridge)" && git push)
