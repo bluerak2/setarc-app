@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.57.0",
-  "versionCode": 557,
+  "version": "5.58.0",
+  "versionCode": 558,
   "private": true,
-  "description": "SETARC v5.57 (weekly split routine names + 7 personal improvements)",
+  "description": "SETARC v5.58 (weekly completion after mid-week split change, next-week Day 1)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
