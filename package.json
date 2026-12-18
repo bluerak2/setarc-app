@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.53.0",
-  "versionCode": 553,
+  "version": "5.54.0",
+  "versionCode": 554,
   "private": true,
-  "description": "SETARC v5.53 (4-week volume bar heights fixed, manifest description key)",
+  "description": "SETARC v5.54 (backup includes cardio learning values, restore confirm, quota toast, 320px cardio label align)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
