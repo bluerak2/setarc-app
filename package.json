@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.51.0",
-  "versionCode": 551,
+  "version": "5.52.0",
+  "versionCode": 552,
   "private": true,
-  "description": "SETARC v5.51 (휴식 알림 제목 중복 문구 제거)",
+  "description": "SETARC v5.52 (post-weight cardio intensity, total floors, calorie entry + learning, cable 5kg snap)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
