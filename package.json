@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.50.0",
-  "versionCode": 550,
+  "version": "5.51.0",
+  "versionCode": 551,
   "private": true,
-  "description": "SETARC v5.50 (design pass: type floor, solid bars, focus ring, reduced motion)",
+  "description": "SETARC v5.51 (휴식 알림 제목 중복 문구 제거)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
