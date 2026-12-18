@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.55.0",
-  "versionCode": 555,
+  "version": "5.56.0",
+  "versionCode": 556,
   "private": true,
-  "description": "SETARC v5.55 (home this-week/next-week plan switch)",
+  "description": "SETARC v5.56 (home week switch + gemini review fixes)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
