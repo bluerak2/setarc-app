@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.52.0",
-  "versionCode": 552,
+  "version": "5.53.0",
+  "versionCode": 553,
   "private": true,
-  "description": "SETARC v5.52 (post-weight cardio intensity, total floors, calorie entry + learning, cable 5kg snap)",
+  "description": "SETARC v5.53 (4-week volume bar heights fixed, manifest description key)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
