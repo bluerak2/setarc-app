@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.60.0",
-  "versionCode": 560,
+  "version": "5.61.0",
+  "versionCode": 561,
   "private": true,
-  "description": "SETARC v5.60 (calendar workout tag: split name first, body-part fallback)",
+  "description": "SETARC v5.61 (body/goal reference: gender·age·height based target values)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
