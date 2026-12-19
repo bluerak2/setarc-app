@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.62.0",
-  "versionCode": 562,
+  "version": "5.63.0",
+  "versionCode": 563,
   "private": true,
-  "description": "SETARC v5.62 (AI analysis range report export, weekly count, volume range, dumbbell wrist curls)",
+  "description": "SETARC v5.63 (data/backup one-column buttons, calendar weekly count color)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
