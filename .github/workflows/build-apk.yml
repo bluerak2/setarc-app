@@ -1,4 +1,4 @@
-name: Build SETARC APK
+name: Build FITCODEX APK
 
 on:
   workflow_dispatch:
@@ -16,8 +16,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Fetch published web build
         run: |
-          curl -fsSL https://bluerak2.github.io/setarc-web/index.html -o www/index.html
-          curl -fsSL https://bluerak2.github.io/setarc-web/manifest.json -o www/manifest.json
+          curl -fsSL https://bluerak2.github.io/fitcodex/index.html -o www/index.html
+          curl -fsSL https://bluerak2.github.io/fitcodex/manifest.json -o www/manifest.json
       - name: Setup Java 17
         uses: actions/setup-java@v5
         with:
@@ -30,11 +30,11 @@ jobs:
       - name: Read app version from package.json
         id: ver
         run: |
-          VER=$(node -p "require('./package.json').version.replace(/\.0$/, '')")
+          VER=$(node -p "require('./package.json').version")
           echo "app_ver=$VER" >> $GITHUB_OUTPUT
       - name: Install Capacitor dependencies
         run: npm install
-      - name: Generate Android project and apply SETARC plugin
+      - name: Generate Android project and apply FITCODEX native plugins/widget
         run: |
           npx cap add android
           node scripts/patch-android.mjs
@@ -45,22 +45,22 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
       - name: Rename APK output with dynamic version
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk "SETARC-v${{ steps.ver.outputs.app_ver }}-android.apk"
-      - name: Upload SETARC APK Artifact
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk "FITCODEX-v${{ steps.ver.outputs.app_ver }}-android.apk"
+      - name: Upload FITCODEX APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SETARC-v${{ steps.ver.outputs.app_ver }}-APK
-          path: SETARC-v${{ steps.ver.outputs.app_ver }}-android.apk
+          name: FITCODEX-v${{ steps.ver.outputs.app_ver }}-APK
+          path: FITCODEX-v${{ steps.ver.outputs.app_ver }}-android.apk
           retention-days: 30
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           VER="${{ steps.ver.outputs.app_ver }}"
-          APK="SETARC-v$VER-android.apk"
+          APK="FITCODEX-v$VER-android.apk"
           # 같은 버전을 다시 빌드하면 릴리즈 자산만 교체한다(태그·릴리즈는 유지)
           if gh release view "v$VER" >/dev/null 2>&1; then
             gh release upload "v$VER" "$APK" --clobber
           else
-            gh release create "v$VER" "$APK" --title "SETARC v$VER" --notes "SETARC v$VER - automatic Android APK build from ${{ github.sha }}"
+            gh release create "v$VER" "$APK" --title "FITCODEX v$VER" --notes "FITCODEX v$VER (핏코덱스) - automatic Android APK build from ${{ github.sha }}"
           fi
