@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.61.0",
-  "versionCode": 561,
+  "version": "5.62.0",
+  "versionCode": 562,
   "private": true,
-  "description": "SETARC v5.61 (body/goal reference: gender·age·height based target values)",
+  "description": "SETARC v5.62 (AI analysis range report export, weekly count, volume range, dumbbell wrist curls)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
