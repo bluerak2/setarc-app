@@ -18,12 +18,13 @@ import android.widget.RemoteViews;
 import org.json.JSONObject;
 
 /**
- * FITCODEX 1.0.2 — 홈 화면 2×2 위젯.
+ * FITCODEX 1.0.3 — 홈 화면 2×2 위젯.
  *
- * 1.0.2 리뉴얼(오른쪽 '사용시간' 위젯처럼 큰 글씨·여백 중심):
- *  - 작은 상단 라벨(13sp) + 아주 큰 제목(24sp Bold, 최대 1줄) + 세로 포인트 막대(3dp×14dp)가 붙은 3줄 큰 글씨(14.5sp).
- *  - 월~일 7개 알약·얇은 진행 바·배지·종목 나열은 모두 걷어내고, 텍스트 3줄 + 넉넉한 여백으로 단순하게.
- *  - 다크 차콜(#0E0F12) 카드에 테마 포인트 색을 8% 섞어 은은한 카드 톤을 내고, 1dp 테두리도 테마 색을 22% 섞는다.
+ * 1.0.2 리뉴얼(오른쪽 '사용시간' 위젯처럼 큰 글씨·여백 중심) +
+ * 1.0.3 다듬기(2026-12-19 실기기 캡처 반영 — 테두리·글자가 가장자리에 붙고 가운데가 비던 문제):
+ *  - 안쪽 여백 18dp(좌우) · 16dp(상하), 루트 LinearLayout gravity="center_vertical" 로 전체 블록을 세로 중앙에 모은다.
+ *  - 라벨 13sp · 제목 25sp Bold · 본문 3줄 15sp · 세로 막대 3.5dp×14dp, 제목→본문 13dp · 줄 사이 6dp.
+ *  - 카드 모서리 22dp(비트맵 360px 기준 50f), 테두리는 테마 색을 10%만 섞은 매우 은은한 약 1dp 선(2px).
  *  - 색은 앱에서 고른 6종 테마(블루/에메랄드/오렌지/핑크/레드/옐로)를 JS(widgetThemeColors)가 payload.colors 로 넘겨 주면 그대로 따르고,
  *    기본값은 블루(#5091FA). Apps 에 아직 페이로드가 없을 때도 블루 기본 팔레트로 그린다.
  *  - 위젯 클래스·applicationId·id(sw_*)는 그대로라 기존에 놓인 위젯도 자동으로 새 디자인으로 갱신된다.
@@ -121,7 +122,7 @@ public class SetarcWidgetProvider extends AppWidgetProvider {
             return;
         }
         v.setViewVisibility(wrapId, View.VISIBLE);
-        v.setImageViewBitmap(barId, roundedRect(24, 112, 8f, barColor, 0, 0));
+        v.setImageViewBitmap(barId, roundedRect(28, 112, 9f, barColor, 0, 0));
         v.setTextViewText(textId, text);
         v.setTextColor(textId, textColor);
     }
@@ -150,10 +151,10 @@ public class SetarcWidgetProvider extends AppWidgetProvider {
             accentText = color(colors.optString("accentText", ""), accentText);
         }
 
-        /* 카드 배경: 부드러운 18dp 모서리 + 1dp 테두리. 테마 포인트 색을 은은하게 섞는다(블루 기본이면 남색 도는 차콜). */
+        /* 카드 배경(1.0.3): 부드러운 22dp 모서리 + 매우 은은한 약 1dp 테두리. 테마 포인트 색을 카드 톤에 8%, 테두리에는 10%만 섞는다. */
         int cardBg = blend(bg, accent, dark ? 0.08f : 0.03f);
-        int cardBorder = blend(border, accent, dark ? 0.24f : 0.15f);
-        v.setImageViewBitmap(R.id.sw_bg, roundedRect(360, 360, 40f, cardBg, 3, cardBorder));
+        int cardBorder = blend(border, accent, dark ? 0.10f : 0.08f);
+        v.setImageViewBitmap(R.id.sw_bg, roundedRect(360, 360, 50f, cardBg, 2, cardBorder));
 
         String head, title, row1, row2, row3, rt;
         if (p == null) {

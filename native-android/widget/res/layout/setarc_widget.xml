@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- FITCODEX 1.0.2 — 홈 화면 2×2 위젯 레이아웃
-     오른쪽 '사용시간' 위젯처럼: 작은 상단 라벨 + 아주 큰 제목 + 세로 포인트 막대가 붙은 큰 글씨 3줄.
+<!-- FITCODEX 1.0.3 — 홈 화면 2×2 위젯 레이아웃 (여백·수직 중앙 정렬 개선)
+     오른쪽 '사용시간' 위젯처럼 넉넉한 안쪽 여백(18dp 좌우 · 16dp 상하)과 세로 중앙 정렬:
+     작은 상단 라벨(13sp) + 큰 제목(25sp Bold) + 세로 포인트 막대(3.5dp×14dp)가 붙은 3줄 본문(15sp).
+     가운데를 비우던 weight 스페이서를 없애고 루트 LinearLayout 의 gravity="center_vertical" 로
+     전체 블록이 카드 가운데에 안정감 있게 모인다.
      색(카드 배경·모서리·테두리·세로 막대)은 SetarcWidgetProvider 가 비트맵으로 그리고,
-     앱에서 고른 6색 테마를 따르며 기본은 블루(#5091FA).
-     주의: RemoteViews 는 Space·View 태그를 허용하지 않아 여백은 weight TextView(빈 칸)로 만든다. -->
+     앱에서 고른 6색 테마를 따르며 기본은 블루(#5091FA). -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/sw_root"
     android:layout_width="match_parent"
@@ -21,10 +23,11 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:paddingStart="12dp"
-        android:paddingEnd="12dp"
-        android:paddingTop="10dp"
-        android:paddingBottom="10dp">
+        android:gravity="center_vertical"
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp">
 
         <!-- 상단 작은 라벨: '오늘 추천 · Day 1' / '운동 중' / '오늘 완료 ✓' -->
         <TextView
@@ -34,7 +37,7 @@
             android:maxLines="1"
             android:ellipsize="end"
             android:textColor="@color/setarc_widget_accent_text"
-            android:textSize="12.5sp"
+            android:textSize="13sp"
             android:textStyle="bold"
             android:letterSpacing="0.02"
             android:includeFontPadding="false" />
@@ -44,34 +47,27 @@
             android:id="@+id/sw_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="3dp"
             android:maxLines="1"
             android:ellipsize="end"
             android:textColor="@color/setarc_widget_ink"
-            android:textSize="23sp"
+            android:textSize="25sp"
             android:textStyle="bold"
             android:includeFontPadding="false" />
 
-        <!-- 위 여백 — RemoteViews 는 Space 태그를 못 쓰므로 빈 TextView 로 weight 를 준다 -->
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:includeFontPadding="false"
-            android:importantForAccessibility="no" />
-
-        <!-- 본문 1줄: '6종목 · 약 60분' — 짧은 세로 포인트 막대 3dp×14dp -->
+        <!-- 본문 1줄: '6종목 · 약 60분' — 제목과 13dp 간격, 짧은 세로 포인트 막대 3.5dp×14dp -->
         <LinearLayout
             android:id="@+id/sw_rowwrap1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="13dp"
             android:orientation="horizontal"
             android:gravity="center_vertical"
             android:baselineAligned="false">
 
             <ImageView
                 android:id="@+id/sw_bar1"
-                android:layout_width="3dp"
+                android:layout_width="3.5dp"
                 android:layout_height="14dp"
                 android:scaleType="fitXY"
                 android:importantForAccessibility="no"
@@ -82,11 +78,11 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:layout_marginStart="6dp"
+                android:layout_marginStart="7dp"
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:textColor="@color/setarc_widget_row"
-                android:textSize="14sp"
+                android:textSize="15sp"
                 android:includeFontPadding="false" />
         </LinearLayout>
 
@@ -102,7 +98,7 @@
 
             <ImageView
                 android:id="@+id/sw_bar2"
-                android:layout_width="3dp"
+                android:layout_width="3.5dp"
                 android:layout_height="14dp"
                 android:scaleType="fitXY"
                 android:importantForAccessibility="no"
@@ -113,11 +109,11 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:layout_marginStart="6dp"
+                android:layout_marginStart="7dp"
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:textColor="@color/setarc_widget_row"
-                android:textSize="14sp"
+                android:textSize="15sp"
                 android:includeFontPadding="false" />
         </LinearLayout>
 
@@ -133,7 +129,7 @@
 
             <ImageView
                 android:id="@+id/sw_bar3"
-                android:layout_width="3dp"
+                android:layout_width="3.5dp"
                 android:layout_height="14dp"
                 android:scaleType="fitXY"
                 android:importantForAccessibility="no"
@@ -144,11 +140,11 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:layout_marginStart="6dp"
+                android:layout_marginStart="7dp"
                 android:maxLines="1"
                 android:ellipsize="end"
                 android:textColor="@color/setarc_widget_row"
-                android:textSize="14sp"
+                android:textSize="15sp"
                 android:includeFontPadding="false" />
         </LinearLayout>
     </LinearLayout>

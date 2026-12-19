@@ -1,9 +1,10 @@
-# FITCODEX 1.0.2 (핏코덱스) — Android APK 저장소 (구 SETARC)
+# FITCODEX 1.0.3 (핏코덱스) — Android APK 저장소 (구 SETARC)
 
 - 앱 표시 이름: **핏코덱스** · applicationId `app.setarc.workout` 유지(기존 설치 위에 덮어쓰기 업데이트 → 기록 승계)
 - 웹 빌드: https://bluerak2.github.io/fitcodex/ · 문서: `docs/`
-- 빌드: main push 시 GitHub Actions 가 `https://bluerak2.github.io/fitcodex/index.html`·`manifest.json` 을 받아 APK 생성 → Release `v1.0.2` 자산 `FITCODEX-v1.0.2-android.apk` (versionCode 569 · applicationId `app.setarc.workout` · 같은 서명 키 `setarc-dev.jks` 로 덮어쓰기 업데이트)
-- 홈 화면 2×2 위젯(1.0.2 리뉴얼): 작은 상단 라벨 + 큰 제목(23sp) + 세로 포인트 막대 3줄 큰 글씨(14sp), 18dp 라운드·1dp 테두리, 기본 블루(#5091FA)·앱의 6색 테마 연동 (`native-android/widget/`, `SetarcWidgetProvider.java`)
+- 빌드: main push 시 GitHub Actions 가 `https://bluerak2.github.io/fitcodex/index.html`·`manifest.json` 을 받아 APK 생성 → Release `v1.0.3` 자산 `FITCODEX-v1.0.3-android.apk` (versionCode 570 · applicationId `app.setarc.workout` · 같은 서명 키 `setarc-dev.jks` 로 덮어쓰기 업데이트)
+- `한 줄 식단` **내 식단**(1.0.3): 오전 4가지 조합 회전(프로틴+바나나 25g / 그릭요거트+바나나 13g / 프로틴+그릭요거트 36g / 그릭요거트+견과+바나나 17g) · 운동 후 28g · 점심 39g 고정 + 간식 선택 회전 + 저녁은 목표에서 고정 합계를 뺀 나머지를 집밥·알리오올리오·소불고기 200g+밥·참치캔+밥·달걀+그릭요거트에 달걀·참치캔·그릭요거트로 자동 매칭
+- 홈 화면 2×2 위젯(1.0.3 다듬기): 안쪽 여백 18dp 좌우·16dp 상하, weight 스페이서 제거 + gravity="center_vertical", 라벨 13sp · 제목 25sp Bold · 본문 3줄 15sp · 세로 막대 3.5dp×14dp, 22dp 라운드·매우 은은한 약 1dp 테두리, 기본 블루(#5091FA)·앱의 6색 테마 연동 (`native-android/widget/`, `SetarcWidgetProvider.java`)
 
 # SETARC v2.3 — Android & iPhone PWA
 

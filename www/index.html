@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192-v14.png?v=13" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=13" />
-  <title>핏코덱스 1.0.2</title>
+  <title>핏코덱스 1.0.3</title>
   <style>
     /* =======================================================================
        FITCODEX v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
@@ -4973,7 +4973,7 @@
     .ib-ocr-zoom-bg img { max-width: 100%; max-height: 100%; border-radius: 10px; }
 
     /* =====================================================================
-       FITCODEX 1.0.2 — CHARCOAL & BLUE (구 FITCODEX v5.67 전면 리뉴얼)
+       FITCODEX 1.0.3 — CHARCOAL & BLUE · 내 식단 한 줄 식단 (2026-12-19)
        기본: 다크 차콜 + 블루(#5091FA) · 설정에서 에메랄드 / 오렌지 / 핑크 / 레드 / 옐로 · 라이트 모드 호환
        ===================================================================== */
     body.accent-emerald, body.accent-cobalt, body.accent-orange, body.accent-pink, body.accent-red, body.accent-yellow {
@@ -5092,8 +5092,15 @@
     .oneline-diet-lbl { flex-shrink: 0; font-size: 12.2px; font-weight: 700; color: var(--volt-text); }
     .oneline-diet-txt { flex: 1; min-width: 0; font-size: 12.2px; font-weight: 600; color: var(--ink); line-height: 1.35; }
     .oneline-diet-chev { flex-shrink: 0; color: var(--ink-3); font-size: 14px; }
-    .diet-meal-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0 12px; }
-    .diet-meal-btn { min-height: 38px; padding: 0 4px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); color: var(--ink-2); font-size: 13.2px; font-weight: 700; }
+    .diet-meal-seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0 12px; }
+    .diet-meal-btn { min-height: 38px; padding: 0 2px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--border); color: var(--ink-2); font-size: 13.2px; font-weight: 700; white-space: nowrap; }
+    .diet-food-btn.diet-food-static { cursor: default; }
+    @media (max-width: 359px) {
+      .diet-meal-btn { font-size: 12.2px; letter-spacing: -0.3px; }
+      .oneline-diet-row { gap: 6px; padding: 7px 9px; }
+      .oneline-diet-lbl, .oneline-diet-txt { font-size: 11.2px; }
+      .oneline-diet-chev { font-size: 12px; }
+    }
     .diet-meal-btn.active { background: var(--volt-soft); border-color: var(--volt-border); color: var(--volt-text); }
     .diet-row { display: flex; align-items: stretch; gap: 8px; margin-bottom: 8px; }
     .diet-food-btn { flex: 1; min-width: 0; text-align: left; padding: 10px 12px; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 6px; color: var(--ink); }
@@ -5675,7 +5682,7 @@
       <div>
         <h1 class="h1">프로필</h1>
       </div>
-      <span class="badge b-muted num" id="setup-ver-pill">FITCODEX 1.0.2</span>
+      <span class="badge b-muted num" id="setup-ver-pill">FITCODEX 1.0.3</span>
     </div>
 
     <!-- 0. 프로필 (나이 → 40+ 4중 회복 시계) -->
@@ -5902,10 +5909,10 @@
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
         <div class="h2">앱 정보</div>
-        <span class="badge b-solid-volt num" id="setup-ver-badge">1.0.2</span>
+        <span class="badge b-solid-volt num" id="setup-ver-badge">1.0.3</span>
       </div>
       <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:13px;padding:11px 13px;font-size:13.8px;color:var(--ink-2);line-height:1.6;">
-        <div style="display:flex;justify-content:space-between;"><span>버전</span><b style="color:var(--ink);" id="setup-ver-text">FITCODEX 1.0.2 (완전 무료)</b></div>
+        <div style="display:flex;justify-content:space-between;"><span>버전</span><b style="color:var(--ink);" id="setup-ver-text">FITCODEX 1.0.3 (완전 무료)</b></div>
         <div style="display:flex;justify-content:space-between;"><span>빌드</span><b style="color:var(--ink);" id="setup-build-date">2026.12.11</b></div>
         <div style="margin-top:7px;padding-top:7px;border-top:1px solid var(--border);font-size:12.7px;color:var(--ink-3);line-height:1.45;">
           일반 피트니스 참고용이며 의학적 진단·치료를 대체하지 않습니다.
@@ -5989,7 +5996,7 @@
     </nav>
   </div>
 <script>
-const APP_VERSION = '1.0.2';
+const APP_VERSION = '1.0.3';
 const APP_BUILD_DATE = '2026.12.19';
 const APP_EDITION = 'free_store'; // 100% Free · Play Store Submission Ready (No Ads, No IAP)
 const LEGAL_URLS = {
@@ -10450,10 +10457,12 @@ function hasInbodyData(ib = state.inbody) {
 
 const PROTEIN_FOODS = [
   { id: 'grill', name: '고기 구이 (1인분)', grams: 30, desc: '삼겹·목살·소고기 150~180g 기준' },
+  { id: 'bulgogi', name: '호주산 양념소불고기 (200g)', grams: 30, desc: '코스트코 호주산 양념소불고기 200g 기준(14.9g/100g)' },
   { id: 'sashimi', name: '생선회 (1인분)', grams: 28, desc: '광어·연어 등 회 150g 기준' },
   { id: 'whey', name: '단백질 보충제 (1스쿱)', grams: 24, desc: '유청/분리유청 쉐이크 1회분' },
   { id: 'drink', name: '단백질 음료 (1팩)', grams: 20, desc: '편의점 RTD 음료 1팩 기준' },
   { id: 'pbar', name: '단백질바 (1개)', grams: 20, desc: '시중 프로틴바 평균 함량' },
+  { id: 'kbar', name: '커클랜드 프로틴바 (1개)', grams: 21, desc: '코스트코 커클랜드 60g 1개 기준' },
   { id: 'fish', name: '연어 · 참치캔 · 두부', grams: 20, desc: '참치 1캔 / 두부 반모 / 생선 1토막' },
   { id: 'pasta', name: '파스타 · 일반 한식 식사', grams: 16, desc: '면·밥+반찬 1끼 기본 단백질' },
   { id: 'chicken', name: '닭가슴살 (50g)', grams: 11, desc: '닭가슴살 50g 기준' },
@@ -10471,7 +10480,7 @@ let state = {
   profile: { birthDate: '', age: null },
   lastOptimizedWeek: null,
   aiApply: { lastHash: '', reportPeriod: null, appliedAt: 0 },
-  prefs: { defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', accent: 'cobalt', accentMigratedV09: true, fitcodexAccentMigrated: true, mealSplit: 3, ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, weekStart: 'mon' }
+  prefs: { defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', accent: 'cobalt', accentMigratedV09: true, fitcodexAccentMigrated: true, mealSplit: 'mine', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, weekStart: 'mon' }
 };
 
 let uiState = {
@@ -10706,8 +10715,13 @@ function loadState() {
         if (!state.prefs.fitcodexAccentChosen && (!state.prefs.accent || state.prefs.accent === 'emerald')) state.prefs.accent = 'cobalt';
         state.prefs.fitcodexAccentDefaultV102 = true;
       }
-      if ([2, 3, 4].indexOf(Number(state.prefs.mealSplit)) < 0) state.prefs.mealSplit = 3;
-      state.prefs.mealSplit = Number(state.prefs.mealSplit);
+      /* FITCODEX 1.0.3 — 한 줄 식단 기본을 '내 식단'으로. 직접 고른 적(mealSplitChosen)이 있으면 그대로 둔다 */
+      if (!state.prefs.fitcodexDietMineV103) {
+        if (!state.prefs.mealSplitChosen) state.prefs.mealSplit = 'mine';
+        state.prefs.fitcodexDietMineV103 = true;
+      }
+      if (state.prefs.mealSplit !== 'mine' && [2, 3, 4].indexOf(Number(state.prefs.mealSplit)) < 0) state.prefs.mealSplit = 'mine';
+      if (state.prefs.mealSplit !== 'mine') state.prefs.mealSplit = Number(state.prefs.mealSplit);
       state.workouts = (state.workouts || []).filter(function(w) { return w && typeof w === 'object' && w.date; }).map(function(w) {
         const cleanEx = sanitizeExercisesList(w.exercises).map(function(e) {
           delete e.machine;
@@ -10796,7 +10810,7 @@ function loadState() {
     prefs: {
       defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true,
       alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true,
-      theme: 'dark', accent: 'cobalt', accentMigratedV09: true, fitcodexAccentMigrated: true, mealSplit: 3, ecgZone2Safe: true,
+      theme: 'dark', accent: 'cobalt', accentMigratedV09: true, fitcodexAccentMigrated: true, mealSplit: 'mine', ecgZone2Safe: true,
       focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto',
       v32TricepMigrated: true, weekStart: 'mon', favoriteExercises: []
     }
@@ -11025,6 +11039,7 @@ function renderNutritionCard() {
   document.getElementById('p-cur').textContent = pSum;
   document.getElementById('p-goal').textContent = protGoal;
   try { renderOneLineDietRow(); } catch (e) {}
+  try { refreshOpenDietSheet(); } catch (e) {} /* v1.0.3 — 목표·오전 조합이 바뀌면 열린 한 줄 식단도 바로 다시 계산 */
 }
 
 function openProteinSheet() {
@@ -20849,7 +20864,7 @@ function syncSetupUI() {
   const accent = normalizeAccent(state.prefs.accent || 'cobalt');
   applyTheme(theme, accent);
   document.querySelectorAll('#set-accent-seg [data-accent]').forEach(b => b.classList.toggle('active', b.dataset.accent === accent));
-  const vLabel = '1.0.2';
+  const vLabel = '1.0.3';
   const vPill = document.getElementById('setup-ver-pill'); if (vPill) vPill.textContent = 'FITCODEX ' + vLabel;
   const vBadge = document.getElementById('setup-ver-badge'); if (vBadge) vBadge.textContent = 'v' + vLabel;
   const vTxt = document.getElementById('setup-ver-text');
@@ -20971,15 +20986,16 @@ function importBackup(e) {
         const mergedPrefs = Object.assign({
           defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true,
           alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true,
-          theme: 'dark', accent: 'cobalt', accentMigratedV09: true, themeMigratedV24: true, fitcodexAccentMigrated: true, mealSplit: 3,
+          theme: 'dark', accent: 'cobalt', accentMigratedV09: true, themeMigratedV24: true, fitcodexAccentMigrated: true, mealSplit: 'mine',
           ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: true,
           lang: 'auto', weekStart: 'mon', mafOffsetBpm: 0, lastJsonBackupAt: 0
         }, p.prefs || {});
         mergedPrefs.onboardingDone = true;
         mergedPrefs.weekStart = mergedPrefs.weekStart === 'sun' ? 'sun' : 'mon';
         mergedPrefs.accent = normalizeAccent(mergedPrefs.accent || 'cobalt');
-        if ([2, 3, 4].indexOf(Number(mergedPrefs.mealSplit)) < 0) mergedPrefs.mealSplit = 3;
-        mergedPrefs.mealSplit = Number(mergedPrefs.mealSplit);
+        if (!mergedPrefs.fitcodexDietMineV103) { if (!mergedPrefs.mealSplitChosen) mergedPrefs.mealSplit = 'mine'; mergedPrefs.fitcodexDietMineV103 = true; }
+        if (mergedPrefs.mealSplit !== 'mine' && [2, 3, 4].indexOf(Number(mergedPrefs.mealSplit)) < 0) mergedPrefs.mealSplit = 'mine';
+        if (mergedPrefs.mealSplit !== 'mine') mergedPrefs.mealSplit = Number(mergedPrefs.mealSplit);
         if (!mergedPrefs.fitcodexAccentMigrated) { if (mergedPrefs.accent === 'cobalt') mergedPrefs.accent = 'emerald'; mergedPrefs.fitcodexAccentMigrated = true; }
         if (!mergedPrefs.fitcodexAccentDefaultV102) { if (!mergedPrefs.fitcodexAccentChosen && (!mergedPrefs.accent || mergedPrefs.accent === 'emerald')) mergedPrefs.accent = 'cobalt'; mergedPrefs.fitcodexAccentDefaultV102 = true; }
         const cleanWorkouts = p.workouts.filter(function(w) { return w && typeof w === 'object' && w.date; }).map(function(w) {
@@ -25019,7 +25035,7 @@ function buildWidgetSummary() {
   const _wkGoal = Math.max(0, (state.routines || []).length);
   const weekLine = '이번 주 ' + (cap.weekCount || 0) + (_wkGoal > 0 ? '/' + _wkGoal : '') + '회';
   const payload = {
-    v: 569,
+    v: 570,
     date: todayISO(),
     stamp: Date.now(),
     dark: !(state && state.prefs && state.prefs.theme === 'light'),
@@ -25312,9 +25328,123 @@ const DIET_SLOT_FOODS = {
   '운동 후': ['greek', 'whey', 'drink', 'pbar', 'egg1'],
   '저녁': ['grill', 'sashimi', 'fish', 'pasta', 'chicken', 'greek', 'whey', 'egg1']
 };
+
+/* ===== FITCODEX 1.0.3 — 내 식단 =====
+   오전(운동 전, 4가지 중 탭 회전) · 운동 후 28g · 점심 39g을 내 실제 패턴으로 고정하고,
+   간식(4가지 중 선택 회전)은 선택, 저녁은 하루 목표에서 고정 합계(오전+운동후+점심)를 뺀 나머지를
+   기본 메뉴(집밥·알리오올리오·소불고기·참치캔·달걀+그릭요거트)에 달걀·참치캔·그릭요거트로 채워 맞춘다.
+   수치는 공개 영양성분 기준 반올림(≈)이며 크레아틴 3g은 단백질로 합산하지 않는다. */
+const MY_DIET_MORNING = [
+  { name: '프로틴 1스쿱(물) + 바나나 1개', prot: 25, note: '프로틴 24g + 바나나 ≈1g' },
+  { name: '그릭요거트 1회분 + 바나나 1개', prot: 13, note: '그릭요거트 12g + 바나나 ≈1g' },
+  { name: '프로틴 1스쿱(물) + 그릭요거트 1회분', prot: 36, note: '프로틴 24g + 그릭요거트 12g' },
+  { name: '그릭요거트 1회분 + 하루견과 1봉 + 바나나 1개', prot: 17, note: '그릭요거트 12g + 하루견과 4g + 바나나 ≈1g' }
+];
+const MY_DIET_POST = { key: '운동 후', label: '운동 후 · 10:30', short: '후', prot: 28, main: '단백질 1스쿱(물) + 크레아틴 3g + 하루견과 1봉', sub: '프로틴 24g + 하루견과 4g · 크레아틴 3g은 단백질 아님' };
+const MY_DIET_LUNCH = { key: '점심', label: '점심 · 12~13시', short: '점심', prot: 39, main: '잡곡밥·백미밥 + 닭가슴살 150g', sub: '닭가슴살 150g ≈35g + 밥 1공기 ≈4g' };
+const MY_DIET_SNACKS = [
+  { name: '커클랜드 프로틴바 1개', prot: 21, note: '코스트코 공식 60g 1개 기준' },
+  { name: '삶은계란 2개', prot: 12, note: '달걀 1개 6g × 2' },
+  { name: '그릭요거트 1회분', prot: 12, note: '약 120g 기준' },
+  { name: '하루견과 1봉', prot: 4, note: '20~25g 1봉 기준' }
+];
+const MY_DIET_ADDS = {
+  egg2: { name: '삶은계란 2개', prot: 12, max: 1 },
+  tuna: { name: '참치캔', prot: 19, max: 2 },
+  greek: { name: '그릭요거트', prot: 12, max: 2 }
+};
+const MY_DIET_DINNERS = [
+  { name: '일반 집밥 + 반찬', base: 16, note: '밥 1공기 ≈4g + 반찬 ≈12g', uses: [] },
+  { name: '알리오올리오', base: 16, note: '파스타 1인분 기준', uses: [] },
+  { name: '호주산 양념소불고기 200g + 밥', base: 34, note: '소불고기 200g ≈30g(14.9g/100g) + 밥 ≈4g', uses: [] },
+  { name: '참치캔 1캔 + 밥', base: 23, note: '참치 100g 1캔 19g + 밥 ≈4g', uses: ['tuna'] },
+  { name: '삶은계란 2개 + 그릭요거트', base: 24, note: '달걀 2개 12g + 그릭요거트 12g', uses: ['egg2', 'greek'] }
+];
+
+function myDietAddLabel(k, c) {
+  if (k === 'egg2') return '삶은계란 2개';
+  if (k === 'tuna') return '참치캔 ' + c + '캔';
+  if (k === 'greek') return '그릭요거트 ' + c + '회분';
+  return k;
+}
+function myDietPick(rotKey, list) {
+  const rot = Number((uiState.dietRot && uiState.dietRot[rotKey]) || 0);
+  return list[((rot % list.length) + list.length) % list.length];
+}
+/* 저녁 기본 메뉴의 부족분을 삶은계란 2개·참치캔·그릭요거트 조합으로 채운다.
+   오차가 가장 작은 조합 → 추가 개수가 적은 조합 → 달걀·참치·그릭요거트 순(고정 메뉴에 이미 든 재료는 제외). */
+function myDietMatch(dinner, target) {
+  const keys = ['egg2', 'tuna', 'greek'].filter(function(k) { return (dinner.uses || []).indexOf(k) < 0; });
+  const base = dinner.base;
+  const T = Math.max(0, Number(target) || 0);
+  const counts = keys.map(function() { return 0; });
+  let best = null;
+  function rec(i, sum, items, score) {
+    if (i === keys.length) {
+      const err = Math.abs(base + sum - T);
+      if (!best || err < best.err - 1e-9
+        || (Math.abs(err - best.err) < 1e-9 && (items < best.items
+        || (items === best.items && score < best.score)))) {
+        best = { err: err, items: items, score: score, counts: counts.slice(), sum: sum };
+      }
+      return;
+    }
+    const k = keys[i];
+    const mx = MY_DIET_ADDS[k].max;
+    for (let c = 0; c <= mx; c++) {
+      counts[i] = c;
+      rec(i + 1, sum + c * MY_DIET_ADDS[k].prot, items + c, score + c * i);
+    }
+    counts[i] = 0;
+  }
+  rec(0, 0, 0, 0);
+  const parts = [];
+  keys.forEach(function(k, i) {
+    const c = best.counts[i];
+    if (c > 0) parts.push({ key: k, count: c, prot: c * MY_DIET_ADDS[k].prot, name: myDietAddLabel(k, c) });
+  });
+  return { total: base + best.sum, add: best.sum, parts: parts, text: parts.map(function(p) { return p.name; }).join(' + ') };
+}
+function myDietDinnerRow(goal, fixedSum, target) {
+  const dinner = myDietPick('저녁', MY_DIET_DINNERS);
+  const m = myDietMatch(dinner, target);
+  let subText;
+  if (target <= 0) {
+    subText = '고정 ' + fixedSum + 'g' + (goal > 0 ? ('이 목표 ' + goal + 'g을 이미 넘어요') : '');
+  } else if (m.add > 0) {
+    subText = '기본 ' + dinner.base + 'g · 부족분 ' + Math.max(0, target - dinner.base) + 'g → 추가 ' + m.add + 'g · 합계 ≈' + m.total + 'g';
+  } else if (dinner.base > target) {
+    subText = '기본 ' + dinner.base + 'g · 남은 ' + target + 'g보다 ' + (dinner.base - target) + 'g 많아요';
+  } else {
+    subText = '기본 ' + dinner.base + 'g · 남은 ' + target + 'g까지 ' + (target - dinner.base) + 'g 부족';
+  }
+  return {
+    slot: '저녁', slotLabel: '저녁 · 자동 계산', short: '저녁', prot: target,
+    mainText: dinner.name + (m.text ? ' + ' + m.text : ''),
+    subText: subText, canRotate: true, inBar: true,
+    base: dinner.base, note: dinner.note, add: m.add, total: m.total
+  };
+}
+function getMyDietPlan(goal) {
+  const g = Math.max(0, Math.round(Number(goal) || 0));
+  const morning = myDietPick('오전', MY_DIET_MORNING);
+  const fixedSum = morning.prot + MY_DIET_POST.prot + MY_DIET_LUNCH.prot;
+  const dinnerTarget = Math.max(0, g - fixedSum);
+  const rows = [];
+  rows.push({ slot: '오전', slotLabel: '오전 · 운동 전', short: '오전', prot: morning.prot, mainText: morning.name, subText: morning.note, canRotate: true, inBar: true });
+  rows.push({ slot: MY_DIET_POST.key, slotLabel: MY_DIET_POST.label, short: MY_DIET_POST.short, prot: MY_DIET_POST.prot, mainText: MY_DIET_POST.main, subText: MY_DIET_POST.sub, canRotate: false, inBar: true });
+  rows.push({ slot: MY_DIET_LUNCH.key, slotLabel: MY_DIET_LUNCH.label, short: MY_DIET_LUNCH.short, prot: MY_DIET_LUNCH.prot, mainText: MY_DIET_LUNCH.main, subText: MY_DIET_LUNCH.sub, canRotate: false, inBar: true });
+  const snack = myDietPick('간식', MY_DIET_SNACKS);
+  rows.push({ slot: '간식', slotLabel: '간식 · 선택', short: '간식', prot: snack.prot, mainText: snack.name, subText: snack.note, canRotate: true, inBar: false });
+  rows.push(myDietDinnerRow(g, fixedSum, dinnerTarget));
+  return rows;
+}
+
 function getMealSplit() {
-  const v = Number(state && state.prefs && state.prefs.mealSplit);
-  return (v === 2 || v === 3 || v === 4) ? v : 3;
+  const v = state && state.prefs && state.prefs.mealSplit;
+  if (v === 'mine') return 'mine';
+  const n = Number(v);
+  return (n === 2 || n === 3 || n === 4) ? n : 'mine';
 }
 function hasWorkoutTodayForDiet() {
   const t = todayISO();
@@ -25440,10 +25570,11 @@ function getDietSlotFood(slot, prot, slotIdx) {
 function getTodayDietPlan() {
   const { protGoal } = calcBodyTargets();
   const split = getMealSplit();
+  if (split === 'mine') return getMyDietPlan(protGoal);
   const worked = hasWorkoutTodayForDiet();
   return computeMealPlan(protGoal, split, worked).map(function(r, i) {
     const food = getDietSlotFood(r.slot, r.prot, i);
-    return Object.assign({}, r, food);
+    return Object.assign({ slotLabel: r.slot, short: r.slot, inBar: true, canRotate: true }, r, food);
   });
 }
 function renderOneLineDietRow() {
@@ -25451,21 +25582,24 @@ function renderOneLineDietRow() {
   if (!el) return;
   try {
     const rows = getTodayDietPlan();
-    el.textContent = rows.map(function(r) { return r.slot + ' ' + r.prot; }).join(' · ');
+    el.textContent = rows.filter(function(r) { return r.inBar; })
+      .map(function(r) { return (r.short || r.slot) + ' ' + r.prot; }).join(' · ');
   } catch (e) { el.textContent = '—'; }
 }
 function setMealSplit(n) {
-  const v = Number(n);
-  if ([2, 3, 4].indexOf(v) < 0) return;
+  const v = (n === 'mine') ? 'mine' : Number(n);
+  if (v !== 'mine' && [2, 3, 4].indexOf(v) < 0) return;
   state.prefs.mealSplit = v;
+  state.prefs.mealSplitChosen = true;
   saveState();
   renderNutritionCard();
   openOneLineDietSheet();
-  showToast(v + '끼 기준으로 나눴어요');
+  showToast(v === 'mine' ? '내 식단 기준으로 바꿨어요' : v + '끼 기준으로 나눴어요');
 }
 function rotateDietFood(slot) {
   uiState.dietRot = uiState.dietRot || {};
   uiState.dietRot[slot] = Number(uiState.dietRot[slot] || 0) + 1;
+  try { renderOneLineDietRow(); } catch (e) {} /* v1.0.3 — 오전 조합을 바꾸면 오늘 탭 요약 바와 저녁 배분도 즉시 갱신 */
   openOneLineDietSheet();
 }
 function toggleDietSingleView() {
@@ -25497,55 +25631,85 @@ function logMealSlot(slot) {
   openOneLineDietSheet();
   showToast(slot + ' ' + row.prot + 'g 단백질을 기록했습니다');
 }
-function openOneLineDietSheet() {
+function buildOneLineDietSheetHtml() {
   const plan = getTodayDietPlan();
   const { protGoal } = calcBodyTargets();
   const split = getMealSplit();
   const worked = hasWorkoutTodayForDiet();
   const singleView = !!uiState.dietSingleView;
   const calcOpen = !!uiState.dietCalcOpen;
+  const isMine = split === 'mine';
+  const fixedSum = isMine ? (plan[0].prot + plan[1].prot + plan[2].prot) : 0;
   const rowHtml = plan.map(function(r) {
     const done = dietSlotDoneCount(r.slot);
-    return '<div class="diet-row">'
-      + '<button type="button" class="diet-food-btn" onclick="rotateDietFood(\'' + escJs(r.slot) + '\')" aria-label="' + fxEsc(r.slot) + ' 다른 음식 보기">'
-      + '<div class="diet-row-top"><span class="diet-slot">' + fxEsc(r.slot) + '</span><span class="diet-prot num">' + r.prot + 'g</span>'
+    const inner = '<div class="diet-row-top"><span class="diet-slot">' + fxEsc(r.slotLabel || r.slot) + '</span><span class="diet-prot num">' + r.prot + 'g</span>'
       + (done ? '<span class="diet-done">✓ 기록 ' + done + '회</span>' : '')
       + '</div>'
       + '<div class="diet-food">' + fxEsc(r.mainText) + '</div>'
-      + (r.subText ? '<div class="diet-sub">' + fxEsc(r.subText) + '</div>' : '')
-      + '</button>'
+      + (r.subText ? '<div class="diet-sub">' + fxEsc(r.subText) + '</div>' : '');
+    const food = r.canRotate
+      ? '<button type="button" class="diet-food-btn" onclick="rotateDietFood(\'' + escJs(r.slot) + '\')" aria-label="' + fxEsc(r.slot) + ' 다른 음식 보기">' + inner + '</button>'
+      : '<div class="diet-food-btn diet-food-static">' + inner + '</div>';
+    return '<div class="diet-row" data-slot="' + fxEsc(r.slot) + '">' + food
       + '<button type="button" class="diet-log-btn" onclick="logMealSlot(\'' + escJs(r.slot) + '\')" aria-label="' + fxEsc(r.slot) + ' ' + r.prot + 'g 단백질 기록">+</button>'
       + '</div>';
   }).join('');
+  const segHtml = [['mine', '내 식단'], [2, '2끼'], [3, '3끼'], [4, '4끼']].map(function(pair) {
+    const val = pair[0];
+    const active = (val === 'mine') ? isMine : (split === val);
+    const arg = (val === 'mine') ? "'mine'" : String(val);
+    return '<button type="button" class="diet-meal-btn ' + (active ? 'active' : '') + '" onclick="setMealSplit(' + arg + ')">' + pair[1] + '</button>';
+  }).join('');
+  const subLine = isMine
+    ? '내 식단 기준 · 고정 ' + fixedSum + 'g, 저녁은 남은 양 자동 계산'
+    : (worked ? '오늘 운동한 날 기준 · 운동 후 10%를 먼저 떼어요' : '오늘은 운동 기록이 없어 끼니만 나눠요');
+  const calcIntro = isMine
+    ? ('<div><b>내 식단</b> 오전(선택한 조합) + 운동 후 28g + 점심 39g = 고정, 저녁은 하루 목표(' + protGoal + 'g)에서 고정을 뺀 나머지예요. 오전을 바꾸면 저녁도 바로 다시 계산돼요. 간식은 선택이라 합계에서 빼요 — 먹은 날은 저녁 추가분을 그만큼 덜 먹으면 돼요.</div>'
+      + '<div style="margin-top:5px;"><b>오전 조합</b> 프로틴 1스쿱(물)+바나나 25g · 그릭요거트+바나나 13g · 프로틴+그릭요거트 36g · 그릭요거트+하루견과+바나나 17g — 줄을 누르면 바뀌어요.</div>'
+      + '<div style="margin-top:5px;"><b>저녁 매칭</b> 기본 베이스(집밥 16g · 알리오올리오 16g · 소불고기+밥 34g · 참치캔+밥 23g · 달걀+그릭요거트 24g)에 부족분을 삶은계란 2개(12g) · 참치캔 1캔(19g) · 그릭요거트 1회분(12g) 중 가장 가까운 조합으로 채워요. 표기량은 반올림한 ≈ 값이에요.</div>'
+      + '<div style="margin-top:5px;"><b>영양성분 기준</b> 프로틴 1스쿱 24g · 바나나 1개 ≈1g · 하루견과 1봉 4g · 닭가슴살 150g ≈35g · 밥 1공기 ≈4g · 커클랜드 프로틴바 1개 21g(60g 공식) · 호주산 양념소불고기 14.9g/100g(코스트코 코리아, 200g ≈30g) · 참치캔 100g 19g · 크레아틴 3g은 단백질로 합산하지 않아요.</div>')
+    : ('<div><b>배분</b> 운동한 날은 운동 후 = round(목표×10%), 나머지를 끼니 수로 균등 배분(남은 1g은 첫 끼니부터). 4끼는 4등분 후 남은 g을 아침→점심→저녁 순으로. 합계는 항상 목표와 같아요.</div>'
+      + '<div style="margin-top:5px;"><b>음식 환산</b> 1종이 300g(달걀 4개·그릭요거트 2회)을 넘으면 2종 조합으로 바꿔요. 표기량은 5g 단위이고 실제 단백질은 ±3g 이내예요. 견과류·크레아틴은 단독 배정에서 빼요.</div>'
+      + '<div style="margin-top:5px;"><b>단백질 근거</b> ISBN 1.4~2.0 g/kg/일, 1.62 g/kg/일 넘으면 추가 이득이 작아요(감량기 예외).</div>');
   const foodList = PROTEIN_FOODS.map(function(f) { return '<div>' + fxEsc(f.name) + ' · ' + f.grams + 'g</div>'; }).join('');
   const evIds = evidenceTopicIds('protein');
-  openSheet(
-    '<div style="text-align:left;">'
+  return '<div id="oneline-diet-sheet" style="text-align:left;">'
     + '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px;">'
     + '<h3 style="margin:0;font-size:20.9px;font-weight:700;">한 줄 식단</h3>'
     + '<span class="badge b-volt num">하루 ' + protGoal + 'g</span></div>'
-    + '<p class="sub" style="margin:0 0 4px;">' + (worked ? '오늘 운동한 날 기준 · 운동 후 10%를 먼저 떼어요' : '오늘은 운동 기록이 없어 끼니만 나눠요') + '</p>'
-    + '<div class="diet-meal-seg">'
-    + [2, 3, 4].map(function(n) { return '<button type="button" class="diet-meal-btn ' + (split === n ? 'active' : '') + '" onclick="setMealSplit(' + n + ')">' + n + '끼</button>'; }).join('')
-    + '</div>'
+    + '<p class="sub" style="margin:0 0 4px;">' + subLine + '</p>'
+    + '<div class="diet-meal-seg">' + segHtml + '</div>'
     + rowHtml
-    + '<button type="button" class="diet-toggle-btn" onclick="toggleDietSingleView()">' + (singleView ? '2종 조합으로 보기' : '1종으로 보기') + '</button>'
-    + '<div class="cap" style="margin:0 0 8px;color:var(--ink-3);">음식 줄을 누르면 다른 음식으로 바뀌어요 · + 를 누르면 단백질 기록에 더해져요</div>'
+    + (isMine ? '' : '<button type="button" class="diet-toggle-btn" onclick="toggleDietSingleView()">' + (singleView ? '2종 조합으로 보기' : '1종으로 보기') + '</button>')
+    + '<div class="cap" style="margin:0 0 8px;color:var(--ink-3);">'
+    + (isMine ? '고정 끼니는 그대로 · 오전·간식·저녁 줄을 누르면 다른 음식으로 바뀌어요 · + 를 누르면 단백질 기록에 더해져요'
+              : '음식 줄을 누르면 다른 음식으로 바뀌어요 · + 를 누르면 단백질 기록에 더해져요')
+    + '</div>'
     + '<button type="button" class="diet-calc-btn" onclick="toggleDietCalc()" aria-expanded="' + (calcOpen ? 'true' : 'false') + '">계산 방법 · 음식 예 보기 ' + (calcOpen ? '▴' : '▾') + '</button>'
     + (calcOpen ? (
         '<div class="diet-calc-box">'
-        + '<div><b>배분</b> 운동한 날은 운동 후 = round(목표×10%), 나머지를 끼니 수로 균등 배분(남은 1g은 첫 끼니부터). 4끼는 4등분 후 남은 g을 아침→점심→저녁 순으로. 합계는 항상 목표와 같아요.</div>'
-        + '<div style="margin-top:5px;"><b>음식 환산</b> 1종이 300g(달걀 4개·그릭요거트 2회)을 넘으면 2종 조합으로 바꿔요. 표기량은 5g 단위이고 실제 단백질은 ±3g 이내예요. 견과류·크레아틴은 단독 배정에서 빼요.</div>'
-        + '<div style="margin-top:5px;"><b>단백질 근거</b> ISBN 1.4~2.0 g/kg/일, 1.62 g/kg/일 넘으면 추가 이득이 작아요(감량기 예외).</div>'
+        + calcIntro
         + '<div class="diet-food-list">' + foodList + '</div>'
         + '<div style="margin-top:8px;border-top:1px solid var(--border);">' + evidenceItemsHtml(evIds) + '</div>'
         + '</div>'
       ) : '')
     + '<button type="button" class="btn-out" onclick="closeSheet()">닫기</button>'
-    + '</div>'
-  );
+    + '</div>';
 }
-
+function refreshOpenDietSheet() {
+  const sb = document.getElementById('sheet-bg');
+  if (!sb || !sb.classList.contains('open')) return;
+  if (!document.getElementById('oneline-diet-sheet')) return;
+  const sc = document.querySelector('#sheet-bg .sheet');
+  const top = sc ? sc.scrollTop : 0;
+  const html = buildOneLineDietSheetHtml();
+  const ct = document.getElementById('sheet-content');
+  if (ct) ct.innerHTML = html;
+  if (sc) sc.scrollTop = top;
+}
+function openOneLineDietSheet() {
+  openSheet(buildOneLineDietSheetHtml());
+}
 initSheetDragGesture();
 loadState();
 initNativeRestBridge();

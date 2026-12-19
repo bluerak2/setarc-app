@@ -1,5 +1,5 @@
-// build 2026-12-19 · FITCODEX 1.0.2 (구 SETARC v5.67) — dark charcoal + blue default · 241종 일러스트 자극부위 레드 리컬러링 · 2×2 위젯 큰 글씨 · evidence · posture · one-line diet
-const CACHE_NAME = 'fitcodex-v1.0.2';
+// build 2026-12-19 · FITCODEX 1.0.3 (구 SETARC v5.67) — 내 식단 한 줄 식단(오전·운동 후·점심 고정 + 간식·저녁 자동) · 2×2 위젯 여백·수직 중앙 정렬 · dark charcoal + blue default · red art · evidence · posture
+const CACHE_NAME = 'fitcodex-v1.0.3';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png'];
 
 self.addEventListener('install', e => {
