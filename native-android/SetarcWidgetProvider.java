@@ -15,22 +15,17 @@ import android.os.Build;
 import android.view.View;
 import android.widget.RemoteViews;
 
-import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Locale;
-
 /**
- * FITCODEX 1.0 (SETARC v5.67) — 홈 화면 2×2 위젯.
+ * FITCODEX 1.0.2 — 홈 화면 2×2 위젯.
  *
- * v5.67 리뉴얼:
- *  - 다크 차콜(#0E0F12/#16181D) + 에메랄드 기본. 앱에서 고른 6종 테마(에메랄드/블루/오렌지/핑크/레드/옐로)와
- *    라이트 모드 색을 JS(widgetThemeColors)가 payload.colors 로 넘겨 주면 그 색으로 그린다.
- *  - 샤프한 10dp 모서리 + 1dp 테두리(배경·캡슐·주간 칩·진행 바는 런타임 비트맵).
- *  - 얇은 주간 완료율 진행 바 + 각진 월~일 캡슐 칩 + 캡슐 배지(이번 주 N/M).
- *  - 종목 미리보기는 1줄 고정(말줄임), 하단 수분·단백질 한 줄 + 각각 얇은 진행 바.
+ * 1.0.2 리뉴얼(오른쪽 '사용시간' 위젯처럼 큰 글씨·여백 중심):
+ *  - 작은 상단 라벨(13sp) + 아주 큰 제목(24sp Bold, 최대 1줄) + 세로 포인트 막대(3dp×14dp)가 붙은 3줄 큰 글씨(14.5sp).
+ *  - 월~일 7개 알약·얇은 진행 바·배지·종목 나열은 모두 걷어내고, 텍스트 3줄 + 넉넉한 여백으로 단순하게.
+ *  - 다크 차콜(#0E0F12) 카드에 테마 포인트 색을 8% 섞어 은은한 카드 톤을 내고, 1dp 테두리도 테마 색을 22% 섞는다.
+ *  - 색은 앱에서 고른 6종 테마(블루/에메랄드/오렌지/핑크/레드/옐로)를 JS(widgetThemeColors)가 payload.colors 로 넘겨 주면 그대로 따르고,
+ *    기본값은 블루(#5091FA). Apps 에 아직 페이로드가 없을 때도 블루 기본 팔레트로 그린다.
  *  - 위젯 클래스·applicationId·id(sw_*)는 그대로라 기존에 놓인 위젯도 자동으로 새 디자인으로 갱신된다.
  */
 public class SetarcWidgetProvider extends AppWidgetProvider {
@@ -38,13 +33,6 @@ public class SetarcWidgetProvider extends AppWidgetProvider {
     public static final String EXTRA_ACTION = "setarc_widget_action";
     public static final String EXTRA_ROUTINE = "setarc_widget_routine";
     public static final String ACTION_OPEN_TRAIN = "open_train";
-
-    private static final int[] DAY_TEXT_IDS = {
-        R.id.sw_d0, R.id.sw_d1, R.id.sw_d2, R.id.sw_d3, R.id.sw_d4, R.id.sw_d5, R.id.sw_d6
-    };
-    private static final int[] DAY_BG_IDS = {
-        R.id.sw_db0, R.id.sw_db1, R.id.sw_db2, R.id.sw_db3, R.id.sw_db4, R.id.sw_db5, R.id.sw_db6
-    };
 
     @Override
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
@@ -89,14 +77,6 @@ public class SetarcWidgetProvider extends AppWidgetProvider {
         }
     }
 
-    private static String todayIso() {
-        try {
-            return new SimpleDateFormat("yyyy-MM-dd", Locale.KOREA).format(new Date());
-        } catch (Exception e) {
-            return "";
-        }
-    }
-
     private static String safe(JSONObject o, String key) {
         if (o == null) return "";
         try {
@@ -114,7 +94,7 @@ public class SetarcWidgetProvider extends AppWidgetProvider {
         return Color.rgb(r, g, b);
     }
 
-    /** 모서리 둥근(샤프) 사각형 비트맵. strokeWidth <= 0 이면 테두리 없음. */
+    /** 둥근 사각형 비트맵. strokeWidth <= 0 이면 테두리 없음. */
     private static Bitmap roundedRect(int w, int h, float radius, int fill, int strokeWidth, int stroke) {
         Bitmap bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(bmp);
@@ -134,21 +114,16 @@ public class SetarcWidgetProvider extends AppWidgetProvider {
         return bmp;
     }
 
-    /** 얇은 가로 진행 바 — 트랙 위에 달성률(0~100)만큼 포인트 컬러 채움. */
-    private static Bitmap progressBar(int w, int h, int track, int fill, int pct) {
-        Bitmap bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
-        Canvas c = new Canvas(bmp);
-        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        float rad = h * 0.35f;
-        p.setColor(track);
-        c.drawRoundRect(new RectF(0, 0, w, h), rad, rad, p);
-        int clamped = Math.max(0, Math.min(100, pct));
-        if (clamped > 0) {
-            p.setColor(fill);
-            float fw = Math.max(h, w * clamped / 100f);
-            c.drawRoundRect(new RectF(0, 0, fw, h), rad, rad, p);
+    private static void setRow(RemoteViews v, int wrapId, int barId, int textId, String text, int barColor, int textColor) {
+        if (text == null) text = "";
+        if (text.trim().isEmpty()) {
+            v.setViewVisibility(wrapId, View.GONE);
+            return;
         }
-        return bmp;
+        v.setViewVisibility(wrapId, View.VISIBLE);
+        v.setImageViewBitmap(barId, roundedRect(24, 112, 8f, barColor, 0, 0));
+        v.setTextViewText(textId, text);
+        v.setTextColor(textId, textColor);
     }
 
     public static RemoteViews buildViews(Context ctx) {
@@ -157,144 +132,72 @@ public class SetarcWidgetProvider extends AppWidgetProvider {
         JSONObject p = SetarcWidgetPlugin.readPayload(ctx);
         boolean dark = p != null ? p.optBoolean("dark", true) : true;
 
-        /* 기본 팔레트 — 다크 차콜 + 에메랄드 (라이트 모드일 때만 라이트 팔레트) */
+        /* 기본 팔레트 — 다크 차콜 + 블루(#5091FA). 라이트 모드일 때만 라이트 팔레트 */
         int bg = color(dark ? "#0E0F12" : "#F7F3EF", Color.parseColor("#0E0F12"));
-        int surface = color(dark ? "#16181D" : "#FFFFFF", Color.parseColor("#16181D"));
-        int surface2 = color(dark ? "#1D2026" : "#F1ECE7", Color.parseColor("#1D2026"));
         int border = color(dark ? "#2A2E37" : "#DCD5CD", Color.parseColor("#2A2E37"));
         int ink = color(dark ? "#F2F3F5" : "#1A1C20", Color.parseColor("#F2F3F5"));
         int dim = color(dark ? "#A6ABB4" : "#4A4E55", Color.parseColor("#A6ABB4"));
-        int dime = color(dark ? "#8B919B" : "#5B6068", Color.parseColor("#8B919B"));
-        int accent = color(dark ? "#10B981" : "#047857", Color.parseColor("#10B981"));
-        int accentText = color(dark ? "#6EE7B7" : "#047857", Color.parseColor("#6EE7B7"));
-        int onAccent = color(dark ? "#04231A" : "#FFFFFF", Color.parseColor("#04231A"));
+        int accent = color(dark ? "#5091FA" : "#1E52D8", Color.parseColor("#5091FA"));
+        int accentText = color(dark ? "#8AB4FF" : "#1D4ED8", Color.parseColor("#8AB4FF"));
 
         JSONObject colors = p != null ? p.optJSONObject("colors") : null;
         if (colors != null) {
             bg = color(colors.optString("bg", ""), bg);
-            surface = color(colors.optString("surface", ""), surface);
-            surface2 = color(colors.optString("surface2", ""), surface2);
             border = color(colors.optString("border", ""), border);
             ink = color(colors.optString("ink", ""), ink);
             dim = color(colors.optString("inkDim", ""), dim);
-            dime = color(colors.optString("dime", ""), dime);
             accent = color(colors.optString("accent", ""), accent);
             accentText = color(colors.optString("accentText", ""), accentText);
-            onAccent = color(colors.optString("onAccent", ""), onAccent);
         }
 
-        /* 카드 배경: 샤프 10dp 모서리 + 1dp 테두리 (360px 기준 반경 24px · 테두리 3px ≈ 1dp) */
-        v.setImageViewBitmap(R.id.sw_bg, roundedRect(360, 360, 24f, bg, 3, border));
+        /* 카드 배경: 부드러운 18dp 모서리 + 1dp 테두리. 테마 포인트 색을 은은하게 섞는다(블루 기본이면 남색 도는 차콜). */
+        int cardBg = blend(bg, accent, dark ? 0.08f : 0.03f);
+        int cardBorder = blend(border, accent, dark ? 0.24f : 0.15f);
+        v.setImageViewBitmap(R.id.sw_bg, roundedRect(360, 360, 40f, cardBg, 3, cardBorder));
 
-        int badgeFill = blend(surface2, accent, 0.20f);
-        int badgeStroke = blend(surface2, accent, 0.70f);
-
+        String head, title, row1, row2, row3, rt;
         if (p == null) {
-            v.setTextViewText(R.id.sw_head, "핏코덱스");
-            v.setTextColor(R.id.sw_head, accentText);
-            v.setViewVisibility(R.id.sw_badge_wrap, View.GONE);
-            v.setTextViewText(R.id.sw_title, "앱을 열어 시작");
-            v.setTextColor(R.id.sw_title, ink);
-            v.setTextViewText(R.id.sw_meta, "운동 기록을 불러오면 여기에 오늘 루틴이 표시됩니다");
-            v.setTextColor(R.id.sw_meta, dim);
-            v.setViewVisibility(R.id.sw_ex_list, View.GONE);
-            v.setViewVisibility(R.id.sw_week, View.GONE);
-            v.setViewVisibility(R.id.sw_week_bar, View.GONE);
-            v.setTextViewText(R.id.sw_foot, "탭해서 열기");
-            v.setTextColor(R.id.sw_foot, dime);
-            v.setViewVisibility(R.id.sw_foot_bars, View.GONE);
-            attachClick(ctx, v, "");
-            return v;
+            head = "FITCODEX";
+            title = "자유 운동";
+            row1 = "앱을 열어 시작";
+            row2 = "";
+            row3 = "탭해서 열기";
+            rt = "";
+        } else {
+            head = safe(p, "head");
+            title = safe(p, "title");
+            row1 = safe(p, "row1");
+            row2 = safe(p, "row2");
+            row3 = safe(p, "row3");
+            rt = safe(p, "rt");
+            /* 1.0.1 이하 페이로드 호환 */
+            if (title.isEmpty()) {
+                String day = safe(p, "day");
+                String name = safe(p, "name");
+                title = day.isEmpty() ? name : (name.isEmpty() ? day : day + " · " + name);
+            }
+            if (row1.isEmpty()) row1 = safe(p, "meta");
+            if (row2.isEmpty()) {
+                int weekCount = p.optInt("weekCount", 0);
+                int weekGoal = p.optInt("weekGoal", 0);
+                if (weekGoal > 0) row2 = "이번 주 " + weekCount + "/" + weekGoal + "회";
+            }
+            if (row3.isEmpty()) row3 = safe(p, "foot");
         }
-
-        String state = safe(p, "state");
-        String head = safe(p, "head");
-        if (head.isEmpty()) head = "핏코덱스";
-        String day = safe(p, "day");
-        String name = safe(p, "name");
-        String title = day.isEmpty() ? name : (name.isEmpty() ? day : day + " · " + name);
-        if (title.isEmpty()) title = "핏코덱스";
-
-        int weekCount = p.optInt("weekCount", 0);
-        int weekGoal = p.optInt("weekGoal", 0);
-        String badge = weekGoal > 0 ? ("이번 주 " + weekCount + "/" + weekGoal) : "";
+        if (head.isEmpty()) head = "오늘 추천";
+        if (title.isEmpty()) title = "자유 운동";
 
         v.setTextViewText(R.id.sw_head, head);
         v.setTextColor(R.id.sw_head, accentText);
-        if (badge.isEmpty()) {
-            v.setViewVisibility(R.id.sw_badge_wrap, View.GONE);
-        } else {
-            v.setViewVisibility(R.id.sw_badge_wrap, View.VISIBLE);
-            v.setImageViewBitmap(R.id.sw_badge_bg, roundedRect(220, 64, 16f, badgeFill, 2, badgeStroke));
-            v.setTextViewText(R.id.sw_badge, badge);
-            v.setTextColor(R.id.sw_badge, accentText);
-        }
-
         v.setTextViewText(R.id.sw_title, title);
         v.setTextColor(R.id.sw_title, ink);
-        v.setTextViewText(R.id.sw_meta, safe(p, "meta"));
-        v.setTextColor(R.id.sw_meta, dim);
 
-        String exList = safe(p, "exList");
-        if (exList.trim().isEmpty()) {
-            v.setViewVisibility(R.id.sw_ex_list, View.GONE);
-        } else {
-            v.setViewVisibility(R.id.sw_ex_list, View.VISIBLE);
-            v.setTextViewText(R.id.sw_ex_list, exList);
-            v.setTextColor(R.id.sw_ex_list, dim);
-        }
+        int rowInk = blend(ink, cardBg, 0.14f);
+        setRow(v, R.id.sw_rowwrap1, R.id.sw_bar1, R.id.sw_row1, row1, accent, rowInk);
+        setRow(v, R.id.sw_rowwrap2, R.id.sw_bar2, R.id.sw_row2, row2, accent, rowInk);
+        setRow(v, R.id.sw_rowwrap3, R.id.sw_bar3, R.id.sw_row3, row3, accent, rowInk);
 
-        JSONArray week = p.optJSONArray("week");
-        JSONArray labels = p.optJSONArray("weekLabels");
-        int todayIdx = p.optInt("todayIdx", -1);
-        boolean stale = !todayIso().equals(p.optString("date", ""));
-        if (stale) todayIdx = -1;
-        int track = surface2;
-        if (week != null && week.length() == 7) {
-            v.setViewVisibility(R.id.sw_week, View.VISIBLE);
-            int doneCount = 0;
-            for (int i = 0; i < 7; i++) {
-                boolean done = week.optInt(i, 0) == 1;
-                if (done) doneCount++;
-            }
-            int weekPct = p.optInt("weekPct", weekGoal > 0 ? Math.round(doneCount * 100f / weekGoal) : 0);
-            v.setViewVisibility(R.id.sw_week_bar, View.VISIBLE);
-            v.setImageViewBitmap(R.id.sw_week_bar, progressBar(600, 12, track, accent, weekPct));
-            for (int i = 0; i < 7; i++) {
-                boolean done = week.optInt(i, 0) == 1;
-                boolean isToday = i == todayIdx;
-                String label = labels != null && labels.length() > i ? labels.optString(i, "") : "";
-                int fill, stroke, txt;
-                if (done) {
-                    fill = accent; stroke = accent; txt = onAccent;
-                } else if (isToday) {
-                    fill = blend(surface2, accent, 0.18f); stroke = accent; txt = accentText;
-                } else {
-                    fill = surface2; stroke = surface2; txt = dime;
-                }
-                v.setImageViewBitmap(DAY_BG_IDS[i], roundedRect(64, 64, 14f, fill, 2, stroke));
-                v.setTextViewText(DAY_TEXT_IDS[i], label);
-                v.setTextColor(DAY_TEXT_IDS[i], txt);
-            }
-        } else {
-            v.setViewVisibility(R.id.sw_week, View.GONE);
-            v.setViewVisibility(R.id.sw_week_bar, View.GONE);
-        }
-
-        String foot = safe(p, "foot");
-        v.setTextViewText(R.id.sw_foot, foot.isEmpty() ? "탭해서 열기" : foot);
-        v.setTextColor(R.id.sw_foot, dime);
-        if (foot.isEmpty()) {
-            v.setViewVisibility(R.id.sw_foot_bars, View.GONE);
-        } else {
-            v.setViewVisibility(R.id.sw_foot_bars, View.VISIBLE);
-            int waterPct = p.optInt("waterPct", 0);
-            int protPct = p.optInt("protPct", 0);
-            v.setImageViewBitmap(R.id.sw_water_bar, progressBar(300, 12, track, accent, waterPct));
-            v.setImageViewBitmap(R.id.sw_prot_bar, progressBar(300, 12, track, accentText, protPct));
-        }
-
-        attachClick(ctx, v, safe(p, "rt"));
+        attachClick(ctx, v, rt);
         return v;
     }
 

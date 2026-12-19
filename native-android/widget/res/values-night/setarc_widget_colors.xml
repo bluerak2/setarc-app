@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- FITCODEX 1.0 위젯 기본 색 (다크) — 다크 차콜 + 에메랄드. 앱이 열려 있으면 JS 가 넘긴 색으로 덮어쓴다. -->
+    <!-- FITCODEX 1.0.2 위젯 기본 색 (다크) — 다크 차콜 + 블루(#5091FA). 앱이 열려 있으면 JS 가 넘긴 색으로 덮어쓴다. -->
     <color name="setarc_widget_bg">#0E0F12</color>
     <color name="setarc_widget_border">#2A2E37</color>
     <color name="setarc_widget_ink">#F2F3F5</color>
+    <color name="setarc_widget_row">#D6D9DE</color>
     <color name="setarc_widget_dim">#A6ABB4</color>
     <color name="setarc_widget_dime">#8B919B</color>
-    <color name="setarc_widget_accent">#10B981</color>
-    <color name="setarc_widget_on_accent">#04231A</color>
+    <color name="setarc_widget_accent">#5091FA</color>
+    <color name="setarc_widget_accent_text">#8AB4FF</color>
+    <color name="setarc_widget_on_accent">#071A3A</color>
 </resources>
