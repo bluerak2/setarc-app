@@ -1,9 +1,9 @@
-# 락핏(RAKFIT) 1.0.6 — Android APK 저장소
+# 락핏(RAKFIT) 1.0.7 — Android APK 저장소
 
 - 앱 표시 이름: **락핏** · applicationId `app.setarc.workout` 유지(기존 설치 위에 덮어쓰기 업데이트 → 기록 승계)
 - 웹 빌드: https://bluerak2.github.io/rakfit/ · 문서: `docs/`
-- 빌드: main push 시 GitHub Actions 가 `https://bluerak2.github.io/rakfit/index.html`·`manifest.json`·`sw.js` 를 받아 APK 생성 → Release `v1.0.6` 자산 `RAKFIT-v1.0.6-android.apk` (versionCode 573 · applicationId `app.setarc.workout` · 같은 서명 키 `setarc-dev.jks` 로 덮어쓰기 업데이트)
-- 세트 행 확대·직관적 터치 UI(1.0.6): 세트 행 최소 52px(실측 54px)·행 간격 8px, 무게·횟수 19px Bold(320px 폭 18px)·tabular-nums, 44×44 완료 체크 아이콘 버튼(미완료 아웃라인 / 완료 포인트 컬러 채움 + 완료 행 틴트), 세트 번호·RIR·삭제 버튼 44px 터치 타깃, 삭제 ✕는 완료 버튼과 10px 간격. 라이트/다크 6색 테마 WCAG AA 대비 검증
+- 빌드: main push 시 GitHub Actions 가 `https://bluerak2.github.io/rakfit/index.html`·`manifest.json`·`sw.js` 를 받아 APK 생성 → Release `v1.0.7` 자산 `RAKFIT-v1.0.7-android.apk` (versionCode 574 · applicationId `app.setarc.workout` · 같은 서명 키 `setarc-dev.jks` 로 덮어쓰기 업데이트)
+- 5열 세트 행·컬러 RIR 바텀시트·상단 고정 1줄 바(1.0.7): 세트 행 5열(세트·무게·횟수·완료·삭제)로 입력칸 확대, 완료된 본세트는 세트 번호+컬러 RIR 배지(탭하면 재수정). 본세트 완료 시 여유 횟수(RIR) 5단계 컬러 동그라미 시트(원탭 선택 즉시 저장·완료·휴식 타이머·닫힘, 건너뛰기, X·백드롭 닫기는 미완료 유지), 워밍업(W)은 시트 없이 즉시 완료, 설정에 「세트 완료 후 RIR 묻기」 ON/OFF(기본 ON). 종목 전용 화면에서 카드 헤더가 스크롤로 올라가면 맨 위에 썸네일 30×30+종목명+진행률 1줄(46px)만 고정(탭하면 카드 맨 위로, 종목 전환 시 자동 갱신)\n- 세트 행 확대·직관적 터치 UI(1.0.6): 세트 행 최소 52px(실측 54px)·행 간격 8px, 무게·횟수 19px Bold(320px 폭 18px)·tabular-nums, 44×44 완료 체크 아이콘 버튼(미완료 아웃라인 / 완료 포인트 컬러 채움 + 완료 행 틴트), 세트 번호·RIR·삭제 버튼 44px 터치 타깃, 삭제 ✕는 완료 버튼과 10px 간격. 라이트/다크 6색 테마 WCAG AA 대비 검증
 - 핵심 루틴 23종 AI 3초 루프 영상(1.0.5): 종목 클릭 라이트박스와 상세 히어로에서만 12프레임 WebP(504×504, 250ms×12 = 3.0초/루프)를 base64 인라인으로 재생. 목록·카드는 기존 96px 정지 썸네일(`EX_ART_THUMB_MAP`) 유지, 나머지 218종은 기존 2프레임 레드 WebP(`EX_ART_MAP`) 폴백. `localStorage` 키·데이터·브랜드는 그대로
 - 리브랜딩(1.0.4): 웹·앱 표시명을 **락핏 / RAKFIT** 으로 통일(이전 이름 표기 제거). `localStorage` 키(`setarc_app_v1` 등)·내부 마이그레이션 플래그·위젯 ID(`sw_*`, `SetarcWidgetProvider`)·`setarc-apply` 프로토콜은 그대로 유지
 - `한 줄 식단` **내 식단**(1.0.3): 오전 4가지 조합 회전(프로틴+바나나 25g / 그릭요거트+바나나 13g / 프로틴+그릭요거트 36g / 그릭요거트+견과+바나나 17g) · 운동 후 28g · 점심 39g 고정 + 간식 선택 회전 + 저녁은 목표에서 고정 합계를 뺀 나머지를 집밥·알리오올리오·소불고기 200g+밥·참치캔+밥·달걀+그릭요거트에 달걀·참치캔·그릭요거트로 자동 매칭

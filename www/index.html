@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192-v14.png?v=13" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=13" />
-  <title>락핏 1.0.6</title>
+  <title>락핏 1.0.7</title>
   <style>
     /* =======================================================================
        RAKFIT v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
@@ -4973,7 +4973,7 @@
     .ib-ocr-zoom-bg img { max-width: 100%; max-height: 100%; border-radius: 10px; }
 
     /* =====================================================================
-       RAKFIT 1.0.6 — CHARCOAL & BLUE · 핵심 23종 AI 3초 루프 영상 · 내 식단 한 줄 식단 (2026-12-20)
+       RAKFIT 1.0.7 — CHARCOAL & BLUE · 핵심 23종 AI 3초 루프 영상 · 내 식단 한 줄 식단 (2026-12-20)
        기본: 다크 차콜 + 블루(#5091FA) · 설정에서 에메랄드 / 오렌지 / 핑크 / 레드 / 옐로 · 라이트 모드 호환
        ===================================================================== */
     body.accent-emerald, body.accent-cobalt, body.accent-orange, body.accent-pink, body.accent-red, body.accent-yellow {
@@ -5141,7 +5141,7 @@
     .train-free-chev { flex-shrink: 0; color: var(--ink-3); font-size: 16px; }
 
     /* =====================================================================
-       RAKFIT 1.0.6 — 세트 행 확대 · 직관적·단순 터치 UI (2026-12-20)
+       RAKFIT 1.0.7 — 세트 행 확대 · 직관적·단순 터치 UI (2026-12-20)
        · 세트 행 최소 높이 52px(실측 55px) · 행 간격 8px
        · 세트번호·무게·횟수·RIR·완료·삭제 터치 타깃 44px 이상
        · 숫자 19px Bold(320px 폭 18px) · tabular-nums · 가운데 정렬
@@ -5352,6 +5352,175 @@
       .set-head .rir-help-chip { padding: 2px 3px !important; font-size: 11.2px !important; }
       /* 320px 폭: 카드 좌우 여백을 15px→12px로 줄여 세트 표에 6px를 더 준다 */
       .ex-card.ex-open { padding-left: 12px !important; padding-right: 12px !important; }
+    }
+    
+    /* =====================================================================
+       RAKFIT 1.0.7 — 5열 세트 행 · 컬러 RIR 바텀시트 · 상단 고정 1줄 바 (2026-12-20)
+       ===================================================================== */
+    /* RIR 5단계 컬러 토큰
+       다크: 밝은 원 + 어두운 글자 / 라이트: 진한 원 + 흰 글자 (글자 AA ≥ 4.5:1·원 vs 배경 ≥ 3:1) */
+    :root {
+      --rir-blue-bg: #60A5FA;   --rir-blue-fg: #0B1B3A;
+      --rir-green-bg: #34D399;  --rir-green-fg: #052E1F;
+      --rir-amber-bg: #FACC15;  --rir-amber-fg: #231800;
+      --rir-orange-bg: #FB923C; --rir-orange-fg: #2A1200;
+      --rir-red-bg: #F87171;    --rir-red-fg: #2A0707;
+    }
+    body.theme-light {
+      --rir-blue-bg: #2563EB;   --rir-blue-fg: #FFFFFF;
+      --rir-green-bg: #047857;  --rir-green-fg: #FFFFFF;
+      --rir-amber-bg: #A16207;  --rir-amber-fg: #FFFFFF;
+      --rir-orange-bg: #C2410C; --rir-orange-fg: #FFFFFF;
+      --rir-red-bg: #DC2626;    --rir-red-fg: #FFFFFF;
+    }
+    .rir-k-blue   { --rir-bg: var(--rir-blue-bg);   --rir-fg: var(--rir-blue-fg); }
+    .rir-k-green  { --rir-bg: var(--rir-green-bg);  --rir-fg: var(--rir-green-fg); }
+    .rir-k-amber  { --rir-bg: var(--rir-amber-bg);  --rir-fg: var(--rir-amber-fg); }
+    .rir-k-orange { --rir-bg: var(--rir-orange-bg); --rir-fg: var(--rir-orange-fg); }
+    .rir-k-red    { --rir-bg: var(--rir-red-bg);    --rir-fg: var(--rir-red-fg); }
+
+    /* 1) 세트 표: 5열 (세트 | 무게(kg) | 횟수 | 완료 | 삭제) — RIR 열 제거로 입력칸 확대 */
+    .set-head, .set-row {
+      grid-template-columns: 46px minmax(0, 1.3fr) minmax(0, 1fr) 44px 28px !important;
+      gap: 6px !important;
+    }
+    .set-row .set-idx {
+      width: 100% !important;
+      padding: 0 !important;
+      white-space: nowrap;
+    }
+    /* 완료된 본세트: 세트 셀 전체가 RIR 재수정 버튼 (세트 번호 + 컬러 RIR 숫자 배지) */
+    .set-row.is-done .set-idx.set-cell-done {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      width: 100% !important;
+      height: 44px !important;
+      min-height: 44px !important;
+      padding: 0 !important;
+      border: 1px solid transparent !important;
+      border-radius: 8px !important;
+      background: transparent !important;
+      color: var(--volt-text) !important;
+    }
+    .set-cell-done .set-done-num {
+      min-width: 9px;
+      font-size: 13.2px;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--ink-2);
+      font-variant-numeric: tabular-nums;
+    }
+    .set-cell-done .rir-badge {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 22px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--rir-bg);
+      color: var(--rir-fg);
+      font-size: 11.2px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    .set-cell-done:active { opacity: 0.72; }
+
+    /* 2) 컬러 RIR 바텀시트 (5단계 동그라미 · 연결선 · 원탭 선택 즉시 완료) */
+    .rir-sheet { text-align: left; }
+    .rir-sheet-head { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 12px; }
+    .rir-sheet-title-wrap { flex: 1; min-width: 0; }
+    .rir-sheet-title { font-size: 19.8px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; line-height: 1.25; }
+    .rir-sheet-sub { margin-top: 3px; font-size: 13.2px; font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+    .rir-sheet-ibtn {
+      flex: 0 0 40px; width: 40px; height: 40px;
+      border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--ink-2);
+      font-size: 15.4px; font-weight: 800; line-height: 1;
+    }
+    .rir-sheet-ibtn:active { background: var(--surface-3); }
+    .rir-sheet-q { font-size: 16.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+    .rir-sheet-desc { margin-top: 3px; font-size: 13.8px; font-weight: 700; color: var(--volt-text); font-variant-numeric: tabular-nums; }
+    .rir-scale { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 2px; margin: 18px 0 14px; padding: 0 2px; }
+    .rir-scale-line { position: absolute; left: 10%; right: 10%; top: 21.5px; height: 3px; border-radius: 99px; background: var(--border-strong); z-index: 0; }
+    .rir-opt {
+      position: relative; z-index: 1; flex: 1 1 0; min-width: 0;
+      display: flex; flex-direction: column; align-items: center; gap: 7px;
+      padding: 0 0 2px; min-height: 44px; background: transparent;
+    }
+    .rir-circle {
+      width: 46px; height: 46px; border-radius: 999px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--rir-bg); color: var(--rir-fg);
+      font-size: 17.6px; font-weight: 800; line-height: 1; letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 0 0 2px var(--bg-2), 0 0 0 3.5px transparent;
+      transition: transform 140ms var(--ease), box-shadow 140ms var(--ease);
+    }
+    .rir-opt.on .rir-circle { box-shadow: 0 0 0 2px var(--bg-2), 0 0 0 4px var(--rir-bg); }
+    .rir-opt:active .rir-circle { transform: scale(0.93); }
+    .rir-lbl { font-size: 11.6px; font-weight: 700; color: var(--ink-2); letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap; }
+    .rir-opt.on .rir-lbl { color: var(--ink); }
+    .rir-skip-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      width: 100%; min-height: 46px; padding: 10px 14px; border-radius: 14px;
+      background: var(--surface-2); border: 1px solid var(--border-strong);
+      color: var(--ink); font-size: 14.9px; font-weight: 700;
+    }
+    .rir-skip-btn:active { background: var(--surface-3); }
+    .rir-skip-sub { font-size: 12.1px; font-weight: 600; color: var(--ink-2); }
+    .rir-edit-note { margin-top: 2px; text-align: center; font-size: 12.7px; font-weight: 600; color: var(--ink-2); }
+
+    /* 3) 종목 전용 화면 상단 고정 1줄 바
+       · 카드 헤더(썸네일 46·종목명·교체)가 스크롤로 화면 위로 지나가면 슬림 1줄(46px)만 고정
+       · 카드 헤더가 보일 때는 숨겨 중복 표시 없음 · 상단 < 돌아가기 바는 흐름대로 스크롤되어 겹치지 않음 */
+    .ex-sticky-bar {
+      position: fixed; left: 0; right: 0; margin: 0 auto;
+      top: calc(var(--safe-top) + 6px);
+      width: calc(100% - 32px); max-width: 448px;
+      height: 46px; padding: 0 10px 0 8px;
+      display: flex; align-items: center; gap: 8px;
+      background: var(--dock-bg); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+      border: 1px solid var(--border-strong); border-radius: 14px; box-shadow: var(--shadow-float);
+      z-index: 55; cursor: pointer;
+      opacity: 0; transform: translateY(-8px); pointer-events: none;
+      transition: opacity 160ms var(--ease), transform 200ms var(--ease);
+    }
+    .ex-sticky-bar.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .ex-sticky-thumb {
+      width: 30px; height: 30px; flex: 0 0 30px; border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center; overflow: hidden;
+      background: var(--thumb-bg); border: 1px solid var(--border);
+    }
+    .ex-sticky-thumb .ex-art { width: 30px !important; height: 30px !important; padding: 1px; border-radius: 7px !important; }
+    .ex-sticky-name {
+      flex: 1 1 auto; min-width: 0;
+      font-size: 14.9px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .ex-sticky-prog {
+      flex: 0 0 auto; font-size: 12.7px; font-weight: 800;
+      color: var(--volt-text); font-variant-numeric: tabular-nums;
+      background: var(--surface); border: 1px solid var(--volt-border);
+      border-radius: 999px; padding: 3px 9px; line-height: 1.2; white-space: nowrap;
+    }
+    .ex-sticky-prog.all-done { color: var(--teal-text); background: var(--surface); border-color: var(--teal-border); }
+
+    @media (max-width: 359px) {
+      .set-head, .set-row {
+        grid-template-columns: 44px minmax(0, 1.3fr) minmax(0, 1fr) 44px 28px !important;
+        gap: 4px !important;
+      }
+      .rir-circle { width: 44px; height: 44px; font-size: 16.5px; }
+      .rir-scale-line { top: 20.5px; }
+      .rir-lbl { font-size: 10.4px; }
+      .rir-sheet-title { font-size: 18.2px; }
+      .rir-sheet-ibtn { flex-basis: 44px; width: 44px; height: 44px; }
+      .ex-sticky-thumb { width: 30px; height: 30px; flex-basis: 30px; }
     }
     </style>
 </head>
@@ -5896,7 +6065,7 @@
       <div>
         <h1 class="h1">프로필</h1>
       </div>
-      <span class="badge b-muted num" id="setup-ver-pill">RAKFIT 1.0.6</span>
+      <span class="badge b-muted num" id="setup-ver-pill">RAKFIT 1.0.7</span>
     </div>
 
     <!-- 0. 프로필 (나이 → 40+ 4중 회복 시계) -->
@@ -6078,6 +6247,16 @@
           </div>
         </div>
 
+        <!-- v1.0.7 — 세트 완료 시 컬러 RIR 바텀시트 표시 여부 -->
+        <div class="adv-group">
+          <div style="font-size:15.4px;font-weight:600;color:var(--ink);margin-bottom:6px;">세트 완료 후 RIR 묻기</div>
+          <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;" id="set-rirprompt-seg">
+            <button class="seg-b" data-rirprompt="1" onclick="setRirPrompt(true)">ON</button>
+            <button class="seg-b" data-rirprompt="0" onclick="setRirPrompt(false)">OFF</button>
+          </div>
+          <div class="cap" style="margin-top:6px;color:var(--ink-3);line-height:1.45;">ON이면 본세트를 마칠 때 여유 횟수(RIR) 창이 뜹니다. 워밍업(W)은 항상 바로 완료됩니다.</div>
+        </div>
+
         <div class="adv-group">
           <div style="font-size:15.4px;font-weight:600;color:var(--ink);margin-bottom:6px;">운동 전 스트레칭 추천</div>
           <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;" id="set-stretch-seg">
@@ -6123,10 +6302,10 @@
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
         <div class="h2">앱 정보</div>
-        <span class="badge b-solid-volt num" id="setup-ver-badge">1.0.6</span>
+        <span class="badge b-solid-volt num" id="setup-ver-badge">1.0.7</span>
       </div>
       <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:13px;padding:11px 13px;font-size:13.8px;color:var(--ink-2);line-height:1.6;">
-        <div style="display:flex;justify-content:space-between;"><span>버전</span><b style="color:var(--ink);" id="setup-ver-text">RAKFIT 1.0.6 (완전 무료)</b></div>
+        <div style="display:flex;justify-content:space-between;"><span>버전</span><b style="color:var(--ink);" id="setup-ver-text">RAKFIT 1.0.7 (완전 무료)</b></div>
         <div style="display:flex;justify-content:space-between;"><span>빌드</span><b style="color:var(--ink);" id="setup-build-date">2026.12.11</b></div>
         <div style="margin-top:7px;padding-top:7px;border-top:1px solid var(--border);font-size:12.7px;color:var(--ink-3);line-height:1.45;">
           일반 피트니스 참고용이며 의학적 진단·치료를 대체하지 않습니다.
@@ -6143,6 +6322,9 @@
 
   <!-- Sticky Action Bar & Floating Rest Timer -->
   <div id="session-action-bar" class="session-action-bar"></div>
+
+  <!-- v1.0.7 — 종목 전용 화면 상단 고정 1줄 바 (카드 헤더가 스크롤로 올라가면 표시 · 탭하면 카드 맨 위로) -->
+  <div id="ex-sticky-bar" class="ex-sticky-bar" role="button" tabindex="0" aria-label="현재 운동 카드 맨 위로" onclick="scrollToOpenExTop()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();scrollToOpenExTop();}"></div>
 
   <div class="float-rest-wrap">
     <div id="float-rest" class="float-rest" onclick="resumeFromRestBar(event)">
@@ -6210,7 +6392,7 @@
     </nav>
   </div>
 <script>
-const APP_VERSION = '1.0.6';
+const APP_VERSION = '1.0.7';
 const APP_BUILD_DATE = '2026.12.20';
 const APP_EDITION = 'free_store'; // 100% Free · Play Store Submission Ready (No Ads, No IAP)
 const LEGAL_URLS = {
@@ -8374,7 +8556,7 @@ const EX_ART_ALIAS = {
 const EX_ART_END_MAP = {
 };
 /* =========================================================================
-   RAKFIT 1.0.6 — 핵심 루틴 23종 AI 3초 루프 영상 (12프레임 WebP 504x504 · 250ms/프레임 = 3.0초/루프 · loop=0)
+   RAKFIT 1.0.7 — 핵심 루틴 23종 AI 3초 루프 영상 (12프레임 WebP 504x504 · 250ms/프레임 = 3.0초/루프 · loop=0)
    라이트박스·상세 히어로에서만 사용. 목록·카드는 EX_ART_THUMB_MAP 96px 정지 썸네일 유지.
    나머지 218종은 EX_ART_MAP 2프레임 레드 WebP 폴백.
    ========================================================================= */
@@ -9007,7 +9189,7 @@ function startExerciseHeroAnim(fastFirst) {
   }, fastFirst ? 700 : period);
 }
 function renderExerciseHero(exName, height = 270) {
-  /* v1.0.6 — 핵심 23종은 AI 3초 루프 영상(12프레임 WebP)으로 재생, 나머지는 기존 2프레임 교차 애니메이션 */
+  /* v1.0.7 — 핵심 23종은 AI 3초 루프 영상(12프레임 WebP)으로 재생, 나머지는 기존 2프레임 교차 애니메이션 */
   var _vkey = '';
   try { _vkey = getExerciseArtName(exName) || ''; } catch (e) {}
   var _vart = (_vkey && typeof EX_ART_VIDEO_MAP !== 'undefined' && EX_ART_VIDEO_MAP && EX_ART_VIDEO_MAP[_vkey]) ? EX_ART_VIDEO_MAP[_vkey] : '';
@@ -9087,7 +9269,7 @@ function openRirExplainSheet() {
         </div>
       </div>
       <div class="cap" style="margin-bottom:14px;padding:10px 12px;border-radius:12px;background:var(--surface-2);line-height:1.55;">
-        <b>초보자 팁:</b> 세트의 <b>R2 ▾</b> 버튼을 한 번 누르고 <b>R0~R4+</b> 중 하나만 고르면 끝입니다. 처음엔 기본값 <b>R2</b>가 좋아요.
+        <b>초보자 팁:</b> 세트를 마치면 뜨는 <b>컬러 동그라미</b>에서 몇 개 더 들 수 있었는지 한 번만 누르면 끝입니다. 왼쪽부터 <b>4+ 쉬움 · 3 적당 · 2 어려움 · 1 매우 어려움 · 0 한계</b>이고, 처음엔 기본값 <b>2(어려움)</b>가 좋아요.
       </div>
       <div style="display:flex;gap:8px;">
         <button type="button" class="btn-out" style="flex:1;" onclick="openGuideSheet()">부위별 적정 세트표</button>
@@ -10733,7 +10915,7 @@ let state = {
   profile: { birthDate: '', age: null },
   lastOptimizedWeek: null,
   aiApply: { lastHash: '', reportPeriod: null, appliedAt: 0 },
-  prefs: { defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, theme: 'dark', accent: 'cobalt', accentMigratedV09: true, fitcodexAccentMigrated: true, mealSplit: 'mine', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, weekStart: 'mon' }
+  prefs: { defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true, alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, rirPromptAfterSet: true, theme: 'dark', accent: 'cobalt', accentMigratedV09: true, fitcodexAccentMigrated: true, mealSplit: 'mine', ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, weekStart: 'mon' }
 };
 
 let uiState = {
@@ -10943,7 +11125,7 @@ function loadState() {
       state.aiApply = Object.assign(aiApplyDefault(), (p.aiApply && typeof p.aiApply === 'object') ? p.aiApply : {});
       state.prefs = Object.assign({
         defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true,
-        alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true,
+        alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, rirPromptAfterSet: true,
         theme: 'dark', accent: 'cobalt', ecgZone2Safe: true, focusArea: 'balanced',
         machineStep: 2.5, onboardingDone: false, lang: 'auto', v32TricepMigrated: false, weekStart: 'mon',
         favoriteExercises: [], mafOffsetBpm: 0, lastJsonBackupAt: 0
@@ -11062,7 +11244,7 @@ function loadState() {
     aiApply: { lastHash: '', reportPeriod: null, appliedAt: 0 },
     prefs: {
       defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true,
-      alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true,
+      alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, rirPromptAfterSet: true,
       theme: 'dark', accent: 'cobalt', accentMigratedV09: true, fitcodexAccentMigrated: true, mealSplit: 'mine', ecgZone2Safe: true,
       focusArea: 'balanced', machineStep: 2.5, onboardingDone: false, lang: 'auto',
       v32TricepMigrated: true, weekStart: 'mon', favoriteExercises: []
@@ -11168,7 +11350,7 @@ function applyBackupSnapshotToState(snap) {
     );
     state.prefs = Object.assign({
       defaultRest: 90, autoRest: true, trainingGoal: 'auto', roundShoulderCare: true,
-      alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true,
+      alertMode: 'both', duckAudio: true, preWarn10: true, targetRir: 2, autoNextReps: true, rirPromptAfterSet: true,
       theme: 'dark', accent: 'cobalt', accentMigratedV09: true, themeMigratedV24: true,
       ecgZone2Safe: true, focusArea: 'balanced', machineStep: 2.5, onboardingDone: true,
       lang: 'auto', weekStart: 'mon', mafOffsetBpm: 0, lastJsonBackupAt: 0
@@ -15193,7 +15375,7 @@ function stretchFigHtml(d, size) {
 function openArtLightbox(exName, howTxt) {
   var n = String(exName == null ? '' : exName);
   if (!n) return;
-  /* v1.0.6 — 핵심 23종은 AI 3초 루프 영상, 나머지 218종은 기존 2프레임 레드 WebP 폴백 */
+  /* v1.0.7 — 핵심 23종은 AI 3초 루프 영상, 나머지 218종은 기존 2프레임 레드 WebP 폴백 */
   var artKey = '';
   try { artKey = getExerciseArtName(n) || n; } catch (e) { artKey = n; }
   var art = (typeof EX_ART_VIDEO_MAP !== 'undefined' && EX_ART_VIDEO_MAP && EX_ART_VIDEO_MAP[n]) ? EX_ART_VIDEO_MAP[n] : '';
@@ -17594,11 +17776,17 @@ function renderSessionStudio() {
           + '</div>'
           + '</div>');
         const setLbl = s.warm ? '웜업 세트' : (wIdx + '세트');
+        /* v1.0.7 — 세트 셀: 미완료·웜업은 W/번호 버튼(웜업 전환), 완료된 본세트는 세트 번호 + 컬러 RIR 배지 버튼(RIR 재수정) */
+        const rirDoneCell = (s.done && !s.warm)
+          ? ('<button type="button" class="set-idx set-cell-done" onclick="openRirPickSheet(' + ei + ',' + si + ')" aria-label="' + setLbl + ' RIR 수정 (현재 RIR ' + rirVal + ')" aria-haspopup="dialog">'
+              + '<span class="set-done-num">' + wIdx + '</span>'
+              + '<span class="rir-badge rir-k-' + rirScaleOpt(rirVal).key + '">' + (rirVal >= 4 ? '4+' : rirVal) + '</span>'
+              + '</button>')
+          : ('<button type="button" class="set-idx ' + (s.warm ? 'warm' : '') + '" onclick="toggleWarm(' + ei + ',' + si + ')" aria-label="' + setLbl + ' — ' + (s.warm ? '일반 세트로 전환' : '웜업으로 전환') + '">' + (s.warm ? 'W' : wIdx) + '</button>');
         return '<div class="set-row ' + (s.done ? 'is-done' : (isNextRow ? 'is-next' : '')) + '">'
-          + '<button type="button" class="set-idx ' + (s.warm ? 'warm' : '') + '" onclick="toggleWarm(' + ei + ',' + si + ')" aria-label="' + setLbl + ' — ' + (s.warm ? '일반 세트로 전환' : '웜업으로 전환') + '">' + (s.warm ? 'W' : wIdx) + '</button>'
+          + rirDoneCell
           + '<button type="button" class="num-in set-val' + (isAdj ? ' on' : '') + '" onclick="toggleSetAdjust(' + ei + ',' + si + ')" aria-label="무게 ' + s.w + 'kg 조절" aria-expanded="' + (isAdj ? 'true' : 'false') + '">' + s.w + '</button>'
           + '<button type="button" class="num-in set-val' + (isAdj ? ' on' : '') + '" onclick="toggleSetAdjust(' + ei + ',' + si + ')" aria-label="횟수 ' + s.r + '회 조절" aria-expanded="' + (isAdj ? 'true' : 'false') + '">' + s.r + '</button>'
-          + '<button type="button" class="rir-chip" onclick="openRirPickSheet(' + ei + ',' + si + ')" aria-label="RIR 선택 (현재 R' + rirVal + ')" aria-haspopup="dialog"><span>R' + rirVal + '</span><span class="rir-caret">▾</span></button>'
           + '<button type="button" class="chk-pill ' + (s.done ? 'on' : (!started ? 'standby' : '')) + (justChecked ? ' tick-pop' : '') + '" onclick="toggleSetDone(' + ei + ',' + si + ')" aria-label="' + setLbl + (s.done ? ' 완료 해제' : ' 완료 체크') + '" aria-pressed="' + (s.done ? 'true' : 'false') + '">'
           + '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
           + '</button>'
@@ -17680,7 +17868,7 @@ function renderSessionStudio() {
             ) : '')
           + '</div>'
         ) : '')
-        + '<div class="set-head"><span>세트</span><span>' + weightColLbl + '</span><span>횟수</span><span><button type="button" class="rir-help-chip" onclick="openRirExplainSheet()">RIR ?</button></span><span>완료</span><span>삭제</span></div>'
+        + '<div class="set-head"><span>세트</span><span>' + weightColLbl + '</span><span>횟수</span><span>완료</span><span>삭제</span></div>'
         + rowsHtml
         + '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">'
         + '<div style="display:flex;gap:12px;"><button onclick="addSet(' + ei + ')" style="font-size:14.3px;font-weight:600;color:var(--volt-text);">+ 세트 추가</button>'
@@ -17714,6 +17902,7 @@ function renderSessionStudio() {
     clearKbOpenIfNoField();
     ensureRestBarVisible();
     restoreLiveFocus(__liveFocusSnap);
+    try { renderExStickyBar(); } catch (e) {}
     return;
   }
   /* v5.27c — 운동 전 스트레칭 카드는 목록 맨 윗칸 (세트·볼륨 집계와 무관) */
@@ -17742,7 +17931,73 @@ function renderSessionStudio() {
   clearKbOpenIfNoField();
   ensureRestBarVisible();
   restoreLiveFocus(__liveFocusSnap);
+  try { renderExStickyBar(); } catch (e) {}
 }
+
+
+/* =========================================================================
+   RAKFIT 1.0.7 — 종목 전용 화면 상단 고정 1줄 바
+   · 카드 헤더(썸네일 46·종목명·교체)가 스크롤로 화면 위로 지나가면
+     맨 위(안전영역 + 6px)에 "썸네일 30×30 + 종목명(말줄임) + N/M 완료" 1줄(46px)만 고정
+   · 카드 헤더가 보일 때는 숨겨 중복 표시를 없앤다 · 탭하면 카드 맨 위로 부드럽게 스크롤
+   · 예정·진행 모두 같은 규칙, 다른 종목을 열면 자동으로 그 종목 정보로 갱신
+   ========================================================================= */
+let __exStickyRaf = 0;
+function renderExStickyBar() {
+  const bar = document.getElementById('ex-sticky-bar');
+  if (!bar) return;
+  const ei = uiState.sessionExDetail;
+  const inDetail = uiState.currentTab === 'train' && !uiState.trainListMode && uiState.trainSub !== 'library'
+    && typeof ei === 'number' && activeSession && activeSession.exercises && activeSession.exercises[ei];
+  if (!inDetail) {
+    bar.classList.remove('show');
+    bar.dataset.ei = '';
+    bar.dataset.sig = '';
+    return;
+  }
+  const ex = activeSession.exercises[ei];
+  const work = ex.sets.filter(function(s) { return !s.warm; });
+  const doneC = work.filter(function(s) { return s.done; }).length;
+  const sig = ei + '|' + ex.name + '|' + doneC + '|' + work.length;
+  if (bar.dataset.sig !== sig) {
+    bar.dataset.sig = sig;
+    bar.dataset.ei = String(ei);
+    bar.setAttribute('aria-label', (ei + 1) + ' ' + ex.name + ' · ' + doneC + '/' + work.length + ' 완료 · 카드 맨 위로');
+    bar.innerHTML = '<span class="ex-sticky-thumb" aria-hidden="true">' + safeIllust(ex.name, 30) + '</span>'
+      + '<span class="ex-sticky-name">' + (ei + 1) + ' ' + String(ex.name).replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</span>'
+      + '<span class="ex-sticky-prog' + (work.length > 0 && doneC === work.length ? ' all-done' : '') + '">' + doneC + '/' + work.length + ' 완료</span>';
+  }
+  syncExStickyBarVisibility();
+}
+function syncExStickyBarVisibility() {
+  const bar = document.getElementById('ex-sticky-bar');
+  if (!bar) return;
+  const ei = uiState.sessionExDetail;
+  if (uiState.currentTab !== 'train' || typeof ei !== 'number' || !activeSession || !activeSession.exercises
+      || !activeSession.exercises[ei] || bar.dataset.ei !== String(ei)) {
+    bar.classList.remove('show');
+    return;
+  }
+  const card = document.getElementById('ex-card-' + ei);
+  if (!card || !card.offsetParent) { bar.classList.remove('show'); return; }
+  const header = card.querySelector('.ex-row');
+  if (!header) { bar.classList.remove('show'); return; }
+  const hb = header.getBoundingClientRect();
+  const topEdge = parseFloat(getComputedStyle(bar).top) || 0;
+  bar.classList.toggle('show', hb.bottom <= topEdge + 1);
+}
+function onExStickyScroll() {
+  if (__exStickyRaf) return;
+  __exStickyRaf = requestAnimationFrame(function() { __exStickyRaf = 0; try { syncExStickyBarVisibility(); } catch (e) {} });
+}
+function scrollToOpenExTop() {
+  const pt = document.getElementById('page-train');
+  if (!pt) return;
+  const y = Math.max(0, Math.round(pt.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0)));
+  try { window.scrollTo({ top: y, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, y); }
+}
+window.addEventListener('scroll', onExStickyScroll, { passive: true });
+window.addEventListener('resize', onExStickyScroll);
 
 /* v5.4 — 세션 메모 접기/펼치기 */
 function toggleSessionMemo() {
@@ -18026,6 +18281,7 @@ function ensureRestBarVisible() {
 
 function updateStickyActionBar() {
   ensureRestBarVisible();
+  try { renderExStickyBar(); } catch (e) {}
   const bar = document.getElementById('session-action-bar');
   const restVisible = document.getElementById('float-rest').classList.contains('visible');
   if (uiState.currentTab !== 'train' || !activeSession || restVisible || uiState.trainListMode || uiState.trainSub === 'library') { bar.classList.remove('show'); return; }
@@ -18150,37 +18406,63 @@ function closeSessionExDetail() {
   try { window.scrollTo(0, 0); } catch (e) {}
 }
 
+function rirPromptOn() { return !(state && state.prefs && state.prefs.rirPromptAfterSet === false); }
+function setRirPrompt(on) {
+  if (!state.prefs || typeof state.prefs !== 'object') state.prefs = {};
+  state.prefs.rirPromptAfterSet = !!on;
+  saveState(); syncSetupUI();
+  showToast(on ? '세트 완료 후 RIR 묻기 ON' : '세트 완료 후 RIR 묻기 OFF · 기본 RIR로 바로 완료');
+}
+/* v1.0.7 — 완료 체크 탭 동작
+   · 이미 완료된 세트 → 시트 없이 즉시 완료 해제
+   · 워밍업(W) 또는 설정 '세트 완료 후 RIR 묻기' OFF → 시트 없이 즉시 완료 + 휴식 타이머
+   · 본세트 → 컬러 RIR 바텀시트(원탭 선택 즉시 저장·완료·휴식). 닫기(X)·백드롭은 완료하지 않고 닫기만 */
 function toggleSetDone(ei, si) {
   if (!activeSession) return;
   if (!activeSession.started) { showToast("먼저 아래 '운동 시작하기' 버튼을 눌러주세요!"); return; }
   unlockAudio();
   uiState.lastActiveExIdx = ei;
   const ex = activeSession.exercises[ei];
-  const s = ex.sets[si];
-  s.done = !s.done;
-  /* v5.43 — 체크 순간의 짧은 진동 + 상태 확인 모션 플래그 */
-  uiState.lastChecked = { ei: ei, si: si, done: !!s.done, t: Date.now() };
-  uiHaptic(s.done ? 14 : 8);
-  let adj = null;
+  const s = (ex && ex.sets) ? ex.sets[si] : null;
+  if (!s) return;
   if (s.done) {
-    adj = autoAdjustRemainingSets(ei, si);
-    const hasMoreInEx = ex.sets.some(x => !x.done);
-    const nextPending = findNextPendingSet();
-    const isTransition = !hasMoreInEx && !!nextPending && nextPending.ei !== ei;
-    /* v5.26 — 종목 세트를 모두 채워도 카드를 접거나 다음 종목으로 넘기지 않는다.
-       방금 마친 종목을 그대로 두고, 사용자가 원할 때 다음 종목을 고른다. */
-    uiState.lastActiveExIdx = ei;
-    const restPlan = calcSmartRestPlan(ex.name, {
-      warm: !!s.warm,
-      rir: typeof s.rir === 'number' ? s.rir : 2,
-      reps: s.r,
-      weight: s.w,
-      fromSet: true,
-      isTransition,
-      nextExName: isTransition ? nextPending.exName : ''
-    });
-    startFloatingRest(restPlan.sec, restPlan.shortReason, isTransition);
+    s.done = false;
+    uiState.lastChecked = { ei: ei, si: si, done: false, t: Date.now() };
+    uiHaptic(8);
+    renderSessionStudio(); updateStickyActionBar();
+    return;
   }
+  if (s.warm || !rirPromptOn()) { completeSetDone(ei, si, null); return; }
+  openRirCompleteSheet(ei, si);
+}
+function completeSetDone(ei, si, rirOverride) {
+  if (!activeSession) return;
+  const ex = activeSession.exercises[ei];
+  const s = (ex && ex.sets) ? ex.sets[si] : null;
+  if (!s) return;
+  if (rirOverride !== null && rirOverride !== undefined) s.rir = clampRirValue(rirOverride);
+  s.done = true;
+  uiState.lastActiveExIdx = ei;
+  /* v5.43 — 체크 순간의 짧은 진동 + 상태 확인 모션 플래그 */
+  uiState.lastChecked = { ei: ei, si: si, done: true, t: Date.now() };
+  uiHaptic(14);
+  const adj = autoAdjustRemainingSets(ei, si);
+  const hasMoreInEx = ex.sets.some(x => !x.done);
+  const nextPending = findNextPendingSet();
+  const isTransition = !hasMoreInEx && !!nextPending && nextPending.ei !== ei;
+  /* v5.26 — 종목 세트를 모두 채워도 카드를 접거나 다음 종목으로 넘기지 않는다.
+     방금 마친 종목을 그대로 두고, 사용자가 원할 때 다음 종목을 고른다. */
+  uiState.lastActiveExIdx = ei;
+  const restPlan = calcSmartRestPlan(ex.name, {
+    warm: !!s.warm,
+    rir: typeof s.rir === 'number' ? s.rir : 2,
+    reps: s.r,
+    weight: s.w,
+    fromSet: true,
+    isTransition,
+    nextExName: isTransition ? nextPending.exName : ''
+  });
+  startFloatingRest(restPlan.sec, restPlan.shortReason, isTransition);
   renderSessionStudio(); updateStickyActionBar();
   if (adj) {
     showToast(`여력(RIR) 반영: 남은 ${adj.adjustedCount}세트를 ${adj.nextReps}회로 자동 조절했습니다`);
@@ -18679,32 +18961,81 @@ function clampRirValue(v) {
   const n = Math.round(Number(v));
   return Math.max(0, Math.min(4, isFinite(n) ? n : 2));
 }
-function openRirPickSheet(ei, si) {
+/* ===== v1.0.7 — 컬러 RIR 바텀시트 (MyFitCoach 스타일)
+   · 가로 5단계 컬러 동그라미(4+ 쉬움 블루 · 3 적당 그린 · 2 어려움 앰버 · 1 매우 어려움 오렌지 · 0 한계 레드)
+   · 완료 모드: 원탭 선택 즉시 RIR 저장 + 세트 완료 + 완료 틴트 + 휴식 타이머 시작 + 시트 닫힘
+   · 수정 모드: 완료된 본세트의 세트 셀(RIR 배지)을 눌러 다시 열어 RIR 값만 수정
+   · X·백드롭 닫기: 저장 없이 닫기(완료 모드에서는 세트가 미완료로 남는다) */
+const RIR_SCALE_OPTS = [
+  { v: 4, code: '4+', lbl: '쉬움', key: 'blue', desc: '4개 이상 더 가능 · 쉬움' },
+  { v: 3, code: '3', lbl: '적당', key: 'green', desc: '3개 더 가능 · 적당' },
+  { v: 2, code: '2', lbl: '어려움', key: 'amber', desc: '2개 더 가능 · 어려움' },
+  { v: 1, code: '1', lbl: '매우 어려움', key: 'orange', desc: '1개 더 가능 · 매우 어려움' },
+  { v: 0, code: '0', lbl: '한계', key: 'red', desc: '0개 · 한계까지' }
+];
+function rirScaleOpt(v) {
+  const n = clampRirValue(v);
+  const hit = RIR_SCALE_OPTS.filter(function(o) { return o.v === n; })[0];
+  return hit || RIR_SCALE_OPTS[2];
+}
+function openRirScaleSheet(ei, si, mode) {
   const s = rirPickTarget(ei, si);
   if (!s) return;
+  const ex = activeSession.exercises[Number(ei)];
+  if (!ex) return;
+  const siN = Number(si);
+  const wIdx = ex.sets.slice(0, siN + 1).filter(function(x) { return !x.warm; }).length || (siN + 1);
   const cur = clampRirValue(s.rir);
-  const rows = rirPickOptions().map(function(o) {
+  const curOpt = rirScaleOpt(cur);
+  const holds = (typeof isIsometricHold === 'function') && isIsometricHold(ex.name);
+  const loadTxt = (Number(s.w) > 0) ? (s.w + 'kg') : '맨몸';
+  const setLine = '#' + wIdx + '세트 · ' + loadTxt + ' × ' + s.r + (holds ? '초' : '회');
+  const isComplete = mode === 'complete';
+  const fn = isComplete ? 'pickRirComplete' : 'pickRir';
+  const btns = RIR_SCALE_OPTS.map(function(o) {
     const on = (o.v === cur);
-    return '<button type="button" class="rir-pick-btn' + (on ? ' on' : '') + '" aria-pressed="' + (on ? 'true' : 'false') + '" onclick="pickRir(' + ei + ',' + si + ',' + o.v + ')">'
-      + '<span class="rir-pick-code">' + o.code + '</span>'
-      + '<span class="rir-pick-txt"><span class="rir-pick-lbl">' + o.lbl + '</span><span class="rir-pick-sub">' + o.sub + '</span></span>'
-      + (on ? '<span class="rir-pick-check">✓</span>' : '')
+    return '<button type="button" class="rir-opt rir-k-' + o.key + (on ? ' on' : '') + '" data-rir="' + o.v + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="RIR ' + o.code + ' · ' + o.lbl + '" onclick="' + fn + '(' + ei + ',' + si + ',' + o.v + ')">'
+      + '<span class="rir-circle">' + o.code + '</span>'
+      + '<span class="rir-lbl">' + o.lbl + '</span>'
       + '</button>';
   }).join('');
+  const skipHtml = isComplete
+    ? ('<button type="button" class="rir-skip-btn" onclick="skipRirComplete(' + ei + ',' + si + ')">건너뛰기<span class="rir-skip-sub">기본 RIR ' + cur + '로 완료</span></button>')
+    : '<div class="rir-edit-note">동그라미를 누르면 바로 저장됩니다</div>';
+  const descTxt = curOpt.desc;
   openSheet(`
-    <div style="text-align:left;">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
-        <h3 style="margin:0;font-size:20.9px;font-weight:700;">여유 횟수(RIR) 선택</h3>
-        <span class="badge b-volt">한 번만 누르면 저장</span>
+    <div class="rir-sheet" data-mode="${isComplete ? 'complete' : 'edit'}" data-ei="${ei}" data-si="${si}">
+      <div class="rir-sheet-head">
+        <div class="rir-sheet-title-wrap">
+          <div class="rir-sheet-title">여유 횟수 (RIR)</div>
+          <div class="rir-sheet-sub">${setLine}</div>
+        </div>
+        <button type="button" class="rir-sheet-ibtn" onclick="openRirExplainSheet()" aria-label="RIR이 뭔가요?">?</button>
+        <button type="button" class="rir-sheet-ibtn rir-sheet-x" onclick="closeSheet()" aria-label="닫기">✕</button>
       </div>
-      <p class="sub" style="margin:0 0 2px;">세트가 끝났을 때 <b>몇 개 더 들 수 있었는지</b>만 고르세요.</p>
-      <div class="rir-pick-list">${rows}</div>
-      <div style="display:flex;gap:8px;margin-top:6px;">
-        <button type="button" class="btn-out" style="flex:1;" onclick="openRirExplainSheet()">RIR이 뭔가요?</button>
-        <button type="button" class="btn-out" style="flex:1;" onclick="closeSheet()">닫기</button>
+      <div class="rir-sheet-q">몇 개 더 들 수 있었나요?</div>
+      <div class="rir-sheet-desc" id="rir-sheet-desc">${descTxt}</div>
+      <div class="rir-scale" role="group" aria-label="여유 횟수 선택">
+        <span class="rir-scale-line" aria-hidden="true"></span>
+        ${btns}
       </div>
+      ${skipHtml}
     </div>
   `);
+}
+function openRirCompleteSheet(ei, si) { openRirScaleSheet(ei, si, 'complete'); }
+function openRirPickSheet(ei, si) { openRirScaleSheet(ei, si, 'edit'); }
+function pickRirComplete(ei, si, v) {
+  const s = rirPickTarget(ei, si);
+  if (!s) { closeSheet(); return; }
+  closeSheet();
+  completeSetDone(Number(ei), Number(si), v);
+}
+function skipRirComplete(ei, si) {
+  const s = rirPickTarget(ei, si);
+  if (!s) { closeSheet(); return; }
+  closeSheet();
+  completeSetDone(Number(ei), Number(si), null);
 }
 function pickRir(ei, si, v) {
   const s = rirPickTarget(ei, si);
@@ -21123,7 +21454,7 @@ function syncSetupUI() {
   const accent = normalizeAccent(state.prefs.accent || 'cobalt');
   applyTheme(theme, accent);
   document.querySelectorAll('#set-accent-seg [data-accent]').forEach(b => b.classList.toggle('active', b.dataset.accent === accent));
-  const vLabel = '1.0.6';
+  const vLabel = '1.0.7';
   const vPill = document.getElementById('setup-ver-pill'); if (vPill) vPill.textContent = 'RAKFIT ' + vLabel;
   const vBadge = document.getElementById('setup-ver-badge'); if (vBadge) vBadge.textContent = 'v' + vLabel;
   const vTxt = document.getElementById('setup-ver-text');
@@ -21158,6 +21489,8 @@ function syncSetupUI() {
   const mStep = Number(state.prefs.machineStep) === 5 ? 5 : 2.5;
   document.querySelectorAll('#set-mstep-seg .seg-b').forEach(b => b.classList.toggle('active', Number(b.dataset.mstep) === mStep));
   document.querySelectorAll('#set-autorep-seg .seg-b').forEach(b => b.classList.toggle('active', (b.dataset.auto === '1') === autoR));
+  const rirPrompt = rirPromptOn();
+  document.querySelectorAll('#set-rirprompt-seg .seg-b').forEach(b => b.classList.toggle('active', (b.dataset.rirprompt === '1') === rirPrompt));
   document.querySelectorAll('#ib-ecg-seg .seg-b').forEach(b => b.classList.toggle('active', (b.dataset.ecg === '1') === ecgSafe));
   const ab = document.getElementById('set-alert-btn'); if (ab) ab.textContent = alertModeLabel(state.prefs.alertMode) + ' 알림';
   const fb = document.getElementById('fr-alert-lbl'); if (fb) fb.textContent = alertModeLabel(state.prefs.alertMode);
@@ -25294,7 +25627,7 @@ function buildWidgetSummary() {
   const _wkGoal = Math.max(0, (state.routines || []).length);
   const weekLine = '이번 주 ' + (cap.weekCount || 0) + (_wkGoal > 0 ? '/' + _wkGoal : '') + '회';
   const payload = {
-    v: 573,
+    v: 574,
     date: todayISO(),
     stamp: Date.now(),
     dark: !(state && state.prefs && state.prefs.theme === 'light'),
@@ -25429,7 +25762,7 @@ function initWidgetBridge() {
 
 
 /* =====================================================================
-   RAKFIT 1.0.6 (락핏) — ① 근거 논문 23편 ② 기구 세팅·흔한 실수 8종
+   RAKFIT 1.0.7 (락핏) — ① 근거 논문 23편 ② 기구 세팅·흔한 실수 8종
    ③ 한 줄 식단(단백질 끼니 자동 배분) ④ 4탭 라벨·테마 보조
    ===================================================================== */
 const EVIDENCE_DATA = {"entries": {"schoenfeld2017vol": {"id": "schoenfeld2017vol", "authors": "Schoenfeld BJ 외", "year": 2017, "journal": "Journal of Sports Sciences", "cite": "J Sports Sci 2017;35(11):1073-1082", "pmid": "27433992", "doi": "10.1080/02640414.2016.1210197", "title": "Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis", "scale": "메타회귀 · 15개 연구, 34개 그룹", "takeaway": "주간 세트가 1세트 늘 때마다 근비대가 조금씩 더 늘어요", "detail": "고볼륨군이 저볼륨군보다 근비대 이득이 3.9% 더 컸어요(점진적 용량-반응).", "tags": ["goal:hypertrophy", "var:volume"], "url": "https://pubmed.ncbi.nlm.nih.gov/27433992/", "type": "meta"}, "schoenfeld2019vol": {"id": "schoenfeld2019vol", "authors": "Schoenfeld BJ 외", "year": 2019, "journal": "Medicine & Science in Sports & Exercise", "cite": "Med Sci Sports Exerc 2019;51(1):94-103", "pmid": "30153194", "doi": "10.1249/MSS.0000000000001764", "title": "Resistance Training Volume Enhances Muscle Hypertrophy but Not Strength in Trained Men", "scale": "RCT · 훈련자 34명, 8주", "takeaway": "훈련자도 주간 세트를 늘리면 근비대가 더 커져요(근력은 차이 없음)", "detail": "종목당 1·3·5세트 비교 — 3·5세트군이 1세트군보다 근비대 ↑, 근력·지구력은 세 군 비슷.", "tags": ["goal:hypertrophy", "var:volume"], "url": "https://pubmed.ncbi.nlm.nih.gov/30153194/", "type": "rct"}, "schoenfeld2017load": {"id": "schoenfeld2017load", "authors": "Schoenfeld BJ 외", "year": 2017, "journal": "Journal of Strength and Conditioning Research", "cite": "J Strength Cond Res 2017;31(12):3508-3523", "pmid": "28834797", "doi": "10.1519/JSC.0000000000002200", "title": "Strength and Hypertrophy Adaptations Between Low- vs. High-Load Resistance Training: A Systematic Review and Meta-analysis", "scale": "메타분석 · 21개 연구", "takeaway": "근력은 무거운 부하, 근비대는 가벼워도 무거워도 비슷해요", "detail": "모두 실패까지 수행한 조건 — 1RM 근력은 >60% 1RM 고부하가 우세, 근비대는 부하 차이 없음.", "tags": ["goal:strength", "goal:hypertrophy", "var:reps"], "url": "https://pubmed.ncbi.nlm.nih.gov/28834797/", "type": "meta"}, "lopez2021": {"id": "lopez2021", "authors": "Lopez P 외", "year": 2021, "journal": "Medicine & Science in Sports & Exercise", "cite": "Med Sci Sports Exerc 2021;53(6):1206-1216", "pmid": "33433148", "doi": "10.1249/MSS.0000000000002585", "title": "Resistance Training Load Effects on Muscle Hypertrophy and Strength Gain: Systematic Review and Network Meta-analysis", "scale": "네트워크 메타분석 · 28개 연구, 747명", "takeaway": "근비대는 반복수 범위 무관, 근력은 고·중부하가 우세해요", "detail": "저부하(>15RM)·중부하(9~15RM)·고부하(≤8RM) 모두 실패까지 — 근력은 고·중부하 > 저부하.", "tags": ["goal:strength", "goal:hypertrophy", "var:reps"], "url": "https://pubmed.ncbi.nlm.nih.gov/33433148/", "type": "meta"}, "schoenfeld2021": {"id": "schoenfeld2021", "authors": "Schoenfeld BJ 외", "year": 2021, "journal": "Sports (Basel)", "cite": "Sports 2021;9(2):32", "pmid": "33671664", "doi": "10.3390/sports9020032", "title": "Loading Recommendations for Muscle Strength, Hypertrophy, and Local Endurance: A Re-Examination of the Repetition Continuum", "scale": "리뷰", "takeaway": "‘8~12회가 근비대’ 공식은 좁아요 — 넓은 반복수 범위가 다 통해요", "detail": "반복수-부하 연속체 재검토: 목적에 따라 부하를 고르되, 근비대는 다양한 범위에서 가능.", "tags": ["var:reps", "goal:hypertrophy"], "url": "https://pubmed.ncbi.nlm.nih.gov/33671664/", "type": "review"}, "refalo2023": {"id": "refalo2023", "authors": "Refalo MC 외", "year": 2023, "journal": "Sports Medicine", "cite": "Sports Med 2023;53(3):649-665", "pmid": "36334240", "doi": "10.1007/s40279-022-01784-y", "title": "Influence of Resistance Training Proximity-to-Failure on Skeletal Muscle Hypertrophy: A Systematic Review with Meta-analysis", "scale": "메타분석 · 15개 연구", "takeaway": "완전 실패까지 안 해도 근비대는 비슷해요(1~3개 남겨도 OK)", "detail": "순간 실패 vs 비실패 근비대 차이 없음(ES 0.12, p=0.343); 세트 실패를 넓게 잡으면 아주 작은 이득(ES 0.19).", "tags": ["goal:hypertrophy", "var:rir"], "url": "https://pubmed.ncbi.nlm.nih.gov/36334240/", "type": "meta"}, "zourdos2016": {"id": "zourdos2016", "authors": "Zourdos MC 외", "year": 2016, "journal": "Journal of Strength and Conditioning Research", "cite": "J Strength Cond Res 2016;30(1):267-275", "pmid": "26049792", "doi": "10.1519/JSC.0000000000001049", "title": "Novel Resistance Training-Specific Rating of Perceived Exertion Scale Measuring Repetitions in Reserve", "scale": "척도 개발·검증", "takeaway": "RIR(남은 반복 수)로 세트 강도를 일정하게 기록해요", "detail": "RPE 대신 “몇 개 남았나(RIR)”로 세트 종료 지점을 표준화하는 척도를 제안·검증.", "tags": ["var:rir"], "url": "https://pubmed.ncbi.nlm.nih.gov/26049792/", "type": "trial"}, "singer2024": {"id": "singer2024", "authors": "Singer A 외", "year": 2024, "journal": "Frontiers in Sports and Active Living", "cite": "Front Sports Act Living 2024;6:1429789", "pmid": "39205815", "doi": "10.3389/fspor.2024.1429789", "title": "Give it a rest: a systematic review with Bayesian meta-analysis on the effect of inter-set rest interval duration on muscle hypertrophy", "scale": "베이지안 메타분석 · 9개 연구, 19개 측정", "takeaway": "휴식은 60초 넘게, 90초 이상이면 더 늘려도 차이가 작아요", "detail": "짧은 휴식보다 긴 휴식이 근비대에 약간 유리; 90초 초과의 추가 이득은 불확실. 실패 여부와 상호작용 없음.", "tags": ["goal:hypertrophy", "var:rest"], "url": "https://pubmed.ncbi.nlm.nih.gov/39205815/", "type": "meta"}, "schoenfeld2016": {"id": "schoenfeld2016", "authors": "Schoenfeld BJ 외", "year": 2016, "journal": "Journal of Strength and Conditioning Research", "cite": "J Strength Cond Res 2016;30(7):1805-1812", "pmid": "26605807", "doi": "10.1519/JSC.0000000000001272", "title": "Longer Interset Rest Periods Enhance Muscle Strength and Hypertrophy in Resistance-Trained Men", "scale": "RCT · 훈련자 21명, 8주", "takeaway": "3분 휴식이 1분보다 근력·대퇴 근비대가 더 컸어요", "detail": "8~12RM 3세트·7종목 — 3분 휴식군이 1분군보다 1RM 벤치·스쿼트와 대퇴 전면 두께에서 우세.", "tags": ["goal:strength", "goal:hypertrophy", "var:rest"], "url": "https://pubmed.ncbi.nlm.nih.gov/26605807/", "type": "rct"}, "grgic2018": {"id": "grgic2018", "authors": "Grgic J 외", "year": 2018, "journal": "Sports Medicine", "cite": "Sports Med 2018;48(1):137-151", "pmid": "28933024", "doi": "10.1007/s40279-017-0788-x", "title": "Effects of Rest Interval Duration in Resistance Training on Measures of Muscular Strength: A Systematic Review", "scale": "체계적 리뷰 · 23개 연구, 491명", "takeaway": "근력 목표면 2분 이상 휴식, 입문자는 60~120초면 충분해요", "detail": "훈련 경험자는 >2분, 비훈련자는 60~120초 휴식이 근력 최대화에 충분; 60초 미만도 근력은 늘어요.", "tags": ["goal:strength", "var:rest"], "url": "https://pubmed.ncbi.nlm.nih.gov/28933024/", "type": "review"}, "schoenfeld2019freq": {"id": "schoenfeld2019freq", "authors": "Schoenfeld BJ 외", "year": 2019, "journal": "Journal of Sports Sciences", "cite": "J Sports Sci 2019;37(11):1286-1295", "pmid": "30558493", "doi": "10.1080/02640414.2018.1555906", "title": "How many times per week should a muscle be trained to maximize muscle hypertrophy? A systematic review and meta-analysis of studies examining the effects of resistance training frequency", "scale": "메타분석 · 25개 연구", "takeaway": "주간 세트만 같으면 주 몇 번 나눠도 근비대는 비슷해요", "detail": "볼륨을 맞춘 비교에서 빈도 차이 없음 — 빈도보다 총 볼륨이 중요.", "tags": ["goal:hypertrophy", "var:frequency", "var:volume"], "url": "https://pubmed.ncbi.nlm.nih.gov/30558493/", "type": "meta"}, "morton2018": {"id": "morton2018", "authors": "Morton RW 외", "year": 2018, "journal": "British Journal of Sports Medicine", "cite": "Br J Sports Med 2018;52(6):376-384", "pmid": "28698222", "doi": "10.1136/bjsports-2017-097608", "title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults", "scale": "메타분석·메타회귀 · 49개 연구, 1,863명", "takeaway": "근량 기준 · 하루 1.62 g/kg 넘기면 추가 이득이 작아요(감량기 예외)", "detail": "보충제가 근량·근력 증가; 총 섭취 1.62 g/kg/일에서 FFM 추가 이득이 멈춤(상한 95% CI ~2.2). 열량 제한 중에는 더 높은 섭취가 필요(Helms 2014).", "tags": ["var:protein", "goal:hypertrophy"], "url": "https://pubmed.ncbi.nlm.nih.gov/28698222/", "type": "meta"}, "helms2014cr": {"id": "helms2014cr", "authors": "Helms ER 외", "year": 2014, "journal": "International Journal of Sport Nutrition and Exercise Metabolism", "cite": "Int J Sport Nutr Exerc Metab 2014;24(2):127-138", "pmid": "24092765", "doi": "10.1123/ijsnem.2013-0054", "title": "A systematic review of dietary protein during caloric restriction in resistance trained lean athletes: a case for higher intakes", "scale": "체계적 리뷰 · 6개 연구, 13개 그룹", "takeaway": "감량 중 근손실을 막으려면 제지방 1kg당 2.3~3.1g 단백질이에요", "detail": "열량 제한이 심할수록·마를수록 권장량 ↑; 체지방률 낮은 선수에게 2.5~2.6 g/kg(체중) 사례.", "tags": ["var:protein", "goal:fatloss"], "url": "https://pubmed.ncbi.nlm.nih.gov/24092765/", "type": "review"}, "jaeger2017": {"id": "jaeger2017", "authors": "Jäger R 외", "year": 2017, "journal": "Journal of the International Society of Sports Nutrition", "cite": "J Int Soc Sports Nutr 2017;14:20", "pmid": "28642676", "doi": "10.1186/s12970-017-0177-8", "title": "International Society of Sports Nutrition Position Stand: protein and exercise", "scale": "ISSN 공식 입장문", "takeaway": "운동하는 사람은 하루 1.4~2.0 g/kg 단백질이면 충분해요", "detail": "ISSN 포지션 스탠드: 대부분의 운동 수행자에게 일일 1.4~2.0 g/kg/d가 충분(체중 기준).", "tags": ["var:protein"], "url": "https://pubmed.ncbi.nlm.nih.gov/28642676/", "type": "position"}, "schoenfeld2018meal": {"id": "schoenfeld2018meal", "authors": "Schoenfeld BJ, Aragon AA", "year": 2018, "journal": "Journal of the International Society of Sports Nutrition", "cite": "J Int Soc Sports Nutr 2018;15:10", "pmid": "29497353", "doi": "10.1186/s12970-018-0215-1", "title": "How much protein can the body use in a single meal for muscle-building? Implications for daily protein distribution", "scale": "리뷰", "takeaway": "한 끼 0.4 g/kg × 4끼면 하루 1.6 g/kg을 고르게 채워요", "detail": "최소 4끼로 0.4 g/kg/끼; 2.2 g/kg/일까지는 0.55 g/kg/끼가 최대.", "tags": ["var:protein", "var:meals"], "url": "https://pubmed.ncbi.nlm.nih.gov/29497353/", "type": "review"}, "bellicha2021": {"id": "bellicha2021", "authors": "Bellicha A 외", "year": 2021, "journal": "Obesity Reviews", "cite": "Obes Rev 2021;22(S4):e13256", "pmid": "33955140", "doi": "10.1111/obr.13256", "title": "Effect of exercise training on weight loss, body composition changes, and weight maintenance in adults with overweight or obesity: An overview of 12 systematic reviews and 149 studies", "scale": "개요 · 12개 리뷰, 149개 연구", "takeaway": "운동은 체중을 1.5~3.5kg 줄이고, 저항운동은 제지방 손실을 막아요", "detail": "운동으로 체중 감량 MD −1.5~−3.5kg·지방 −1.3~−2.6kg; 저항운동은 감량 중 제지방 손실을 0.8kg 줄임.", "tags": ["goal:fatloss", "goal:fitness"], "url": "https://pubmed.ncbi.nlm.nih.gov/33955140/", "type": "review"}, "donnelly2009": {"id": "donnelly2009", "authors": "Donnelly JE 외 (ACSM)", "year": 2009, "journal": "Medicine & Science in Sports & Exercise", "cite": "Med Sci Sports Exerc 2009;41(2):459-471", "pmid": "19127177", "doi": "10.1249/MSS.0b013e3181949333", "title": "American College of Sports Medicine Position Stand. Appropriate physical activity intervention strategies for weight loss and prevention of weight regain for adults", "scale": "ACSM 공식 입장문", "takeaway": "체중 감량엔 주 150~250분 활동, 250분을 넘어야 감량이 커져요", "detail": "중강도 주 150~250분은 체중 유지·소폭 감량; >250분에서 임상적 감량; 저항운동은 제지방 유지·건강 위험 감소.", "tags": ["goal:fatloss", "goal:fitness"], "url": "https://pubmed.ncbi.nlm.nih.gov/19127177/", "type": "position"}, "wewege2017": {"id": "wewege2017", "authors": "Wewege M 외", "year": 2017, "journal": "Obesity Reviews", "cite": "Obes Rev 2017;18(6):635-646", "pmid": "28401638", "doi": "10.1111/obr.12532", "title": "The effects of high-intensity interval training vs. moderate-intensity continuous training on body composition in overweight and obese adults: a systematic review and meta-analysis", "scale": "메타분석 · 13개 연구", "takeaway": "HIIT와 중강도 유산소의 체지방 감소 효과는 비슷해요", "detail": "HIIT·MICT 모두 체지방·허리둘레 감소, 차이 없음(HIIT는 시간 ~40% 절약). 달리기에서 효과 큼.", "tags": ["goal:fatloss", "goal:fitness"], "url": "https://pubmed.ncbi.nlm.nih.gov/28401638/", "type": "meta"}, "maffetone2020": {"id": "maffetone2020", "authors": "Maffetone P, Laursen PB", "year": 2020, "journal": "Frontiers in Physiology", "cite": "Front Physiol 2020;11:296", "pmid": "32300310", "doi": "10.3389/fphys.2020.00296", "title": "Maximum Aerobic Function: Clinical Relevance, Physiological Underpinnings, and Practical Application", "scale": "리뷰 (MAF 180 공식)", "takeaway": "MAF 180(180−나이)은 최대 지방산화 심박을 노리는 저강도 기준이에요", "detail": "MAF HR·180 공식의 임상 배경 정리; 자가 적용 가능하지만 과학적 검증은 더 필요하다고 저자들은 말해요.", "tags": ["goal:fitness", "var:zone2"], "url": "https://pubmed.ncbi.nlm.nih.gov/32300310/", "type": "review"}, "achten2002": {"id": "achten2002", "authors": "Achten J 외", "year": 2002, "journal": "Medicine & Science in Sports & Exercise", "cite": "Med Sci Sports Exerc 2002;34(1):92-97", "pmid": "11782653", "doi": "10.1097/00005768-200201000-00015", "title": "Determination of the exercise intensity that elicits maximal fat oxidation", "scale": "실험 · 18명", "takeaway": "지방을 가장 많이 태우는 강도는 최대산소섭취량의 약 64%(심박의 약 74%)예요", "detail": "Fatmax 64±4% VO2max · 74±3% HRmax; 지방산화 구간 55~72% VO2max. 89% VO2max 이상에선 지방 기여 미미.", "tags": ["goal:fitness", "var:zone2"], "url": "https://pubmed.ncbi.nlm.nih.gov/11782653/", "type": "trial"}, "kodama2009": {"id": "kodama2009", "authors": "Kodama S 외", "year": 2009, "journal": "JAMA", "cite": "JAMA 2009;301(19):2024-2035", "pmid": "19454641", "doi": "10.1001/jama.2009.681", "title": "Cardiorespiratory fitness as a quantitative predictor of all-cause mortality and cardiovascular events in healthy men and women: a meta-analysis", "scale": "메타분석 · 33개 연구, 102,980명", "takeaway": "심폐체력 1 MET 상승마다 전체 사망 위험이 13% 낮아져요", "detail": "1 MET↑ RR 0.87(사망)·0.85(심혈관); 7.9 MET 미만 저체력군은 고체력군보다 사망 위험 1.70배.", "tags": ["goal:fitness"], "url": "https://pubmed.ncbi.nlm.nih.gov/19454641/", "type": "meta"}, "myers2002": {"id": "myers2002", "authors": "Myers J 외", "year": 2002, "journal": "New England Journal of Medicine", "cite": "N Engl J Med 2002;346(11):793-801", "pmid": "11893790", "doi": "10.1056/NEJMoa011858", "title": "Exercise capacity and mortality among men referred for exercise testing", "scale": "코호트 · 남성 6,213명", "takeaway": "운동 능력(최대 MET)은 사망 위험의 가장 강한 예측 지표였어요", "detail": "1 MET 증가마다 생존율 12% 개선; 정상군·심혈관질환군 모두에서 운동능력이 가장 강한 예측인자.", "tags": ["goal:fitness"], "url": "https://pubmed.ncbi.nlm.nih.gov/11893790/", "type": "cohort"}, "pelland2026": {"id": "pelland2025", "authors": "Pelland JC 외", "year": 2026, "journal": "Sports Medicine", "cite": "Sports Med 2026;56(2):481-505 (online 2025-12-04)", "pmid": "41343037", "doi": "10.1007/s40279-025-02344-w", "title": "The Resistance Training Dose Response: Meta-Regressions Exploring the Effects of Weekly Volume and Frequency on Muscle Hypertrophy and Strength Gains", "scale": "메타회귀 · 67개 연구, 2,058명", "takeaway": "주간 세트가 늘수록 근비대·근력이 늘지만, 늘수록 이득은 줄어요", "detail": "간접 세트는 0.5세트로 세는 방식이 가장 잘 맞았고, 근력은 빈도가 늘수록 좋아요(수확체감).", "tags": ["goal:hypertrophy", "goal:strength", "var:volume", "var:frequency"], "url": "https://pubmed.ncbi.nlm.nih.gov/41343037/", "onlineYear": 2025, "type": "meta"}}, "topics": {"goal:hypertrophy": ["pelland2026", "schoenfeld2017vol", "schoenfeld2019vol", "schoenfeld2017load", "lopez2021", "refalo2023", "singer2024", "schoenfeld2019freq"], "goal:strength": ["lopez2021", "grgic2018", "schoenfeld2016", "pelland2026", "schoenfeld2017load"], "goal:fatloss": ["bellicha2021", "donnelly2009", "helms2014cr", "wewege2017"], "goal:fitness": ["kodama2009", "myers2002", "maffetone2020", "achten2002", "wewege2017"], "var:reps": ["schoenfeld2017load", "lopez2021", "schoenfeld2021"], "var:volume": ["pelland2026", "schoenfeld2017vol", "schoenfeld2019vol", "schoenfeld2019freq"], "var:rest": ["singer2024", "schoenfeld2016", "grgic2018"], "var:rir": ["refalo2023", "zourdos2016"], "var:zone2": ["maffetone2020", "achten2002"], "var:protein": ["morton2018", "helms2014cr", "jaeger2017", "schoenfeld2018meal"]}, "typeLabels": {"meta": "메타분석", "rct": "RCT", "review": "리뷰", "position": "입장문", "cohort": "코호트", "trial": "실험"}};
