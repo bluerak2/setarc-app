@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.63.0",
-  "versionCode": 563,
+  "version": "5.64.0",
+  "versionCode": 564,
   "private": true,
-  "description": "SETARC v5.63 (data/backup one-column buttons, calendar weekly count color)",
+  "description": "SETARC v5.64 (AI apply round-trip, InBody OCR auto input)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
