@@ -1,9 +1,9 @@
 {
   "name": "rakfit-android",
-  "version": "1.0.5",
-  "versionCode": 572,
+  "version": "1.0.6",
+  "versionCode": 573,
   "private": true,
-  "description": "락핏(RAKFIT) 1.0.5 — 핵심 루틴 23종 AI 3초 루프 영상(라이트박스·상세 히어로, 12프레임 WebP 250ms×12=3.0초, 목록은 96px 정지 썸네일 유지), 내 식단 한 줄 식단(오전·운동 후·점심 고정 + 간식·저녁 자동 매칭), 2×2 위젯 여백·세로 중앙 정렬(18/16dp, 13/25/15sp, 22dp 라운드), red 241 art, blue default accent, 6 themes",
+  "description": "락핏(RAKFIT) 1.0.6 — 세트 행 확대·직관적 터치 UI(행 52px↑·실측 54px, 무게/횟수 19px Bold, 44×44 완료 체크 아이콘, 완료 행 포인트 컬러 틴트, RIR·번호·삭제 44px 터치, 라이트/다크 6색 대비 검증), 핵심 루틴 23종 AI 3초 루프 영상, 내 식단 한 줄 식단, 2×2 위젯, red 241 art, blue default accent, 6 themes",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"

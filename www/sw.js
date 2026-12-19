@@ -1,5 +1,5 @@
-// build 2026-12-20 · RAKFIT 1.0.5 (락핏) — 핵심 23종 AI 3초 루프 영상(라이트박스·상세 히어로) · 내 식단 한 줄 식단 · 2×2 위젯 여백·수직 중앙 정렬 · dark charcoal + blue default · red art · evidence · posture
-const CACHE_NAME = 'rakfit-v1.0.5';
+// build 2026-12-20 · RAKFIT 1.0.6 (락핏) — 세트 행 확대·직관적 터치 UI(52px↑ 행 · 44px 체크·입력 · 완료 틴트 행) · 핵심 23종 AI 3초 루프 영상 · 내 식단 한 줄 식단 · dark charcoal + blue default · red art · evidence · posture
+const CACHE_NAME = 'rakfit-v1.0.6';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png'];
 
 self.addEventListener('install', e => {
