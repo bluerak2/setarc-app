@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- FITCODEX 1.0.3 — Android 12+ 에서도 같은 22dp 부드러운 모서리 + 1dp 은은한 테두리로 통일한다. -->
+<!-- RAKFIT 1.0.4 — Android 12+ 에서도 같은 22dp 부드러운 모서리 + 1dp 은은한 테두리로 통일한다. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
     <solid android:color="@color/setarc_widget_bg" />

@@ -162,7 +162,7 @@ public class SetarcRestPlugin extends Plugin {
 
     @PluginMethod
     public void saveDownloadFile(PluginCall call) {
-        String filename = call.getString("filename", "SETARC_backup.json");
+        String filename = call.getString("filename", "RAKFIT_backup.json");
         String mimeType = call.getString("mimeType", "application/json");
         String content = call.getString("content", "");
         Context ctx = getContext();

@@ -435,7 +435,7 @@ public class RestTimerService extends Service {
 
         NotificationCompat.Builder b = new NotificationCompat.Builder(this, CHANNEL_ONGOING)
             .setSmallIcon(R.drawable.ic_stat_setarc)
-            .setContentTitle(sTitle != null && !sTitle.isEmpty() ? sTitle : "SETARC · 세트 휴식 중")
+            .setContentTitle(sTitle != null && !sTitle.isEmpty() ? sTitle : "RAKFIT · 세트 휴식 중")
             .setContentText(sReason != null && !sReason.isEmpty() ? sReason : "다음 세트 준비")
             .setOngoing(true)
             .setOnlyAlertOnce(true)
@@ -469,7 +469,7 @@ public class RestTimerService extends Service {
 
             Notification notif = new NotificationCompat.Builder(ctx, CHANNEL_DONE)
                 .setSmallIcon(R.drawable.ic_stat_setarc)
-                .setContentTitle("SETARC · 휴식 완료!")
+                .setContentTitle("RAKFIT · 휴식 완료!")
                 .setContentText("다음: " + (sNextLabel != null ? sNextLabel : "다음 세트를 시작하세요!"))
                 .setAutoCancel(true)
                 .setSilent(true)

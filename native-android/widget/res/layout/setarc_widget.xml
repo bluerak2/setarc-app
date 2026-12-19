@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- FITCODEX 1.0.3 — 홈 화면 2×2 위젯 레이아웃 (여백·수직 중앙 정렬 개선)
+<!-- RAKFIT 1.0.4 — 홈 화면 2×2 위젯 레이아웃 (여백·수직 중앙 정렬 개선)
      오른쪽 '사용시간' 위젯처럼 넉넉한 안쪽 여백(18dp 좌우 · 16dp 상하)과 세로 중앙 정렬:
      작은 상단 라벨(13sp) + 큰 제목(25sp Bold) + 세로 포인트 막대(3.5dp×14dp)가 붙은 3줄 본문(15sp).
      가운데를 비우던 weight 스페이서를 없애고 루트 LinearLayout 의 gravity="center_vertical" 로

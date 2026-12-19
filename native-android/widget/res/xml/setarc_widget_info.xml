@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- FITCODEX 1.0.2 — 2×2 홈 화면 위젯 정보 (구 SETARC v5.47)
+<!-- RAKFIT 1.0.4 — 2×2 홈 화면 위젯 정보 (위젯 ID setarc_widget_* 유지)
      minWidth/minHeight 110dp 는 안드로이드 권장값(2칸 = 70×2-30)이고,
      targetCellWidth/Height 는 Android 12+ 에서 정확히 2×2 로 놓이게 한다. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"

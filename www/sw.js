@@ -1,5 +1,5 @@
-// build 2026-12-19 · FITCODEX 1.0.3 (구 SETARC v5.67) — 내 식단 한 줄 식단(오전·운동 후·점심 고정 + 간식·저녁 자동) · 2×2 위젯 여백·수직 중앙 정렬 · dark charcoal + blue default · red art · evidence · posture
-const CACHE_NAME = 'fitcodex-v1.0.3';
+// build 2026-12-20 · RAKFIT 1.0.4 (락핏) — 락핏 리브랜딩 · 내 식단 한 줄 식단 · 2×2 위젯 여백·수직 중앙 정렬 · dark charcoal + blue default · red art · evidence · posture
+const CACHE_NAME = 'rakfit-v1.0.4';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png'];
 
 self.addEventListener('install', e => {
@@ -85,7 +85,7 @@ self.addEventListener('message', e => {
       swPre10Timer = setTimeout(() => {
         hasVisibleClient().then(vis => {
           if (vis) return;
-          return self.registration.showNotification('FITCODEX · 휴식 10초 전', {
+          return self.registration.showNotification('RAKFIT · 휴식 10초 전', {
             body: data.preBody || '10초 뒤 휴식이 종료됩니다. 다음 세트를 준비하세요!',
             icon: './icon-192-v14.png',
             badge: './badge-96.png',
@@ -104,7 +104,7 @@ self.addEventListener('message', e => {
       self.registration.getNotifications({ tag: 'setarc-rest-10s' })
         .then(ns => ns.forEach(n => n.close()))
         .catch(() => {});
-      self.registration.showNotification('FITCODEX · 휴식 완료!', {
+      self.registration.showNotification('RAKFIT · 휴식 완료!', {
         body: data.body || '휴식이 끝났습니다. 다음 세트를 시작하세요!',
         icon: './icon-192-v14.png',
         badge: './badge-96.png',
@@ -124,7 +124,7 @@ self.addEventListener('message', e => {
   } else if (data.type === 'NOTIFY_NOW') {
     const alertMode = data.alertMode || 'both';
     if (alertMode === 'mute') return;
-    self.registration.showNotification(data.title || 'FITCODEX · 휴식 완료!', {
+    self.registration.showNotification(data.title || 'RAKFIT · 휴식 완료!', {
       body: data.body || '다음 세트를 시작하세요!',
       icon: './icon-192-v14.png',
       badge: './badge-96.png',

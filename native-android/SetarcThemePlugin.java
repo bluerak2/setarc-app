@@ -12,7 +12,7 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 
 /**
- * SETARC v2.4 — keeps the Android status bar / navigation bar in step with the
+ * RAKFIT 1.0.4 (구 SETARC v2.4) — keeps the Android status bar / navigation bar in step with the
  * web app theme so a dark app never shows a white clock bar.
  */
 @CapacitorPlugin(name = "SetarcTheme")

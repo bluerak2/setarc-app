@@ -87,6 +87,20 @@ if (!manifest.includes('SetarcWidgetProvider')) {
 fs.writeFileSync(manifestPath, manifest, 'utf-8');
 console.log('Patched AndroidManifest.xml');
 
+// v1.0.4 — 앱 런처 이름(락핏)을 strings.xml 에도 명시적으로 고정한다 (capacitor.config.json appName 과 동일)
+try {
+  const capCfg = JSON.parse(fs.readFileSync(path.join(root, 'capacitor.config.json'), 'utf-8'));
+  const appLabel = String(capCfg.appName || '락핏');
+  const stringsPath = path.join(androidMain, 'res', 'values', 'strings.xml');
+  if (fs.existsSync(stringsPath)) {
+    let sx = fs.readFileSync(stringsPath, 'utf-8');
+    sx = sx.replace(/(<string name="app_name">)[^<]*(<\/string>)/, `$1${appLabel}$2`);
+    sx = sx.replace(/(<string name="title_activity_main">)[^<]*(<\/string>)/, `$1${appLabel}$2`);
+    fs.writeFileSync(stringsPath, sx, 'utf-8');
+    console.log('Patched strings.xml app_name =', appLabel);
+  }
+} catch (e) { console.warn('strings.xml patch skipped:', e.message); }
+
 // 3. Copy monochrome white notification small icon + app launcher icons
 const resDir = path.join(androidMain, 'res');
 const drawableDir = path.join(resDir, 'drawable');

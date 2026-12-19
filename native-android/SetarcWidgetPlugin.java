@@ -15,7 +15,7 @@ import org.json.JSONObject;
 import java.lang.ref.WeakReference;
 
 /**
- * SETARC v5.47 — 홈 화면 2×2 위젯 브리지.
+ * RAKFIT 1.0.4 (구 SETARC v5.47) — 홈 화면 2×2 위젯 브리지.
  *
  * 웹앱(index_v547.html)이 위젯에 보여 줄 요약(오늘 추천 Day · 이번 주 캡슐 · 완료 여부)을
  * 이 플러그인의 update() 로 넘기면 SharedPreferences 에 그대로 저장하고,

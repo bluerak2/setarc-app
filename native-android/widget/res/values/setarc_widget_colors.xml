@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- FITCODEX 1.0.3 위젯 기본 색 — 다크 차콜 + 블루(#5091FA). 앱이 열려 있으면 JS 가 넘긴 6종 테마 색으로 덮어쓴다 -->
+    <!-- RAKFIT 1.0.4 위젯 기본 색 — 다크 차콜 + 블루(#5091FA). 앱이 열려 있으면 JS 가 넘긴 6종 테마 색으로 덮어쓴다 -->
     <color name="setarc_widget_bg">#0E0F12</color>
     <color name="setarc_widget_border">#2A2E37</color>
     <color name="setarc_widget_ink">#F2F3F5</color>
@@ -11,6 +11,6 @@
     <color name="setarc_widget_accent_text">#8AB4FF</color>
     <color name="setarc_widget_on_accent">#071A3A</color>
 
-    <string name="setarc_widget_label">핏코덱스</string>
-    <string name="setarc_widget_description">핏코덱스 1.0.3 — 오늘 추천 분할, 이번 주 달성, 수분·단백질을 넉넉한 여백의 큰 글씨로 홈 화면에서 바로 본다</string>
+    <string name="setarc_widget_label">락핏</string>
+    <string name="setarc_widget_description">락핏 1.0.4 — 오늘 추천 분할, 이번 주 달성, 수분·단백질을 넉넉한 여백의 큰 글씨로 홈 화면에서 바로 본다</string>
 </resources>

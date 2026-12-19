@@ -18,7 +18,7 @@ import android.widget.RemoteViews;
 import org.json.JSONObject;
 
 /**
- * FITCODEX 1.0.3 — 홈 화면 2×2 위젯.
+ * RAKFIT 1.0.4 — 홈 화면 2×2 위젯.
  *
  * 1.0.2 리뉴얼(오른쪽 '사용시간' 위젯처럼 큰 글씨·여백 중심) +
  * 1.0.3 다듬기(2026-12-19 실기기 캡처 반영 — 테두리·글자가 가장자리에 붙고 가운데가 비던 문제):
@@ -158,7 +158,7 @@ public class SetarcWidgetProvider extends AppWidgetProvider {
 
         String head, title, row1, row2, row3, rt;
         if (p == null) {
-            head = "FITCODEX";
+            head = "RAKFIT";
             title = "자유 운동";
             row1 = "앱을 열어 시작";
             row2 = "";
