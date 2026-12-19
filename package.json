@@ -1,9 +1,9 @@
 {
   "name": "fitcodex-android",
-  "version": "1.0.0",
-  "versionCode": 567,
+  "version": "1.0.1",
+  "versionCode": 568,
   "private": true,
-  "description": "FITCODEX 1.0 (핏코덱스) — dark charcoal + 6 accent themes, evidence sheets, posture fix, one-line diet, 2x2 renewed widget",
+  "description": "FITCODEX 1.0.1 (핏코덱스) — dark charcoal #14161A + emerald #10B981 recolored 241 illustrations & thumbnails, 6 accent themes, evidence sheets, posture fix, one-line diet, 2x2 widget",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
