@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- SETARC v5.47 위젯 기본 색 (라이트 — 시스템이 라이트일 때) -->
-    <color name="setarc_widget_bg">#ffffff</color>
-    <color name="setarc_widget_border">#e3e8f1</color>
-    <color name="setarc_widget_ink">#121722</color>
-    <color name="setarc_widget_dim">#4b5565</color>
-    <color name="setarc_widget_dime">#555f70</color>
-    <color name="setarc_widget_accent">#2563eb</color>
+    <!-- FITCODEX 1.0 위젯 기본 색 — 다크 차콜 + 에메랄드 (앱이 열려 있으면 JS 가 넘긴 6종 테마 색으로 덮어쓴다) -->
+    <color name="setarc_widget_bg">#0E0F12</color>
+    <color name="setarc_widget_border">#2A2E37</color>
+    <color name="setarc_widget_ink">#F2F3F5</color>
+    <color name="setarc_widget_dim">#A6ABB4</color>
+    <color name="setarc_widget_dime">#8B919B</color>
+    <color name="setarc_widget_accent">#10B981</color>
+    <color name="setarc_widget_on_accent">#04231A</color>
 
-    <string name="setarc_widget_label">SETARC 오늘 운동</string>
-    <string name="setarc_widget_description">오늘 추천 Day 와 이번 주 진행을 홈 화면에서 바로 본다</string>
+    <string name="setarc_widget_label">핏코덱스</string>
+    <string name="setarc_widget_description">핏코덱스 1.0 — 오늘 추천 Day, 이번 주 진행, 수분·단백질을 홈 화면에서 바로 본다</string>
 </resources>

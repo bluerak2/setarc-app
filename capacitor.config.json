@@ -1,12 +1,12 @@
 {
   "appId": "app.setarc.workout",
-  "appName": "SETARC",
+  "appName": "핏코덱스",
   "webDir": "www",
   "server": {
     "androidScheme": "https"
   },
   "android": {
-    "backgroundColor": "#eff6f5",
+    "backgroundColor": "#0E0F12",
     "allowMixedContent": false
   }
 }

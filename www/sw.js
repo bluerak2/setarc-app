@@ -1,5 +1,6 @@
-const CACHE_NAME = 'setarc-v4.3';
-const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png', './badge-96.png'];
+// build 2026-12-19 · FITCODEX 1.0 (구 SETARC v5.67) — dark charcoal + emerald · evidence · posture · one-line diet
+const CACHE_NAME = 'fitcodex-v1.0.0';
+const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(
@@ -84,7 +85,7 @@ self.addEventListener('message', e => {
       swPre10Timer = setTimeout(() => {
         hasVisibleClient().then(vis => {
           if (vis) return;
-          return self.registration.showNotification('SETARC · 휴식 10초 전', {
+          return self.registration.showNotification('FITCODEX · 휴식 10초 전', {
             body: data.preBody || '10초 뒤 휴식이 종료됩니다. 다음 세트를 준비하세요!',
             icon: './icon-192-v14.png',
             badge: './badge-96.png',
@@ -103,7 +104,7 @@ self.addEventListener('message', e => {
       self.registration.getNotifications({ tag: 'setarc-rest-10s' })
         .then(ns => ns.forEach(n => n.close()))
         .catch(() => {});
-      self.registration.showNotification('SETARC · 휴식 완료!', {
+      self.registration.showNotification('FITCODEX · 휴식 완료!', {
         body: data.body || '휴식이 끝났습니다. 다음 세트를 시작하세요!',
         icon: './icon-192-v14.png',
         badge: './badge-96.png',
@@ -123,7 +124,7 @@ self.addEventListener('message', e => {
   } else if (data.type === 'NOTIFY_NOW') {
     const alertMode = data.alertMode || 'both';
     if (alertMode === 'mute') return;
-    self.registration.showNotification(data.title || 'SETARC · 휴식 완료!', {
+    self.registration.showNotification(data.title || 'FITCODEX · 휴식 완료!', {
       body: data.body || '다음 세트를 시작하세요!',
       icon: './icon-192-v14.png',
       badge: './badge-96.png',

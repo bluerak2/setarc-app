@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- SETARC v5.47 위젯 기본 색 (다크 — 시스템이 다크일 때). 앱이 열려 있으면 JS 가 넘긴 색으로 덮어쓴다. -->
-    <color name="setarc_widget_bg">#13161f</color>
-    <color name="setarc_widget_border">#232a3a</color>
-    <color name="setarc_widget_ink">#edf0f6</color>
-    <color name="setarc_widget_dim">#9ba4b5</color>
-    <color name="setarc_widget_dime">#7c8599</color>
-    <color name="setarc_widget_accent">#7daeff</color>
+    <!-- FITCODEX 1.0 위젯 기본 색 (다크) — 다크 차콜 + 에메랄드. 앱이 열려 있으면 JS 가 넘긴 색으로 덮어쓴다. -->
+    <color name="setarc_widget_bg">#0E0F12</color>
+    <color name="setarc_widget_border">#2A2E37</color>
+    <color name="setarc_widget_ink">#F2F3F5</color>
+    <color name="setarc_widget_dim">#A6ABB4</color>
+    <color name="setarc_widget_dime">#8B919B</color>
+    <color name="setarc_widget_accent">#10B981</color>
+    <color name="setarc_widget_on_accent">#04231A</color>
 </resources>

@@ -1,3 +1,10 @@
+# FITCODEX 1.0 (핏코덱스) — Android APK 저장소 (구 SETARC)
+
+- 앱 표시 이름: **핏코덱스** · applicationId `app.setarc.workout` 유지(기존 설치 위에 덮어쓰기 업데이트 → 기록 승계)
+- 웹 빌드: https://bluerak2.github.io/fitcodex/ · 문서: `docs/`
+- 빌드: main push 시 GitHub Actions 가 `https://bluerak2.github.io/fitcodex/index.html`·`manifest.json` 을 받아 APK 생성 → Release `v1.0.0` 자산 `FITCODEX-v1.0.0-android.apk`
+- 홈 화면 2×2 위젯: 다크 차콜 + 앱의 6색 포인트 테마 연동, 샤프 10dp 모서리·1dp 테두리, 주간 완료 진행 바·각진 요일 칩·수분/단백질 진행 바 (`native-android/widget/`, `SetarcWidgetProvider.java`)
+
 # SETARC v2.3 — Android & iPhone PWA
 
 ## v2.3 주요 업데이트

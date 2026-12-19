@@ -1,9 +1,9 @@
 {
-  "name": "setarc-android",
-  "version": "5.66.0",
-  "versionCode": 566,
+  "name": "fitcodex-android",
+  "version": "1.0.0",
+  "versionCode": 567,
   "private": true,
-  "description": "SETARC v5.66 (cardio-only mode, 1RM history collapse, inbody hint 2 lines)",
+  "description": "FITCODEX 1.0 (핏코덱스) — dark charcoal + 6 accent themes, evidence sheets, posture fix, one-line diet, 2x2 renewed widget",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
