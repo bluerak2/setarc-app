@@ -1,9 +1,9 @@
 {
   "name": "setarc-android",
-  "version": "5.65.0",
-  "versionCode": 565,
+  "version": "5.66.0",
+  "versionCode": 566,
   "private": true,
-  "description": "SETARC v5.65 (pure JSON setarc-apply, 30-day set detail report)",
+  "description": "SETARC v5.66 (cardio-only mode, 1RM history collapse, inbody hint 2 lines)",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
