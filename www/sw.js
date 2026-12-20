@@ -1,5 +1,5 @@
-// build 2026-12-20 · RAKFIT 1.0.7 (락핏) — 5열 세트 행 · 컬러 RIR 바텀시트(원탭 완료 · 워밍업 즉시 완료) · 상단 고정 1줄 바 · 핵심 23종 AI 3초 루프 영상 · 내 식단 한 줄 식단 · dark charcoal + blue default · red art · evidence · posture
-const CACHE_NAME = 'rakfit-v1.0.7';
+// build 2026-12-20 · RAKFIT 1.0.8 (락핏) — 5열 세트 행 · 컬러 RIR 바텀시트 · 상단 고정 1줄 바 · 백업 저장 확인·복원 되돌리기·세트 삭제 되돌리기 · 핵심 23종 AI 3초 루프 영상 · 내 식단 한 줄 식단 · dark charcoal + blue default · red art · evidence · posture
+const CACHE_NAME = 'rakfit-v1.0.8';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png'];
 
 self.addEventListener('install', e => {

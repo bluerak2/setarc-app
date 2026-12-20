@@ -1,9 +1,9 @@
 {
   "name": "rakfit-android",
-  "version": "1.0.7",
-  "versionCode": 574,
+  "version": "1.0.8",
+  "versionCode": 575,
   "private": true,
-  "description": "락핏(RAKFIT) 1.0.7 — 5열 세트 행(세트·무게·횟수·완료·삭제) · 세트 완료 시 컬러 RIR 바텀시트(4+ 쉬움·3 적당·2 어려움·1 매우 어려움·0 한계, 원탭 완료, 워밍업 즉시 완료, 완료 세트 RIR 배지 재수정, 설정 세트 완료 후 RIR 묻기 ON/OFF) · 종목 화면 상단 고정 1줄 바(썸네일 30×30+종목명+2/4 완료) · 핵심 루틴 23종 AI 3초 루프 영상, 내 식단 한 줄 식단, 2×2 위젯, red 241 art, blue default accent, 6 themes",
+  "description": "락핏(RAKFIT) 1.0.8 — 교차 검수 반영 유지보수: 백업 저장 성공 확인·복원 직전 상태 보관/되돌리기·세트 삭제 되돌리기·자동 횟수 조절(줄이기만, 측정 RIR만)·빠른 더블 탭/휴식 바 0.38초 잠금·휴식 타이머 문구·저장 실패 안내 · 5열 세트 행, 컬러 RIR 바텀시트, 상단 고정 1줄 바, 핵심 23종 AI 3초 루프 영상, 내 식단, 2×2 위젯, 6색 테마",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
