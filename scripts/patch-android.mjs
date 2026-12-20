@@ -137,13 +137,45 @@ for (const folder of mipmapFolders) {
 }
 
 const bgColorPath = path.join(resDir, 'values', 'ic_launcher_background.xml');
-if (fs.existsSync(bgColorPath)) {
-  fs.writeFileSync(
-    bgColorPath,
-    '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#000000</color>\n</resources>\n',
-    'utf-8'
-  );
+fs.mkdirSync(path.dirname(bgColorPath), { recursive: true });
+fs.writeFileSync(
+  bgColorPath,
+  '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#000000</color>\n</resources>\n',
+  'utf-8'
+);
+
+// v1.0.9 — Good Lock Theme Park 유리(Glass)·모노크롬 대응: 3레이어 Adaptive Icon
+//   <background> = 단색 @color/ic_launcher_background(#000000, 일반 모드 외관 유지)
+//   <foreground> = native-android/icons/<밀도>/ic_launcher_foreground.png (글리프 밖 alpha=0)
+//   <monochrome> = native-android/icons/<밀도>/ic_launcher_monochrome.png (단색 글리프, 테마 아이콘용)
+// 기존에는 foreground 에 검정 사각형이 구워져 있어 Theme Park 유리 테마에서 검정 네모로 남았다.
+// ※ 이 블록은 npm run sync:android(patch만 재실행)에서도 같은 결과가 나오도록 setup 스크립트 실행 순서와 무관하게 동작한다.
+const iconSrcRoot = path.join(root, 'native-android', 'icons');
+for (const folder of mipmapFolders) {
+  const dir = path.join(resDir, folder);
+  if (!fs.existsSync(dir)) continue;
+  for (const [srcName, dstName] of [
+    ['ic_launcher_foreground.png', 'ic_launcher_foreground.png'],
+    ['ic_launcher_monochrome.png', 'ic_launcher_monochrome.png'],
+  ]) {
+    const srcIconFile = path.join(iconSrcRoot, folder, srcName);
+    if (fs.existsSync(srcIconFile)) {
+      fs.copyFileSync(srcIconFile, path.join(dir, dstName));
+    }
+  }
 }
+const anydpiDir = path.join(resDir, 'mipmap-anydpi-v26');
+fs.mkdirSync(anydpiDir, { recursive: true });
+const adaptiveIconXml = `<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/ic_launcher_background"/>
+    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+    <monochrome android:drawable="@mipmap/ic_launcher_monochrome"/>
+</adaptive-icon>
+`;
+fs.writeFileSync(path.join(anydpiDir, 'ic_launcher.xml'), adaptiveIconXml, 'utf-8');
+fs.writeFileSync(path.join(anydpiDir, 'ic_launcher_round.xml'), adaptiveIconXml, 'utf-8');
+console.log('Wrote 3-layer adaptive icon (background@color + transparent foreground + monochrome)');
 
 // 4. Copy persistent signing keystore into android/app/ and wire signingConfigs in build.gradle
 const srcKeystore = path.join(root, 'android-signing', 'setarc-dev.jks');

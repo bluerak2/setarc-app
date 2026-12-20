@@ -1,9 +1,9 @@
 {
   "name": "rakfit-android",
-  "version": "1.0.8",
-  "versionCode": 575,
+  "version": "1.0.9",
+  "versionCode": 576,
   "private": true,
-  "description": "락핏(RAKFIT) 1.0.8 — 교차 검수 반영 유지보수: 백업 저장 성공 확인·복원 직전 상태 보관/되돌리기·세트 삭제 되돌리기·자동 횟수 조절(줄이기만, 측정 RIR만)·빠른 더블 탭/휴식 바 0.38초 잠금·휴식 타이머 문구·저장 실패 안내 · 5열 세트 행, 컬러 RIR 바텀시트, 상단 고정 1줄 바, 핵심 23종 AI 3초 루프 영상, 내 식단, 2×2 위젯, 6색 테마",
+  "description": "락핏(RAKFIT) 1.0.9 — 운동 전략 배지 문구를 쉬운 말로 개편(근육 유지·증가 · 감량 순조 · 천천히 증량 · 감량 추세 반영 · 감량 보강 필요 · 근손실 방어) · Good Lock Theme Park 유리·모노크롬 대응 3레이어 적응형 아이콘(배경 @color 분리 + 투명 foreground + monochrome) · 5열 세트 행, 컬러 RIR 바텀시트, 상단 고정 1줄 바, 핵심 23종 AI 3초 루프 영상, 내 식단, 2×2 위젯, 6색 테마",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
