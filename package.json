@@ -1,9 +1,9 @@
 {
   "name": "rakfit-android",
-  "version": "1.0.10",
-  "versionCode": 577,
+  "version": "1.0.11",
+  "versionCode": 578,
   "private": true,
-  "description": "락핏(RAKFIT) 1.0.10 — 운동 전략 배지 문구를 쉬운 말로 개편(근육 유지·증가 · 감량 순조 · 증량 순조 · 감량 추세 반영 · 감량 보강 필요 · 근육 소폭 감소 · 근손실 방어) · Good Lock Theme Park 유리·모노크롬 대응 3레이어 적응형 아이콘(배경 @color 분리 + 투명 foreground + monochrome) · 5열 세트 행, 컬러 RIR 바텀시트, 상단 고정 1줄 바, 핵심 23종 AI 3초 루프 영상, 내 식단, 2×2 위젯, 6색 테마",
+  "description": "락핏(RAKFIT) 1.0.11 — 세트 무게·횟수 조정 패널 자동 닫힘(다른 세트 ✓·RIR 배지·삭제·세트 행 여백, 종목 교체 시) · 운동 전략 배지 문구를 쉬운 말로 개편(근육 유지·증가 · 감량 순조 · 증량 순조 · 감량 추세 반영 · 감량 보강 필요 · 근육 소폭 감소 · 근손실 방어) · Good Lock Theme Park 유리·모노크롬 대응 3레이어 적응형 아이콘(배경 @color 분리 + 투명 foreground + monochrome) · 5열 세트 행, 컬러 RIR 바텀시트, 상단 고정 1줄 바, 핵심 23종 AI 3초 루프 영상, 내 식단, 2×2 위젯, 6색 테마",
   "scripts": {
     "setup:android": "npx cap add android && node scripts/patch-android.mjs && npx cap sync android",
     "sync:android": "node scripts/patch-android.mjs && npx cap sync android"
