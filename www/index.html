@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192-v14.png?v=13" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=13" />
-  <title>락핏 1.0.11</title>
+  <title>락핏 1.0.12</title>
   <style>
     /* =======================================================================
        RAKFIT v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
@@ -179,7 +179,7 @@
     button:focus-visible, [role="button"]:focus-visible, a:focus-visible { outline: 2px solid var(--volt-text); outline-offset: 2px; }
 
     /* v5.50 — 운동 전략 발견성: 설정·프로필에서 한 번에 열기 */
-    /* v1.0.11 — 운동 전략 배지 한 줄 고정(줄바꿈 금지) */
+    /* v1.0.12 — 운동 전략 배지 한 줄 고정(줄바꿈 금지) */
     #set-strategy-badge, #ib-strat-badge { white-space: nowrap; flex-shrink: 0; }
     .strat-sc-title { white-space: nowrap; }
     .strat-shortcut {
@@ -4840,11 +4840,7 @@
       background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 6px 9px;
     }
     .ai-date-field > span { font-size: 11.4px; font-weight: 700; color: var(--ink-2); }
-    .ai-date-field input[type="date"] {
-      width: 100%; min-width: 0; background: transparent; border: none; color: var(--ink);
-      font-size: 14.3px; font-weight: 700; outline: none; padding: 0; color-scheme: dark;
-    }
-    body.theme-light .ai-date-field input[type="date"] { color-scheme: light; }
+    .ai-date-field .date-btn { width: 100%; min-width: 0; }
     .ai-pick-open { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; font-size: 13.8px; }
     .ai-q-input {
       width: 100%; height: 42px; border-radius: 12px; background: var(--surface-2);
@@ -4976,7 +4972,7 @@
     .ib-ocr-zoom-bg img { max-width: 100%; max-height: 100%; border-radius: 10px; }
 
     /* =====================================================================
-       RAKFIT 1.0.11 — CHARCOAL & BLUE · 핵심 23종 AI 3초 루프 영상 · 내 식단 한 줄 식단 (2026-12-20)
+       RAKFIT 1.0.12 — CHARCOAL & BLUE · 핵심 23종 AI 3초 루프 영상 · 내 식단 한 줄 식단 (2026-12-20)
        기본: 다크 차콜 + 블루(#5091FA) · 설정에서 에메랄드 / 오렌지 / 핑크 / 레드 / 옐로 · 라이트 모드 호환
        ===================================================================== */
     body.accent-emerald, body.accent-cobalt, body.accent-orange, body.accent-pink, body.accent-red, body.accent-yellow {
@@ -5144,7 +5140,7 @@
     .train-free-chev { flex-shrink: 0; color: var(--ink-3); font-size: 16px; }
 
     /* =====================================================================
-       RAKFIT 1.0.11 — 세트 행 확대 · 직관적·단순 터치 UI (2026-12-20)
+       RAKFIT 1.0.12 — 세트 행 확대 · 직관적·단순 터치 UI (2026-12-20)
        · 세트 행 최소 높이 52px(실측 55px) · 행 간격 8px
        · 세트번호·무게·횟수·RIR·완료·삭제 터치 타깃 44px 이상
        · 숫자 19px Bold(320px 폭 18px) · tabular-nums · 가운데 정렬
@@ -5358,7 +5354,7 @@
     }
     
     /* =====================================================================
-       RAKFIT 1.0.11 — 5열 세트 행 · 컬러 RIR 바텀시트 · 상단 고정 1줄 바 (2026-12-20)
+       RAKFIT 1.0.12 — 5열 세트 행 · 컬러 RIR 바텀시트 · 상단 고정 1줄 바 (2026-12-20)
        ===================================================================== */
     /* RIR 5단계 컬러 토큰
        다크: 밝은 원 + 어두운 글자 / 라이트: 진한 원 + 흰 글자 (글자 AA ≥ 4.5:1·원 vs 배경 ≥ 3:1) */
@@ -5527,11 +5523,113 @@
     }
     
     /* =====================================================================
-       RAKFIT 1.0.11 — 되돌리기 토스트 · 휴식 바 더블탭 잠금 (2026-12-20)
+       RAKFIT 1.0.12 — 되돌리기 토스트 · 휴식 바 더블탭 잠금 (2026-12-20)
        ===================================================================== */
     .toast.has-act { pointer-events: auto; display: inline-flex; align-items: center; gap: 10px; }
     .toast-act { background: transparent; border: 1px solid var(--volt); color: var(--volt-text); border-radius: 99px; padding: 3px 12px; min-height: 32px; font-size: 13.2px; font-weight: 700; line-height: 1; white-space: nowrap; cursor: pointer; }
     .float-rest.arming .fr-actions, .float-rest.arming .fr-presets { pointer-events: none; }
+
+    /* =====================================================================
+       RAKFIT 1.0.12 — 종목별 성장 선택기 · OS 기본 팝업 자체 UI 교체
+       (종목 피커 · 인라인 세그먼트 · 날짜 달력 시트 · 확인 시트)
+       ===================================================================== */
+    /* 1) 종목별 성장 트리거 (52px) */
+    .tr-trigger { width:100%; min-height:52px; display:flex; align-items:center; gap:10px; padding:7px 12px; border-radius:12px; border:1px solid var(--border-strong); background:var(--surface-2); color:var(--ink); text-align:left; margin-bottom:12px; }
+    .tr-trigger:active { border-color:var(--volt-border); }
+    .tr-trigger .tr-pick-thumb { width:36px; height:36px; flex-shrink:0; border-radius:8px; background:var(--art-bg); border:1px solid var(--border); overflow:hidden; display:flex; align-items:center; justify-content:center; }
+    .tr-trigger .tr-pick-thumb img { width:34px !important; height:34px !important; }
+    .tr-trigger-main { min-width:0; flex:1; display:flex; flex-direction:column; gap:1px; }
+    .tr-trigger-name { font-size:15px; font-weight:700; line-height:1.25; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; }
+    .tr-trigger-sub { font-size:12.1px; font-weight:600; color:var(--ink-3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block; }
+    .tr-trigger-chev { flex-shrink:0; width:16px; height:16px; color:var(--ink-3); }
+
+    /* 2) 종목/유산소 선택 시트 (86vh 고정 · 상단 고정 헤더 + 목록 스크롤) */
+    #sheet-bg.tr-pick-open .sheet { max-height:86vh; height:calc(var(--vvh, 100vh) * 0.86); overflow:hidden; display:flex; flex-direction:column; }
+    #sheet-bg.tr-pick-open .sheet > #sheet-content { flex:1; min-height:0; display:flex; flex-direction:column; }
+    .trp { display:flex; flex-direction:column; flex:1; min-height:0; gap:8px; }
+    .trp-top { display:flex; flex-direction:column; gap:8px; flex-shrink:0; }
+    .trp-search-wrap { position:relative; flex-shrink:0; }
+    .trp-search { width:100%; height:44px; border-radius:12px; border:1px solid var(--border-strong); background:var(--surface-2); color:var(--ink); font-size:15px; padding:0 44px 0 12px; outline:none; }
+    .trp-search:focus { border-color:var(--volt-border); }
+    .trp-search-clear { position:absolute; right:0; top:0; width:44px; height:44px; display:none; align-items:center; justify-content:center; color:var(--ink-2); font-size:17px; background:transparent; }
+    .trp-search-clear.show { display:flex; }
+    .trp-chips { display:flex; gap:6px; overflow-x:auto; padding:0 18px 2px 0; scrollbar-width:none; flex-shrink:0;
+      -webkit-mask-image:linear-gradient(to right, #000 calc(100% - 18px), transparent 100%); mask-image:linear-gradient(to right, #000 calc(100% - 18px), transparent 100%); }
+    .trp-chips::-webkit-scrollbar { display:none; }
+    .trp-chip { flex-shrink:0; height:34px; padding:0 12px; border-radius:999px; border:1px solid var(--border); background:var(--surface); color:var(--ink-2); font-size:13.2px; font-weight:700; white-space:nowrap; }
+    .trp-chip.active { background:var(--volt); border-color:var(--volt); color:var(--on-brand); font-weight:700; }
+    .trp-chip.is-dim, .trp-chip:disabled { opacity:0.4; }
+    .trp-ctl-row { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-shrink:0; }
+    .trp-seg { display:grid; grid-template-columns:1fr 1fr; background:var(--surface-2); border:1px solid var(--border); border-radius:11px; padding:3px; flex:0 0 188px; width:188px; max-width:188px; }
+    .trp-seg-b { min-height:38px; border-radius:8px; font-size:13.5px; font-weight:700; color:var(--ink-2); padding:0 8px; white-space:nowrap; }
+    .trp-seg-b.active { background:var(--surface); color:var(--ink); box-shadow:0 1px 4px rgba(0,0,0,0.18); }
+    .trp-sort-btn { height:40px; min-width:72px; padding:0 12px; border-radius:10px; border:1px solid var(--border-strong); background:var(--surface-2); color:var(--ink); font-size:13.2px; font-weight:700; white-space:nowrap; flex-shrink:0; margin-left:auto; }
+    .trp-sort-pop { display:flex; flex-wrap:wrap; gap:6px; padding:8px; border-radius:12px; border:1px solid var(--border); background:var(--surface); flex-shrink:0; }
+    .trp-sort-opt { height:34px; padding:0 12px; border-radius:999px; border:1px solid var(--border); background:var(--surface-2); color:var(--ink-2); font-size:13px; font-weight:700; }
+    .trp-sort-opt.active { background:var(--volt-soft); border-color:var(--volt-border); color:var(--volt-text); }
+    .trp-hint { font-size:12.5px; color:var(--ink-3); line-height:1.45; padding:0 2px; flex-shrink:0; }
+    .trp-list { flex:1; min-height:0; overflow-y:auto; border-radius:14px; border:1px solid var(--border); background:var(--surface); padding:0 10px 14px; -webkit-overflow-scrolling:touch; }
+    .trp-sec { height:26px; display:flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:var(--ink-3); letter-spacing:0.02em; }
+    .trp-row { width:100%; min-height:60px; display:flex; align-items:center; gap:10px; padding:8px 2px 8px 8px; border:none; border-bottom:1px solid var(--border); border-left:3px solid transparent; border-radius:0; background:transparent; text-align:left; }
+    .trp-row:last-child { border-bottom:none; }
+    .trp-row .ex-thumb-sm { width:44px; height:44px; flex-shrink:0; border-radius:8px; overflow:hidden; background:var(--art-bg); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; }
+    .trp-row.is-sel { background:var(--volt-soft); border-left-color:var(--volt); border-radius:8px; }
+    .trp-row-main { min-width:0; flex:1; }
+    .trp-row-name { font-size:15px; font-weight:700; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .trp-row-meta { font-size:12.1px; font-weight:600; color:var(--ink-3); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .trp-row-check { width:16px; height:16px; flex-shrink:0; color:var(--volt-text); }
+    .trp-empty { padding:26px 6px 20px; text-align:center; }
+    .trp-empty-t { font-size:15px; font-weight:700; color:var(--ink); }
+    .trp-empty-s { margin-top:4px; font-size:13px; color:var(--ink-3); line-height:1.45; }
+    .trp-empty .btn-out { width:auto; display:inline-flex; min-height:38px; padding:0 16px; margin:10px 4px 0; font-size:13.2px; }
+
+    /* 3) 인라인 세그먼트/칩 (성별 · 단백질 기준 · 루틴 순서) */
+    .seg-inline { display:flex; flex-wrap:wrap; gap:6px; }
+    .seg-inline .seg-b { flex:1 1 0; min-width:34px; min-height:38px; padding:0 4px; border-radius:9px; background:var(--surface-2); border:1px solid var(--border); color:var(--ink-2); font-size:12.8px; font-weight:700; white-space:nowrap; }
+    .seg-inline .seg-b.active { background:var(--volt-soft); border-color:var(--volt-border); color:var(--volt-text); }
+
+    /* 4) 유산소 종목 선택 트리거 */
+    .cardio-pick-btn { width:100%; min-height:44px; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 12px; border-radius:10px; border:1px solid var(--border-strong); background:var(--surface-2); color:var(--ink); font-size:14.9px; font-weight:700; margin:8px 0 10px; text-align:left; }
+    .cardio-pick-btn span:first-child { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+    /* 5) 날짜 필드 트리거 + 달력 바텀시트 (오버레이 시트 공용) */
+    .date-btn { width:100%; min-height:44px; display:flex; align-items:center; justify-content:space-between; gap:6px; padding:0; background:transparent; color:var(--ink); font-size:16.5px; font-weight:700; text-align:left; }
+    .date-btn .date-txt { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .date-btn .date-ico { flex-shrink:0; width:16px; height:16px; color:var(--ink-3); }
+    #ib-date-btn { font-size:14.9px; }
+    .ai-date-field .date-btn { min-height:30px; font-size:14.3px; }
+    #ov-bg { z-index:96; }
+    #ov-bg.cal-pick-open .sheet { max-height:88vh; overflow:hidden; padding-left:10px; padding-right:10px; }
+    .calp { display:flex; flex-direction:column; gap:6px; }
+    .calp-head { height:48px; display:flex; align-items:center; justify-content:space-between; gap:6px; }
+    .calp-nav { width:44px; height:44px; display:flex; align-items:center; justify-content:center; border-radius:10px; color:var(--ink); font-size:20px; background:transparent; }
+    .calp-nav:disabled { opacity:0.3; }
+    .calp-title { flex:1; height:44px; border-radius:10px; font-size:16px; font-weight:700; color:var(--ink); background:transparent; text-align:center; }
+    .calp-week { display:grid; grid-template-columns:repeat(7,1fr); height:28px; align-items:center; font-size:12px; font-weight:700; color:var(--ink-3); text-align:center; }
+    .calp-week .sun { color:var(--red-text); }
+    .calp-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:2px; }
+    .calp-day { height:44px; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; color:var(--ink-2); font-variant-numeric:tabular-nums; background:transparent; border:none; }
+    .calp-day.is-empty { pointer-events:none; }
+    .calp-day.is-today { box-shadow:inset 0 0 0 1px var(--volt); color:var(--volt-text); }
+    .calp-day.is-sel { background:var(--volt); color:var(--on-brand); box-shadow:none; }
+    .calp-day:disabled { opacity:0.5; }
+    .calp-months { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; padding:4px 0; }
+    .calp-month { height:44px; border-radius:10px; background:var(--surface-2); border:1px solid var(--border); color:var(--ink-2); font-size:14px; font-weight:700; }
+    .calp-month.active { background:var(--volt); border-color:var(--volt); color:var(--on-brand); }
+    .calp-month:disabled { opacity:0.35; }
+    .calp-foot { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:6px; }
+    .calp-foot .btn-out { min-height:46px; }
+
+    /* 6) 확인 시트 (askConfirm) */
+    .ask-box { display:flex; flex-direction:column; }
+    .ask-sum { margin-top:12px; border:1px solid var(--border); border-radius:12px; background:var(--surface-2); overflow:hidden; }
+    .ask-sum-row { display:flex; justify-content:space-between; gap:10px; padding:9px 12px; font-size:13.5px; border-top:1px solid var(--border); text-align:left; }
+    .ask-sum-row:first-child { border-top:none; }
+    .ask-sum-row span { color:var(--ink-2); flex-shrink:0; }
+    .ask-sum-row b { color:var(--ink); font-weight:700; text-align:right; }
+    .ask-warn { margin:10px 0 0; font-size:13px; font-weight:600; color:var(--red-text); line-height:1.45; }
+    .ask-box .bulk-ask-actions .btn-danger { min-height:44px; }
+
 </style>
 </head>
 <body class="accent-cobalt">
@@ -5737,8 +5835,8 @@
         <div class="hud-top">
           <div>
             <span id="hud-mode-badge" class="badge b-volt" style="display:none;">루틴 구성 · 시작 전</span>
-            <input type="date" id="live-date-input" onchange="if(activeSession) activeSession.date=this.value"
-              style="display:none;background:var(--surface-2);color:var(--ink-2);border:none;border-radius:6px;padding:2px 6px;font-size:12.1px;font-weight:700;margin-bottom:4px;" />
+            <input type="hidden" id="live-date-input" value="" />
+            <button type="button" id="live-date-btn" class="date-btn" style="display:none;width:auto;min-height:30px;padding:2px 6px;border-radius:6px;background:var(--surface-2);color:var(--ink-2);font-size:12.1px;font-weight:700;margin-bottom:4px;" onclick="openDatePickerSheet('live-date-input')" aria-label="운동 날짜 변경"><span class="date-txt"></span></button>
             <div class="hud-title-row" style="display:flex;align-items:baseline;gap:8px;flex-wrap:nowrap;min-width:0;">
               <span id="live-title" style="font-size:16.5px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;">등, 이두</span>
               <span class="hud-clock standby" id="live-clock" style="font-size:19.8px;display:none;">00:00:00</span>
@@ -5896,8 +5994,8 @@
       <div id="big3-summary-card" class="big3-hero"></div>
       <div class="card">
         <div class="h2" style="margin-bottom:10px;">종목별 성장 · 1RM</div>
-        <select id="trend-ex-select" onchange="renderTrendChart()"
-          style="width:100%;height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--border-strong);background:var(--surface-2);font-size:16px;font-weight:700;color:var(--ink);margin-bottom:12px;"></select>
+        <input type="hidden" id="trend-ex-select" value="" />
+        <button type="button" id="trend-ex-trigger" class="tr-trigger" onclick="openTrendPickerSheet()" aria-haspopup="dialog" aria-label="종목별 성장 종목 선택"></button>
         <div id="trend-rir-box" style="background:var(--surface-2);border:1px solid var(--teal-border);border-radius:14px;padding:12px 14px;margin-bottom:12px;"></div>
         <svg id="trend-svg" width="100%" height="175" viewBox="0 0 340 175"></svg>
         <div id="trend-history-rows" style="margin-top:10px;"></div>
@@ -5949,7 +6047,8 @@
       <div style="display:grid;grid-template-columns:1.15fr 0.75fr 0.8fr;gap:8px;margin-bottom:8px;">
         <div class="ib-field" style="padding:8px 10px;">
           <label>날짜</label>
-          <input type="date" id="ib-date" style="font-size:14.9px;" />
+          <input type="hidden" id="ib-date" value="" />
+          <button type="button" id="ib-date-btn" class="date-btn" onclick="openDatePickerSheet('ib-date')" aria-label="측정 날짜 선택"><span class="date-txt">날짜 선택</span><svg class="date-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
         </div>
         <div class="ib-field" style="padding:8px 10px;">
           <label>나이</label>
@@ -5957,10 +6056,11 @@
         </div>
         <div class="ib-field" style="padding:8px 10px;">
           <label>성별</label>
-          <select id="ib-gender" onchange="previewInbodyCalc()" style="width:100%;background:transparent;border:none;color:var(--ink);font-size:15.4px;font-weight:600;outline:none;padding-top:2px;">
-            <option value="M">남성</option>
-            <option value="F">여성</option>
-          </select>
+          <input type="hidden" id="ib-gender" value="M" />
+          <div class="seg-inline" id="ib-gender-seg" role="group" aria-label="성별">
+            <button type="button" class="seg-b active" data-val="M" onclick="setIbGenderSeg('M')">남성</button>
+            <button type="button" class="seg-b" data-val="F" onclick="setIbGenderSeg('F')">여성</button>
+          </div>
         </div>
       </div>
       <div class="ib-grid">
@@ -5986,13 +6086,14 @@
         </div>
         <div class="ib-field">
           <label>단백질 기준</label>
-          <select id="ib-act" onchange="onProteinFactorChange()" style="width:100%;background:transparent;border:none;color:var(--ink);font-size:14.9px;font-weight:600;outline:none;padding-top:3px;">
-            <option value="1.4">1.4g/kg (일상)</option>
-            <option value="1.6">1.6g/kg (표준)</option>
-            <option value="1.8">1.8g/kg (고강도)</option>
-            <option value="1.3">1.3g/kg (가벼움)</option>
-            <option value="custom">직접 입력 (g)</option>
-          </select>
+          <input type="hidden" id="ib-act" value="1.6" />
+          <div class="seg-inline" id="ib-act-seg" role="group" aria-label="단백질 기준">
+            <button type="button" class="seg-b" data-val="1.3" title="1.3g/kg (가벼움)" onclick="setIbActSeg('1.3')">1.3g</button>
+            <button type="button" class="seg-b" data-val="1.4" title="1.4g/kg (일상)" onclick="setIbActSeg('1.4')">1.4g</button>
+            <button type="button" class="seg-b" data-val="1.6" title="1.6g/kg (표준)" onclick="setIbActSeg('1.6')">1.6g</button>
+            <button type="button" class="seg-b" data-val="1.8" title="1.8g/kg (고강도)" onclick="setIbActSeg('1.8')">1.8g</button>
+            <button type="button" class="seg-b" data-val="custom" title="직접 입력 (g)" onclick="setIbActSeg('custom')">직접</button>
+          </div>
         </div>
         <div class="ib-field" id="ib-custom-prot-wrap" style="grid-column:span 2;display:none;">
           <label>하루 단백질 직접 입력 (g)</label>
@@ -6075,7 +6176,7 @@
       <div>
         <h1 class="h1">프로필</h1>
       </div>
-      <span class="badge b-muted num" id="setup-ver-pill">RAKFIT 1.0.11</span>
+      <span class="badge b-muted num" id="setup-ver-pill">RAKFIT 1.0.12</span>
     </div>
 
     <!-- 0. 프로필 (나이 → 40+ 4중 회복 시계) -->
@@ -6257,7 +6358,7 @@
           </div>
         </div>
 
-        <!-- v1.0.11 — 세트 완료 시 컬러 RIR 바텀시트 표시 여부 -->
+        <!-- v1.0.12 — 세트 완료 시 컬러 RIR 바텀시트 표시 여부 -->
         <div class="adv-group">
           <div style="font-size:15.4px;font-weight:600;color:var(--ink);margin-bottom:6px;">세트 완료 후 RIR 묻기</div>
           <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;" id="set-rirprompt-seg">
@@ -6313,10 +6414,10 @@
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
         <div class="h2">앱 정보</div>
-        <span class="badge b-solid-volt num" id="setup-ver-badge">1.0.11</span>
+        <span class="badge b-solid-volt num" id="setup-ver-badge">1.0.12</span>
       </div>
       <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:13px;padding:11px 13px;font-size:13.8px;color:var(--ink-2);line-height:1.6;">
-        <div style="display:flex;justify-content:space-between;"><span>버전</span><b style="color:var(--ink);" id="setup-ver-text">RAKFIT 1.0.11 (완전 무료)</b></div>
+        <div style="display:flex;justify-content:space-between;"><span>버전</span><b style="color:var(--ink);" id="setup-ver-text">RAKFIT 1.0.12 (완전 무료)</b></div>
         <div style="display:flex;justify-content:space-between;"><span>빌드</span><b style="color:var(--ink);" id="setup-build-date">2026.12.11</b></div>
         <div style="margin-top:7px;padding-top:7px;border-top:1px solid var(--border);font-size:12.7px;color:var(--ink-3);line-height:1.45;">
           일반 피트니스 참고용이며 의학적 진단·치료를 대체하지 않습니다.
@@ -6334,7 +6435,7 @@
   <!-- Sticky Action Bar & Floating Rest Timer -->
   <div id="session-action-bar" class="session-action-bar"></div>
 
-  <!-- v1.0.11 — 종목 전용 화면 상단 고정 1줄 바 (카드 헤더가 스크롤로 올라가면 표시 · 탭하면 카드 맨 위로) -->
+  <!-- v1.0.12 — 종목 전용 화면 상단 고정 1줄 바 (카드 헤더가 스크롤로 올라가면 표시 · 탭하면 카드 맨 위로) -->
   <div id="ex-sticky-bar" class="ex-sticky-bar" role="button" tabindex="0" aria-label="현재 운동 카드 맨 위로" onclick="scrollToOpenExTop()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();scrollToOpenExTop();}"></div>
 
   <div class="float-rest-wrap">
@@ -6373,6 +6474,13 @@
       <div id="sheet-content"></div>
     </div>
   </div>
+  <!-- v1.0.12 — 오버레이 시트(공통 확인·날짜 선택): 기존 바텀시트 위에 겹쳐 연다 -->
+  <div id="ov-bg" class="sheet-bg" onclick="if(event.target===this) closeOverlaySheet()">
+    <div class="sheet">
+      <div class="handle"></div>
+      <div id="ov-content"></div>
+    </div>
+  </div>
   <div class="toast-wrap"><div id="toast" class="toast">저장되었습니다</div></div>
 
   <!-- First-Run Short Onboarding Tutorial Overlay -->
@@ -6403,7 +6511,7 @@
     </nav>
   </div>
 <script>
-const APP_VERSION = '1.0.11';
+const APP_VERSION = '1.0.12';
 const APP_BUILD_DATE = '2026.12.20';
 const APP_EDITION = 'free_store'; // 100% Free · Play Store Submission Ready (No Ads, No IAP)
 const LEGAL_URLS = {
@@ -8567,7 +8675,7 @@ const EX_ART_ALIAS = {
 const EX_ART_END_MAP = {
 };
 /* =========================================================================
-   RAKFIT 1.0.11 — 핵심 루틴 23종 AI 3초 루프 영상 (12프레임 WebP 504x504 · 250ms/프레임 = 3.0초/루프 · loop=0)
+   RAKFIT 1.0.12 — 핵심 루틴 23종 AI 3초 루프 영상 (12프레임 WebP 504x504 · 250ms/프레임 = 3.0초/루프 · loop=0)
    라이트박스·상세 히어로에서만 사용. 목록·카드는 EX_ART_THUMB_MAP 96px 정지 썸네일 유지.
    나머지 218종은 EX_ART_MAP 2프레임 레드 WebP 폴백.
    ========================================================================= */
@@ -9200,7 +9308,7 @@ function startExerciseHeroAnim(fastFirst) {
   }, fastFirst ? 700 : period);
 }
 function renderExerciseHero(exName, height = 270) {
-  /* v1.0.11 — 핵심 23종은 AI 3초 루프 영상(12프레임 WebP)으로 재생, 나머지는 기존 2프레임 교차 애니메이션 */
+  /* v1.0.12 — 핵심 23종은 AI 3초 루프 영상(12프레임 WebP)으로 재생, 나머지는 기존 2프레임 교차 애니메이션 */
   var _vkey = '';
   try { _vkey = getExerciseArtName(exName) || ''; } catch (e) {}
   var _vart = (_vkey && typeof EX_ART_VIDEO_MAP !== 'undefined' && EX_ART_VIDEO_MAP && EX_ART_VIDEO_MAP[_vkey]) ? EX_ART_VIDEO_MAP[_vkey] : '';
@@ -11331,7 +11439,7 @@ function writeIdbBackupNow() {
     });
   } catch (e) { _idbBackupBusy = false; }
 }
-/* v1.0.11 — 자동 백업('latest')과 별도 슬롯에 스냅샷 1회 저장(백업 복원 직전 상태 보관용). */
+/* v1.0.12 — 자동 백업('latest')과 별도 슬롯에 스냅샷 1회 저장(백업 복원 직전 상태 보관용). */
 function writeIdbBackupKey(key) {
   if (!key) return;
   try {
@@ -11449,7 +11557,7 @@ function syncBackupBadgeUI() {
   } catch (e) {}
 }
 
-/* v1.0.11 — 백업 복원 직전 상태(setarc_app_v1_prev)로 되돌리기 */
+/* v1.0.12 — 백업 복원 직전 상태(setarc_app_v1_prev)로 되돌리기 */
 function hasPrevImportBackup() {
   try { return !!localStorage.getItem('setarc_app_v1_prev'); } catch (e) { return false; }
 }
@@ -11468,18 +11576,24 @@ function undoLastImport() {
   } catch (e) {}
   const st = (prev && prev.state && Array.isArray(prev.state.workouts) && Array.isArray(prev.state.routines)) ? prev.state : null;
   if (!st) { showToast('되돌릴 이전 기록이 없습니다'); syncUndoImportBtn(); return; }
-  if (!confirm('백업 복원 직전 기록(' + st.workouts.length + '건)으로 되돌릴까요? 복원하면서 바뀐 기록·설정이 직전 상태로 돌아갑니다.')) return;
-  try {
-    const learn = (prev.cardioLearn && typeof prev.cardioLearn === 'object') ? prev.cardioLearn : null;
-    if (learn) {
-      try { if (learn.cal && typeof learn.cal === 'object') saveCardioCalStore(learn.cal); } catch (e1) {}
-      try { if (learn.hr && typeof learn.hr === 'object') saveCardioHrStore(learn.hr); } catch (e2) {}
+  askConfirm({
+    title: '직전 기록으로 되돌릴까요?',
+    desc: '백업 복원 직전 기록(' + st.workouts.length + '건)으로 되돌리면서 복원하며 바뀐 기록·설정이 직전 상태로 돌아갑니다.',
+    danger: true, okText: '되돌리기',
+    onOk: function() {
+      try {
+        const learn = (prev.cardioLearn && typeof prev.cardioLearn === 'object') ? prev.cardioLearn : null;
+        if (learn) {
+          try { if (learn.cal && typeof learn.cal === 'object') saveCardioCalStore(learn.cal); } catch (e1) {}
+          try { if (learn.hr && typeof learn.hr === 'object') saveCardioHrStore(learn.hr); } catch (e2) {}
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+        localStorage.removeItem('setarc_app_v1_prev');
+        try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (e3) {}
+        location.reload();
+      } catch (e) { showToast('되돌리기에 실패했습니다'); }
     }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
-    localStorage.removeItem('setarc_app_v1_prev');
-    try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (e3) {}
-    location.reload();
-  } catch (e) { showToast('되돌리기에 실패했습니다'); }
+  });
 }
 
 function showToast(msg) {
@@ -11488,7 +11602,7 @@ function showToast(msg) {
   el.textContent = msg; el.classList.add('show');
   clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove('show'), 2400);
 }
-/* v1.0.11 — 되돌리기 같은 한 번짐 동작이 있는 토스트(기본 5초 유지). 문구는 textContent로만 넣는다 */
+/* v1.0.12 — 되돌리기 같은 한 번짐 동작이 있는 토스트(기본 5초 유지). 문구는 textContent로만 넣는다 */
 function showToastUndo(msg, actLabel, actFn, ms) {
   const el = document.getElementById('toast');
   if (!el) return;
@@ -11739,8 +11853,10 @@ function renderBodyTab() {
   uiState.ibTargetDraft = undefined; /* v5.61 — 저장된 목표 체중으로 기준선을 다시 맞춘다 */
   const dateEl = document.getElementById('ib-date');
   if (dateEl && !dateEl.value) dateEl.value = todayISO();
+  syncDateFieldUI('ib-date');
   if (document.getElementById('ib-age')) document.getElementById('ib-age').value = ib.age || 28;
   if (document.getElementById('ib-gender')) document.getElementById('ib-gender').value = ib.gender || 'M';
+  syncIbGenderSeg();
   document.getElementById('ib-height').value = ib.height || '';
   document.getElementById('ib-weight').value = ib.weight || '';
   document.getElementById('ib-smm').value = (ib.smm !== null && ib.smm !== undefined && Number(ib.smm) > 0) ? ib.smm : '';
@@ -11751,6 +11867,7 @@ function renderBodyTab() {
   if (actSel) {
     actSel.value = isCustomProt ? 'custom' : String(ib.activity || 1.6);
     if (!actSel.value) actSel.value = '1.6';
+    syncIbActSeg();
   }
   const cWrap = document.getElementById('ib-custom-prot-wrap');
   const cIn = document.getElementById('ib-custom-prot');
@@ -12532,7 +12649,8 @@ function openInbodyEditSheet(idx) {
     <p class="sub" style="margin:0 0 12px;">체중만 기록하려면 골격근량·체지방률은 비워두고 저장하세요.</p>
     <div class="ib-field" style="margin-bottom:10px;">
       <label>측정 날짜</label>
-      <input type="date" id="ibe-date" value="${item.date}" style="font-size:16.5px;" />
+      <input type="hidden" id="ibe-date" value="${item.date}" />
+      <button type="button" id="ibe-date-btn" class="date-btn" onclick="openDatePickerSheet('ibe-date')" aria-label="측정 날짜 선택"><span class="date-txt">${item.date}</span><svg class="date-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button>
     </div>
     <div class="ib-grid" style="margin-bottom:14px;">
       <div class="ib-field"><label>체중 (kg)</label><input type="number" step="0.1" id="ibe-w" value="${item.weight}" /></div>
@@ -12545,6 +12663,7 @@ function openInbodyEditSheet(idx) {
       <button class="btn-out" onclick="closeSheet()">취소</button>
     </div>
   `);
+  syncDateFieldUI('ibe-date');
 }
 
 function saveInbodyHistoryEdit(idx) {
@@ -12565,12 +12684,18 @@ function saveInbodyHistoryEdit(idx) {
 }
 
 function deleteInbodyHistoryItem(idx) {
-  if (!confirm('이 체중·체성분 기록을 삭제할까요?')) return;
-  state.inbody.history.splice(idx, 1);
-  syncLatestInbodyFromHistory();
-  saveState(); closeSheet(); renderBodyTab(); renderNutritionCard(); renderToday();
-  if (activeSession) renderSessionStudio();
-  showToast('기록을 삭제했습니다');
+  askConfirm({
+    title: '체중·체성분 기록을 삭제할까요?',
+    desc: '이 날짜의 기록을 삭제합니다. 되돌릴 수 없어요.',
+    danger: true, okText: '삭제',
+    onOk: function() {
+      state.inbody.history.splice(idx, 1);
+      syncLatestInbodyFromHistory();
+      saveState(); closeSheet(); renderBodyTab(); renderNutritionCard(); renderToday();
+      if (activeSession) renderSessionStudio();
+      showToast('기록을 삭제했습니다');
+    }
+  });
 }
 
 /* =========================================================================
@@ -12702,9 +12827,10 @@ function renderRoutineEditorSheet() {
       </div>
       <div class="ib-field" style="padding:8px 11px;">
         <label>순서</label>
-        <select id="ed-rt-order" onchange="editRtDraft._dayNo=Number(this.value)" style="width:100%;background:transparent;border:none;color:var(--ink);font-size:16.5px;font-weight:700;text-align:center;outline:none;">
-          ${Array.from({ length: Math.max(1, (state.routines || []).length + (editRtDraft.isNew ? 1 : 0)) }, (_, i) => `<option value="${i + 1}" ${(Number(editRtDraft._dayNo) || 1) === i + 1 ? 'selected' : ''}>Day ${i + 1}</option>`).join('')}
-        </select>
+        <input type="hidden" id="ed-rt-order" value="${Number(editRtDraft._dayNo) || 1}" />
+        <div class="seg-inline" id="ed-rt-order-seg" role="group" aria-label="루틴 순서">
+          ${Array.from({ length: Math.max(1, (state.routines || []).length + (editRtDraft.isNew ? 1 : 0)) }, (_, i) => `<button type="button" class="seg-b ${(Number(editRtDraft._dayNo) || 1) === i + 1 ? 'active' : ''}" data-val="${i + 1}" onclick="setEditRtOrder(${i + 1})">Day ${i + 1}</button>`).join('')}
+        </div>
       </div>
     </div>
 
@@ -12818,11 +12944,17 @@ function saveRoutineTemplate() {
 
 function deleteRoutineTemplate(rtId) {
   if (state.routines.length <= 1) { showToast('최소 1개의 루틴은 남아 있어야 합니다'); return; }
-  if (!confirm('이 기본 루틴 템플릿을 삭제할까요? (기존 완료 운동 기록은 유지됩니다)')) return;
-  state.routines = state.routines.filter(r => r.id !== rtId);
-  saveState(); editRtDraft = null; closeSheet();
-  renderToday(); renderTrainTab();
-  showToast('루틴 템플릿이 삭제되었습니다');
+  askConfirm({
+    title: '기본 루틴 템플릿을 삭제할까요?',
+    desc: '기존 완료 운동 기록은 그대로 유지됩니다. 되돌릴 수 없어요.',
+    danger: true, okText: '삭제',
+    onOk: function() {
+      state.routines = state.routines.filter(r => r.id !== rtId);
+      saveState(); editRtDraft = null; closeSheet();
+      renderToday(); renderTrainTab();
+      showToast('루틴 템플릿이 삭제되었습니다');
+    }
+  });
 }
 
 /* =========================================================================
@@ -15081,7 +15213,7 @@ function saveActiveSession() {
       restTotal: restTotal || 90
     }));
   } catch (e) {
-    /* v1.0.11 — 저장 공간 부족 등으로 진행 중 세션이 저장되지 못하면 한 번은 알린다 */
+    /* v1.0.12 — 저장 공간 부족 등으로 진행 중 세션이 저장되지 못하면 한 번은 알린다 */
     try {
       if (!window.__v108SessionSaveWarned) {
         window.__v108SessionSaveWarned = true;
@@ -15464,7 +15596,7 @@ function stretchFigHtml(d, size) {
 function openArtLightbox(exName, howTxt) {
   var n = String(exName == null ? '' : exName);
   if (!n) return;
-  /* v1.0.11 — 핵심 23종은 AI 3초 루프 영상, 나머지 218종은 기존 2프레임 레드 WebP 폴백 */
+  /* v1.0.12 — 핵심 23종은 AI 3초 루프 영상, 나머지 218종은 기존 2프레임 레드 WebP 폴백 */
   var artKey = '';
   try { artKey = getExerciseArtName(n) || n; } catch (e) { artKey = n; }
   var art = (typeof EX_ART_VIDEO_MAP !== 'undefined' && EX_ART_VIDEO_MAP && EX_ART_VIDEO_MAP[n]) ? EX_ART_VIDEO_MAP[n] : '';
@@ -15601,7 +15733,19 @@ function renderTrainTab() {
 
 function previewRecommendedRoutine() { if (activeSession && activeSession.started) { uiState.trainListMode = false; switchTab('train'); return; } previewRoutine(pickRecommendedRoutine().id); }
 function previewRoutine(rtId) {
-  if (activeSession && activeSession.started) { if (!confirm('현재 진행 중인 운동이 있습니다. 새 루틴을 불러올까요?')) { switchTab('train'); return; } clearSession(); }
+  if (activeSession && activeSession.started) {
+    askConfirm({
+      title: '새 루틴을 불러올까요?',
+      desc: '진행 중인 운동이 있습니다. 불러오면 지금 운동은 사라집니다.',
+      danger: true, okText: '불러오기',
+      onOk: function() { clearSession(); previewRoutineRun(rtId); },
+      onCancel: function() { switchTab('train'); }
+    });
+    return;
+  }
+  previewRoutineRun(rtId);
+}
+function previewRoutineRun(rtId) {
   const rt = state.routines.find(r => r.id === rtId); if (!rt) return;
   let exs = JSON.parse(JSON.stringify(rt.exercises));
   if (uiState.tiredMode) {
@@ -16934,9 +17078,18 @@ let recPickSelected = [];
 
 function previewFreeWorkout(dateISO = null) {
   if (activeSession && activeSession.started) {
-    if (!confirm('현재 진행 중인 운동이 있습니다. 새 자유 운동을 열까요?')) { switchTab('train'); return; }
-    clearSession();
+    askConfirm({
+      title: '새 자유 운동을 열까요?',
+      desc: '진행 중인 운동이 있습니다. 열면 지금 운동은 사라집니다.',
+      danger: true, okText: '열기',
+      onOk: function() { clearSession(); previewFreeWorkoutRun(dateISO); },
+      onCancel: function() { switchTab('train'); }
+    });
+    return;
   }
+  previewFreeWorkoutRun(dateISO);
+}
+function previewFreeWorkoutRun(dateISO = null) {
   freePickSelected = [];
   freePickFilter = '전체';
   freePickSub = '';
@@ -17248,10 +17401,18 @@ function startCardioOnlySession(dateISO = null) {
   /* v5.66 — 시작 전 루틴 미리보기 초안도 실수로 덮지 않게 확인 (진행 중 세션은 기존 문구) */
   const draftRt = !!(activeSession && !activeSession.started && !activeSession.isFreeWorkout && !activeSession.isCardioOnly);
   if (activeSession && (activeSession.started || draftRt)) {
-    const askMsg = activeSession.started ? '현재 진행 중인 운동이 있습니다. 새 유산소 세션을 열까요?' : '구성 중인 루틴이 있습니다. 유산소 세션을 열까요?';
-    if (!confirm(askMsg)) { switchTab('train'); return; }
-    clearSession();
+    const askTitle = activeSession.started ? '새 유산소 세션을 열까요?' : '유산소 세션을 열까요?';
+    const askDesc = activeSession.started ? '진행 중인 운동이 있습니다. 열면 지금 운동은 사라집니다.' : '구성 중인 루틴이 있습니다. 유산소 세션으로 바꿉니다.';
+    askConfirm({
+      title: askTitle, desc: askDesc, danger: true, okText: '열기',
+      onOk: function() { clearSession(); startCardioOnlySessionRun(dateISO); },
+      onCancel: function() { switchTab('train'); }
+    });
+    return;
   }
+  startCardioOnlySessionRun(dateISO);
+}
+function startCardioOnlySessionRun(dateISO = null) {
   const rec = getCardioRecommendations('유산소 세션', true);
   const p = rec.presets[0];
   clearInterval(elapsedTimer); elapsedSec = 0; sessionAccumSec = 0; sessionResumedAt = 0; isPaused = false;
@@ -17717,8 +17878,8 @@ function renderSessionStudio() {
   const dateIn = document.getElementById('live-date-input');
   if (dateIn) {
     dateIn.value = activeSession.date;
-    /* v5.4 — 과거 날짜를 편집할 때만 날짜를 노출 */
-    dateIn.style.display = (activeSession.date && activeSession.date !== todayISO()) ? 'inline-block' : 'none';
+    /* v1.0.12 — 자체 날짜 시트 트리거: 과거 날짜를 편집할 때만 노출 */
+    syncDateFieldUI('live-date-input');
   }
   const clockEl = document.getElementById('live-clock');
   if (clockEl) {
@@ -17865,7 +18026,7 @@ function renderSessionStudio() {
           + '</div>'
           + '</div>');
         const setLbl = s.warm ? '웜업 세트' : (wIdx + '세트');
-        /* v1.0.11 — 세트 셀: 미완료·웜업은 W/번호 버튼(웜업 전환), 완료된 본세트는 세트 번호 + 컬러 RIR 배지 버튼(RIR 재수정) */
+        /* v1.0.12 — 세트 셀: 미완료·웜업은 W/번호 버튼(웜업 전환), 완료된 본세트는 세트 번호 + 컬러 RIR 배지 버튼(RIR 재수정) */
         const rirDoneCell = (s.done && !s.warm)
           ? ('<button type="button" class="set-idx set-cell-done" onclick="openRirPickSheet(' + ei + ',' + si + ')" aria-label="' + setLbl + ' RIR 수정 (현재 RIR ' + rirVal + ')" aria-haspopup="dialog">'
               + '<span class="set-done-num">' + wIdx + '</span>'
@@ -18025,7 +18186,7 @@ function renderSessionStudio() {
 
 
 /* =========================================================================
-   RAKFIT 1.0.11 — 종목 전용 화면 상단 고정 1줄 바
+   RAKFIT 1.0.12 — 종목 전용 화면 상단 고정 1줄 바
    · 카드 헤더(썸네일 46·종목명·교체)가 스크롤로 화면 위로 지나가면
      맨 위(안전영역 + 6px)에 "썸네일 30×30 + 종목명(말줄임) + N/M 완료" 1줄(46px)만 고정
    · 카드 헤더가 보일 때는 숨겨 중복 표시를 없앤다 · 탭하면 카드 맨 위로 부드럽게 스크롤
@@ -18188,7 +18349,7 @@ function renderSessionCardioCard() {
         + '<button type="button" class="cardio-time-btn" onclick="bumpCardioOnlyDuration(15)">+15분</button>'
         + '</div>'
       ) : '')
-    + '<select class="cardio-select" onchange="selectCardioExercise(this.value)">' + optGroups + '</select>'
+    + '<button type="button" class="cardio-pick-btn" id="cardio-pick-btn" onclick="openCardioPickSheet()" aria-haspopup="dialog" aria-label="유산소 종목 선택: ' + escEditHtml(curName) + '"><span>' + escEditHtml(curName) + '</span><span aria-hidden="true" style="color:var(--ink-3);">▾</span></button>'
     + '<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:end;">'
     + '<div><div class="cap" style="margin-bottom:4px;">시간(분)</div>'
     + '<input class="num-in" type="number" min="0" data-focus-id="cardio-min" value="' + activeSession.cardioMin + '" oninput="activeSession.cardioMin=Number(this.value);saveActiveSession();" onchange="markLiveFocusId(\'cardio-min\');renderSessionStudio();updateStickyActionBar();"/></div>'
@@ -18418,7 +18579,7 @@ function autoAdjustRemainingSets(ei, si) {
   const baselineReps = Math.max(curReps, prevBase);
   if (baselineReps <= 2) return null;
 
-  /* v1.0.11 — 남은 세트 횟수는 '줄이기만' 한다.
+  /* v1.0.12 — 남은 세트 횟수는 '줄이기만' 한다.
      · 기준이 3~4회일 때 하한(4/5회) 때문에 오히려 늘어나던 문제 → baselineReps - 1을 상한으로 막는다
      · 피라미드·드롭처럼 원래 낮은 세트(예: 12/10/8)를 더 큰 값으로 덮어쓰던 문제 → 세트별 Math.min */
   const nextReps = Math.min(baselineReps - 1, rirVal === 0
@@ -18448,7 +18609,7 @@ function autoAdjustRemainingSets(ei, si) {
    ========================================================================= */
 let setAdjKey = '';
 
-/* v1.0.11 — 무게·횟수 조정 패널 자동 닫힘
+/* v1.0.12 — 무게·횟수 조정 패널 자동 닫힘
    · 다른(또는 같은) 세트의 ✓ 완료·RIR 배지·삭제(×)·세트 번호(W)·세트 행 여백을 누르면
      열려 있던 조정 패널을 닫는다.
    · 무게·횟수 버튼은 toggleSetAdjust 가 새 키로 갈아타므로 이전 패널은 자동으로 닫히고
@@ -18531,13 +18692,13 @@ function setRirPrompt(on) {
   saveState(); syncSetupUI();
   showToast(on ? '세트 완료 후 RIR 묻기 ON' : '세트 완료 후 RIR 묻기 OFF · 기본 RIR로 바로 완료');
 }
-/* v1.0.11 — 완료 체크 탭 동작
+/* v1.0.12 — 완료 체크 탭 동작
    · 이미 완료된 세트 → 시트 없이 즉시 완료 해제
    · 워밍업(W) 또는 설정 '세트 완료 후 RIR 묻기' OFF → 시트 없이 즉시 완료 + 휴식 타이머
    · 본세트 → 컬러 RIR 바텀시트(원탭 선택 즉시 저장·완료·휴식). 닫기(X)·백드롭은 완료하지 않고 닫기만 */
 function toggleSetDone(ei, si) {
   if (!activeSession) return;
-  closeSetAdjust();   /* v1.0.11 — ✓를 누르면 열려 있던 조정 패널 닫힘(같은 세트 포함) */
+  closeSetAdjust();   /* v1.0.12 — ✓를 누르면 열려 있던 조정 패널 닫힘(같은 세트 포함) */
   if (!activeSession.started) { showToast('먼저 아래 시작 버튼을 눌러 주세요.'); return; }
   unlockAudio();
   uiState.lastActiveExIdx = ei;
@@ -18549,7 +18710,7 @@ function toggleSetDone(ei, si) {
     uiState.lastChecked = { ei: ei, si: si, done: false, t: Date.now() };
     uiHaptic(8);
     renderSessionStudio(); updateStickyActionBar();
-    saveActiveSession();   /* v1.0.11 — 해제 직후 앱이 꺼져도 되돌아가지 않게 명시 저장 */
+    saveActiveSession();   /* v1.0.12 — 해제 직후 앱이 꺼져도 되돌아가지 않게 명시 저장 */
     return;
   }
   if (s.warm || !rirPromptOn()) { completeSetDone(ei, si, null); return; }
@@ -18560,14 +18721,14 @@ function completeSetDone(ei, si, rirOverride, opts) {
   const ex = activeSession.exercises[ei];
   const s = (ex && ex.sets) ? ex.sets[si] : null;
   if (!s) return;
-  if (s.done) return;   /* v1.0.11 — 빠른 더블 탭·중복 호출로 휴식 타이머가 다시 시작되는 것 방지 */
+  if (s.done) return;   /* v1.0.12 — 빠른 더블 탭·중복 호출로 휴식 타이머가 다시 시작되는 것 방지 */
   if (rirOverride !== null && rirOverride !== undefined) s.rir = clampRirValue(rirOverride);
   s.done = true;
   uiState.lastActiveExIdx = ei;
   /* v5.43 — 체크 순간의 짧은 진동 + 상태 확인 모션 플래그 */
   uiState.lastChecked = { ei: ei, si: si, done: true, t: Date.now() };
   uiHaptic(14);
-  /* v1.0.11 — RIR을 직접 고른(측정) 경우에만 남은 세트 횟수를 자동 조절한다 */
+  /* v1.0.12 — RIR을 직접 고른(측정) 경우에만 남은 세트 횟수를 자동 조절한다 */
   const adj = (opts && opts.measured) ? autoAdjustRemainingSets(ei, si) : null;
   const hasMoreInEx = ex.sets.some(x => !x.done);
   const nextPending = findNextPendingSet();
@@ -19084,7 +19245,7 @@ function clampRirValue(v) {
   const n = Math.round(Number(v));
   return Math.max(0, Math.min(4, isFinite(n) ? n : 2));
 }
-/* ===== v1.0.11 — 컬러 RIR 바텀시트 (MyFitCoach 스타일)
+/* ===== v1.0.12 — 컬러 RIR 바텀시트 (MyFitCoach 스타일)
    · 가로 5단계 컬러 동그라미(4+ 쉬움 블루 · 3 적당 그린 · 2 어려움 앰버 · 1 매우 어려움 오렌지 · 0 한계 레드)
    · 완료 모드: 원탭 선택 즉시 RIR 저장 + 세트 완료 + 완료 틴트 + 휴식 타이머 시작 + 시트 닫힘
    · 수정 모드: 완료된 본세트의 세트 셀(RIR 배지)을 눌러 다시 열어 RIR 값만 수정
@@ -19106,7 +19267,7 @@ function openRirScaleSheet(ei, si, mode) {
   if (!s) return;
   const ex = activeSession.exercises[Number(ei)];
   if (!ex) return;
-  closeSetAdjust();   /* v1.0.11 — RIR 배지·시트를 열면 열려 있던 조정 패널 닫힘 */
+  closeSetAdjust();   /* v1.0.12 — RIR 배지·시트를 열면 열려 있던 조정 패널 닫힘 */
   const siN = Number(si);
   const wIdx = ex.sets.slice(0, siN + 1).filter(function(x) { return !x.warm; }).length || (siN + 1);
   const cur = clampRirValue(s.rir);
@@ -19191,8 +19352,8 @@ function removeSet(ei, si) {
   if (!a || a.length <= 1) return;
   const removed = a[si];
   if (!removed) return;
-  closeSetAdjust(false);   /* v1.0.11 — 삭제로 인덱스가 밀리기 전에 조정 패널 닫힘 */
-  /* v1.0.11 — 24~28px 삭제 버튼 오터치 보호: 삭제 즉시 5초 '되돌리기' 토스트 */
+  closeSetAdjust(false);   /* v1.0.12 — 삭제로 인덱스가 밀리기 전에 조정 패널 닫힘 */
+  /* v1.0.12 — 24~28px 삭제 버튼 오터치 보호: 삭제 즉시 5초 '되돌리기' 토스트 */
   __lastRemovedSet = { ei: ei, si: si, name: ex.name, set: JSON.parse(JSON.stringify(removed)), ts: Date.now() };
   a.splice(si, 1);
   renderSessionStudio(); updateStickyActionBar();
@@ -19213,7 +19374,7 @@ function removeSet(ei, si) {
    · 웜업 세트(s.warm)는 절대 묻지 않는다.
    · 지금 세트 뒤에 있는 '미완료 일반 세트' 중 값이 다른 세트가 있을 때만 묻는다.
    · 동의하면 완료 세트(t.done)·웜업 세트(t.warm)는 그대로 두고 나머지에만 같은 값을 적용한다.
-   · 브라우저 confirm() 대신 앱 시트(openSheet)로 다크/라이트 테마에 맞춰 묻는다. */
+   · 브라우저 기본 확인창 대신 앱 시트(openSheet)로 다크/라이트 테마에 맞춰 묻는다. */
 let setsEditOrigin = null;
 let bulkSetApplyAsk = null;
 
@@ -19643,7 +19804,7 @@ function startFloatingRest(sec, reasonText = '', isTransition = false) {
     });
   }
   const box = document.getElementById('float-rest'); box.classList.remove('warn', 'finish'); box.classList.add('visible');
-  /* v1.0.11 — 세트 완료 직후 한 번 더 누른 손가락이 바로 '건너뛰기'로 떨어지지 않게 0.38초 동안 휴식 바 버튼을 잠근다 */
+  /* v1.0.12 — 세트 완료 직후 한 번 더 누른 손가락이 바로 '건너뛰기'로 떨어지지 않게 0.38초 동안 휴식 바 버튼을 잠근다 */
   try {
     box.classList.add('arming');
     clearTimeout(window.__restArmTimer);
@@ -19705,7 +19866,7 @@ function tickRest() {
   const ms = restEnd - Date.now(), sec = Math.ceil(ms / 1000);
   const box = document.getElementById('float-rest'), num = document.getElementById('fr-countdown'), fill = document.getElementById('fr-fill'), st = document.getElementById('fr-status');
   if (sec <= 0) {
-    /* v1.0.11 — 백그라운드·잠금 상태였다가 돌아온 경우처럼 종료 시각을 3초 넘게 지났으면 이미 알림을 받은 것이므로
+    /* v1.0.12 — 백그라운드·잠금 상태였다가 돌아온 경우처럼 종료 시각을 3초 넘게 지났으면 이미 알림을 받은 것이므로
        인앱 비프·진동을 다시 울리지 않고 바만 정리한다 */
     const lateBy = Date.now() - restEnd;
     clearInterval(restInt); restEnd = 0;
@@ -19728,7 +19889,7 @@ function tickRest() {
     st.textContent = '곧 시작합니다 (' + sec + '초 전)';
     if (lastBeep !== sec) { lastBeep = sec; triggerCountdownTick(sec); }
   } else if (sec <= 10 && state.prefs.preWarn10 !== false && restTotal >= 15) {
-    /* v1.0.11 — 7~4초 구간에서 일반 문구로 되돌아가던 깜빡임 제거(10초부터 4초까지 유지) */
+    /* v1.0.12 — 7~4초 구간에서 일반 문구로 되돌아가던 깜빡임 제거(10초부터 4초까지 유지) */
     box.classList.add('warn');
     st.textContent = '10초 전 · 다음 세트 준비!';
   } else {
@@ -20853,7 +21014,14 @@ function toggleCalExSets(wid, ei) {
 }
 
 
-function deleteWorkout(id) { if (!confirm('이 운동 기록을 삭제할까요?')) return; state.workouts = state.workouts.filter(w => w.id !== id); saveState(); renderCalendarView(); showToast('기록을 삭제했습니다'); }
+function deleteWorkout(id) {
+  askConfirm({
+    title: '이 운동 기록을 삭제할까요?',
+    desc: '삭제한 기록은 되돌릴 수 없어요.',
+    danger: true, okText: '삭제',
+    onOk: function() { state.workouts = state.workouts.filter(w => w.id !== id); saveState(); renderCalendarView(); showToast('기록을 삭제했습니다'); }
+  });
+}
 
 /* =========================================================================
    v5.57 — 저장된 운동 기록 수정(삭제 외 편집 경로)
@@ -21184,15 +21352,9 @@ function calcBig3Summary() {
 }
 
 function selectTrendExercise(name) {
-  const sel = document.getElementById('trend-ex-select');
-  if (!sel || !name) return;
-  if (![...sel.options].some(o => o.value === name)) {
-    const opt = document.createElement('option');
-    opt.value = name;
-    opt.textContent = name;
-    sel.appendChild(opt);
-  }
-  sel.value = name;
+  if (!name) return;
+  trendSelEx = getCanonicalExName(name);
+  syncTrendExHidden();
   renderTrendChart();
 }
 
@@ -21241,46 +21403,19 @@ function renderBig3Card(selectedExName) {
 }
 
 function renderTrendView() {
-  const s = new Set();
-  Object.keys(EXERCISE_DB || {}).forEach(function(k) { s.add(getCanonicalExName(k)); });
-  (state.workouts || []).forEach(function(w) {
-    (w.exercises || []).forEach(function(e) { if (e && e.name) s.add(getCanonicalExName(e.name)); });
-  });
-  const allNames = Array.from(s);
-
-  const grouped = {};
-  TREND_CATEGORIES.forEach(function(cat) { grouped[cat] = []; });
-  allNames.forEach(function(n) {
-    const cat = getTrendCategory(n);
-    if (!grouped[cat]) grouped[cat] = [];
-    grouped[cat].push(n);
-  });
-
-  const orderedValues = [];
-  const optGroupsHtml = TREND_CATEGORIES.map(function(cat) {
-    const items = (grouped[cat] || []).sort(function(a, b) { return a.localeCompare(b, 'ko'); });
-    if (!items.length) return '';
-    items.forEach(function(n) { orderedValues.push(n); });
-    const opts = items.map(function(n) {
-      const pm = (getMuscleInfo(n).primary || []).join('·');
-      return '<option value="' + n + '">' + n + ' (' + pm + ')</option>';
-    }).join('');
-    return '<optgroup label="' + cat + ' (' + items.length + ')">' + opts + '</optgroup>';
-  }).join('');
-
-  const sel = document.getElementById('trend-ex-select');
-  const cur = getCanonicalExName(sel.value);
-  sel.innerHTML = optGroupsHtml;
-
-  if (cur && orderedValues.indexOf(cur) >= 0) sel.value = cur;
-  else if (orderedValues.indexOf('바벨 스쿼트') >= 0) sel.value = '바벨 스쿼트';
-  else if (orderedValues.length) sel.value = orderedValues[0];
-
+  const names = getTrendAllNames();
+  const cur = getCanonicalExName(trendSelEx || ((document.getElementById('trend-ex-select') || {}).value || ''));
+  if (cur && names.indexOf(cur) >= 0) trendSelEx = cur;
+  else trendSelEx = pickDefaultTrendEx();
+  syncTrendExHidden();
   renderTrendChart();
 }
 
 function renderTrendChart() {
-  const name = getCanonicalExName(document.getElementById('trend-ex-select').value);
+  const _hd = document.getElementById('trend-ex-select');
+  if (_hd) _hd.value = trendSelEx || _hd.value || '';
+  const name = getCanonicalExName(trendSelEx || (_hd ? _hd.value : ''));
+  renderTrendExTrigger(name);
   renderBig3Card(name);
   if (!name) return;
   const lookup = getRecordLookupNames(name);
@@ -21613,7 +21748,7 @@ function syncSetupUI() {
   const accent = normalizeAccent(state.prefs.accent || 'cobalt');
   applyTheme(theme, accent);
   document.querySelectorAll('#set-accent-seg [data-accent]').forEach(b => b.classList.toggle('active', b.dataset.accent === accent));
-  const vLabel = '1.0.11';
+  const vLabel = '1.0.12';
   const vPill = document.getElementById('setup-ver-pill'); if (vPill) vPill.textContent = 'RAKFIT ' + vLabel;
   const vBadge = document.getElementById('setup-ver-badge'); if (vBadge) vBadge.textContent = 'v' + vLabel;
   const vTxt = document.getElementById('setup-ver-text');
@@ -21660,7 +21795,7 @@ function syncSetupUI() {
   try { syncMafOffsetUI(); } catch (e) {}
 }
 
-/* v1.0.11 — 파일 저장은 실제 성공 여부(boolean)를 반환한다.
+/* v1.0.12 — 파일 저장은 실제 성공 여부(boolean)를 반환한다.
    · Android WebView에서 네이티브 저장(saveDownloadFile)이 실패하면 <a download>는 조용히 무시되므로
      "완료"라고 말하지 않고 실패를 알린다.
    · 웹 폴백은 다운로드를 건 뒤 blob URL을 해제한다(메모리 누수 방지). */
@@ -21723,7 +21858,7 @@ async function exportBackup() {
       cal: getCardioCalStore(),
       hr: getCardioHrStore()
     },
-    /* v1.0.11 — 백업 파일 메타: 앱·버전·내보낸 시각·건수(복원 확인 창에서 파일 날짜를 함께 보여 준다) */
+    /* v1.0.12 — 백업 파일 메타: 앱·버전·내보낸 시각·건수(복원 확인 창에서 파일 날짜를 함께 보여 준다) */
     _meta: {
       app: 'rakfit',
       appVer: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : ''),
@@ -21734,7 +21869,7 @@ async function exportBackup() {
     }
   });
   try { writeIdbBackupNow(); } catch (e) {}
-  /* v1.0.11 — 파일이 실제로 저장된 경우에만 마지막 JSON 백업 시각·배지를 갱신한다 */
+  /* v1.0.12 — 파일이 실제로 저장된 경우에만 마지막 JSON 백업 시각·배지를 갱신한다 */
   const ok = await saveExportedTextFile(`RAKFIT_backup_${todayISO()}.json`, 'application/json', JSON.stringify(payload, null, 2), 'JSON 백업 저장');
   if (!ok) return;
   /* v5.57 — 마지막 JSON 백업 시각을 남겨 경과 일수를 배지로 알린다 */
@@ -21746,7 +21881,7 @@ async function exportBackup() {
 
 function importBackup(e) {
   const f = e.target.files[0]; if (!f) return;
-  /* v1.0.11 — 운동 진행 중 복원은 진행 중 세션과 참조가 어긋나므로 막는다 */
+  /* v1.0.12 — 운동 진행 중 복원은 진행 중 세션과 참조가 어긋나므로 막는다 */
   if (activeSession && activeSession.started) {
     showToast('운동 진행 중에는 백업을 복원할 수 없습니다. 운동을 마친 뒤 다시 시도해 주세요');
     e.target.value = '';
@@ -21762,17 +21897,20 @@ function importBackup(e) {
         return;
       }
       if (Array.isArray(p.workouts) && Array.isArray(p.routines)) {
-        /* v1.0.11 — 확인 창에 파일·현재의 건수와 최근 운동일·내보낸 날짜를 함께 보여 준다 */
+        /* v1.0.12 — 확인 창에 파일·현재의 건수와 최근 운동일·내보낸 날짜를 함께 보여 준다 */
         const _latestDate = function(list) { const ds = (list || []).map(function(w) { return (w && w.date) ? String(w.date) : ''; }).filter(Boolean).sort(); return ds.length ? ds[ds.length - 1] : '없음'; };
         const _exportedTxt = (p._meta && p._meta.exportedAt) ? String(p._meta.exportedAt).slice(0, 10) : '';
         const _fileInfo = p.workouts.length + '건 · 최근 운동 ' + _latestDate(p.workouts) + (_exportedTxt ? ' · 내보낸 날짜 ' + _exportedTxt : '');
         const _curInfo = (state.workouts || []).length + '건 · 최근 운동 ' + _latestDate(state.workouts);
         /* v5.54 — 복원은 현재 기록을 덮어쓰므로 먼저 확인을 받는다 */
-        if (!confirm('백업 파일(' + _fileInfo + ')로 현재 기록(' + _curInfo + ')을 덮어씁니다.\n\n복원 전 현재 기록은 [설정 → 데이터·백업 → 직전 복원 되돌리기]로 한 번 되돌릴 수 있습니다. 계속할까요?')) {
-          e.target.value = '';
-          return;
-        }
-        /* v1.0.11 — 덮어쓰기 직전 현재 상태를 되돌리기용으로 보관(로컬 + IDB 별도 슬롯) */
+        askConfirm({
+          title: '백업으로 덮어쓸까요?',
+          desc: '복원 전 현재 기록은 [설정 → 데이터·백업 → 직전 복원 되돌리기]로 한 번 되돌릴 수 있습니다.',
+          summaryHtml: '<div class="ask-sum"><div class="ask-sum-row"><span>백업 파일</span><b>' + escEditHtml(_fileInfo) + '</b></div><div class="ask-sum-row"><span>현재 기록</span><b>' + escEditHtml(_curInfo) + '</b></div></div>',
+          warn: '현재 기록이 백업 파일 내용으로 바뀝니다.',
+          danger: true, okText: '덮어쓰고 복원',
+          onOk: function() {
+        /* v1.0.12 — 덮어쓰기 직전 현재 상태를 되돌리기용으로 보관(로컬 + IDB 별도 슬롯) */
         try { localStorage.setItem('setarc_app_v1_prev', JSON.stringify(buildBackupPayload())); } catch (ePrev) {}
         try { writeIdbBackupKey('pre_import'); } catch (ePrev2) {}
         /* v5.54 — 백업에 함께 담긴 유산소 보정 학습값(구버전 백업에는 없음) */
@@ -21833,6 +21971,8 @@ try { migrateV52CablePinWeights(state.routines, state.prefs); } catch (e) {}
         if (uiState.currentTab === 'body') renderBodyTab();
         applyAppLanguage();
         showToast('기존 기록(' + state.workouts.length + '건)과 루틴을 완벽하게 복원했습니다!');
+          }
+        });
       } else {
         showToast('올바른 RAKFIT 백업 파일이 아닙니다');
       }
@@ -21843,7 +21983,11 @@ try { migrateV52CablePinWeights(state.routines, state.prefs); } catch (e) {}
 }
 
 function resetFreshUserData() {
-  if (!confirm('모든 운동 기록과 체성분 기록, 유산소 보정 학습값을 비우고 신규 사용자 상태로 초기화할까요? (기본 4분할 루틴은 유지됩니다)')) return;
+  askConfirm({
+    title: '신규 사용자 상태로 초기화할까요?',
+    desc: '모든 운동 기록과 체성분 기록, 유산소 보정 학습값을 비웁니다. 기본 4분할 루틴은 유지됩니다. 되돌릴 수 없어요.',
+    danger: true, okText: '초기화',
+    onOk: function() {
   state.workouts = [];
   state.routines = JSON.parse(JSON.stringify(DEFAULT_ROUTINES));
   state.dailyLogs = {};
@@ -21864,6 +22008,8 @@ function resetFreshUserData() {
   syncSetupUI();
   showToast('신규 사용자 상태로 초기화되었습니다');
   openOnboardingTutorial(0);
+    }
+  });
 }
 
 let samplePickGender = 'M';
@@ -23956,15 +24102,674 @@ function initSheetDragGesture() {
   sheet.addEventListener('pointerup', function (e) { if (e.pointerType === 'mouse') end(); });
 }
 
-function openSheet(html) { document.getElementById('sheet-content').innerHTML = html; document.getElementById('sheet-bg').classList.add('open'); const _s0 = document.querySelector('#sheet-bg .sheet'); if (_s0) _s0.scrollTop = 0; startExerciseHeroAnim(); }
-function closeSheet() {
+function openSheet(html) {
+  const _bg = document.getElementById('sheet-bg');
+  _bg.classList.remove('tr-pick-open', 'cardio-pick-open');
+  document.getElementById('sheet-content').innerHTML = html;
+  _bg.classList.add('open');
+  syncSheetVvh();
+  pushSheetHistory();
+  const _s0 = document.querySelector('#sheet-bg .sheet'); if (_s0) _s0.scrollTop = 0;
+  startExerciseHeroAnim();
+}
+function closeSheet(fromPop) {
   stopExerciseHeroAnim();
   clearKbOpenIfNoField();
   /* v4.2 — 전체 운동 목록에서 연 미리보기는 닫으면 목록으로 돌아간다 */
   if (allExPreviewReturn) { allExPreviewReturn = false; openAllExercisesModal(true); return; }
-  document.getElementById('sheet-bg').classList.remove('open');
+  const _bg = document.getElementById('sheet-bg');
+  if (_bg) _bg.classList.remove('open', 'tr-pick-open', 'cardio-pick-open');
+  if (fromPop !== true) popSheetHistoryIfNeeded();
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const _ov = document.getElementById('ov-bg');
+  if (_ov && _ov.classList.contains('open')) { closeOverlaySheet(); return; }
+  closeSheet();
+});
+/* =========================================================================
+   RAKFIT 1.0.12 — 자체 UI 컴포넌트
+   1) 오버레이 시트(#ov-bg) · 공통 확인 시트 askConfirm
+   2) 날짜 달력 바텀시트 (6개 날짜 필드 공용)
+   3) 종목별 성장 · 1RM 종목 선택기 (트리거 + 하단 시트)
+   4) 유산소 종목 선택 시트 · 인라인 세그먼트(성별 · 단백질 · 루틴 순서)
+   ※ 저장 형식·localStorage 키·기존 콜백/값(id)은 그대로 유지한다.
+   ========================================================================= */
+let sheetHistDepth = 0;
+let sheetHistSuppress = false;
+function pushSheetHistory() {
+  if (sheetHistDepth > 0) { sheetHistDepth++; return; }
+  try { history.pushState({ rfSheet: true }, ''); sheetHistDepth = 1; } catch (e) { sheetHistDepth = 0; }
+}
+function popSheetHistoryIfNeeded() {
+  if (sheetHistDepth <= 0) return;
+  sheetHistDepth = 0;
+  sheetHistSuppress = true;
+  /* 비동기로 되돌린다: closeSheet 안에서 곧바로 history.back()을 부르면
+     같은 틱에 이어지는 openSheet·평가 호출과 경합한다 */
+  setTimeout(function() {
+    try { history.back(); } catch (e) { sheetHistSuppress = false; }
+  }, 0);
+}
+function syncSheetVvh() {
+  const bg = document.getElementById('sheet-bg');
+  if (!bg) return;
+  const h = (window.visualViewport && window.visualViewport.height) ? window.visualViewport.height : window.innerHeight;
+  bg.style.setProperty('--vvh', Math.round(h) + 'px');
+}
+window.addEventListener('resize', syncSheetVvh);
+if (window.visualViewport) { try { window.visualViewport.addEventListener('resize', syncSheetVvh); } catch (e) {} }
+window.addEventListener('popstate', function() {
+  if (sheetHistSuppress) { sheetHistSuppress = false; return; }
+  if (sheetHistDepth <= 0) return;
+  sheetHistDepth = 0;
+  const ov = document.getElementById('ov-bg');
+  if (ov && ov.classList.contains('open')) {
+    closeOverlaySheet(true);
+    const bg2 = document.getElementById('sheet-bg');
+    if (bg2 && bg2.classList.contains('open')) pushSheetHistory();
+    return;
+  }
+  const bg = document.getElementById('sheet-bg');
+  if (bg && bg.classList.contains('open')) closeSheet(true);
+});
+
+/* ---------- 오버레이 시트 (기존 바텀시트 위에 겹쳐 연다: 확인 · 날짜) ---------- */
+let ovState = { kind: '', onCancel: null, onOk: null, busy: false };
+function openOverlaySheet(html, kind) {
+  const c = document.getElementById('ov-content');
+  const bg = document.getElementById('ov-bg');
+  if (!c || !bg) return;
+  c.innerHTML = html;
+  bg.classList.remove('cal-pick-open');
+  bg.classList.add('open');
+  const s = bg.querySelector('.sheet'); if (s) s.scrollTop = 0;
+  ovState = { kind: kind || 'generic', onCancel: null, onOk: null, busy: false };
+  pushSheetHistory();
+  syncSheetVvh();
+}
+function closeOverlaySheet(fromPop) {
+  const bg = document.getElementById('ov-bg');
+  if (!bg) return;
+  if (!bg.classList.contains('open')) return;
+  bg.classList.remove('open', 'cal-pick-open');
+  const st = ovState;
+  ovState = { kind: '', onCancel: null, onOk: null, busy: false };
+  if (fromPop !== true) popSheetHistoryIfNeeded();
+  if (st && typeof st.onCancel === 'function') { try { st.onCancel(); } catch (e) {} }
+}
+function askConfirm(opts) {
+  opts = opts || {};
+  const danger = !!opts.danger;
+  const title = opts.title || '계속할까요?';
+  const desc = opts.desc || '';
+  const okText = opts.okText || '확인';
+  const cancelText = opts.cancelText || '취소';
+  const iconHtml = danger
+    ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3Z"/><line x1="12" y1="9" x2="12" y2="14"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>'
+    : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8"/><line x1="12" y1="16.6" x2="12.01" y2="16.6"/></svg>';
+  const html = '<div class="ask-box" role="alertdialog" aria-modal="true" aria-label="' + escEditHtml(title) + '">'
+    + '<div class="bulk-ask-head"><span class="bulk-ask-icon" aria-hidden="true">' + iconHtml + '</span><h3 class="bulk-ask-title">' + escEditHtml(title) + '</h3></div>'
+    + (desc ? '<p class="bulk-ask-sub">' + desc + '</p>' : '')
+    + (opts.summaryHtml || '')
+    + (opts.warn ? '<p class="ask-warn">' + opts.warn + '</p>' : '')
+    + '<div class="bulk-ask-actions">'
+    + '<button type="button" class="btn-out" id="ask-cancel" onclick="askResolve(false)">' + escEditHtml(cancelText) + '</button>'
+    + '<button type="button" class="' + (danger ? 'btn-danger' : 'btn-volt') + '" id="ask-ok" onclick="askResolve(true)">' + escEditHtml(okText) + '</button>'
+    + '</div></div>';
+  const onCancel = typeof opts.onCancel === 'function' ? opts.onCancel : null;
+  const onOk = typeof opts.onOk === 'function' ? opts.onOk : null;
+  openOverlaySheet(html, 'ask');
+  ovState.onCancel = onCancel;
+  ovState.onOk = onOk;
+  try { const b = document.getElementById('ask-cancel'); if (b) b.focus({ preventScroll: true }); } catch (e) {}
+}
+function askResolve(ok) {
+  if (ovState.busy) return;
+  const st = ovState;
+  if (!ok) { closeOverlaySheet(); return; }
+  if (typeof st.onOk !== 'function') { closeOverlaySheet(); return; }
+  ovState.busy = true;
+  const bg = document.getElementById('ov-bg');
+  if (bg) bg.classList.remove('open', 'cal-pick-open');
+  ovState = { kind: '', onCancel: null, onOk: null, busy: false };
+  popSheetHistoryIfNeeded();
+  try { st.onOk(); } catch (e) { setTimeout(function() { throw e; }, 0); }
+}
+
+/* ---------- 날짜 달력 바텀시트 (공용) ---------- */
+const DATE_FIELD_CFG = {
+  'live-date-input': { btn: 'live-date-btn', fmt: 'md' },
+  'ib-date':         { btn: 'ib-date-btn', fmt: 'ymd' },
+  'ibe-date':        { btn: 'ibe-date-btn', fmt: 'ymd' },
+  'ai-rep-start':    { btn: 'ai-rep-start-btn', fmt: 'ymd' },
+  'ai-rep-end':      { btn: 'ai-rep-end-btn', fmt: 'ymd', minField: 'ai-rep-start' },
+  'ib-ocr-date':     { btn: 'ib-ocr-date-btn', fmt: 'ymd' }
+};
+let datePickState = null;
+function dateFmtKor(iso, fmt) {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return '날짜 선택';
+  const d = parseDate(iso);
+  const wd = ['일','월','화','수','목','금','토'][d.getDay()];
+  if (fmt === 'md') return String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0') + ' (' + wd + ')';
+  return d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0') + ' (' + wd + ')';
+}
+function syncDateFieldUI(id) {
+  const cfg = DATE_FIELD_CFG[id]; if (!cfg) return '';
+  const h = document.getElementById(id); if (!h) return '';
+  const btn = document.getElementById(cfg.btn); if (!btn) return h.value || '';
+  const txt = btn.querySelector('.date-txt');
+  if (txt) txt.textContent = dateFmtKor(h.value || '', cfg.fmt);
+  if (id === 'live-date-input') {
+    const show = !!(activeSession && activeSession.date && activeSession.date !== todayISO());
+    btn.style.display = show ? 'inline-flex' : 'none';
+  }
+  return h.value || '';
+}
+function dateFieldAfterChange(id) {
+  if (id === 'live-date-input') {
+    if (activeSession) { activeSession.date = document.getElementById(id).value; try { saveActiveSession(); } catch (e) {} }
+    syncDateFieldUI(id);
+  } else if (id === 'ai-rep-start' || id === 'ai-rep-end') {
+    aiRepOnDateChange(id === 'ai-rep-start' ? 'start' : 'end');
+    syncDateFieldUI('ai-rep-start'); syncDateFieldUI('ai-rep-end');
+  } else if (id === 'ib-ocr-date') {
+    syncDateFieldUI(id);
+    try { ibOcrOnFieldChange(); } catch (e) {}
+  }
+}
+function openDatePickerSheet(fieldId) {
+  const h = document.getElementById(fieldId); if (!h) return;
+  const cfg = DATE_FIELD_CFG[fieldId] || {};
+  const today = todayISO();
+  let cur = (h.value && /^\d{4}-\d{2}-\d{2}$/.test(h.value)) ? h.value : today;
+  const minIso = cfg.minField ? (((document.getElementById(cfg.minField) || {}).value) || '') : '';
+  if (cur > today) cur = today;
+  if (minIso && cur < minIso) cur = minIso;
+  const d = parseDate(cur);
+  datePickState = { fieldId: fieldId, view: 'day', year: d.getFullYear(), month: d.getMonth(), sel: cur, maxIso: today, minIso: minIso };
+  openOverlaySheet('<div class="calp" id="calp" role="dialog" aria-modal="true" aria-label="날짜 선택"></div>', 'date');
+  document.getElementById('ov-bg').classList.add('cal-pick-open');
+  renderDatePickerSheet();
+}
+function calpMonthEnd(y, m) { return new Date(y, m + 1, 0).getDate(); }
+function calpMonthISO(y, m) { return y + '-' + String(m + 1).padStart(2, '0'); }
+function calpMonthDisabled(y, m) {
+  const st = datePickState; if (!st) return false;
+  const first = calpMonthISO(y, m) + '-01';
+  const last = calpMonthISO(y, m) + '-' + String(calpMonthEnd(y, m)).padStart(2, '0');
+  if (st.maxIso && first > st.maxIso) return true;
+  if (st.minIso && last < st.minIso) return true;
+  return false;
+}
+function renderDatePickerSheet() {
+  const st = datePickState; const root = document.getElementById('calp');
+  if (!st || !root) return;
+  const today = todayISO();
+  const WD = ['일','월','화','수','목','금','토'];
+  if (st.view === 'month') {
+    root.innerHTML = '<div class="calp-head"><button type="button" class="calp-nav" id="calp-yprev" onclick="calpYearStep(-1)" aria-label="이전 해"' + (calpYearDisabled(-1) ? ' disabled' : '') + '>‹</button>'
+      + '<button type="button" class="calp-title" id="calp-ytitle" onclick="calpSetView(\'day\')" aria-label="달력으로 돌아가기">' + st.year + '년</button>'
+      + '<button type="button" class="calp-nav" id="calp-ynext" onclick="calpYearStep(1)" aria-label="다음 해"' + (calpYearDisabled(1) ? ' disabled' : '') + '>›</button></div>'
+      + '<div class="calp-months" id="calp-months">' + Array.from({ length: 12 }, function(_, i) {
+          const dis = calpMonthDisabled(st.year, i);
+          return '<button type="button" class="calp-month' + (st.month === i ? ' active' : '') + '" data-m="' + i + '"' + (dis ? ' disabled' : '') + ' onclick="calpPickMonth(' + i + ')">' + (i + 1) + '월</button>';
+        }).join('') + '</div>'
+      + '<div class="calp-foot"><button type="button" class="btn-out" id="calp-today" onclick="calpToday()">오늘</button><button type="button" class="btn-out" id="calp-close" onclick="closeOverlaySheet()">닫기</button></div>';
+    return;
+  }
+  const firstDow = new Date(st.year, st.month, 1).getDay();
+  const daysInM = calpMonthEnd(st.year, st.month);
+  let cells = '';
+  for (let i = 0; i < firstDow; i++) cells += '<span class="calp-day is-empty"></span>';
+  for (let day = 1; day <= daysInM; day++) {
+    const iso = calpMonthISO(st.year, st.month) + '-' + String(day).padStart(2, '0');
+    const dis = (st.maxIso && iso > st.maxIso) || (st.minIso && iso < st.minIso);
+    const cls = 'calp-day' + (iso === today ? ' is-today' : '') + (iso === st.sel ? ' is-sel' : '');
+    cells += '<button type="button" class="' + cls + '" data-date="' + iso + '"' + (dis ? ' disabled' : '') + ' onclick="calpPickDay(\'' + iso + '\')" aria-label="' + iso + '" aria-pressed="' + (iso === st.sel ? 'true' : 'false') + '">' + day + '</button>';
+  }
+  const prevDis = calpMonthDisabled(st.month === 0 ? st.year - 1 : st.year, st.month === 0 ? 11 : st.month - 1);
+  const nextDis = calpMonthDisabled(st.month === 11 ? st.year + 1 : st.year, st.month === 11 ? 0 : st.month + 1);
+  root.innerHTML = '<div class="calp-head"><button type="button" class="calp-nav" id="calp-prev" onclick="calpMonthStep(-1)" aria-label="이전 달"' + (prevDis ? ' disabled' : '') + '>‹</button>'
+    + '<button type="button" class="calp-title" id="calp-title" onclick="calpSetView(\'month\')" aria-label="연월 선택">' + st.year + '년 ' + (st.month + 1) + '월</button>'
+    + '<button type="button" class="calp-nav" id="calp-next" onclick="calpMonthStep(1)" aria-label="다음 달"' + (nextDis ? ' disabled' : '') + '>›</button></div>'
+    + '<div class="calp-week">' + WD.map(function(w, i) { return '<span class="' + (i === 0 ? 'sun' : '') + '">' + w + '</span>'; }).join('') + '</div>'
+    + '<div class="calp-grid" id="calp-grid">' + cells + '</div>'
+    + '<div class="calp-foot"><button type="button" class="btn-out" id="calp-today" onclick="calpToday()">오늘</button><button type="button" class="btn-out" id="calp-close" onclick="closeOverlaySheet()">닫기</button></div>';
+}
+function calpYearDisabled(dir) {
+  const st = datePickState; if (!st) return false;
+  const ny = st.year + dir;
+  if (st.maxIso && ny + '-01-01' > st.maxIso) return true;
+  if (st.minIso && ny + '-12-31' < st.minIso) return true;
+  return false;
+}
+function calpYearStep(dir) {
+  const st = datePickState; if (!st || calpYearDisabled(dir)) return;
+  st.year += dir; renderDatePickerSheet();
+}
+function calpSetView(v) {
+  const st = datePickState; if (!st) return;
+  st.view = v === 'month' ? 'month' : 'day';
+  renderDatePickerSheet();
+}
+function calpMonthStep(dir) {
+  const st = datePickState; if (!st) return;
+  let y = st.year, m = st.month + dir;
+  if (m < 0) { m = 11; y--; } else if (m > 11) { m = 0; y++; }
+  if (calpMonthDisabled(y, m)) return;
+  st.year = y; st.month = m; renderDatePickerSheet();
+}
+function calpPickMonth(m) {
+  const st = datePickState; if (!st || calpMonthDisabled(st.year, m)) return;
+  st.month = m; st.view = 'day'; renderDatePickerSheet();
+}
+function calpToday() {
+  const st = datePickState; if (!st) return;
+  const t = todayISO();
+  if ((st.maxIso && t > st.maxIso) || (st.minIso && t < st.minIso)) { showToast('지금은 고를 수 없는 날짜입니다'); return; }
+  calpPickDay(t);
+}
+function calpPickDay(iso) {
+  const st = datePickState; if (!st) return;
+  const id = st.fieldId;
+  const h = document.getElementById(id); if (h) h.value = iso;
+  datePickState = null;
+  closeOverlaySheet();
+  syncDateFieldUI(id);
+  dateFieldAfterChange(id);
+}
+
+/* ---------- 종목별 성장 · 1RM 종목 선택기 ---------- */
+let trendSelEx = '';
+let trPickFilter = 'recorded';
+let trPickCat = '전체';
+let trPickSort = 'recent';
+let trPickQuery = '';
+let trPickSortOpen = false;
+const TRP_SORTS = [['recent', '최근순', '최근'], ['count', '횟수순', '횟수'], ['e1rm', '1RM순', '1RM'], ['name', '이름순', '이름']];
+function trpCats() {
+  const base = (typeof TREND_CATEGORIES !== 'undefined' && Array.isArray(TREND_CATEGORIES)) ? TREND_CATEGORIES : ['가슴', '등', '어깨', '하체', '팔', '복근 · 코어'];
+  return ['전체'].concat(base);
+}
+function getTrendAllNames() {
+  const s = new Set();
+  Object.keys(EXERCISE_DB || {}).forEach(function(k) { s.add(getCanonicalExName(k)); });
+  (state.workouts || []).forEach(function(w) {
+    (w.exercises || []).forEach(function(e) { if (e && e.name) s.add(getCanonicalExName(e.name)); });
+  });
+  return Array.from(s);
+}
+function getTrendExStats(name) {
+  const lookup = getRecordLookupNames(name);
+  const isAssist = isAssistedPullup(name);
+  let sessions = 0, lastDate = '', bestE1 = 0;
+  (state.workouts || []).forEach(function(w) {
+    const ex = (w.exercises || []).find(function(e) { return e && lookup.indexOf(e.name) >= 0; });
+    if (!ex) return;
+    const work = (ex.sets || []).filter(function(s) { return !s.warm; });
+    if (!work.length) return;
+    sessions++;
+    if (w.date && w.date > lastDate) lastDate = w.date;
+    work.forEach(function(s) {
+      const effW = isAssist ? getEffectivePullupLoad(name, s.w, w.weightKg) : (Number(s.w) || 0);
+      const e1 = epley1RM(effW, s.r, s.rir);
+      if (e1 > bestE1) bestE1 = e1;
+    });
+  });
+  return { name: name, sessions: sessions, lastDate: lastDate, bestE1: Math.round(bestE1 * 10) / 10, cat: getTrendCategory(name) };
+}
+function getTrendStatsMap(names) {
+  const map = {};
+  (names || getTrendAllNames()).forEach(function(n) { map[n] = getTrendExStats(n); });
+  return map;
+}
+function pickDefaultTrendEx() {
+  const names = getTrendAllNames();
+  let best = null;
+  names.forEach(function(n) {
+    const st = getTrendExStats(n);
+    if (!st.sessions) return;
+    if (!best || st.lastDate > best.lastDate
+      || (st.lastDate === best.lastDate && (st.sessions > best.sessions
+      || (st.sessions === best.sessions && st.bestE1 > best.bestE1)))) best = st;
+  });
+  if (best) return best.name;
+  if (names.indexOf('바벨 스쿼트') >= 0) return '바벨 스쿼트';
+  return names[0] || '';
+}
+function syncTrendExHidden() {
+  const h = document.getElementById('trend-ex-select');
+  if (h) h.value = trendSelEx || '';
+}
+function renderTrendExTrigger(name) {
+  const btn = document.getElementById('trend-ex-trigger');
+  if (!btn) return;
+  const nm = getCanonicalExName(name || '');
+  const st = nm ? getTrendExStats(nm) : null;
+  const cat = nm ? getTrendCategory(nm) : '';
+  let sub;
+  if (st && st.sessions > 0) {
+    sub = cat + ' · ' + (st.bestE1 > 0 ? ('최고 ' + Math.round(st.bestE1) + 'kg') : (st.sessions + '회 기록'));
+  } else {
+    sub = (cat ? cat + ' · ' : '') + '기록 없음';
+  }
+  btn.innerHTML = '<span class="tr-pick-thumb">' + (nm ? safeIllust(nm, 34) : '') + '</span>'
+    + '<span class="tr-trigger-main"><span class="tr-trigger-name">' + escEditHtml(nm || '종목 선택') + '</span><span class="tr-trigger-sub">' + escEditHtml(sub) + '</span></span>'
+    + '<svg class="tr-trigger-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>';
+  btn.setAttribute('aria-label', '종목별 성장 종목 선택: ' + (nm || '종목 선택'));
+}
+function trpChoseong(str) {
+  const cho = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+  let out = '';
+  for (const ch of String(str || '')) {
+    const c = ch.charCodeAt(0);
+    if (c >= 0xAC00 && c <= 0xD7A3) out += cho.charAt(Math.floor((c - 0xAC00) / 588));
+    else if (/[ㄱ-ㅎ]/.test(ch)) out += ch;
+    else if (/[a-zA-Z0-9]/.test(ch)) out += ch.toLowerCase();
+  }
+  return out;
+}
+function trpMatchQuery(st, q) {
+  const nq = String(q || '').trim().toLowerCase();
+  if (!nq) return true;
+  const info = getMuscleInfo(st.name) || {};
+  const prim = (info.primary || []).join(' ');
+  const sec = (info.secondary || []).join(' ');
+  let equip = '';
+  try { equip = (typeof getExerciseEquipLabelKor === 'function') ? (getExerciseEquipLabelKor(st.name) || '') : ''; } catch (e) {}
+  const hay = (st.name + ' ' + prim + ' ' + sec + ' ' + equip).toLowerCase();
+  if (hay.indexOf(nq) >= 0) return true;
+  const squeeze = nq.replace(/\s+/g, '');
+  if (/^[ㄱ-ㅎa-z0-9]+$/.test(squeeze) && trpChoseong(st.name).indexOf(trpChoseong(squeeze)) >= 0) return true;
+  return false;
+}
+function trendPickFilterCounts(names, stats) {
+  const counts = { '전체': 0 };
+  trpCats().slice(1).forEach(function(c) { counts[c] = 0; });
+  names.forEach(function(n) {
+    const st = stats[n];
+    if (st.sessions > 0) { counts['전체']++; counts[st.cat] = (counts[st.cat] || 0) + 1; }
+  });
+  return counts;
+}
+function trendPickerChipsHtml(stats) {
+  const names = getTrendAllNames();
+  const counts = trendPickFilterCounts(names, stats);
+  const recMode = trPickFilter === 'recorded';
+  return trpCats().map(function(c) {
+    const cnt = counts[c] || 0;
+    const dim = recMode && c !== '전체' && cnt === 0;
+    const label = (recMode && c !== '전체') ? (c + ' ' + cnt) : c;
+    return '<button type="button" class="trp-chip' + (trPickCat === c ? ' active' : '') + (dim ? ' is-dim' : '') + '" role="tab" aria-selected="' + (trPickCat === c ? 'true' : 'false') + '" data-cat="' + escEditHtml(c) + '"' + (dim ? ' disabled' : '') + ' onclick="setTrendPickCat(\'' + escJs(c) + '\')">' + escEditHtml(label) + '</button>';
+  }).join('');
+}
+function trendSortLabel(key, short) {
+  const hit = TRP_SORTS.find(function(s) { return s[0] === key; }) || TRP_SORTS[0];
+  return short ? hit[2] : hit[1];
+}
+function trendPickerTopHtml(stats, showToggle) {
+  const q = trPickQuery;
+  const sortOpenHtml = trPickSortOpen
+    ? '<div class="trp-sort-pop" id="trp-sort-pop" role="listbox" aria-label="정렬">'
+      + TRP_SORTS.map(function(s) {
+          return '<button type="button" class="trp-sort-opt' + (trPickSort === s[0] ? ' active' : '') + '" data-sort="' + s[0] + '" role="option" aria-selected="' + (trPickSort === s[0] ? 'true' : 'false') + '" onclick="setTrendPickSort(\'' + s[0] + '\')">' + s[1] + '</button>';
+        }).join('') + '</div>'
+    : '';
+  return '<div class="trp-chips" id="trp-chips" role="tablist" aria-label="부위 필터">' + trendPickerChipsHtml(stats) + '</div>'
+    + '<div class="trp-ctl-row">'
+    + (showToggle
+      ? '<div class="trp-seg" role="tablist" aria-label="기록 필터">'
+        + '<button type="button" class="trp-seg-b' + (trPickFilter === 'recorded' ? ' active' : '') + '" id="trp-f-rec" role="tab" aria-selected="' + (trPickFilter === 'recorded' ? 'true' : 'false') + '" onclick="setTrendPickFilter(\'recorded\')">기록 있음</button>'
+        + '<button type="button" class="trp-seg-b' + (trPickFilter === 'all' ? ' active' : '') + '" id="trp-f-all" role="tab" aria-selected="' + (trPickFilter === 'all' ? 'true' : 'false') + '" onclick="setTrendPickFilter(\'all\')">전체</button>'
+        + '</div>'
+      : '<span class="cap" style="font-weight:700;color:var(--ink-2);">전체 종목</span>')
+    + '<button type="button" id="trp-sort-btn" class="trp-sort-btn" aria-haspopup="listbox" aria-expanded="' + (trPickSortOpen ? 'true' : 'false') + '" onclick="toggleTrendSortPop()">' + trendSortLabel(trPickSort, true) + ' ▾</button>'
+    + '</div>'
+    + sortOpenHtml
+    + ((!showToggle) ? '<div class="trp-hint" id="trp-hint">운동을 기록하면 여기서 성장 추이를 볼 수 있어요</div>' : '');
+}
+function trendPickerSheetHtml() {
+  const names = getTrendAllNames();
+  const stats = getTrendStatsMap(names);
+  const recCount = names.filter(function(n) { return stats[n].sessions > 0; }).length;
+  const showToggle = recCount > 0;
+  return '<div class="trp" role="dialog" aria-modal="true" aria-label="종목별 성장 종목 선택">'
+    + '<div class="trp-top" id="trp-top">'
+    + '<div class="trp-search-wrap"><input id="trp-q" class="trp-search" type="text" autocomplete="off" inputmode="search" placeholder="종목 검색 (예: 스쿼트, ㅂㅂㅅㅋ)" value="' + escEditHtml(trPickQuery) + '" oninput="onTrendPickerInput(this.value)" aria-label="종목 검색" />'
+    + '<button type="button" id="trp-clear" class="trp-search-clear' + (trPickQuery ? ' show' : '') + '" onclick="clearTrendPickerQuery()" aria-label="검색어 지우기">✕</button></div>'
+    + '<div id="trp-cta">' + trendPickerTopHtml(stats, showToggle) + '</div>'
+    + '</div>'
+    + '<div class="trp-list" id="trp-list" role="listbox" aria-label="종목 목록" onclick="onTrendPickerListTap()"></div>'
+    + '</div>';
+}
+function openTrendPickerSheet() {
+  const names = getTrendAllNames();
+  const stats = getTrendStatsMap(names);
+  const recCount = names.filter(function(n) { return stats[n].sessions > 0; }).length;
+  trPickFilter = recCount > 0 ? 'recorded' : 'all';
+  trPickCat = '전체';
+  trPickSort = 'recent';
+  trPickQuery = '';
+  trPickSortOpen = false;
+  openSheet(trendPickerSheetHtml());
+  document.getElementById('sheet-bg').classList.add('tr-pick-open');
+  renderTrendPickerList();
+}
+function trendPickerStatsAndToggle() {
+  const names = getTrendAllNames();
+  const stats = getTrendStatsMap(names);
+  const showToggle = names.some(function(n) { return stats[n].sessions > 0; });
+  return { names: names, stats: stats, showToggle: showToggle };
+}
+function refreshTrendPickerTop() {
+  const ctx = trendPickerStatsAndToggle();
+  const cta = document.getElementById('trp-cta');
+  if (cta) cta.innerHTML = trendPickerTopHtml(ctx.stats, ctx.showToggle);
+}
+function renderTrendPickerList() {
+  const el = document.getElementById('trp-list');
+  if (!el) return;
+  const ctx = trendPickerStatsAndToggle();
+  const stats = ctx.stats;
+  const q = trPickQuery.trim();
+  let list = ctx.names.filter(function(n) {
+    const st = stats[n];
+    if (trPickFilter === 'recorded' && !st.sessions) return false;
+    if (trPickCat !== '전체' && st.cat !== trPickCat) return false;
+    return trpMatchQuery(st, q);
+  });
+  const cmpName = function(a, b) { return a.localeCompare(b, 'ko'); };
+  const sorters = {
+    recent: function(a, b) { return String(stats[b].lastDate || '').localeCompare(String(stats[a].lastDate || '')) || (stats[b].sessions - stats[a].sessions) || (stats[b].bestE1 - stats[a].bestE1) || cmpName(a, b); },
+    count: function(a, b) { return (stats[b].sessions - stats[a].sessions) || String(stats[b].lastDate || '').localeCompare(String(stats[a].lastDate || '')) || cmpName(a, b); },
+    e1rm: function(a, b) { return (stats[b].bestE1 - stats[a].bestE1) || (stats[b].sessions - stats[a].sessions) || cmpName(a, b); },
+    name: cmpName
+  };
+  const sorter = sorters[trPickSort] || sorters.recent;
+  if (trPickFilter === 'all') {
+    list.sort(function(a, b) {
+      const ra = stats[a].sessions > 0 ? 1 : 0, rb = stats[b].sessions > 0 ? 1 : 0;
+      if (ra !== rb) return rb - ra;
+      if (ra) return sorter(a, b);
+      return cmpName(a, b);
+    });
+  } else {
+    list.sort(sorter);
+  }
+  const favAllowed = trPickFilter === 'recorded' && !q && trPickCat === '전체';
+  let favNames = [];
+  if (favAllowed) {
+    favNames = list.filter(function(n) { return (typeof isFavoriteExercise === 'function') && isFavoriteExercise(n); }).slice(0, 5);
+  }
+  const mainList = favNames.length ? list.filter(function(n) { return favNames.indexOf(n) < 0; }) : list;
+  if (!list.length) {
+    const recMode = trPickFilter === 'recorded';
+    el.innerHTML = '<div class="trp-empty"><div class="trp-empty-t">' + (q ? ('‘' + escEditHtml(q) + '’에 맞는 종목이 없어요') : '조건에 맞는 종목이 없어요') + '</div>'
+      + '<div class="trp-empty-s">' + (recMode ? '기록 있는 종목에 없으면 전체 종목에서 찾아보세요' : '검색어나 부위 필터를 바꿔 보세요') + '</div>'
+      + (recMode ? '<button type="button" class="btn-out" id="trp-see-all" onclick="trendPickSeeAll()">전체에서 찾아보기</button>' : '')
+      + ((q || trPickCat !== '전체') ? '<button type="button" class="btn-out" id="trp-reset" onclick="resetTrendPickFilters()">필터 초기화</button>' : '')
+      + '</div>';
+    return;
+  }
+  const rowHtml = function(n) {
+    const st = stats[n];
+    const meta = st.sessions > 0
+      ? (st.cat + ' · ' + st.sessions + '회' + (st.bestE1 > 0 ? (' · 최고 ' + Math.round(st.bestE1) + 'kg') : ''))
+      : (st.cat + ' · 기록 없음');
+    const sel = n === trendSelEx;
+    return '<button type="button" class="trp-row' + (sel ? ' is-sel' : '') + '" role="option" aria-selected="' + (sel ? 'true' : 'false') + '" data-ex="' + escEditHtml(n) + '" onclick="pickTrendExercise(\'' + escJs(n) + '\')">'
+      + '<span class="ex-thumb-sm">' + safeIllust(n, 44) + '</span>'
+      + '<span class="trp-row-main"><span class="trp-row-name" style="display:block;">' + escEditHtml(n) + '</span><span class="trp-row-meta" style="display:block;">' + escEditHtml(meta) + '</span></span>'
+      + (sel ? '<svg class="trp-row-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>' : '')
+      + '</button>';
+  };
+  let html = '';
+  if (favNames.length) html += '<div class="trp-sec">★ 즐겨찾기</div>' + favNames.map(rowHtml).join('');
+  html += mainList.map(rowHtml).join('');
+  el.innerHTML = html;
+  el.scrollTop = 0;
+}
+function onTrendPickerListTap() {
+  if (!trPickSortOpen) return;
+  trPickSortOpen = false;
+  refreshTrendPickerTop();
+}
+function onTrendPickerInput(v) {
+  trPickQuery = String(v || '');
+  const c = document.getElementById('trp-clear');
+  if (c) c.classList.toggle('show', !!trPickQuery);
+  renderTrendPickerList();
+}
+function clearTrendPickerQuery() {
+  trPickQuery = '';
+  const q = document.getElementById('trp-q'); if (q) { q.value = ''; try { q.focus(); } catch (e) {} }
+  const c = document.getElementById('trp-clear'); if (c) c.classList.remove('show');
+  renderTrendPickerList();
+}
+function setTrendPickFilter(f) {
+  trPickFilter = (f === 'all') ? 'all' : 'recorded';
+  if (trPickFilter === 'recorded') {
+    const ctx = trendPickerStatsAndToggle();
+    const counts = trendPickFilterCounts(ctx.names, ctx.stats);
+    if (trPickCat !== '전체' && !(counts[trPickCat] > 0)) trPickCat = '전체';
+  }
+  refreshTrendPickerTop();
+  renderTrendPickerList();
+}
+function setTrendPickCat(c) {
+  trPickCat = c || '전체';
+  refreshTrendPickerTop();
+  renderTrendPickerList();
+}
+function toggleTrendSortPop() {
+  trPickSortOpen = !trPickSortOpen;
+  refreshTrendPickerTop();
+}
+function setTrendPickSort(s) {
+  trPickSort = s || 'recent';
+  trPickSortOpen = false;
+  refreshTrendPickerTop();
+  renderTrendPickerList();
+}
+function trendPickSeeAll() {
+  trPickFilter = 'all';
+  refreshTrendPickerTop();
+  renderTrendPickerList();
+}
+function resetTrendPickFilters() {
+  trPickQuery = '';
+  trPickCat = '전체';
+  trPickSortOpen = false;
+  const q = document.getElementById('trp-q'); if (q) q.value = '';
+  const c = document.getElementById('trp-clear'); if (c) c.classList.remove('show');
+  refreshTrendPickerTop();
+  renderTrendPickerList();
+}
+function pickTrendExercise(name) {
+  if (!name) return;
+  trendSelEx = getCanonicalExName(name);
+  syncTrendExHidden();
+  closeSheet();
+  renderTrendChart();
+}
+
+/* ---------- 유산소 종목 선택 시트 ---------- */
+let cardioPickQuery = '';
+function openCardioPickSheet() {
+  if (!activeSession) return;
+  const curName = activeSession.cardioName || '트레드밀 (런닝머신) 경사 걷기';
+  const all = Object.keys(CARDIO_DB);
+  cardioPickQuery = '';
+  const listHtml = function(q) {
+    const qq = String(q || '').trim().toLowerCase();
+    const cats = ['런닝머신', '야외 유산소', '머신 · 사이클'];
+    let count = 0;
+    const body = cats.map(function(cat) {
+      const items = all.filter(function(n) { return CARDIO_DB[n].cat === cat && (!qq || n.toLowerCase().indexOf(qq) >= 0); });
+      if (!items.length) return '';
+      count += items.length;
+      return '<div class="trp-sec">' + escEditHtml(cat) + '</div>' + items.map(function(n) {
+        const sel = n === curName;
+        return '<button type="button" class="trp-row' + (sel ? ' is-sel' : '') + '" role="option" aria-selected="' + (sel ? 'true' : 'false') + '" data-cardio="' + escEditHtml(n) + '" onclick="pickCardioExercise(\'' + escJs(n) + '\')">'
+          + '<span class="trp-row-main"><span class="trp-row-name" style="display:block;">' + escEditHtml(n) + '</span></span>'
+          + (sel ? '<svg class="trp-row-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>' : '')
+          + '</button>';
+      }).join('');
+    }).join('');
+    return count ? body : '<div class="trp-empty"><div class="trp-empty-t">검색 결과가 없어요</div><div class="trp-empty-s">다른 이름으로 검색해 보세요</div></div>';
+  };
+  window.__cardioPickListHtml = listHtml;
+  openSheet('<div class="trp" role="dialog" aria-modal="true" aria-label="유산소 종목 선택">'
+    + '<div class="trp-top"><h3 style="margin:0;font-size:19.8px;font-weight:700;">유산소 종목</h3>'
+    + (all.length > 15 ? '<div class="trp-search-wrap"><input id="crd-q" class="trp-search" type="text" autocomplete="off" placeholder="유산소 종목 검색" oninput="onCardioPickInput(this.value)" aria-label="유산소 종목 검색" /></div>' : '')
+    + '</div>'
+    + '<div class="trp-list" id="crd-list" role="listbox" aria-label="유산소 종목 목록">' + listHtml('') + '</div>'
+    + '<button type="button" class="btn-out" onclick="closeSheet()">닫기</button>'
+    + '</div>');
+  document.getElementById('sheet-bg').classList.add('tr-pick-open');
+  syncSheetVvh();
+}
+function onCardioPickInput(v) {
+  cardioPickQuery = String(v || '');
+  const el = document.getElementById('crd-list');
+  if (el && typeof window.__cardioPickListHtml === 'function') { el.innerHTML = window.__cardioPickListHtml(cardioPickQuery); el.scrollTop = 0; }
+}
+function pickCardioExercise(name) {
+  if (!name) return;
+  closeSheet();
+  selectCardioExercise(name);
+}
+
+/* ---------- 인라인 세그먼트: 성별 · 단백질 기준 · 루틴 순서 ---------- */
+function syncIbGenderSeg() {
+  const el = document.getElementById('ib-gender'); if (!el) return;
+  const v = el.value === 'F' ? 'F' : 'M';
+  document.querySelectorAll('#ib-gender-seg .seg-b').forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-val') === v); });
+}
+function setIbGenderSeg(v) {
+  const el = document.getElementById('ib-gender'); if (!el) return;
+  el.value = v === 'F' ? 'F' : 'M';
+  syncIbGenderSeg();
+  previewInbodyCalc();
+}
+function syncIbActSeg() {
+  const el = document.getElementById('ib-act'); if (!el) return;
+  document.querySelectorAll('#ib-act-seg .seg-b').forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-val') === el.value); });
+}
+function setIbActSeg(v) {
+  const el = document.getElementById('ib-act'); if (!el) return;
+  el.value = v || '1.6';
+  syncIbActSeg();
+  onProteinFactorChange();
+}
+function setEditRtOrder(n) {
+  if (!editRtDraft) return;
+  editRtDraft._dayNo = Number(n) || 1;
+  const h = document.getElementById('ed-rt-order'); if (h) h.value = String(editRtDraft._dayNo);
+  document.querySelectorAll('#ed-rt-order-seg .seg-b').forEach(function(b) { b.classList.toggle('active', Number(b.getAttribute('data-val')) === editRtDraft._dayNo); });
+}
+
 
 function openGuideSheet() {
   const guideMap = getMuscleGuideMap();
@@ -25830,7 +26635,7 @@ function buildWidgetSummary() {
   const _wkGoal = Math.max(0, (state.routines || []).length);
   const weekLine = '이번 주 ' + (cap.weekCount || 0) + (_wkGoal > 0 ? '/' + _wkGoal : '') + '회';
   const payload = {
-    v: 578,
+    v: 579,
     date: todayISO(),
     stamp: Date.now(),
     dark: !(state && state.prefs && state.prefs.theme === 'light'),
@@ -25965,7 +26770,7 @@ function initWidgetBridge() {
 
 
 /* =====================================================================
-   RAKFIT 1.0.11 (락핏) — ① 근거 논문 23편 ② 기구 세팅·흔한 실수 8종
+   RAKFIT 1.0.12 (락핏) — ① 근거 논문 23편 ② 기구 세팅·흔한 실수 8종
    ③ 한 줄 식단(단백질 끼니 자동 배분) ④ 4탭 라벨·테마 보조
    ===================================================================== */
 const EVIDENCE_DATA = {"entries": {"schoenfeld2017vol": {"id": "schoenfeld2017vol", "authors": "Schoenfeld BJ 외", "year": 2017, "journal": "Journal of Sports Sciences", "cite": "J Sports Sci 2017;35(11):1073-1082", "pmid": "27433992", "doi": "10.1080/02640414.2016.1210197", "title": "Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis", "scale": "메타회귀 · 15개 연구, 34개 그룹", "takeaway": "주간 세트가 1세트 늘 때마다 근비대가 조금씩 더 늘어요", "detail": "고볼륨군이 저볼륨군보다 근비대 이득이 3.9% 더 컸어요(점진적 용량-반응).", "tags": ["goal:hypertrophy", "var:volume"], "url": "https://pubmed.ncbi.nlm.nih.gov/27433992/", "type": "meta"}, "schoenfeld2019vol": {"id": "schoenfeld2019vol", "authors": "Schoenfeld BJ 외", "year": 2019, "journal": "Medicine & Science in Sports & Exercise", "cite": "Med Sci Sports Exerc 2019;51(1):94-103", "pmid": "30153194", "doi": "10.1249/MSS.0000000000001764", "title": "Resistance Training Volume Enhances Muscle Hypertrophy but Not Strength in Trained Men", "scale": "RCT · 훈련자 34명, 8주", "takeaway": "훈련자도 주간 세트를 늘리면 근비대가 더 커져요(근력은 차이 없음)", "detail": "종목당 1·3·5세트 비교 — 3·5세트군이 1세트군보다 근비대 ↑, 근력·지구력은 세 군 비슷.", "tags": ["goal:hypertrophy", "var:volume"], "url": "https://pubmed.ncbi.nlm.nih.gov/30153194/", "type": "rct"}, "schoenfeld2017load": {"id": "schoenfeld2017load", "authors": "Schoenfeld BJ 외", "year": 2017, "journal": "Journal of Strength and Conditioning Research", "cite": "J Strength Cond Res 2017;31(12):3508-3523", "pmid": "28834797", "doi": "10.1519/JSC.0000000000002200", "title": "Strength and Hypertrophy Adaptations Between Low- vs. High-Load Resistance Training: A Systematic Review and Meta-analysis", "scale": "메타분석 · 21개 연구", "takeaway": "근력은 무거운 부하, 근비대는 가벼워도 무거워도 비슷해요", "detail": "모두 실패까지 수행한 조건 — 1RM 근력은 >60% 1RM 고부하가 우세, 근비대는 부하 차이 없음.", "tags": ["goal:strength", "goal:hypertrophy", "var:reps"], "url": "https://pubmed.ncbi.nlm.nih.gov/28834797/", "type": "meta"}, "lopez2021": {"id": "lopez2021", "authors": "Lopez P 외", "year": 2021, "journal": "Medicine & Science in Sports & Exercise", "cite": "Med Sci Sports Exerc 2021;53(6):1206-1216", "pmid": "33433148", "doi": "10.1249/MSS.0000000000002585", "title": "Resistance Training Load Effects on Muscle Hypertrophy and Strength Gain: Systematic Review and Network Meta-analysis", "scale": "네트워크 메타분석 · 28개 연구, 747명", "takeaway": "근비대는 반복수 범위 무관, 근력은 고·중부하가 우세해요", "detail": "저부하(>15RM)·중부하(9~15RM)·고부하(≤8RM) 모두 실패까지 — 근력은 고·중부하 > 저부하.", "tags": ["goal:strength", "goal:hypertrophy", "var:reps"], "url": "https://pubmed.ncbi.nlm.nih.gov/33433148/", "type": "meta"}, "schoenfeld2021": {"id": "schoenfeld2021", "authors": "Schoenfeld BJ 외", "year": 2021, "journal": "Sports (Basel)", "cite": "Sports 2021;9(2):32", "pmid": "33671664", "doi": "10.3390/sports9020032", "title": "Loading Recommendations for Muscle Strength, Hypertrophy, and Local Endurance: A Re-Examination of the Repetition Continuum", "scale": "리뷰", "takeaway": "‘8~12회가 근비대’ 공식은 좁아요 — 넓은 반복수 범위가 다 통해요", "detail": "반복수-부하 연속체 재검토: 목적에 따라 부하를 고르되, 근비대는 다양한 범위에서 가능.", "tags": ["var:reps", "goal:hypertrophy"], "url": "https://pubmed.ncbi.nlm.nih.gov/33671664/", "type": "review"}, "refalo2023": {"id": "refalo2023", "authors": "Refalo MC 외", "year": 2023, "journal": "Sports Medicine", "cite": "Sports Med 2023;53(3):649-665", "pmid": "36334240", "doi": "10.1007/s40279-022-01784-y", "title": "Influence of Resistance Training Proximity-to-Failure on Skeletal Muscle Hypertrophy: A Systematic Review with Meta-analysis", "scale": "메타분석 · 15개 연구", "takeaway": "완전 실패까지 안 해도 근비대는 비슷해요(1~3개 남겨도 OK)", "detail": "순간 실패 vs 비실패 근비대 차이 없음(ES 0.12, p=0.343); 세트 실패를 넓게 잡으면 아주 작은 이득(ES 0.19).", "tags": ["goal:hypertrophy", "var:rir"], "url": "https://pubmed.ncbi.nlm.nih.gov/36334240/", "type": "meta"}, "zourdos2016": {"id": "zourdos2016", "authors": "Zourdos MC 외", "year": 2016, "journal": "Journal of Strength and Conditioning Research", "cite": "J Strength Cond Res 2016;30(1):267-275", "pmid": "26049792", "doi": "10.1519/JSC.0000000000001049", "title": "Novel Resistance Training-Specific Rating of Perceived Exertion Scale Measuring Repetitions in Reserve", "scale": "척도 개발·검증", "takeaway": "RIR(남은 반복 수)로 세트 강도를 일정하게 기록해요", "detail": "RPE 대신 “몇 개 남았나(RIR)”로 세트 종료 지점을 표준화하는 척도를 제안·검증.", "tags": ["var:rir"], "url": "https://pubmed.ncbi.nlm.nih.gov/26049792/", "type": "trial"}, "singer2024": {"id": "singer2024", "authors": "Singer A 외", "year": 2024, "journal": "Frontiers in Sports and Active Living", "cite": "Front Sports Act Living 2024;6:1429789", "pmid": "39205815", "doi": "10.3389/fspor.2024.1429789", "title": "Give it a rest: a systematic review with Bayesian meta-analysis on the effect of inter-set rest interval duration on muscle hypertrophy", "scale": "베이지안 메타분석 · 9개 연구, 19개 측정", "takeaway": "휴식은 60초 넘게, 90초 이상이면 더 늘려도 차이가 작아요", "detail": "짧은 휴식보다 긴 휴식이 근비대에 약간 유리; 90초 초과의 추가 이득은 불확실. 실패 여부와 상호작용 없음.", "tags": ["goal:hypertrophy", "var:rest"], "url": "https://pubmed.ncbi.nlm.nih.gov/39205815/", "type": "meta"}, "schoenfeld2016": {"id": "schoenfeld2016", "authors": "Schoenfeld BJ 외", "year": 2016, "journal": "Journal of Strength and Conditioning Research", "cite": "J Strength Cond Res 2016;30(7):1805-1812", "pmid": "26605807", "doi": "10.1519/JSC.0000000000001272", "title": "Longer Interset Rest Periods Enhance Muscle Strength and Hypertrophy in Resistance-Trained Men", "scale": "RCT · 훈련자 21명, 8주", "takeaway": "3분 휴식이 1분보다 근력·대퇴 근비대가 더 컸어요", "detail": "8~12RM 3세트·7종목 — 3분 휴식군이 1분군보다 1RM 벤치·스쿼트와 대퇴 전면 두께에서 우세.", "tags": ["goal:strength", "goal:hypertrophy", "var:rest"], "url": "https://pubmed.ncbi.nlm.nih.gov/26605807/", "type": "rct"}, "grgic2018": {"id": "grgic2018", "authors": "Grgic J 외", "year": 2018, "journal": "Sports Medicine", "cite": "Sports Med 2018;48(1):137-151", "pmid": "28933024", "doi": "10.1007/s40279-017-0788-x", "title": "Effects of Rest Interval Duration in Resistance Training on Measures of Muscular Strength: A Systematic Review", "scale": "체계적 리뷰 · 23개 연구, 491명", "takeaway": "근력 목표면 2분 이상 휴식, 입문자는 60~120초면 충분해요", "detail": "훈련 경험자는 >2분, 비훈련자는 60~120초 휴식이 근력 최대화에 충분; 60초 미만도 근력은 늘어요.", "tags": ["goal:strength", "var:rest"], "url": "https://pubmed.ncbi.nlm.nih.gov/28933024/", "type": "review"}, "schoenfeld2019freq": {"id": "schoenfeld2019freq", "authors": "Schoenfeld BJ 외", "year": 2019, "journal": "Journal of Sports Sciences", "cite": "J Sports Sci 2019;37(11):1286-1295", "pmid": "30558493", "doi": "10.1080/02640414.2018.1555906", "title": "How many times per week should a muscle be trained to maximize muscle hypertrophy? A systematic review and meta-analysis of studies examining the effects of resistance training frequency", "scale": "메타분석 · 25개 연구", "takeaway": "주간 세트만 같으면 주 몇 번 나눠도 근비대는 비슷해요", "detail": "볼륨을 맞춘 비교에서 빈도 차이 없음 — 빈도보다 총 볼륨이 중요.", "tags": ["goal:hypertrophy", "var:frequency", "var:volume"], "url": "https://pubmed.ncbi.nlm.nih.gov/30558493/", "type": "meta"}, "morton2018": {"id": "morton2018", "authors": "Morton RW 외", "year": 2018, "journal": "British Journal of Sports Medicine", "cite": "Br J Sports Med 2018;52(6):376-384", "pmid": "28698222", "doi": "10.1136/bjsports-2017-097608", "title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults", "scale": "메타분석·메타회귀 · 49개 연구, 1,863명", "takeaway": "근량 기준 · 하루 1.62 g/kg 넘기면 추가 이득이 작아요(감량기 예외)", "detail": "보충제가 근량·근력 증가; 총 섭취 1.62 g/kg/일에서 FFM 추가 이득이 멈춤(상한 95% CI ~2.2). 열량 제한 중에는 더 높은 섭취가 필요(Helms 2014).", "tags": ["var:protein", "goal:hypertrophy"], "url": "https://pubmed.ncbi.nlm.nih.gov/28698222/", "type": "meta"}, "helms2014cr": {"id": "helms2014cr", "authors": "Helms ER 외", "year": 2014, "journal": "International Journal of Sport Nutrition and Exercise Metabolism", "cite": "Int J Sport Nutr Exerc Metab 2014;24(2):127-138", "pmid": "24092765", "doi": "10.1123/ijsnem.2013-0054", "title": "A systematic review of dietary protein during caloric restriction in resistance trained lean athletes: a case for higher intakes", "scale": "체계적 리뷰 · 6개 연구, 13개 그룹", "takeaway": "감량 중 근손실을 막으려면 제지방 1kg당 2.3~3.1g 단백질이에요", "detail": "열량 제한이 심할수록·마를수록 권장량 ↑; 체지방률 낮은 선수에게 2.5~2.6 g/kg(체중) 사례.", "tags": ["var:protein", "goal:fatloss"], "url": "https://pubmed.ncbi.nlm.nih.gov/24092765/", "type": "review"}, "jaeger2017": {"id": "jaeger2017", "authors": "Jäger R 외", "year": 2017, "journal": "Journal of the International Society of Sports Nutrition", "cite": "J Int Soc Sports Nutr 2017;14:20", "pmid": "28642676", "doi": "10.1186/s12970-017-0177-8", "title": "International Society of Sports Nutrition Position Stand: protein and exercise", "scale": "ISSN 공식 입장문", "takeaway": "운동하는 사람은 하루 1.4~2.0 g/kg 단백질이면 충분해요", "detail": "ISSN 포지션 스탠드: 대부분의 운동 수행자에게 일일 1.4~2.0 g/kg/d가 충분(체중 기준).", "tags": ["var:protein"], "url": "https://pubmed.ncbi.nlm.nih.gov/28642676/", "type": "position"}, "schoenfeld2018meal": {"id": "schoenfeld2018meal", "authors": "Schoenfeld BJ, Aragon AA", "year": 2018, "journal": "Journal of the International Society of Sports Nutrition", "cite": "J Int Soc Sports Nutr 2018;15:10", "pmid": "29497353", "doi": "10.1186/s12970-018-0215-1", "title": "How much protein can the body use in a single meal for muscle-building? Implications for daily protein distribution", "scale": "리뷰", "takeaway": "한 끼 0.4 g/kg × 4끼면 하루 1.6 g/kg을 고르게 채워요", "detail": "최소 4끼로 0.4 g/kg/끼; 2.2 g/kg/일까지는 0.55 g/kg/끼가 최대.", "tags": ["var:protein", "var:meals"], "url": "https://pubmed.ncbi.nlm.nih.gov/29497353/", "type": "review"}, "bellicha2021": {"id": "bellicha2021", "authors": "Bellicha A 외", "year": 2021, "journal": "Obesity Reviews", "cite": "Obes Rev 2021;22(S4):e13256", "pmid": "33955140", "doi": "10.1111/obr.13256", "title": "Effect of exercise training on weight loss, body composition changes, and weight maintenance in adults with overweight or obesity: An overview of 12 systematic reviews and 149 studies", "scale": "개요 · 12개 리뷰, 149개 연구", "takeaway": "운동은 체중을 1.5~3.5kg 줄이고, 저항운동은 제지방 손실을 막아요", "detail": "운동으로 체중 감량 MD −1.5~−3.5kg·지방 −1.3~−2.6kg; 저항운동은 감량 중 제지방 손실을 0.8kg 줄임.", "tags": ["goal:fatloss", "goal:fitness"], "url": "https://pubmed.ncbi.nlm.nih.gov/33955140/", "type": "review"}, "donnelly2009": {"id": "donnelly2009", "authors": "Donnelly JE 외 (ACSM)", "year": 2009, "journal": "Medicine & Science in Sports & Exercise", "cite": "Med Sci Sports Exerc 2009;41(2):459-471", "pmid": "19127177", "doi": "10.1249/MSS.0b013e3181949333", "title": "American College of Sports Medicine Position Stand. Appropriate physical activity intervention strategies for weight loss and prevention of weight regain for adults", "scale": "ACSM 공식 입장문", "takeaway": "체중 감량엔 주 150~250분 활동, 250분을 넘어야 감량이 커져요", "detail": "중강도 주 150~250분은 체중 유지·소폭 감량; >250분에서 임상적 감량; 저항운동은 제지방 유지·건강 위험 감소.", "tags": ["goal:fatloss", "goal:fitness"], "url": "https://pubmed.ncbi.nlm.nih.gov/19127177/", "type": "position"}, "wewege2017": {"id": "wewege2017", "authors": "Wewege M 외", "year": 2017, "journal": "Obesity Reviews", "cite": "Obes Rev 2017;18(6):635-646", "pmid": "28401638", "doi": "10.1111/obr.12532", "title": "The effects of high-intensity interval training vs. moderate-intensity continuous training on body composition in overweight and obese adults: a systematic review and meta-analysis", "scale": "메타분석 · 13개 연구", "takeaway": "HIIT와 중강도 유산소의 체지방 감소 효과는 비슷해요", "detail": "HIIT·MICT 모두 체지방·허리둘레 감소, 차이 없음(HIIT는 시간 ~40% 절약). 달리기에서 효과 큼.", "tags": ["goal:fatloss", "goal:fitness"], "url": "https://pubmed.ncbi.nlm.nih.gov/28401638/", "type": "meta"}, "maffetone2020": {"id": "maffetone2020", "authors": "Maffetone P, Laursen PB", "year": 2020, "journal": "Frontiers in Physiology", "cite": "Front Physiol 2020;11:296", "pmid": "32300310", "doi": "10.3389/fphys.2020.00296", "title": "Maximum Aerobic Function: Clinical Relevance, Physiological Underpinnings, and Practical Application", "scale": "리뷰 (MAF 180 공식)", "takeaway": "MAF 180(180−나이)은 최대 지방산화 심박을 노리는 저강도 기준이에요", "detail": "MAF HR·180 공식의 임상 배경 정리; 자가 적용 가능하지만 과학적 검증은 더 필요하다고 저자들은 말해요.", "tags": ["goal:fitness", "var:zone2"], "url": "https://pubmed.ncbi.nlm.nih.gov/32300310/", "type": "review"}, "achten2002": {"id": "achten2002", "authors": "Achten J 외", "year": 2002, "journal": "Medicine & Science in Sports & Exercise", "cite": "Med Sci Sports Exerc 2002;34(1):92-97", "pmid": "11782653", "doi": "10.1097/00005768-200201000-00015", "title": "Determination of the exercise intensity that elicits maximal fat oxidation", "scale": "실험 · 18명", "takeaway": "지방을 가장 많이 태우는 강도는 최대산소섭취량의 약 64%(심박의 약 74%)예요", "detail": "Fatmax 64±4% VO2max · 74±3% HRmax; 지방산화 구간 55~72% VO2max. 89% VO2max 이상에선 지방 기여 미미.", "tags": ["goal:fitness", "var:zone2"], "url": "https://pubmed.ncbi.nlm.nih.gov/11782653/", "type": "trial"}, "kodama2009": {"id": "kodama2009", "authors": "Kodama S 외", "year": 2009, "journal": "JAMA", "cite": "JAMA 2009;301(19):2024-2035", "pmid": "19454641", "doi": "10.1001/jama.2009.681", "title": "Cardiorespiratory fitness as a quantitative predictor of all-cause mortality and cardiovascular events in healthy men and women: a meta-analysis", "scale": "메타분석 · 33개 연구, 102,980명", "takeaway": "심폐체력 1 MET 상승마다 전체 사망 위험이 13% 낮아져요", "detail": "1 MET↑ RR 0.87(사망)·0.85(심혈관); 7.9 MET 미만 저체력군은 고체력군보다 사망 위험 1.70배.", "tags": ["goal:fitness"], "url": "https://pubmed.ncbi.nlm.nih.gov/19454641/", "type": "meta"}, "myers2002": {"id": "myers2002", "authors": "Myers J 외", "year": 2002, "journal": "New England Journal of Medicine", "cite": "N Engl J Med 2002;346(11):793-801", "pmid": "11893790", "doi": "10.1056/NEJMoa011858", "title": "Exercise capacity and mortality among men referred for exercise testing", "scale": "코호트 · 남성 6,213명", "takeaway": "운동 능력(최대 MET)은 사망 위험의 가장 강한 예측 지표였어요", "detail": "1 MET 증가마다 생존율 12% 개선; 정상군·심혈관질환군 모두에서 운동능력이 가장 강한 예측인자.", "tags": ["goal:fitness"], "url": "https://pubmed.ncbi.nlm.nih.gov/11893790/", "type": "cohort"}, "pelland2026": {"id": "pelland2025", "authors": "Pelland JC 외", "year": 2026, "journal": "Sports Medicine", "cite": "Sports Med 2026;56(2):481-505 (online 2025-12-04)", "pmid": "41343037", "doi": "10.1007/s40279-025-02344-w", "title": "The Resistance Training Dose Response: Meta-Regressions Exploring the Effects of Weekly Volume and Frequency on Muscle Hypertrophy and Strength Gains", "scale": "메타회귀 · 67개 연구, 2,058명", "takeaway": "주간 세트가 늘수록 근비대·근력이 늘지만, 늘수록 이득은 줄어요", "detail": "간접 세트는 0.5세트로 세는 방식이 가장 잘 맞았고, 근력은 빈도가 늘수록 좋아요(수확체감).", "tags": ["goal:hypertrophy", "goal:strength", "var:volume", "var:frequency"], "url": "https://pubmed.ncbi.nlm.nih.gov/41343037/", "onlineYear": 2025, "type": "meta"}}, "topics": {"goal:hypertrophy": ["pelland2026", "schoenfeld2017vol", "schoenfeld2019vol", "schoenfeld2017load", "lopez2021", "refalo2023", "singer2024", "schoenfeld2019freq"], "goal:strength": ["lopez2021", "grgic2018", "schoenfeld2016", "pelland2026", "schoenfeld2017load"], "goal:fatloss": ["bellicha2021", "donnelly2009", "helms2014cr", "wewege2017"], "goal:fitness": ["kodama2009", "myers2002", "maffetone2020", "achten2002", "wewege2017"], "var:reps": ["schoenfeld2017load", "lopez2021", "schoenfeld2021"], "var:volume": ["pelland2026", "schoenfeld2017vol", "schoenfeld2019vol", "schoenfeld2019freq"], "var:rest": ["singer2024", "schoenfeld2016", "grgic2018"], "var:rir": ["refalo2023", "zourdos2016"], "var:zone2": ["maffetone2020", "achten2002"], "var:protein": ["morton2018", "helms2014cr", "jaeger2017", "schoenfeld2018meal"]}, "typeLabels": {"meta": "메타분석", "rct": "RCT", "review": "리뷰", "position": "입장문", "cohort": "코호트", "trial": "실험"}};
@@ -26416,8 +27221,17 @@ function logMealSlot(slot) {
   const log = getTodayNutrition();
   log.dietDone = log.dietDone || {};
   if (log.dietDone[slot]) {
-    if (!confirm('이미 기록한 끼니예요. 한 번 더 기록할까요?')) return;
+    askConfirm({
+      title: '이미 기록한 끼니예요',
+      desc: '이미 기록한 끼니예요. 한 번 더 기록할까요?',
+      danger: false, okText: '한 번 더 기록',
+      onOk: function() { logMealSlotApply(slot, row, log); }
+    });
+    return;
   }
+  logMealSlotApply(slot, row, log);
+}
+function logMealSlotApply(slot, row, log) {
   log.proteinItems = log.proteinItems || [];
   log.proteinItems.push({ name: '한 줄 식단 · ' + slot, grams: row.prot });
   log.dietDone[slot] = (log.dietDone[slot] || 0) + 1;
@@ -26944,8 +27758,8 @@ function aiRepSheetHtml() {
           <div class="ai-sec-lbl">기간</div>
           <div class="ai-preset-row">${presets}</div>
           <div class="ai-date-grid">
-            <label class="ai-date-field"><span>시작일</span><input type="date" id="ai-rep-start" max="${t}" value="${a.start}" onchange="aiRepOnDateChange('start')"></label>
-            <label class="ai-date-field"><span>종료일</span><input type="date" id="ai-rep-end" max="${t}" value="${a.end}" onchange="aiRepOnDateChange('end')"></label>
+            <div class="ai-date-field"><span>시작일</span><input type="hidden" id="ai-rep-start" value="${a.start}" /><button type="button" id="ai-rep-start-btn" class="date-btn" onclick="openDatePickerSheet('ai-rep-start')" aria-label="시작일 선택"><span class="date-txt">${a.start}</span><svg class="date-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button></div>
+            <div class="ai-date-field"><span>종료일</span><input type="hidden" id="ai-rep-end" value="${a.end}" /><button type="button" id="ai-rep-end-btn" class="date-btn" onclick="openDatePickerSheet('ai-rep-end')" aria-label="종료일 선택"><span class="date-txt">${a.end}</span><svg class="date-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button></div>
           </div>
           <button type="button" class="btn-out ai-pick-open" onclick="aiRepStartCalendarPick()">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -26983,6 +27797,7 @@ function openAiReportSheet() {
   aiRepEnsure();
   openSheet(aiRepSheetHtml());
   aiRepRefresh();
+  syncDateFieldUI('ai-rep-start'); syncDateFieldUI('ai-rep-end');
 }
 function aiRepRefresh() {
   const a = uiState.aiRep; if (!a) return;
@@ -27028,6 +27843,7 @@ function aiRepSetPreset(key) {
   uiState.aiRep.start = r.start; uiState.aiRep.end = r.end; uiState.aiRep.preset = key;
   const sEl = document.getElementById('ai-rep-start'); if (sEl) sEl.value = r.start;
   const eEl = document.getElementById('ai-rep-end'); if (eEl) eEl.value = r.end;
+  syncDateFieldUI('ai-rep-start'); syncDateFieldUI('ai-rep-end');
   aiRepRefresh();
 }
 function aiRepOnDateChange(which) {
@@ -27040,6 +27856,7 @@ function aiRepOnDateChange(which) {
   uiState.aiRep.start = s; uiState.aiRep.end = e; uiState.aiRep.preset = 'custom';
   if (sEl) sEl.value = s;
   if (eEl) eEl.value = e;
+  syncDateFieldUI('ai-rep-start'); syncDateFieldUI('ai-rep-end');
   aiRepRefresh();
 }
 function aiRepToggleOpt(key) {
@@ -28633,6 +29450,7 @@ async function onInbodyOcrFileChange(ev) {
       pass: pass
     };
     openSheet(ibOcrConfirmSheetHtml());
+    syncDateFieldUI('ib-ocr-date');
     ibOcrOnFieldChange();
     const got = ['date', 'weight', 'smm', 'bfp'].filter(function(k) { return ibOcrSheetState && ibOcrSheetState.values[k] !== ''; }).length;
     if (got === 0) showToast('숫자를 읽지 못했습니다 · 직접 입력해 주세요');
@@ -28679,7 +29497,7 @@ function ibOcrConfirmSheetHtml() {
           </div>
         </div>
         <div class="ib-ocr-fields">
-          <div class="ib-field${miss('date')}"><label>날짜</label><input type="date" id="ib-ocr-date" value="${val('date')}" max="${todayISO()}" onchange="ibOcrOnFieldChange()"></div>
+          <div class="ib-field${miss('date')}"><label>날짜</label><input type="hidden" id="ib-ocr-date" value="${val('date')}" /><button type="button" id="ib-ocr-date-btn" class="date-btn" onclick="openDatePickerSheet('ib-ocr-date')" aria-label="날짜 선택"><span class="date-txt">${val('date') || '날짜 선택'}</span><svg class="date-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></button></div>
           <div class="ib-field${miss('weight')}"><label>체중 (kg)</label><input type="number" step="0.1" inputmode="decimal" id="ib-ocr-weight" value="${val('weight')}" placeholder="${v.weight ? '' : '직접 입력'}" oninput="ibOcrOnFieldChange()"></div>
           <div class="ib-field${miss('smm')}"><label>골격근량 (kg)</label><input type="number" step="0.1" inputmode="decimal" id="ib-ocr-smm" value="${val('smm')}" placeholder="${v.smm ? '' : '직접 입력'}" oninput="ibOcrOnFieldChange()"></div>
           <div class="ib-field${miss('bfp')}"><label>체지방률 (%)</label><input type="number" step="0.1" inputmode="decimal" id="ib-ocr-bfp" value="${val('bfp')}" placeholder="${v.bfp ? '' : '직접 입력'}" oninput="ibOcrOnFieldChange()"></div>
