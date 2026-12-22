@@ -1,5 +1,5 @@
-// build 2026-12-22 · RAKFIT 1.0.16 (락핏) — 굿모닝 일러스트 자극부위 교정(후면 3/4 둔근·햄스트링·옅은 척추기립근 레드, 어깨·등 상부·앞허벅지 무채색, 2프레임·96px 썸네일)
-const CACHE_NAME = 'rakfit-v1.0.16';
+// build 2026-12-23 · RAKFIT 1.0.17 (락핏) — 자동 루틴 추천 이중 점진 증량 개편(decideProgression 공통 판단 · e1RM 예상 반복 게이트 · 고립 RIR 1 모순 해소 · 넛지·다음 주 최적화 정렬 · ACSM 2026 문구 교정 · 근거 논문 4편 추가)
+const CACHE_NAME = 'rakfit-v1.0.17';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png'];
 
 self.addEventListener('install', e => {
