@@ -1,5 +1,5 @@
-// build 2026-12-22 · RAKFIT 1.0.14 (락핏) — 루틴 편집 시트 상단 컴팩트화(이름 전폭 1줄 · 순서 Day 칩 가로 1줄 스크롤 · 힌트) · 성별·단백질 기준 칩 컴팩트화 · 배지 한 줄 고정 · Good Lock 유리 대응 투명 앱 아이콘 · 5열 세트 행 · 컬러 RIR 바텀시트 · 핵심 23종 AI 3초 루프 영상 · 내 식단 · dark charcoal + blue default · red art · evidence · posture
-const CACHE_NAME = 'rakfit-v1.0.14';
+// build 2026-12-22 · RAKFIT 1.0.15 (락핏) — 루마니안 데드리프트 계열 일러스트 자극부위 교정(덤벨·바벨 루마니안 데드리프트 후면 3/4 둔근·햄스트링 레드 · 싱글 레그 루마니안 데드리프트 어깨 하이라이트 제거) · 루틴 편집 시트 상단 컴팩트화 · 성별·단백질 기준 칩 컴팩트화
+const CACHE_NAME = 'rakfit-v1.0.15';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png'];
 
 self.addEventListener('install', e => {
