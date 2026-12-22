@@ -1,5 +1,5 @@
-// build 2026-12-22 · RAKFIT 1.0.13 (락핏) — 체중·체성분 기록 카드: 목표 달성 권장 섭취 칼로리 실시간 표시(BMR·TDEE·목표 보정·안전 하한) · 배지 한 줄 고정 · Good Lock 유리 대응 투명 앱 아이콘 · 5열 세트 행 · 컬러 RIR 바텀시트 · 핵심 23종 AI 3초 루프 영상 · 내 식단 · dark charcoal + blue default · red art · evidence · posture
-const CACHE_NAME = 'rakfit-v1.0.13';
+// build 2026-12-22 · RAKFIT 1.0.14 (락핏) — 루틴 편집 시트 상단 컴팩트화(이름 전폭 1줄 · 순서 Day 칩 가로 1줄 스크롤 · 힌트) · 성별·단백질 기준 칩 컴팩트화 · 배지 한 줄 고정 · Good Lock 유리 대응 투명 앱 아이콘 · 5열 세트 행 · 컬러 RIR 바텀시트 · 핵심 23종 AI 3초 루프 영상 · 내 식단 · dark charcoal + blue default · red art · evidence · posture
+const CACHE_NAME = 'rakfit-v1.0.14';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png'];
 
 self.addEventListener('install', e => {
