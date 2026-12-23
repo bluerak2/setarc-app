@@ -1,5 +1,5 @@
-// build 2026-12-23 · RAKFIT 1.0.20 (락핏) — 오늘 탭 Day 칩 완료 요일·피로도 기반 추천 요일 배지 · 카드 추천 이유 한 줄
-const CACHE_NAME = 'rakfit-v1.0.20';
+// build 2026-12-23 · RAKFIT 1.0.21 (락핏) — 오늘 완료 후 Day 칩 = 오늘 탭 카드 전환 통일 · 1줄 복귀 스트립(오늘 완료 · 요약 보기) · 다음 추천 배지
+const CACHE_NAME = 'rakfit-v1.0.21';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png'];
 
 self.addEventListener('install', e => {
