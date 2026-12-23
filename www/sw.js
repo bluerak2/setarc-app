@@ -1,5 +1,5 @@
-// build 2026-12-23 · RAKFIT 1.0.19 (락핏) — 인클라인 & 숄더 프레스 콤보 머신 두 모드 분리(인클라인 체스트 프레스 머신 / 콤보 숄더 프레스 머신) · 레거시 콤보 기록 인클라인 매핑 호환 · 기구 안내 모드별 세팅
-const CACHE_NAME = 'rakfit-v1.0.19';
+// build 2026-12-23 · RAKFIT 1.0.20 (락핏) — 오늘 탭 Day 칩 완료 요일·피로도 기반 추천 요일 배지 · 카드 추천 이유 한 줄
+const CACHE_NAME = 'rakfit-v1.0.20';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png'];
 
 self.addEventListener('install', e => {

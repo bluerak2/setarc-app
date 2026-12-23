@@ -12,7 +12,7 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon-192-v14.png?v=13" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png?v=13" />
-  <title>락핏 1.0.19</title>
+  <title>락핏 1.0.20</title>
   <style>
     /* =======================================================================
        RAKFIT v1.0 DESIGN TOKEN SYSTEM (Primitive + Alias Tokens)
@@ -179,7 +179,7 @@
     button:focus-visible, [role="button"]:focus-visible, a:focus-visible { outline: 2px solid var(--volt-text); outline-offset: 2px; }
 
     /* v5.50 — 운동 전략 발견성: 설정·프로필에서 한 번에 열기 */
-    /* v1.0.19 — 운동 전략 배지 한 줄 고정(줄바꿈 금지) */
+    /* v1.0.20 — 운동 전략 배지 한 줄 고정(줄바꿈 금지) */
     #set-strategy-badge, #ib-strat-badge { white-space: nowrap; flex-shrink: 0; }
     .strat-sc-title { white-space: nowrap; }
     .strat-shortcut {
@@ -308,6 +308,16 @@
     }
     .cycle-pill.done { background: var(--teal-soft); border-color: var(--teal-border); color: var(--teal-text); }
     .cycle-pill.next { background: var(--volt-soft); border-color: var(--volt-border); color: var(--volt-text); }
+    /* v1.0.20 — Day 칩 1번째 줄: Day N + 1글자 요일 배지(완료=teal · 다음 추천=volt · 그 뒤 추천=중립) */
+    .cycle-pill > b.cp-top { display: flex; align-items: center; justify-content: center; gap: 2px; font-size: 11px; font-weight: 700; letter-spacing: 0.2px; line-height: 1.25; opacity: 1; }
+    .cycle-pill .cp-day { opacity: 0.72; }
+    .cycle-pill .cp-wd { display: inline-block; min-width: 13px; padding: 0 2px; border-radius: 4px; font-size: 10px; font-weight: 800; line-height: 1.35; letter-spacing: 0; opacity: 1; background: var(--surface-3); color: var(--ink-2); }
+    .cycle-pill.done .cp-wd { background: var(--teal-border); color: var(--teal-text); }
+    .cycle-pill.next .cp-wd { background: var(--volt); color: var(--on-brand); }
+    .cycle-rail.dense .cycle-pill .cp-wd { min-width: 10px; padding: 0 1px; font-size: 8.8px; line-height: 1.5; }
+    .cycle-rail.dense .cycle-pill > b.cp-top { gap: 1px; }
+    .cycle-rail.dense.en-wd .cycle-pill .cp-wd { font-size: 7.4px; padding: 0; }
+    .cycle-rail.dense.en-wd .cycle-pill > b.cp-top { gap: 0; }
     .cockpit-mid { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
     .readiness-ring-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; position: relative; width: 76px; height: 76px; }
     .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
@@ -4972,7 +4982,7 @@
     .ib-ocr-zoom-bg img { max-width: 100%; max-height: 100%; border-radius: 10px; }
 
     /* =====================================================================
-       RAKFIT 1.0.19 — CHARCOAL & BLUE · 핵심 23종 AI 3초 루프 영상 · 내 식단 한 줄 식단 (2026-12-20)
+       RAKFIT 1.0.20 — CHARCOAL & BLUE · 핵심 23종 AI 3초 루프 영상 · 내 식단 한 줄 식단 (2026-12-20)
        기본: 다크 차콜 + 블루(#5091FA) · 설정에서 에메랄드 / 오렌지 / 핑크 / 레드 / 옐로 · 라이트 모드 호환
        ===================================================================== */
     body.accent-emerald, body.accent-cobalt, body.accent-orange, body.accent-pink, body.accent-red, body.accent-yellow {
@@ -5140,7 +5150,7 @@
     .train-free-chev { flex-shrink: 0; color: var(--ink-3); font-size: 16px; }
 
     /* =====================================================================
-       RAKFIT 1.0.19 — 세트 행 확대 · 직관적·단순 터치 UI (2026-12-20)
+       RAKFIT 1.0.20 — 세트 행 확대 · 직관적·단순 터치 UI (2026-12-20)
        · 세트 행 최소 높이 52px(실측 55px) · 행 간격 8px
        · 세트번호·무게·횟수·RIR·완료·삭제 터치 타깃 44px 이상
        · 숫자 19px Bold(320px 폭 18px) · tabular-nums · 가운데 정렬
@@ -5354,7 +5364,7 @@
     }
     
     /* =====================================================================
-       RAKFIT 1.0.19 — 5열 세트 행 · 컬러 RIR 바텀시트 · 상단 고정 1줄 바 (2026-12-20)
+       RAKFIT 1.0.20 — 5열 세트 행 · 컬러 RIR 바텀시트 · 상단 고정 1줄 바 (2026-12-20)
        ===================================================================== */
     /* RIR 5단계 컬러 토큰
        다크: 밝은 원 + 어두운 글자 / 라이트: 진한 원 + 흰 글자 (글자 AA ≥ 4.5:1·원 vs 배경 ≥ 3:1) */
@@ -5523,14 +5533,14 @@
     }
     
     /* =====================================================================
-       RAKFIT 1.0.19 — 되돌리기 토스트 · 휴식 바 더블탭 잠금 (2026-12-20)
+       RAKFIT 1.0.20 — 되돌리기 토스트 · 휴식 바 더블탭 잠금 (2026-12-20)
        ===================================================================== */
     .toast.has-act { pointer-events: auto; display: inline-flex; align-items: center; gap: 10px; }
     .toast-act { background: transparent; border: 1px solid var(--volt); color: var(--volt-text); border-radius: 99px; padding: 3px 12px; min-height: 32px; font-size: 13.2px; font-weight: 700; line-height: 1; white-space: nowrap; cursor: pointer; }
     .float-rest.arming .fr-actions, .float-rest.arming .fr-presets { pointer-events: none; }
 
     /* =====================================================================
-       RAKFIT 1.0.19 — 종목별 성장 선택기 · OS 기본 팝업 자체 UI 교체
+       RAKFIT 1.0.20 — 종목별 성장 선택기 · OS 기본 팝업 자체 UI 교체
        (종목 피커 · 인라인 세그먼트 · 날짜 달력 시트 · 확인 시트)
        ===================================================================== */
     /* 1) 종목별 성장 트리거 (52px) */
@@ -5583,12 +5593,12 @@
     .trp-empty-s { margin-top:4px; font-size:13px; color:var(--ink-3); line-height:1.45; }
     .trp-empty .btn-out { width:auto; display:inline-flex; min-height:38px; padding:0 16px; margin:10px 4px 0; font-size:13.2px; }
 
-    /* 3) 인라인 세그먼트/칩 (성별 · 단백질 기준) — v1.0.19 컴팩트: 좁은 그리드 칸에서도 1줄 우선, 넘치면 줄바꿈 */
+    /* 3) 인라인 세그먼트/칩 (성별 · 단백질 기준) — v1.0.20 컴팩트: 좁은 그리드 칸에서도 1줄 우선, 넘치면 줄바꿈 */
     .seg-inline { display:flex; flex-wrap:wrap; gap:4px; min-width:0; }
     .seg-inline .seg-b { flex:1 1 auto; min-width:0; min-height:36px; padding:0 2px; border-radius:9px; background:var(--surface-2); border:1px solid var(--border); color:var(--ink-2); font-size:12.4px; font-weight:700; white-space:nowrap; }
     .seg-inline .seg-b.active { background:var(--volt-soft); border-color:var(--volt-border); color:var(--volt-text); }
 
-    /* 3-1) v1.0.19 — 루틴 편집 시트 상단 컴팩트: 이름 전폭 1줄 · 순서 Day 칩 가로 1줄(가로 스크롤) */
+    /* 3-1) v1.0.20 — 루틴 편집 시트 상단 컴팩트: 이름 전폭 1줄 · 순서 Day 칩 가로 1줄(가로 스크롤) */
     .rt-ed-name-field { padding:8px 11px; margin-bottom:8px; }
     .rt-ed-ord-row { display:flex; align-items:center; gap:8px; min-width:0; margin-bottom:4px; }
     .rt-ed-ord-lbl { flex:0 0 auto; font-size:12.7px; font-weight:700; color:var(--ink-2); line-height:1.2; white-space:nowrap; }
@@ -5601,7 +5611,7 @@
     .rt-ed-ord-seg.fade-r { -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 16px),transparent 100%); mask-image:linear-gradient(to right,#000 calc(100% - 16px),transparent 100%); }
     .rt-ed-ord-seg.fade-l { -webkit-mask-image:linear-gradient(to right,transparent 0,#000 16px); mask-image:linear-gradient(to right,transparent 0,#000 16px); }
     .rt-ed-ord-seg.fade-l.fade-r { -webkit-mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%); mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%); }
-    /* 3-2) v1.0.19 — 목표 체중 : 단백질 기준 열 비율(2:3): 단백질 칩 터치 폭 확보 · 높이 증가 0 */
+    /* 3-2) v1.0.20 — 목표 체중 : 단백질 기준 열 비율(2:3): 단백질 칩 터치 폭 확보 · 높이 증가 0 */
     .ib-grid-pair { grid-column:1 / -1; display:grid; grid-template-columns:2fr 3fr; gap:10px; min-width:0; }
     @media (max-width:359px) { .ib-grid-pair { grid-template-columns:1.05fr 1.35fr; gap:8px; } }
 
@@ -5649,7 +5659,7 @@
 
 
     /* =======================================================================
-       v1.0.19 — 체중 · 체성분 기록 카드: 목표 달성 권장 섭취 칼로리 (전폭 컴팩트 박스)
+       v1.0.20 — 체중 · 체성분 기록 카드: 목표 달성 권장 섭취 칼로리 (전폭 컴팩트 박스)
        다크 차콜 + 블루 포인트 · 얇은 테두리 · 2줄(메인 1 + 보조 1)
        ======================================================================= */
     .ib-kcal-box {
@@ -5691,7 +5701,7 @@
     }
 
 
-    /* ===== v1.0.19 — 종목 전용 화면 상단 컴팩트: 자극부위·세트·휴식 + 이전·1RM·볼륨 한 줄 ===== */
+    /* ===== v1.0.20 — 종목 전용 화면 상단 컴팩트: 자극부위·세트·휴식 + 이전·1RM·볼륨 한 줄 ===== */
     .ex-card-meta.ex-topline { flex-wrap: nowrap; gap: 2px; margin-top: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .ex-card-meta.ex-topline::-webkit-scrollbar { display: none; }
     .ex-card-meta.ex-topline > * { flex: 0 0 auto; }
@@ -5700,7 +5710,7 @@
     .ex-card-meta.ex-topline .ex-stats { display: inline-flex; align-items: baseline; flex-wrap: nowrap; gap: 3px; margin: 0 0 0 1px; padding: 0 0 0 5px; background: transparent; border-radius: 0; border-left: 1px solid var(--border); }
     .ex-card-meta.ex-topline .ex-stats span { font-size: 11px; color: var(--ink-2); font-weight: 600; white-space: nowrap; }
     .ex-card-meta.ex-topline .ex-stats b { font-size: 12px; font-weight: 700; margin-left: 1px; white-space: nowrap; }
-    /* ===== v1.0.19 — 추천 칩 + 증량 단위 칩 한 줄 ===== */
+    /* ===== v1.0.20 — 추천 칩 + 증량 단위 칩 한 줄 ===== */
     .rir-banner.compact.rir-oneline { flex-direction: row; align-items: center; gap: 5px; padding: 5px 8px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
     .rir-banner.compact.rir-oneline::-webkit-scrollbar { display: none; }
     .rir-banner.compact.rir-oneline .rir-rec-line { flex: 0 0 auto; gap: 4px; }
@@ -6200,7 +6210,7 @@
           </div>
         </div>
       </div>
-      <!-- v1.0.19 — 목표 달성 권장 섭취 칼로리 (체성분 · 운동 전략 연동 · 실시간 자동 계산) -->
+      <!-- v1.0.20 — 목표 달성 권장 섭취 칼로리 (체성분 · 운동 전략 연동 · 실시간 자동 계산) -->
       <div class="ib-kcal-box" id="ib-kcal-box">
         <div class="ib-kcal-top">
           <span class="ib-kcal-lbl">하루 섭취 목표(추정)</span>
@@ -6281,7 +6291,7 @@
       <div>
         <h1 class="h1">프로필</h1>
       </div>
-      <span class="badge b-muted num" id="setup-ver-pill">RAKFIT 1.0.19</span>
+      <span class="badge b-muted num" id="setup-ver-pill">RAKFIT 1.0.20</span>
     </div>
 
     <!-- 0. 프로필 (나이 → 40+ 4중 회복 시계) -->
@@ -6463,7 +6473,7 @@
           </div>
         </div>
 
-        <!-- v1.0.19 — 세트 완료 시 컬러 RIR 바텀시트 표시 여부 -->
+        <!-- v1.0.20 — 세트 완료 시 컬러 RIR 바텀시트 표시 여부 -->
         <div class="adv-group">
           <div style="font-size:15.4px;font-weight:600;color:var(--ink);margin-bottom:6px;">세트 완료 후 RIR 묻기</div>
           <div class="seg" style="grid-template-columns:repeat(2,1fr);margin-bottom:0;" id="set-rirprompt-seg">
@@ -6519,10 +6529,10 @@
     <div class="card">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
         <div class="h2">앱 정보</div>
-        <span class="badge b-solid-volt num" id="setup-ver-badge">1.0.19</span>
+        <span class="badge b-solid-volt num" id="setup-ver-badge">1.0.20</span>
       </div>
       <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:13px;padding:11px 13px;font-size:13.8px;color:var(--ink-2);line-height:1.6;">
-        <div style="display:flex;justify-content:space-between;"><span>버전</span><b style="color:var(--ink);" id="setup-ver-text">RAKFIT 1.0.19 (완전 무료)</b></div>
+        <div style="display:flex;justify-content:space-between;"><span>버전</span><b style="color:var(--ink);" id="setup-ver-text">RAKFIT 1.0.20 (완전 무료)</b></div>
         <div style="display:flex;justify-content:space-between;"><span>빌드</span><b style="color:var(--ink);" id="setup-build-date">2026.12.11</b></div>
         <div style="margin-top:7px;padding-top:7px;border-top:1px solid var(--border);font-size:12.7px;color:var(--ink-3);line-height:1.45;">
           일반 피트니스 참고용이며 의학적 진단·치료를 대체하지 않습니다.
@@ -6540,7 +6550,7 @@
   <!-- Sticky Action Bar & Floating Rest Timer -->
   <div id="session-action-bar" class="session-action-bar"></div>
 
-  <!-- v1.0.19 — 종목 전용 화면 상단 고정 1줄 바 (카드 헤더가 스크롤로 올라가면 표시 · 탭하면 카드 맨 위로) -->
+  <!-- v1.0.20 — 종목 전용 화면 상단 고정 1줄 바 (카드 헤더가 스크롤로 올라가면 표시 · 탭하면 카드 맨 위로) -->
   <div id="ex-sticky-bar" class="ex-sticky-bar" role="button" tabindex="0" aria-label="현재 운동 카드 맨 위로" onclick="scrollToOpenExTop()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();scrollToOpenExTop();}"></div>
 
   <div class="float-rest-wrap">
@@ -6579,7 +6589,7 @@
       <div id="sheet-content"></div>
     </div>
   </div>
-  <!-- v1.0.19 — 오버레이 시트(공통 확인·날짜 선택): 기존 바텀시트 위에 겹쳐 연다 -->
+  <!-- v1.0.20 — 오버레이 시트(공통 확인·날짜 선택): 기존 바텀시트 위에 겹쳐 연다 -->
   <div id="ov-bg" class="sheet-bg" onclick="if(event.target===this) closeOverlaySheet()">
     <div class="sheet">
       <div class="handle"></div>
@@ -6616,7 +6626,7 @@
     </nav>
   </div>
 <script>
-const APP_VERSION = '1.0.19';
+const APP_VERSION = '1.0.20';
 const APP_BUILD_DATE = '2026.12.20';
 const APP_EDITION = 'free_store'; // 100% Free · Play Store Submission Ready (No Ads, No IAP)
 const LEGAL_URLS = {
@@ -8354,11 +8364,11 @@ const EXERCISE_DB = {
   '바이킹 프레스': { primary: ['어깨'], secondary: ['삼두'], step: 5, fig: 'viking_press', cue: '양발을 어깨너비로 두고 서서 두 레버 손잡이를 가슴 높이에서 잡고, 복부에 힘을 준 채 사선 위로 밀어 올립니다. 내릴 때 손잡이가 어깨 높이 아래로 떨어지지 않게 컨트롤해 어깨 긴장을 유지합니다.' },
   '미드 로우 머신': { primary: ['광배', '승모'], secondary: ['이두'], step: 5, fig: 'mid_row_m', cue: '가슴 패드에 상체를 붙이고 손잡이가 명치 높이에 오게 시트를 맞춥니다. 수직 손잡이를 팔꿈치로 뒤 벽을 민다는 느낌으로 당겨 등 중앙을 1초 조인 뒤, 날개뼈가 앞으로 늘어나는 지점까지 천천히 되돌립니다.' },
   '시티드 롱풀 머신': { primary: ['광배'], secondary: ['이두', '승모'], step: 5, fig: 'seated_long_pull', cue: '등받이에 상체를 고정하고 머리 위 앞쪽의 긴 손잡이를 잡아 팔을 길게 뻗습니다. 팔꿈치를 옆구리 아래로 끌어내리듯 가슴 옆까지 당기고, 광배가 길게 늘어난 시작 자세로 2초간 버티며 돌아갑니다.' },
-  /* v1.0.19 — '인클라인 & 숄더 프레스 콤보' 머신은 레버·등받이로 두 모드를 쓴다.
+  /* v1.0.20 — '인클라인 & 숄더 프레스 콤보' 머신은 레버·등받이로 두 모드를 쓴다.
      레거시 이름(인클라인 숄더 프레스 콤보)은 인클라인 모드 기준(가슴 주동 · 어깨·삼두 협응)으로 계산하고,
      피커·추천에서는 숨긴다(HIDDEN_DUPLICATE_EX). 숄더 모드는 아래 '콤보 숄더 프레스 머신'. */
   '인클라인 숄더 프레스 콤보': { primary: ['가슴'], secondary: ['어깨', '삼두'], step: 5, fig: 'incline_shoulder_combo', cue: '등받이를 눕힌 인클라인 모드로, 손잡이가 쇄골~윗가슴 앞에 오게 시트를 맞춥니다. 손목이 꺾이지 않게 사선 위로 밀어 올리고, 내릴 때 어깨가 으쓱 올라가지 않는 범위에서 천천히 멈춥니다.' },
-  /* v1.0.19 — 콤보 머신의 숄더 프레스 모드(등받이를 세워 수행). 기존 '숄더 프레스 머신'(다른 머신)과 기록을 섞지 않는다. */
+  /* v1.0.20 — 콤보 머신의 숄더 프레스 모드(등받이를 세워 수행). 기존 '숄더 프레스 머신'(다른 머신)과 기록을 섞지 않는다. */
   '콤보 숄더 프레스 머신': { primary: ['어깨'], secondary: ['삼두'], step: 5, fig: 'incline_shoulder_combo', cue: '등받이를 세운 숄더 프레스 모드로, 손잡이가 귀~어깨 높이에 오게 시트를 맞춥니다. 손목이 꺾이지 않게 수직 위로 밀어 올리고, 내릴 때 어깨가 으쓱하거나 팔꿈치가 어깨선 아래로 과하게 내려가지 않는 높이에서 멈춥니다.' },
 };
 
@@ -8786,7 +8796,7 @@ const EX_ART_ALIAS = {
 const EX_ART_END_MAP = {
 };
 /* =========================================================================
-   RAKFIT 1.0.19 — 핵심 루틴 23종 AI 3초 루프 영상 (12프레임 WebP 504x504 · 250ms/프레임 = 3.0초/루프 · loop=0)
+   RAKFIT 1.0.20 — 핵심 루틴 23종 AI 3초 루프 영상 (12프레임 WebP 504x504 · 250ms/프레임 = 3.0초/루프 · loop=0)
    라이트박스·상세 히어로에서만 사용. 목록·카드는 EX_ART_THUMB_MAP 96px 정지 썸네일 유지.
    나머지 218종은 EX_ART_MAP 2프레임 레드 WebP 폴백.
    ========================================================================= */
@@ -9419,7 +9429,7 @@ function startExerciseHeroAnim(fastFirst) {
   }, fastFirst ? 700 : period);
 }
 function renderExerciseHero(exName, height = 270) {
-  /* v1.0.19 — 핵심 23종은 AI 3초 루프 영상(12프레임 WebP)으로 재생, 나머지는 기존 2프레임 교차 애니메이션 */
+  /* v1.0.20 — 핵심 23종은 AI 3초 루프 영상(12프레임 WebP)으로 재생, 나머지는 기존 2프레임 교차 애니메이션 */
   var _vkey = '';
   try { _vkey = getExerciseArtName(exName) || ''; } catch (e) {}
   var _vart = (_vkey && typeof EX_ART_VIDEO_MAP !== 'undefined' && EX_ART_VIDEO_MAP && EX_ART_VIDEO_MAP[_vkey]) ? EX_ART_VIDEO_MAP[_vkey] : '';
@@ -9802,7 +9812,7 @@ function openWorkoutCelebrationSheet(savedW, newPrList, weekCompleted, big5Updat
    모든 팁은 "세팅 → 수행" 순서로만 적는다.
    ========================================================================= */
 const EQ_STATIONS = [
-  /* v1.0.19 — 콤보 머신은 두 모드: 인클라인 모드 = '인클라인 체스트 프레스 머신', 숄더 모드 = '콤보 숄더 프레스 머신'.
+  /* v1.0.20 — 콤보 머신은 두 모드: 인클라인 모드 = '인클라인 체스트 프레스 머신', 숄더 모드 = '콤보 숄더 프레스 머신'.
      두 종목의 ⓘ 안내에서 모드별 세팅·수행 문구를 보여 준다(eqTipText). '숄더 프레스 머신'은 넣지 않는다 — 전용기 1순위가 콤보로 바뀐다. */
   { name: '인클라인 & 숄더 프레스 콤보', alias: ['인클라인 숄더 프레스 콤보', '인클라인 체스트 프레스 머신', '콤보 숄더 프레스 머신'], pat: ['chest_incline_press', 'shoulder_press'], mus: ['가슴', '어깨'],
     setup: '시트 높이를 손잡이가 어깨~쇄골 사이에 오게 맞춥니다. 등받이를 눕히면 윗가슴, 세우면 어깨로 저항이 옮겨갑니다.',
@@ -10294,7 +10304,7 @@ function eqTipText(station, exName, kind) {
     var t = kind === 'cue' ? station.dipCue : station.dipSetup;
     if (t) return t;
   }
-  /* v1.0.19 — 콤보 머신 두 모드 종목에는 모드별 세팅·수행 문구 */
+  /* v1.0.20 — 콤보 머신 두 모드 종목에는 모드별 세팅·수행 문구 */
   if (String(station.name || '').indexOf('인클라인 & 숄더 프레스 콤보') >= 0) {
     if (n === '콤보 숄더 프레스 머신') {
       var ts = kind === 'cue' ? station.shCue : station.shSetup;
@@ -11345,7 +11355,7 @@ function migrateV32Tricep(routines, prefs) {
   return changed;
 }
 
-/* v1.0.19 — 스트레칭 완료(stretchDone)·오늘 닫힘(stretchDismissed) 상태 복원용 정규화.
+/* v1.0.20 — 스트레칭 완료(stretchDone)·오늘 닫힘(stretchDismissed) 상태 복원용 정규화.
    · 손상된 값(배열·숫자·null)은 빈 값으로 안전 폴백
    · stretchDone 은 최근 STRETCH_DONE_KEEP_DAYS(30)일 키만 남겨 무한 누적을 막는다 */
 const STRETCH_DONE_KEEP_DAYS = 30;
@@ -11376,7 +11386,7 @@ function normalizeStretchDismissed(raw) {
 
 function loadState() {
   window.__setarcLoadedFromLocal = false;
-  window.__setarcLoadFailed = false;      /* v1.0.19 — 저장본은 있는데 읽다가 실패한 경우 표시 */
+  window.__setarcLoadFailed = false;      /* v1.0.20 — 저장본은 있는데 읽다가 실패한 경우 표시 */
   let raw = null;
   try {
     raw = localStorage.getItem(STORAGE_KEY);
@@ -11402,7 +11412,7 @@ function loadState() {
       state.lastBlockRotation = p.lastBlockRotation || null;
       state.pro = Object.assign({ active: false, plan: null, trialEndsAt: null, trialUsed: false }, p.pro || {});
       state.aiApply = Object.assign(aiApplyDefault(), (p.aiApply && typeof p.aiApply === 'object') ? p.aiApply : {});
-      /* v1.0.19 — 스트레칭 완료·닫힘 상태 복원(예전엔 이 두 키만 빠져 재시작 때마다 지워졌다) */
+      /* v1.0.20 — 스트레칭 완료·닫힘 상태 복원(예전엔 이 두 키만 빠져 재시작 때마다 지워졌다) */
       state.stretchDone = normalizeStretchDone(p.stretchDone);
       state.stretchDismissed = normalizeStretchDismissed(p.stretchDismissed);
       state.prefs = Object.assign({
@@ -11514,7 +11524,7 @@ function loadState() {
       return;
     }
   } catch (e) {
-    /* v1.0.19 — 저장본(raw)은 있는데 파싱·복원 중 실패: 빈 상태로 덮어쓰지 않고 원본을 따로 보관한다 */
+    /* v1.0.20 — 저장본(raw)은 있는데 파싱·복원 중 실패: 빈 상태로 덮어쓰지 않고 원본을 따로 보관한다 */
     if (raw) {
       window.__setarcLoadFailed = true;
       try { localStorage.setItem(STORAGE_KEY + '_loadfail_backup', raw); } catch (e2) {}
@@ -11540,11 +11550,11 @@ function loadState() {
       v32TricepMigrated: true, weekStart: 'mon', favoriteExercises: []
     }
   };
-  if (window.__setarcLoadFailed) return;   /* v1.0.19 — 읽기 실패 상태에서는 원본을 덮어쓰지 않는다 */
+  if (window.__setarcLoadFailed) return;   /* v1.0.20 — 읽기 실패 상태에서는 원본을 덮어쓰지 않는다 */
   saveState();
 }
 function saveState() {
-  /* v1.0.19 — 읽기 실패 상태(원본 보존 중)에서는 저장하지 않는다. 성공 여부를 boolean 으로 돌려준다 */
+  /* v1.0.20 — 읽기 실패 상태(원본 보존 중)에서는 저장하지 않는다. 성공 여부를 boolean 으로 돌려준다 */
   if (window.__setarcLoadFailed) return false;
   let ok = true;
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {
@@ -11599,7 +11609,7 @@ function buildBackupPayload() {
   };
 }
 function writeIdbBackupNow() {
-  if (window.__setarcLoadFailed) return;   /* v1.0.19 — 읽기 실패 직후 자동 백업이 정상 스냅샷을 덮지 않게 */
+  if (window.__setarcLoadFailed) return;   /* v1.0.20 — 읽기 실패 직후 자동 백업이 정상 스냅샷을 덮지 않게 */
   if (_idbBackupBusy) { _idbBackupPending = true; return; }
   _idbBackupBusy = true;
   try {
@@ -11617,10 +11627,10 @@ function writeIdbBackupNow() {
     });
   } catch (e) { _idbBackupBusy = false; }
 }
-/* v1.0.19 — 자동 백업('latest')과 별도 슬롯에 스냅샷 1회 저장(백업 복원 직전 상태 보관용). */
+/* v1.0.20 — 자동 백업('latest')과 별도 슬롯에 스냅샷 1회 저장(백업 복원 직전 상태 보관용). */
 function writeIdbBackupKey(key) {
   if (!key) return;
-  /* v1.0.19 — 호출 시점의 상태를 즉시 복사해 둔다(비동기 완료를 기다리는 사이 state 가 바뀌어
+  /* v1.0.20 — 호출 시점의 상태를 즉시 복사해 둔다(비동기 완료를 기다리는 사이 state 가 바뀌어
      '복원 직전'이 아닌 '복원 후' 데이터가 저장되던 버그) */
   let payload = null;
   try { payload = JSON.parse(JSON.stringify(buildBackupPayload())); } catch (e) { return; }
@@ -11684,10 +11694,10 @@ function applyBackupSnapshotToState(snap) {
     try { migrateV44CanonicalNames(state); } catch (e) {}
     try { healRoutineNamesToWeeklySplit(); } catch (e) {}
     state.aiApply = Object.assign(aiApplyDefault(), (state.aiApply && typeof state.aiApply === 'object') ? state.aiApply : {});
-    state.stretchDone = normalizeStretchDone(state.stretchDone);          /* v1.0.19 — 손상·오래된 키 정리 */
+    state.stretchDone = normalizeStretchDone(state.stretchDone);          /* v1.0.20 — 손상·오래된 키 정리 */
     state.stretchDismissed = normalizeStretchDismissed(state.stretchDismissed);
-    window.__setarcLoadFailed = false;   /* v1.0.19 — 백업에서 되살렸으므로 이제 저장 허용 */
-    try { aiApplyUndoSnapshot = null; } catch (eAU) {}   /* v1.0.19 — 다른 기록으로 바뀌었으니 AI 되돌리기 스냅샷 폐기 */
+    window.__setarcLoadFailed = false;   /* v1.0.20 — 백업에서 되살렸으므로 이제 저장 허용 */
+    try { aiApplyUndoSnapshot = null; } catch (eAU) {}   /* v1.0.20 — 다른 기록으로 바뀌었으니 AI 되돌리기 스냅샷 폐기 */
     saveState();
     return true;
   } catch (e) { return false; }
@@ -11699,7 +11709,7 @@ function initIdbBackupGuard() {
     if (window.__setarcLoadedFromLocal !== true) {
       readIdbBackup().then(function (snap) {
         if (!snap || !snap.state || !(snap.state.workouts || []).length) {
-          /* v1.0.19 — 저장본을 읽지 못했고 자동 백업도 없을 때 원본 보존 사실을 알린다 */
+          /* v1.0.20 — 저장본을 읽지 못했고 자동 백업도 없을 때 원본 보존 사실을 알린다 */
           if (window.__setarcLoadFailed) { try { showToast('저장 데이터를 읽지 못해 기록을 불러오지 못했습니다. 원본은 따로 보관했어요. 설정에서 백업 파일로 복구할 수 있어요'); } catch (eT) {} }
           return;
         }
@@ -11749,7 +11759,7 @@ function syncBackupBadgeUI() {
   } catch (e) {}
 }
 
-/* v1.0.19 — 백업 복원 직전 상태(setarc_app_v1_prev)로 되돌리기 */
+/* v1.0.20 — 백업 복원 직전 상태(setarc_app_v1_prev)로 되돌리기 */
 function hasPrevImportBackup() {
   try { return !!localStorage.getItem('setarc_app_v1_prev'); } catch (e) { return false; }
 }
@@ -11794,7 +11804,7 @@ function showToast(msg) {
   el.textContent = msg; el.classList.add('show');
   clearTimeout(window._tt); window._tt = setTimeout(() => el.classList.remove('show'), 2400);
 }
-/* v1.0.19 — 되돌리기 같은 한 번짐 동작이 있는 토스트(기본 5초 유지). 문구는 textContent로만 넣는다 */
+/* v1.0.20 — 되돌리기 같은 한 번짐 동작이 있는 토스트(기본 5초 유지). 문구는 textContent로만 넣는다 */
 function showToastUndo(msg, actLabel, actFn, ms) {
   const el = document.getElementById('toast');
   if (!el) return;
@@ -12713,7 +12723,7 @@ function onCustomProteinInput(rawVal) {
 
 
 /* =========================================================================
-   v1.0.19 — 목표 달성 권장 섭취 칼로리 (하루 적정 섭취 · 실시간 자동 계산)
+   v1.0.20 — 목표 달성 권장 섭취 칼로리 (하루 적정 섭취 · 실시간 자동 계산)
    · BMR: 유효한 체지방률(3~60%)이 있으면 Katch-McArdle, 없으면 Mifflin-St Jeor
    · TDEE: 주간 운동일수 활동 계수(<=2 1.30 · 3 1.375 · 4 1.45 · 5 1.525 · 6+ 1.60)
    · 목표 보정: diff = 목표 체중 - 현재 체중
@@ -12721,7 +12731,7 @@ function onCustomProteinInput(rawVal) {
    · 안전 하한(남 1,500 · 여 1,200 kcal) · 10 kcal 단위 반올림 · NaN/빈칸 안전 안내
    ========================================================================= */
 function dailyCalorieActivityFactor(days) {
-  /* v1.0.19 (제미나이 검수 반영) — 0·소수·NaN 안전: NaN/빈값은 기본 4일, 0은 1일(1.30), 소수는 반올림 */
+  /* v1.0.20 (제미나이 검수 반영) — 0·소수·NaN 안전: NaN/빈값은 기본 4일, 0은 1일(1.30), 소수는 반올림 */
   if (days === null || days === undefined || days === '') return 1.45;
   const n0 = Number(days);
   if (!isFinite(n0)) return 1.45;
@@ -12739,7 +12749,7 @@ function calcDailyCaloriePlan(p) {
   const validW = isFinite(w) && w > 0 && w >= 20 && w <= 300;
   const validH = isFinite(h) && h > 0 && h >= 100 && h <= 230;
   if (!validW || !validH) return { ok: false };
-  /* v1.0.19 (클로드 재검수 반영) — 19세 미만(10세 미만 포함)은 성인 공식을 적용하지 않는다, 100세 초과는 나이 확인 안내 */
+  /* v1.0.20 (클로드 재검수 반영) — 19세 미만(10세 미만 포함)은 성인 공식을 적용하지 않는다, 100세 초과는 나이 확인 안내 */
   if (!isFinite(a) || a <= 0) return { ok: false };
   if (a < 19) return { ok: false, reason: 'minor' };
   if (a > 100) return { ok: false, reason: 'age' };
@@ -12766,7 +12776,7 @@ function calcDailyCaloriePlan(p) {
     bmr = 10 * w + 6.25 * h - 5 * a + (gender === 'F' ? -161 : 5); /* Mifflin-St Jeor */
   }
   bmr = Math.max(600, bmr);
-  /* v1.0.19 (제미나이 검수 반영) — 0은 1일(1.30)·소수는 반올림, 빈값/NaN만 기본 4일 */
+  /* v1.0.20 (제미나이 검수 반영) — 0은 1일(1.30)·소수는 반올림, 빈값/NaN만 기본 4일 */
   const daysNum = Number(src.weeklyDays);
   const days = (src.weeklyDays === null || src.weeklyDays === undefined || src.weeklyDays === '' || !isFinite(daysNum))
     ? 4 : Math.max(1, Math.min(7, Math.round(daysNum)));
@@ -12802,7 +12812,7 @@ function calcDailyCaloriePlan(p) {
     }
   } else {
     /* 목표 체중 미설정 — 사용자가 고른 전략(goalPref)을 우선, 'auto'일 때만 자동 분석 tier를 따른다
-       (v1.0.19 제미나이 검수 반영: goalPref 와 tier 를 한 체인에 섞지 않고 단일화) */
+       (v1.0.20 제미나이 검수 반영: goalPref 와 tier 를 한 체인에 섞지 않고 단일화) */
     const activeGoal = goalPref !== 'auto' ? goalPref : tier;
     if (activeGoal === 'fatloss') { modeLabel = '체지방 감량 집중'; delta = -400; }
     else if (activeGoal === 'cut') { modeLabel = '감량·근보존'; delta = -350; }
@@ -12811,9 +12821,9 @@ function calcDailyCaloriePlan(p) {
     else { modeLabel = '유지·균형'; delta = 0; }
   }
 
-  /* v1.0.19 (클로드 재검수 반영) — 유지 열량(TDEE)이 안전 하한 이하면 감량 수치를 제시하지 않는다 */
+  /* v1.0.20 (클로드 재검수 반영) — 유지 열량(TDEE)이 안전 하한 이하면 감량 수치를 제시하지 않는다 */
   if (delta < 0 && tdee <= floor) return { ok: false, reason: 'floor' };
-  /* v1.0.19 (클로드 검수 반영) — 현재 또는 목표 BMI가 18.5 미만이면 감량 칼로리를 제시하지 않는다 */
+  /* v1.0.20 (클로드 검수 반영) — 현재 또는 목표 BMI가 18.5 미만이면 감량 칼로리를 제시하지 않는다 */
   const bmi = w / Math.pow(h / 100, 2);
   const targetBmi = tw !== null ? tw / Math.pow(h / 100, 2) : null;
   if (delta < 0 && (bmi < 18.5 || (targetBmi !== null && targetBmi < 18.5))) {
@@ -12856,7 +12866,7 @@ function renderDailyCalorieBox(p) {
   valEl.className = 'ib-kcal-val num';
   valEl.innerHTML = '<span class="ib-kcal-approx">약 </span><span class="ib-kcal-num">' + plan.kcal.toLocaleString() + '</span><span class="ib-kcal-unit"> kcal / 일</span>';
   const basisLabel = plan.basis === 'inbody' ? '체성분 반영' : '체중 기준 추정';
-  /* v1.0.19 (클로드 검수 반영) — 안전 하한으로 잘린 경우 화면에 명시 */
+  /* v1.0.20 (클로드 검수 반영) — 안전 하한으로 잘린 경우 화면에 명시 */
   subEl.textContent = plan.modeLabel + ' · 주 ' + plan.days + '회 · ' + basisLabel + (plan.floored ? ' · 최소 하한 적용' : '');
 }
 
@@ -12922,7 +12932,7 @@ function previewInbodyCalc() {
     srcBadge.textContent = t.hasInbody ? '체성분 정밀 연동' : (histCount > 0 ? '체중 추이 연동' : '기본 신체 기준');
     srcBadge.className = 'badge ' + ((t.hasInbody || histCount > 0) ? 'b-teal' : 'b-muted');
   }
-  /* v1.0.19 — 목표 달성 권장 섭취 칼로리 실시간 갱신 (입력 중 값 · 저장 체성분 · 운동 전략 · 주 운동일수)
+  /* v1.0.20 — 목표 달성 권장 섭취 칼로리 실시간 갱신 (입력 중 값 · 저장 체성분 · 운동 전략 · 주 운동일수)
      나이: 빈칸·NaN일 때만 저장 나이로 폴백한다. 범위 밖 입력은 그대로 calc에 넘겨
      미성년자 전용 안내/나이 확인 안내가 뜨게 한다(클로드 재검수 반영: 9를 31로 폴백하지 않는다) */
   const ageFieldRaw = document.getElementById('ib-age')?.value;
@@ -13238,7 +13248,7 @@ function renderRoutineEditorSheet() {
       <button class="btn-out" style="border:none;color:var(--ink-2);" onclick="editRtDraft=null;closeSheet()">닫기</button>
     </div>
   `);
-  /* v1.0.19 — 순서 Day 칩이 많아 가로 스크롤이 생기면 현재 선택(active) 칩이 보이도록 맞춘다 */
+  /* v1.0.20 — 순서 Day 칩이 많아 가로 스크롤이 생기면 현재 선택(active) 칩이 보이도록 맞춘다 */
   try { scrollRtOrderChipIntoView(); } catch (e) {}
 }
 
@@ -13578,7 +13588,7 @@ function getLastExerciseRecord(exName) {
    ========================================================================= */
 /* v4.4 신규 */
 const EX_NAME_CANON = {
-  /* v1.0.19 — 콤보 머신 레거시 이름은 인클라인 모드 종목으로 조회·계산을 합친다(저장된 기록 이름은 그대로) */
+  /* v1.0.20 — 콤보 머신 레거시 이름은 인클라인 모드 종목으로 조회·계산을 합친다(저장된 기록 이름은 그대로) */
   '인클라인 숄더 프레스 콤보': '인클라인 체스트 프레스 머신',
   '인클라인 바벨 벤치 프레스': '인클라인 벤치 프레스',
   '핵 스쿼트 머신': '핵 스쿼트',
@@ -13740,7 +13750,7 @@ function normalizeExerciseWeight(exName, rawW) {
   const snapped = Math.round(w / step) * step;
   return Math.max(min, Math.round(snapped * 10) / 10);
 }
-/* v1.0.19 — 사용자가 고른 증량 단위(예: 2.5kg)로 이미 계산된 무게를 저장·적용할 때는 기본 단위로 다시 스냅하지 않는다(62.5→65 방지) */
+/* v1.0.20 — 사용자가 고른 증량 단위(예: 2.5kg)로 이미 계산된 무게를 저장·적용할 때는 기본 단위로 다시 스냅하지 않는다(62.5→65 방지) */
 function normalizeChosenWeight(exName, rawW) {
   const n = getCanonicalExName(exName);
   const w = Number(rawW);
@@ -13872,7 +13882,7 @@ function uniqueRirOptions(opts) {
 }
 
 /* =========================================================================
-   RAKFIT 1.0.19 — 공통 증량 판단 (이중 점진 Double Progression)
+   RAKFIT 1.0.20 — 공통 증량 판단 (이중 점진 Double Progression)
    · 종목군별 반복 범위(공통 상수): 복합 6~10 / 고립 10~15 / 기타 8~12
      (recBuildItem 기본 반복 8·12·10이 각 범위의 중앙값이 되도록 설계)
    · 판단 대상: 직전 기록의 워밍업 제외 본세트 전체
@@ -13920,11 +13930,11 @@ function getPrevExerciseRecord(exName) {
   }
   return null;
 }
-/* v1.0.19 — 최고 작업 무게(같은 무게 세트)만으로 최저 반복·RIR을 계산. 백오프 세트가 판정을 흔들지 않게.
+/* v1.0.20 — 최고 작업 무게(같은 무게 세트)만으로 최저 반복·RIR을 계산. 백오프 세트가 판정을 흔들지 않게.
    RIR은 기록된 세트가 전부 있을 때만 "기록됨"으로 본다(일부만 적은 RIR로 증량하지 않음). */
 function progressionSummary(rec) {
   const work0 = (rec && Array.isArray(rec.sets) ? rec.sets : []).filter(function(s) { return s && !s.warm; });
-  /* v1.0.19c — 저장 기록에 섞일 수 있는 미완료(done===false) 세트만 제외(완료된 0회 세트는 유지) */
+  /* v1.0.20c — 저장 기록에 섞일 수 있는 미완료(done===false) 세트만 제외(완료된 0회 세트는 유지) */
   const work = work0.filter(function(s) { return s.done !== false; });
   let topW = 0;
   work.forEach(function(s) { const sw = Number(s.w) || 0; if (sw > topW) topW = sw; });
@@ -13959,7 +13969,7 @@ function decideProgression(exName, rec, opts) {
   const sum = progressionSummary(rec);
   if (!sum.work.length) return null;
   const w = sum.topW;
-  /* v1.0.19c — 반복 목표·라벨·상한 판정은 최저 반복(minReps) 기준(최소 1). 최고 반복을 쓰면 10·7·5회 기록에 10회를 제안하게 된다 */
+  /* v1.0.20c — 반복 목표·라벨·상한 판정은 최저 반복(minReps) 기준(최소 1). 최고 반복을 쓰면 10·7·5회 기록에 10회를 제안하게 된다 */
   const _posReps = (sum.work || []).map(function(s) { return Number(s.r) || 0; }).filter(function(x) { return x > 0; });
   const r = _posReps.length ? Math.min.apply(null, _posReps) : 1;
   if (!(w > 0)) return null;
@@ -13982,14 +13992,14 @@ function decideProgression(exName, rec, opts) {
   const allAtTop = minReps >= range.max;
   const atTopTwice = allAtTop && priorAtTop;
   const rirReady = rirKnown && avgRir >= T && lastRirOk;
-  /* v1.0.19c — 일부 세트만 적은 RIR 중 1 미만(0)이 있으면 증량·+1회 금지. 2회 연속 상단은 목표 RIR-1 이상 */
+  /* v1.0.20c — 일부 세트만 적은 RIR 중 1 미만(0)이 있으면 증량·+1회 금지. 2회 연속 상단은 목표 RIR-1 이상 */
   const partialLow = !rirKnown && sum.hasLow;
   const twiceRirOk = rirKnown ? (avgRir >= Math.max(1, T - 1) && lastRirOk) : true;
   const jumpCandidate = allAtTop && !partialLow && (rirReady || (twiceRirOk && atTopTwice));
 
   const rawJump = Math.round((w + step) * 10) / 10;
   const minW = Number(getExerciseMinWeightKg(cn)) || 0;
-  /* v1.0.19c — 이전에 1kg 보조 선택지를 적용해 눈금을 벗어난 무게(예: 11kg)라도 다음 증량은 step 눈금에 맞춘다(13.5→12.5) */
+  /* v1.0.20c — 이전에 1kg 보조 선택지를 적용해 눈금을 벗어난 무게(예: 11kg)라도 다음 증량은 step 눈금에 맞춘다(13.5→12.5) */
   const gridJump = Math.floor(rawJump / step + 1e-9) * step;
   const jumpW = Math.max(minW, Math.round(gridJump * 10) / 10);
   const jumpDelta = Math.round((jumpW - w) * 10) / 10;
@@ -14021,7 +14031,7 @@ function decideProgression(exName, rec, opts) {
   if (jumpCandidate && jumpDelta > 0) {
     const cap = Math.max(range.max + 5, r);
     if (r >= range.max + 5) {
-      /* v1.0.19c(2) — 상한에서 막혀도 추천을 따라가면 증량에 도달하도록 반복을 range.max*2까지 더 쌓게 한다 */
+      /* v1.0.20c(2) — 상한에서 막혀도 추천을 따라가면 증량에 도달하도록 반복을 range.max*2까지 더 쌓게 한다 */
       const capR = r < range.max * 2 ? r + 1 : r;
       const capOpts = [{ label: w + 'kg' + (capR > r ? '·' : ' 유지·') + capR + '회', w: w, r: capR, primary: true }];
       if (step > 1 && !isPinMachineEx(cn)) {
@@ -14297,18 +14307,21 @@ function workoutRoutineIndex(w) {
   return -1;
 }
 
-function getWeeklySplitStatus() {
+/* v1.0.20 — 이번 주 루틴별 '실제 완료 날짜'까지 돌려준다(오늘 탭 Day 칩의 완료 요일 표시용).
+   값: 완료 날짜(YYYY-MM-DD) · 완료했지만 날짜를 알 수 없으면 null · 미완료면 undefined.
+   판정 규칙은 v5.27b~v5.59 의 getWeeklySplitStatus 와 같다(1:1 배정 · 보충 채우기 포함). */
+function getWeeklySplitAssignment() {
   const { start, end } = getWeekBounds(0);
   const weekW = state.workouts.filter(w => w.date >= start && w.date <= end);
   const mSets = calcMuscleSets(weekW, false);
   const map = {};
   const legacy = [];
   state.routines.forEach((rt) => {
-    if (rt.id === 'rt-chest') map[rt.id] = mSets['가슴'] >= 8;
-    else if (rt.id === 'rt-legs') map[rt.id] = (mSets['대퇴사두'] >= 6 || mSets['햄스트링'] >= 6);
-    else if (rt.id === 'rt-back') map[rt.id] = mSets['광배'] >= 8;
-    else if (rt.id === 'rt-shoulder') map[rt.id] = mSets['어깨'] >= 6;
-    else { map[rt.id] = false; legacy.push(rt); }
+    if (rt.id === 'rt-chest') map[rt.id] = mSets['가슴'] >= 8 ? null : undefined;
+    else if (rt.id === 'rt-legs') map[rt.id] = (mSets['대퇴사두'] >= 6 || mSets['햄스트링'] >= 6) ? null : undefined;
+    else if (rt.id === 'rt-back') map[rt.id] = mSets['광배'] >= 8 ? null : undefined;
+    else if (rt.id === 'rt-shoulder') map[rt.id] = mSets['어깨'] >= 6 ? null : undefined;
+    else { map[rt.id] = undefined; legacy.push(rt); }
   });
   /* v5.31 — 이번 주 기록 1건은 루틴 1개만 체크한다(1:1 소모).
      우선순위 ① w.routineId === rt.id ② w.title === rt.name ③ 괄호 앞 이름 일치 */
@@ -14329,37 +14342,281 @@ function getWeeklySplitStatus() {
   weekW.slice().sort((a, b) => (a.date < b.date ? -1 : (a.date > b.date ? 1 : 0))).forEach((w) => {
     let best = null, bestScore = 0, matchedAny = 0;
     legacy.forEach((rt) => {
-      const sc = score(rt, w);   /* 이미 ✓ 된 Day 도 포함해, 이 기록이 분할 루틴에 속하는지 먼저 본다 */
+      const sc = score(rt, w);
       if (sc > matchedAny) matchedAny = sc;
-      if (map[rt.id]) return;
+      if (map[rt.id] !== undefined) return;   /* 이미 완료(배정)된 Day */
       if (sc > bestScore) { bestScore = sc; best = rt; }
     });
-    if (best) map[best.id] = true;
+    if (best) map[best.id] = (w && typeof w.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(w.date)) ? w.date : null;
     if (w && matchedAny > 0) {
       if (w.date) matchedDaySeen[w.date] = 1;
-      if (!best) dupSpare++;     /* 매칭됐지만 배정할 빈 Day 가 없던(이미 ✓ 된 Day 로 중복된) 기록 */
+      if (!best) dupSpare++;
     }
   });
   /* v5.58 → v5.59 — 주 중간 분할 전환·같은 Day 반복으로 비어 버린 슬롯 채우기.
-     예) 주 6일(밀기 A·당기기 A)로 14·15일을 했고, 주 4일로 바꾼 뒤 17일(팔·하체 A)·18일(상체 A)까지
-         4번 했는데도 17·18일 기록이 이미 ✓ 된 Day 1·2 에 다시 귀속되면서 Day 3·4 가 빈 채로 남아
-         '이번 주 4/4 완주'가 잡히지 않았다(다음 주 힌트·추천도 어긋남).
-     → 매칭된 기록의 '날 수'가 이번 주 루틴 수 이상(=주간 목표 횟수를 채웠으면)이고, 빈 Day 에 배정하지 못한
-       (이미 ✓ 된 Day 로 중복된) 기록이 있을 때만 남은 Day 를 순서대로 채운다.
-       하루에 두 번 나눠 한 경우는 '날 수'가 모자라므로 채우지 않는다.
-     v5.59 — 채우기 판정의 날 수는 '주간 분할 루틴에 매칭된 기록'만 센다(v5.58 은 자유 운동·제목 불일치
-       기록까지 합산해, 4일 분할에서 정상 2회 + 자유 운동 2일이면 미실시 Day 3·4 가 ✓ 되던 과잉 채움). */
+     (빈 Day 는 실제 수행 날짜가 없으므로 날짜는 null → 칩에서 요일을 표시하지 않는다) */
   try {
-    const openSlots = legacy.filter(function (rt) { return !map[rt.id]; });
+    const openSlots = legacy.filter(function (rt) { return map[rt.id] === undefined; });
     if (openSlots.length) {
       const matchedDays = Object.keys(matchedDaySeen).length;
       if (matchedDays >= legacy.length && dupSpare > 0) {
         const fillN = Math.min(openSlots.length, dupSpare);
-        for (let i = 0; i < fillN; i++) map[openSlots[i].id] = true;
+        for (let i = 0; i < fillN; i++) map[openSlots[i].id] = null;
       }
     }
   } catch (e) {}
   return map;
+}
+
+function getWeeklySplitStatus() {
+  const asg = getWeeklySplitAssignment();
+  const map = {};
+  (state.routines || []).forEach((rt) => { if (rt && rt.id) map[rt.id] = asg[rt.id] !== undefined; });
+  return map;
+}
+
+/* =========================================================================
+   v1.0.20 — 오늘 탭 Day 칩: 완료 요일 · 피로도 기반 추천 요일
+   · 완료 Day  → 이번 주 그 루틴을 끝낸 날짜의 요일(1:1 배정이 소비한 첫 날짜)
+   · 미완료 Day → 주동근 회복(<30%)·연속 운동 상한(4개 이하 3일)을 반영한 추천 날짜
+   · 기록이 없거나 이번 주에 자리가 없으면 요일을 표시하지 않는다
+   ========================================================================= */
+const DAYCHIP_READY_PCT = 30;         /* 이 미만이면 그 근육은 훈련 가능(앱 등급 '회복 중' 경계) */
+const DAYCHIP_SESSION_HOUR = 19;      /* 그날 운동 평가 시각(19:00) */
+const DAYCHIP_EN_WD = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];   /* 화·목, 토·일 구분 */
+const DAYCHIP_KOR_WD_LONG = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+
+function dayChipConsecutiveLimit() {
+  const n = Math.max(1, ((state.routines || []).length || 1));
+  if (n <= 4) return 3;
+  if (n === 5) return 5;
+  return 6;
+}
+function dayChipWeekdayText(iso) {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(String(iso))) return '';
+  const dow = parseDate(iso).getDay();
+  return isEn() ? DAYCHIP_EN_WD[dow] : getDayKor(iso);
+}
+function dayChipWeekdayLong(iso) {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(String(iso))) return '';
+  return DAYCHIP_KOR_WD_LONG[parseDate(iso).getDay()];
+}
+function dayChipRirMult(s) {
+  if (!s || typeof s.rir !== 'number' || !isFinite(s.rir)) return 1.0;
+  if (s.rir <= 0) return 1.15;
+  if (s.rir === 1) return 1.07;
+  if (s.rir === 2) return 1.0;
+  if (s.rir === 3) return 0.90;
+  return 0.80;
+}
+/* 루틴의 주동근별 유효 세트 수 / RIR 가중 부하 */
+function routineDayChipMuscles(rt) {
+  const cnt = {}, load = {};
+  ((rt && rt.exercises) || []).forEach((ex) => {
+    const work = ((ex && ex.sets) || []).filter((s) => s && !s.warm);
+    if (!work.length) return;
+    let info = { primary: [] };
+    try { info = getMuscleInfo(ex.name) || info; } catch (e) {}
+    const w = work.reduce((sum, s) => sum + dayChipRirMult(s), 0);
+    (info.primary || []).forEach((m) => { cnt[m] = (cnt[m] || 0) + work.length; load[m] = (load[m] || 0) + w; });
+    (info.secondary || []).forEach((m) => { load[m] = (load[m] || 0) + w * 0.45; });   /* 협응근도 가상 부하에는 0.45 로 포함 */
+  });
+  let muscles = Object.keys(cnt).filter((m) => cnt[m] >= 2);   /* 유효 세트 2 이상인 주동근만 검사 */
+  if (!muscles.length) {
+    let best = null;
+    Object.keys(cnt).forEach((m) => { if (!best || cnt[m] > cnt[best]) best = m; });
+    muscles = best ? [best] : [];
+  }
+  return { muscles: muscles, load: load };
+}
+/* 진행 중인 세션(activeSession)의 '아직 안 한 본세트' 가상 부하 — 완료 세트는 calcMuscleRecoveryMap 이 이미 반영한다 */
+function liveSessionRemainingLoad() {
+  const load = {};
+  try {
+    const exs = (typeof activeSession !== 'undefined' && activeSession && activeSession.exercises) || [];
+    exs.forEach((ex) => {
+      const work = ((ex && ex.sets) || []).filter((s) => s && !s.warm && s.done !== true);
+      if (!work.length) return;
+      let info = { primary: [], secondary: [] };
+      try { info = getMuscleInfo(ex.name) || info; } catch (e) {}
+      const w = work.reduce((sum, s) => sum + dayChipRirMult(s), 0);
+      (info.primary || []).forEach((m) => { load[m] = (load[m] || 0) + w; });
+      (info.secondary || []).forEach((m) => { load[m] = (load[m] || 0) + w * 0.45; });
+    });
+  } catch (e) {}
+  return load;
+}
+
+/* 특정 시각(targetMs)의 그 근육 잔여 피로(%) — 현재 decayedSets(상한 없는 값)에서 순수 투영 + 앞서 배정한 루틴의 가상 부하 */
+function projectMuscleFatiguePct(m, targetMs, nowMs, metaMap, simList) {
+  /* v1.0.20 — meta.decayedSets 는 '지금' 값이라 (targetMs-nowMs) 만큼만, 가상 부하는 발생 시각(sx.tMs)부터 (targetMs-sx.tMs) 만큼만 감쇠한다(이중 감쇠 금지) */
+  const meta = metaMap ? metaMap[m] : null;
+  const halfLife = LARGE_MUSCLES.has(m) ? 20 : 13;
+  const cap = LARGE_MUSCLES.has(m) ? 11 : 8.5;
+  let decAtTarget = (meta && Number.isFinite(meta.decayedSets) && meta.decayedSets > 0)
+    ? meta.decayedSets * Math.pow(0.5, Math.max(0, targetMs - nowMs) / 3600000 / halfLife)
+    : 0;
+  (simList || []).forEach((sx) => {
+    if (!sx || !sx.load || !(sx.load[m] > 0)) return;
+    decAtTarget += sx.load[m] * Math.pow(0.5, Math.max(0, targetMs - sx.tMs) / 3600000 / halfLife);
+  });
+  if (!(decAtTarget > 0)) return 0;
+  const pct = (decAtTarget / cap) * 100;
+  return Number.isFinite(pct) ? Math.min(100, pct) : 0;
+}
+/* 이번 주 Day 칩용 계획: { done: {rtId: 날짜|null}, rec: {rtId: {date, wd, longWd, reason, muscle, reasonText, isToday}} } */
+function computeDayChipPlan() {
+  const out = { done: {}, rec: {}, hasRecords: false };
+  const routines = state.routines || [];
+  if (!routines.length) return out;
+  const nowMs = Date.now();
+  const todayIso = todayISO();
+  const bounds = getWeekBounds(0);
+  const doneMap = getWeeklySplitStatus();
+  const doneDates = {};
+  try {
+    const asg = getWeeklySplitAssignment();
+    routines.forEach((rt) => { if (rt && typeof asg[rt.id] === 'string') doneDates[rt.id] = asg[rt.id]; });
+  } catch (e) {}
+  routines.forEach((rt) => { if (rt && doneMap[rt.id]) out.done[rt.id] = doneDates[rt.id] || null; });
+  const hasAnyRecord = (state.workouts || []).some((w) => w && typeof w.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(w.date));
+  if (!hasAnyRecord) return out;   /* 기록이 전혀 없으면 요일을 만들지 않는다 */
+  out.hasRecords = true;
+  let meta = {};
+  try { calcMuscleRecoveryMap(); meta = lastAnatomyMetaMap || {}; } catch (e) { meta = {}; }
+
+  const trained = {};
+  (state.workouts || []).forEach((w) => { if (w && typeof w.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(w.date)) trained[w.date] = 1; });
+  const hasTodayWorkout = (state.workouts || []).some((w) => w && w.date === todayIso);
+  let liveSession = false, liveRtId = null;
+  try {
+    if (typeof activeSession !== 'undefined' && activeSession && activeSession.started) {
+      liveSession = true;
+      liveRtId = activeSession.sourceRtId || null;
+    }
+  } catch (e) {}
+  if (liveSession || hasTodayWorkout) trained[todayIso] = 1;   /* 운동 중(진행 세션)이면 오늘도 훈련한 날 — 연속 상한에 포함 */
+  const weekEnd = parseDate(bounds.end);
+  const consecBefore = function (iso) {
+    let n = 0;
+    const cur = parseDate(iso);
+    for (let k = 1; k <= 14; k++) {
+      const p = new Date(cur); p.setDate(cur.getDate() - k);
+      if (trained[formatDate(p)]) n++; else break;
+    }
+    return n;
+  };
+  let rec = null;
+  try { rec = pickRecommendedRoutine(); } catch (e) { rec = routines[0]; }
+  const recIdx = Math.max(0, routines.indexOf(rec));
+  const queue = [];
+  const liveRt = (liveSession && liveRtId) ? (routines.filter((r) => r && r.id === liveRtId)[0] || null) : null;
+  if (liveRt && !doneMap[liveRt.id]) {
+    /* 운동 중인 루틴은 오늘 진행 중으로 표시하고 배정 대기열에서 뺀다 */
+    out.rec[liveRt.id] = {
+      date: todayIso, wd: dayChipWeekdayText(todayIso), longWd: dayChipWeekdayLong(todayIso),
+      reason: '', muscle: '', reasonText: '', isToday: true, inProgress: true
+    };
+  }
+  for (let k = 0; k < routines.length; k++) {
+    const rt = routines[(recIdx + k) % routines.length];
+    if (rt && !doneMap[rt.id] && !(liveRt && rt.id === liveRt.id)) queue.push(rt);
+  }
+  const limit = dayChipConsecutiveLimit();
+  const sim = [];
+  if (liveSession) {
+    /* 진행 세션의 남은 본세트는 루틴 여부(자유 운동·완료 루틴 재수행 포함)와 무관하게 가상 부하에 더한다 */
+    const liveLoad = liveSessionRemainingLoad();
+    if (liveLoad && Object.keys(liveLoad).length) sim.push({ tMs: nowMs, load: liveLoad });
+  }
+  const cursor = parseDate(todayIso);
+  if (hasTodayWorkout || liveSession) cursor.setDate(cursor.getDate() + 1);
+
+  for (let qi = 0; qi < queue.length; qi++) {
+    const rt = queue[qi];
+    const tg = routineDayChipMuscles(rt);
+    if (!tg.muscles.length) continue;
+    const d = new Date(cursor);
+    let assigned = false;
+    let lastReason = '', lastMuscle = '', lastReasonTxt = '';
+    while (d <= weekEnd) {
+      const iso = formatDate(d);
+      const sMs = new Date(d.getFullYear(), d.getMonth(), d.getDate(), DAYCHIP_SESSION_HOUR, 0, 0, 0).getTime();
+      const tMs = Math.max(nowMs, sMs);
+      const run = consecBefore(iso);
+      if (run >= limit) { lastReason = 'rest'; lastMuscle = ''; lastReasonTxt = run + '일 연속 후 휴식'; d.setDate(d.getDate() + 1); continue; }
+      let blocked = '', blockedPct = 0;
+      for (let i = 0; i < tg.muscles.length; i++) {
+        const m = tg.muscles[i];
+        const p = projectMuscleFatiguePct(m, tMs, nowMs, meta, sim);
+        if (p >= DAYCHIP_READY_PCT && p > blockedPct) { blockedPct = p; blocked = m; }
+      }
+      if (blocked) { lastReason = 'recovery'; lastMuscle = blocked; lastReasonTxt = blocked + ' 회복 후'; d.setDate(d.getDate() + 1); continue; }
+      out.rec[rt.id] = {
+        date: iso, wd: dayChipWeekdayText(iso), longWd: dayChipWeekdayLong(iso),
+        reason: lastReason, muscle: lastMuscle, reasonText: lastReasonTxt || '',
+        isToday: iso === todayIso
+      };
+      sim.push({ tMs: tMs, load: tg.load });
+      trained[iso] = 1;
+      d.setDate(d.getDate() + 1);
+      cursor.setTime(d.getTime());
+      assigned = true;
+      break;
+    }
+    if (!assigned) break;   /* 이번 주에 자리가 없으면 뒤 Day 도 자리가 없다 */
+  }
+  return out;
+}
+
+function dayChipAriaLabel(rt, idx, isDone, plan) {
+  const nm = String((rt && (rt.short || rt.name)) || '').split(',')[0].trim();
+  let base = 'Day ' + (idx + 1) + (nm ? ', ' + nm : '');
+  if (isDone) {
+    const dd = (plan && plan.done) ? plan.done[rt.id] : null;
+    return base + (dd ? ', ' + dayChipWeekdayLong(dd) + ' 완료' : ', 완료');
+  }
+  const rc = (plan && plan.rec) ? plan.rec[rt.id] : null;
+  if (rc && rc.date) return base + ', ' + rc.longWd + (rc.inProgress ? ' 진행 중' : ' 추천');
+  return base;
+}
+function cockpitDayTagText(rt, rec, plan) {
+  const dayLbl = routineDayLabel(rt);
+  if (!rt || !plan) return dayLbl;
+  if (plan.done && Object.prototype.hasOwnProperty.call(plan.done, rt.id)) {
+    const dd = plan.done[rt.id];
+    return dayLbl + (dd ? ' · ' + dayChipWeekdayLong(dd) + ' 완료' : ' · 완료');
+  }
+  const rc = plan.rec ? plan.rec[rt.id] : null;
+  if (rc && rc.date) {
+    /* v1.0.20 — 태그는 짧게(Day 4 · 금 추천), 이유(reasonText)는 카드 메타 줄 끝에 붙인다(320px 줄바꿈 방지)
+       이미 선택한 루틴이 rec 이면 배지 라벨(오늘 추천/추천/진행 중)이 상태를 말하므로 태그에서 반복하지 않는다 */
+    const isRecSel = !!(rec && rt.id === rec.id);
+    if (rc.inProgress) return dayLbl + ' · ' + rc.wd + (isRecSel ? '' : ' 진행 중');
+    return dayLbl + ' · ' + rc.wd + (isRecSel ? '' : ' 추천');
+  }
+  return dayLbl;
+}
+/* 카드 위쪽 배지 라벨(오늘 추천/추천/다음 순서/선택) · Day 태그 · 메타 줄의 추천 이유를 한 곳에서 갱신 */
+function syncCockpitDayLabels(selRt, rec, plan) {
+  const lbl = document.getElementById('cockpit-badge-lbl');
+  if (lbl && selRt) {
+    let txt = '선택';
+    if (rec && selRt.id === rec.id) {
+      const rc = (plan && plan.rec) ? plan.rec[rec.id] : null;
+      if (rc && rc.date) txt = rc.inProgress ? '진행 중' : (rc.isToday ? '오늘 추천' : '추천');
+      else txt = (plan && plan.hasRecords) ? '다음 순서' : '오늘 추천';   /* 기록은 있는데 이번 주 자리가 없을 때 '오늘 추천' 오표시 방지 */
+    }
+    lbl.textContent = txt;
+  }
+  const dayTag = document.getElementById('cockpit-day-tag');
+  if (dayTag) dayTag.textContent = cockpitDayTagText(selRt, rec, plan);
+  const metaEl = document.getElementById('cockpit-meta');
+  if (metaEl && metaEl.dataset && typeof metaEl.dataset.base === 'string') {
+    const rc = (selRt && plan && plan.rec) ? plan.rec[selRt.id] : null;
+    const reason = (rc && rc.reasonText) ? rc.reasonText : '';
+    metaEl.textContent = metaEl.dataset.base + (reason ? ' · ' + reason : '');
+  }
 }
 
 /* 이번 주에 마지막으로 완료한 루틴의 순번 (없으면 -1) */
@@ -14478,9 +14735,9 @@ function buildNextWeekOptimization() {
       let newR = rirRec.reps || curR;
       let newCnt = curCnt;
       let tag = '유지';
-      /* v1.0.19 — 무게가 오르지 않았는데(어시스트는 가벼워지지 않았는데) 계획 횟수를 줄이지 않는다 */
+      /* v1.0.20 — 무게가 오르지 않았는데(어시스트는 가벼워지지 않았는데) 계획 횟수를 줄이지 않는다 */
       if (isAssist ? (newW >= curW && newR < curR) : (newW <= curW && newR < curR)) newR = curR;
-      /* v1.0.19 — 같은 주에 같은 종목의 증량과 세트 +1을 동시에 하지 않는다(실제 무게 변화 + 직전 수행 기록보다 무거운 루틴 모두) */
+      /* v1.0.20 — 같은 주에 같은 종목의 증량과 세트 +1을 동시에 하지 않는다(실제 무게 변화 + 직전 수행 기록보다 무거운 루틴 모두) */
       const _prevRecW = (function() { try { const pr = getLastExerciseRecord(ex.name); const pw = pr && pr.top ? Number(pr.top.w) : NaN; return isFinite(pw) ? pw : null; } catch (e) { return null; } })();
       const intensityUp = (isAssist ? newW < curW : newW > curW) || (_prevRecW !== null && (isAssist ? curW < _prevRecW : curW > _prevRecW));
 
@@ -14506,7 +14763,7 @@ function buildNextWeekOptimization() {
       } else if (rdy.score <= 65 && curCnt >= 4) {
         newCnt = curCnt - 1; newW = curW; tag = '피로 보호 (-1세트)';
       } else {
-        /* v1.0.19 — 태그는 실제 변화(무게·횟수) 기준으로 표시 */
+        /* v1.0.20 — 태그는 실제 변화(무게·횟수) 기준으로 표시 */
         if (isAssist) {
           if (newW < curW) {
             tag = '강도↑ (보조 -' + (Math.round((curW - newW) * 10) / 10) + 'kg)';
@@ -14547,7 +14804,7 @@ function buildNextWeekOptimization() {
         }
       }
 
-      /* v1.0.19 — 무게가 오르지 않았는데(어시스트는 가벼워지지 않았는데) 계획 횟수를 줄이지 않는다 */
+      /* v1.0.20 — 무게가 오르지 않았는데(어시스트는 가벼워지지 않았는데) 계획 횟수를 줄이지 않는다 */
       if (isAssist ? (newW >= curW && newR < curR) : (newW <= curW && newR < curR)) newR = curR;
       newW = normalizeChosenWeight(ex.name, newW);
       if (newW !== curW || newR !== curR || newCnt !== curCnt) {
@@ -15551,17 +15808,22 @@ function renderToday() {
   const railN = Math.max(1, (state.routines || []).length);
   railEl.style.gridTemplateColumns = `repeat(${railN}, minmax(0, 1fr))`;
   railEl.classList.toggle('dense', railN >= 5);
+  railEl.classList.toggle('en-wd', isEn());
   const selRt = homeSelectedRoutine(rec);
+  const dayPlan = computeDayChipPlan();
   railEl.innerHTML = state.routines.map((rt, idx) => {
     const isDone = !!doneMap[rt.id], isNext = rt.id === rec.id, isSel = !!selRt && rt.id === selRt.id;
-    return `<div class="cycle-pill ${isDone ? 'done' : isNext ? 'next' : ''} ${isSel ? 'sel' : ''}" title="${rt.name}" data-rt-id="${rt.id}" role="button" tabindex="0" aria-selected="${isSel ? 'true' : 'false'}" onclick="selectHomeDay('${rt.id}')"><b style="display:block;font-size:11px;font-weight:700;opacity:0.72;letter-spacing:0.2px;">Day ${idx + 1}</b>${rt.short || rt.name.split(',')[0]}${isDone ? ' ✓' : ''}</div>`;
+    /* v1.0.20 — 1번째 줄 오른쪽 1글자 요일 배지: 완료=그날 요일 · 미완료=추천 요일(없으면 생략) */
+    const doneDt = (dayPlan.done && dayPlan.done[rt.id]) || null;
+    const rc = (dayPlan.rec && dayPlan.rec[rt.id]) || null;
+    const wdTxt = isDone ? (doneDt ? dayChipWeekdayText(doneDt) : '') : (rc ? rc.wd : '');
+    const wdHtml = wdTxt ? `<span class="cp-wd">${wdTxt}</span>` : '';
+    const aria = dayChipAriaLabel(rt, idx, isDone, dayPlan).replace(/"/g, '&quot;');
+    return `<div class="cycle-pill ${isDone ? 'done' : isNext ? 'next' : ''} ${isSel ? 'sel' : ''}" title="${rt.name}" data-rt-id="${rt.id}" role="button" tabindex="0" aria-selected="${isSel ? 'true' : 'false'}" aria-label="${aria}" onclick="selectHomeDay('${rt.id}')"><b class="cp-top"><span class="cp-day">Day ${idx + 1}</span>${wdHtml}</b>${rt.short || rt.name.split(',')[0]}${isDone ? ' ✓' : ''}</div>`;
   }).join('');
   try { if (typeof initCycleRailDrag === 'function') initCycleRailDrag(); } catch (e) {}
 
-  document.getElementById('cockpit-day-tag').textContent = routineDayLabel(selRt);
   document.getElementById('cockpit-title').textContent = selRt.name;
-  const cbLbl = document.getElementById('cockpit-badge-lbl');
-  if (cbLbl) cbLbl.textContent = (selRt.id === rec.id) ? '오늘 추천' : '선택';
   const rsAdd = getRoundShoulderAdditionForRoutine(selRt);
   const prevEl = document.getElementById('cockpit-preview');
   if (prevEl) {
@@ -15571,7 +15833,8 @@ function renderToday() {
   }
   const effSets = selRt.exercises.reduce((s, e) => s + e.sets.filter(x => !x.warm).length, 0) + (rsAdd ? rsAdd.sets.length : 0);
   const estEx = selRt.exercises.concat(rsAdd ? [{ name: rsAdd.name, sets: rsAdd.sets }] : []);
-  document.getElementById('cockpit-meta').textContent = `${selRt.exercises.length + (rsAdd ? 1 : 0)}종목 · ${effSets}세트 · 약 ${estimateRoutineMinutes(estEx)}분`;
+  { const metaEl = document.getElementById('cockpit-meta'); if (metaEl) metaEl.dataset.base = `${selRt.exercises.length + (rsAdd ? 1 : 0)}종목 · ${effSets}세트 · 약 ${estimateRoutineMinutes(estEx)}분`; }
+  syncCockpitDayLabels(selRt, rec, dayPlan);
   try { renderEvidenceBar(); } catch (e) {}
 
   const isFatlossNow = resolveTrainingGoal().effective === 'fatloss';
@@ -15759,7 +16022,7 @@ let sessionAccumSec = 0, sessionResumedAt = 0;
 
 function getCurrentElapsedSec() {
   if (!activeSession || !activeSession.started) return 0;
-  const _base = Number(sessionAccumSec) || 0;   /* v1.0.19 — NaN 전파 방어 */
+  const _base = Number(sessionAccumSec) || 0;   /* v1.0.20 — NaN 전파 방어 */
   if (isPaused || !sessionResumedAt) return _base;
   return _base + Math.max(0, Math.floor((Date.now() - sessionResumedAt) / 1000));
 }
@@ -15777,7 +16040,7 @@ function saveActiveSession() {
       restTotal: restTotal || 90
     }));
   } catch (e) {
-    /* v1.0.19 — 저장 공간 부족 등으로 진행 중 세션이 저장되지 못하면 한 번은 알린다 */
+    /* v1.0.20 — 저장 공간 부족 등으로 진행 중 세션이 저장되지 못하면 한 번은 알린다 */
     try {
       if (!window.__v108SessionSaveWarned) {
         window.__v108SessionSaveWarned = true;
@@ -15807,7 +16070,7 @@ function restoreActiveSession() {
     /* v5.57 — 앱을 닫아둔 동안의 시간(offlineDelta)이 비정상적으로 크면 소요시간·칼로리 추정이
        부풀지 않게 상한(5분)까지만 이어 센다. (휴식 타이머는 아래 restEnd 로 따로 복원) */
     const OFFLINE_DELTA_CAP_SEC = 300;
-    /* v1.0.19 — savedAt 이 숫자가 아니면 offlineDelta 가 NaN 이 되어 sessionAccumSec 으로 전파되던 문제 방어 */
+    /* v1.0.20 — savedAt 이 숫자가 아니면 offlineDelta 가 NaN 이 되어 sessionAccumSec 으로 전파되던 문제 방어 */
     const _savedAt = Number(d.savedAt);
     let offlineDelta = (activeSession.started && !isPaused && Number.isFinite(_savedAt) && _savedAt > 0)
       ? Math.max(0, Math.floor((Date.now() - _savedAt) / 1000))
@@ -16102,7 +16365,7 @@ function renderStretchBar(rt) {
 function escAttrText(t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 function dismissStretchBar(ev, key) {
   if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
-  /* v1.0.19 — 카드가 넘겨준 key 를 우선 사용(다른 화면 렌더로 lastStretchRt 가 바뀌어도 그 카드의 key 로 저장) */
+  /* v1.0.20 — 카드가 넘겨준 key 를 우선 사용(다른 화면 렌더로 lastStretchRt 가 바뀌어도 그 카드의 key 로 저장) */
   state.stretchDismissed = (typeof key === 'string' && key) ? key : stretchDayKey(lastStretchRt || (typeof pickRecommendedRoutine === 'function' ? pickRecommendedRoutine() : null));
   saveState();
   var el = document.getElementById('st-bar');
@@ -16111,7 +16374,7 @@ function dismissStretchBar(ev, key) {
 }
 /* v5.32 — 스트레칭 카드 우측 체크박스: 오늘 스트레칭 전체 완료/해제 */
 function toggleStretchAllDone(keyArg) {
-  /* v1.0.19 — 버튼이 넘겨준 key(그 카드를 그린 루틴 기준)로 저장한다.
+  /* v1.0.20 — 버튼이 넘겨준 key(그 카드를 그린 루틴 기준)로 저장한다.
      key 만 넘어오면 그 key 와 일치하는 루틴(진행 중 세션 루틴 → 추천 루틴 → lastStretchRt)을 찾아 종목 구성을 맞춘다. */
   var rt = null;
   if (typeof keyArg === 'string' && keyArg) {
@@ -16177,7 +16440,7 @@ function stretchFigHtml(d, size) {
 function openArtLightbox(exName, howTxt) {
   var n = String(exName == null ? '' : exName);
   if (!n) return;
-  /* v1.0.19 — 핵심 23종은 AI 3초 루프 영상, 나머지 218종은 기존 2프레임 레드 WebP 폴백 */
+  /* v1.0.20 — 핵심 23종은 AI 3초 루프 영상, 나머지 218종은 기존 2프레임 레드 WebP 폴백 */
   var artKey = '';
   try { artKey = getExerciseArtName(n) || n; } catch (e) { artKey = n; }
   var art = (typeof EX_ART_VIDEO_MAP !== 'undefined' && EX_ART_VIDEO_MAP && EX_ART_VIDEO_MAP[n]) ? EX_ART_VIDEO_MAP[n] : '';
@@ -18014,7 +18277,7 @@ function loadSessionDraft(title, exTemplate, dateISO, memo, sourceRtId = null, o
   uiState.sessionExDetail = null; setAdjKey = ''; /* v5.26 — 새 구성은 목록부터 */
   resetTrainNav();  /* v5.33 — 루틴 시작·무료 운동 모두 오늘 화면으로 */
   clearInterval(elapsedTimer); elapsedSec = 0; sessionAccumSec = 0; sessionResumedAt = 0; isPaused = false;
-  /* v1.0.19 — 새 초안을 열 때 이전 세션의 휴식 타이머·화면 잠금이 남아 있지 않게 정리 */
+  /* v1.0.20 — 새 초안을 열 때 이전 세션의 휴식 타이머·화면 잠금이 남아 있지 않게 정리 */
   try { stopRest(); } catch (eSR) {}
   try { releaseWakeLock(); } catch (eWL) {}
   const isFree = !!opts.isFreeWorkout;
@@ -18025,7 +18288,7 @@ function loadSessionDraft(title, exTemplate, dateISO, memo, sourceRtId = null, o
   activeSession = {
     started: false, isFreeWorkout: isFree, sourceRtId, isCardioOnly: isCardioOnlyRt, cardioFirst: isFatlossMode || isCardioOnlyRt, title, date: dateISO || todayISO(), memo: memo || '',
     cardioName: topC.name, cardioMin: topC.min, cardioSpeed: topC.m1, cardioIncline: topC.m2, cardioOpen: isFatlossMode || isCardioOnlyRt,
-    exercises: (exTemplate || []).map(ex => {   /* v1.0.19 — exTemplate null/undefined 가드 */
+    exercises: (exTemplate || []).map(ex => {   /* v1.0.20 — exTemplate null/undefined 가드 */
       const rirRec = getRirRecommendation(ex.name);
       const defW = rirRec.weight !== null ? rirRec.weight : (ex.sets?.[0]?.w ?? 20);
       /* v3.9 — 이전 기록이 있으면(rirRec.weight !== null) 워킹 세트 무게는 무조건 defW(이전 기록 기반).
@@ -18199,12 +18462,12 @@ function overloadNudgePlan(ex) {
     const prev = getLastExerciseRecord(name);
     if (!prev || !Array.isArray(prev.sets) || prev.sets.length < 2) return null;
     if (prev.sets.some(function (s) { return !(Number(s.w) > 0); })) return null;
-    /* v1.0.19 — 다음 주 최적화와 같은 증량 판단(decideProgression)을 사용: 결과가 '증량'일 때만 칩 */
+    /* v1.0.20 — 다음 주 최적화와 같은 증량 판단(decideProgression)을 사용: 결과가 '증량'일 때만 칩 */
     const prog = decideProgression(name, prev, { step: step });
     if (!prog || prog.action !== 'up' || !(prog.weight > curW)) return null;
     const cls = progressionClassOf(name);
     const T = progressionTargetRir(cls);
-    /* v1.0.19 — 증량 조건(마지막 세트 RIR≥1·동일 무게 2회 연속 등)은 decideProgression 안에서 판정해 배너와 기준이 같다 */
+    /* v1.0.20 — 증량 조건(마지막 세트 RIR≥1·동일 무게 2회 연속 등)은 decideProgression 안에서 판정해 배너와 기준이 같다 */
     /* 오늘 이미 완료한 첫 본세트의 RIR이 목표 RIR보다 낮으면 숨김 */
     const doneWork = work.filter(function (s) { return s.done; });
     if (doneWork.length && typeof doneWork[0].rir === 'number' && isFinite(doneWork[0].rir) && doneWork[0].rir < T) return null;
@@ -18467,7 +18730,7 @@ function renderSessionStudio() {
   const dateIn = document.getElementById('live-date-input');
   if (dateIn) {
     dateIn.value = activeSession.date;
-    /* v1.0.19 — 자체 날짜 시트 트리거: 과거 날짜를 편집할 때만 노출 */
+    /* v1.0.20 — 자체 날짜 시트 트리거: 과거 날짜를 편집할 때만 노출 */
     syncDateFieldUI('live-date-input');
   }
   const clockEl = document.getElementById('live-clock');
@@ -18615,7 +18878,7 @@ function renderSessionStudio() {
           + '</div>'
           + '</div>');
         const setLbl = s.warm ? '웜업 세트' : (wIdx + '세트');
-        /* v1.0.19 — 세트 셀: 미완료·웜업은 W/번호 버튼(웜업 전환), 완료된 본세트는 세트 번호 + 컬러 RIR 배지 버튼(RIR 재수정) */
+        /* v1.0.20 — 세트 셀: 미완료·웜업은 W/번호 버튼(웜업 전환), 완료된 본세트는 세트 번호 + 컬러 RIR 배지 버튼(RIR 재수정) */
         const rirDoneCell = (s.done && !s.warm)
           ? ('<button type="button" class="set-idx set-cell-done" onclick="openRirPickSheet(' + ei + ',' + si + ')" aria-label="' + setLbl + ' RIR 수정 (현재 RIR ' + rirVal + ')" aria-haspopup="dialog">'
               + '<span class="set-done-num">' + wIdx + '</span>'
@@ -18775,7 +19038,7 @@ function renderSessionStudio() {
   try { updateDetailRowFade(); } catch (e) {}
 }
 
-/* v1.0.19 — 종목 전용 화면 1줄 정보(상단 칩·통계 / 추천·증량)가 좁은 화면에서 가로 스크롤될 때 남은 쪽 페이드 단서 */
+/* v1.0.20 — 종목 전용 화면 1줄 정보(상단 칩·통계 / 추천·증량)가 좁은 화면에서 가로 스크롤될 때 남은 쪽 페이드 단서 */
 function updateDetailRowFade(el) {
   var els = el ? [el] : Array.prototype.slice.call(document.querySelectorAll('#live-ex-cards .ex-topline, #live-ex-cards .rir-oneline'));
   els.forEach(function(n) {
@@ -18788,7 +19051,7 @@ function updateDetailRowFade(el) {
 
 
 /* =========================================================================
-   RAKFIT 1.0.19 — 종목 전용 화면 상단 고정 1줄 바
+   RAKFIT 1.0.20 — 종목 전용 화면 상단 고정 1줄 바
    · 카드 헤더(썸네일 46·종목명·교체)가 스크롤로 화면 위로 지나가면
      맨 위(안전영역 + 6px)에 "썸네일 30×30 + 종목명(말줄임) + N/M 완료" 1줄(46px)만 고정
    · 카드 헤더가 보일 때는 숨겨 중복 표시를 없앤다 · 탭하면 카드 맨 위로 부드럽게 스크롤
@@ -19181,7 +19444,7 @@ function autoAdjustRemainingSets(ei, si) {
   const baselineReps = Math.max(curReps, prevBase);
   if (baselineReps <= 2) return null;
 
-  /* v1.0.19 — 남은 세트 횟수는 '줄이기만' 한다.
+  /* v1.0.20 — 남은 세트 횟수는 '줄이기만' 한다.
      · 기준이 3~4회일 때 하한(4/5회) 때문에 오히려 늘어나던 문제 → baselineReps - 1을 상한으로 막는다
      · 피라미드·드롭처럼 원래 낮은 세트(예: 12/10/8)를 더 큰 값으로 덮어쓰던 문제 → 세트별 Math.min */
   const nextReps = Math.min(baselineReps - 1, rirVal === 0
@@ -19211,7 +19474,7 @@ function autoAdjustRemainingSets(ei, si) {
    ========================================================================= */
 let setAdjKey = '';
 
-/* v1.0.19 — 무게·횟수 조정 패널 자동 닫힘
+/* v1.0.20 — 무게·횟수 조정 패널 자동 닫힘
    · 다른(또는 같은) 세트의 ✓ 완료·RIR 배지·삭제(×)·세트 번호(W)·세트 행 여백을 누르면
      열려 있던 조정 패널을 닫는다.
    · 무게·횟수 버튼은 toggleSetAdjust 가 새 키로 갈아타므로 이전 패널은 자동으로 닫히고
@@ -19294,13 +19557,13 @@ function setRirPrompt(on) {
   saveState(); syncSetupUI();
   showToast(on ? '세트 완료 후 RIR 묻기 ON' : '세트 완료 후 RIR 묻기 OFF · 기본 RIR로 바로 완료');
 }
-/* v1.0.19 — 완료 체크 탭 동작
+/* v1.0.20 — 완료 체크 탭 동작
    · 이미 완료된 세트 → 시트 없이 즉시 완료 해제
    · 워밍업(W) 또는 설정 '세트 완료 후 RIR 묻기' OFF → 시트 없이 즉시 완료 + 휴식 타이머
    · 본세트 → 컬러 RIR 바텀시트(원탭 선택 즉시 저장·완료·휴식). 닫기(X)·백드롭은 완료하지 않고 닫기만 */
 function toggleSetDone(ei, si) {
   if (!activeSession) return;
-  closeSetAdjust();   /* v1.0.19 — ✓를 누르면 열려 있던 조정 패널 닫힘(같은 세트 포함) */
+  closeSetAdjust();   /* v1.0.20 — ✓를 누르면 열려 있던 조정 패널 닫힘(같은 세트 포함) */
   if (!activeSession.started) { showToast('먼저 아래 시작 버튼을 눌러 주세요.'); return; }
   unlockAudio();
   uiState.lastActiveExIdx = ei;
@@ -19312,7 +19575,7 @@ function toggleSetDone(ei, si) {
     uiState.lastChecked = { ei: ei, si: si, done: false, t: Date.now() };
     uiHaptic(8);
     renderSessionStudio(); updateStickyActionBar();
-    saveActiveSession();   /* v1.0.19 — 해제 직후 앱이 꺼져도 되돌아가지 않게 명시 저장 */
+    saveActiveSession();   /* v1.0.20 — 해제 직후 앱이 꺼져도 되돌아가지 않게 명시 저장 */
     return;
   }
   if (s.warm || !rirPromptOn()) { completeSetDone(ei, si, null); return; }
@@ -19323,14 +19586,14 @@ function completeSetDone(ei, si, rirOverride, opts) {
   const ex = activeSession.exercises[ei];
   const s = (ex && ex.sets) ? ex.sets[si] : null;
   if (!s) return;
-  if (s.done) return;   /* v1.0.19 — 빠른 더블 탭·중복 호출로 휴식 타이머가 다시 시작되는 것 방지 */
+  if (s.done) return;   /* v1.0.20 — 빠른 더블 탭·중복 호출로 휴식 타이머가 다시 시작되는 것 방지 */
   if (rirOverride !== null && rirOverride !== undefined) s.rir = clampRirValue(rirOverride);
   s.done = true;
   uiState.lastActiveExIdx = ei;
   /* v5.43 — 체크 순간의 짧은 진동 + 상태 확인 모션 플래그 */
   uiState.lastChecked = { ei: ei, si: si, done: true, t: Date.now() };
   uiHaptic(14);
-  /* v1.0.19 — RIR을 직접 고른(측정) 경우에만 남은 세트 횟수를 자동 조절한다 */
+  /* v1.0.20 — RIR을 직접 고른(측정) 경우에만 남은 세트 횟수를 자동 조절한다 */
   const adj = (opts && opts.measured) ? autoAdjustRemainingSets(ei, si) : null;
   const hasMoreInEx = ex.sets.some(x => !x.done);
   const nextPending = findNextPendingSet();
@@ -19847,7 +20110,7 @@ function clampRirValue(v) {
   const n = Math.round(Number(v));
   return Math.max(0, Math.min(4, isFinite(n) ? n : 2));
 }
-/* ===== v1.0.19 — 컬러 RIR 바텀시트 (MyFitCoach 스타일)
+/* ===== v1.0.20 — 컬러 RIR 바텀시트 (MyFitCoach 스타일)
    · 가로 5단계 컬러 동그라미(4+ 쉬움 블루 · 3 적당 그린 · 2 어려움 앰버 · 1 매우 어려움 오렌지 · 0 한계 레드)
    · 완료 모드: 원탭 선택 즉시 RIR 저장 + 세트 완료 + 완료 틴트 + 휴식 타이머 시작 + 시트 닫힘
    · 수정 모드: 완료된 본세트의 세트 셀(RIR 배지)을 눌러 다시 열어 RIR 값만 수정
@@ -19869,7 +20132,7 @@ function openRirScaleSheet(ei, si, mode) {
   if (!s) return;
   const ex = activeSession.exercises[Number(ei)];
   if (!ex) return;
-  closeSetAdjust();   /* v1.0.19 — RIR 배지·시트를 열면 열려 있던 조정 패널 닫힘 */
+  closeSetAdjust();   /* v1.0.20 — RIR 배지·시트를 열면 열려 있던 조정 패널 닫힘 */
   const siN = Number(si);
   const wIdx = ex.sets.slice(0, siN + 1).filter(function(x) { return !x.warm; }).length || (siN + 1);
   const cur = clampRirValue(s.rir);
@@ -19954,8 +20217,8 @@ function removeSet(ei, si) {
   if (!a || a.length <= 1) return;
   const removed = a[si];
   if (!removed) return;
-  closeSetAdjust(false);   /* v1.0.19 — 삭제로 인덱스가 밀리기 전에 조정 패널 닫힘 */
-  /* v1.0.19 — 24~28px 삭제 버튼 오터치 보호: 삭제 즉시 5초 '되돌리기' 토스트 */
+  closeSetAdjust(false);   /* v1.0.20 — 삭제로 인덱스가 밀리기 전에 조정 패널 닫힘 */
+  /* v1.0.20 — 24~28px 삭제 버튼 오터치 보호: 삭제 즉시 5초 '되돌리기' 토스트 */
   __lastRemovedSet = { ei: ei, si: si, name: ex.name, set: JSON.parse(JSON.stringify(removed)), ts: Date.now() };
   a.splice(si, 1);
   renderSessionStudio(); updateStickyActionBar();
@@ -20236,7 +20499,7 @@ function saveFinishedSession() {
     hr: Math.round(Number(activeSession.cardioAvgHr) || 0)
   } : null;
   /* v5.52 — 직접 입력한 칼로리는 그대로 저장하고, 같은 기구 보정 표본으로 쌓는다
-     v1.0.19 — 표본 기록은 운동 기록 저장에 성공한 뒤로 미룬다(저장 실패와 불일치 방지) */
+     v1.0.20 — 표본 기록은 운동 기록 저장에 성공한 뒤로 미룬다(저장 실패와 불일치 방지) */
   let _pendingCalSample = null, _pendingHrSample = null;
   if (cObj) {
     const manualK = Math.round(Number(activeSession.cardioKcalManual) || 0);
@@ -20292,7 +20555,7 @@ function saveFinishedSession() {
   /* v5.49 — 완료 세트에 5대 운동이 있으면 최고 기록(state.inbody.lifts)을 자동 갱신 */
   const _prevLiftsJson = JSON.stringify((state.inbody && state.inbody.lifts) || null);
   const big5Updated = syncBig5LiftRecords(finalExs);
-  /* v1.0.19 — 저장 실패 시 세션을 지우지 않는다(완료한 운동이 통째로 사라지던 버그) */
+  /* v1.0.20 — 저장 실패 시 세션을 지우지 않는다(완료한 운동이 통째로 사라지던 버그) */
   if (!saveState()) {
     state.workouts.pop();
     try { state.inbody.lifts = JSON.parse(_prevLiftsJson); } catch (eLift) {}
@@ -20418,7 +20681,7 @@ function startFloatingRest(sec, reasonText = '', isTransition = false) {
     });
   }
   const box = document.getElementById('float-rest'); box.classList.remove('warn', 'finish'); box.classList.add('visible');
-  /* v1.0.19 — 세트 완료 직후 한 번 더 누른 손가락이 바로 '건너뛰기'로 떨어지지 않게 0.38초 동안 휴식 바 버튼을 잠근다 */
+  /* v1.0.20 — 세트 완료 직후 한 번 더 누른 손가락이 바로 '건너뛰기'로 떨어지지 않게 0.38초 동안 휴식 바 버튼을 잠근다 */
   try {
     box.classList.add('arming');
     clearTimeout(window.__restArmTimer);
@@ -20480,7 +20743,7 @@ function tickRest() {
   const ms = restEnd - Date.now(), sec = Math.ceil(ms / 1000);
   const box = document.getElementById('float-rest'), num = document.getElementById('fr-countdown'), fill = document.getElementById('fr-fill'), st = document.getElementById('fr-status');
   if (sec <= 0) {
-    /* v1.0.19 — 백그라운드·잠금 상태였다가 돌아온 경우처럼 종료 시각을 3초 넘게 지났으면 이미 알림을 받은 것이므로
+    /* v1.0.20 — 백그라운드·잠금 상태였다가 돌아온 경우처럼 종료 시각을 3초 넘게 지났으면 이미 알림을 받은 것이므로
        인앱 비프·진동을 다시 울리지 않고 바만 정리한다 */
     const lateBy = Date.now() - restEnd;
     clearInterval(restInt); restEnd = 0;
@@ -20503,7 +20766,7 @@ function tickRest() {
     st.textContent = '곧 시작합니다 (' + sec + '초 전)';
     if (lastBeep !== sec) { lastBeep = sec; triggerCountdownTick(sec); }
   } else if (sec <= 10 && state.prefs.preWarn10 !== false && restTotal >= 15) {
-    /* v1.0.19 — 7~4초 구간에서 일반 문구로 되돌아가던 깜빡임 제거(10초부터 4초까지 유지) */
+    /* v1.0.20 — 7~4초 구간에서 일반 문구로 되돌아가던 깜빡임 제거(10초부터 4초까지 유지) */
     box.classList.add('warn');
     st.textContent = '10초 전 · 다음 세트 준비!';
   } else {
@@ -20962,7 +21225,7 @@ function getExercisePattern(name) {
 function getExerciseEquipType(name) {
   const n = String(name || '');
   if (n.includes('케이블') || n.includes('페이스 풀') || n.includes('팰로프') || n.includes('베이지안') || n.includes('카타나')) return 'cable';
-  if (n.includes('머신') || n.includes('스미스') || n.includes('펙 덱') || n.includes('펙 플라이') || n.includes('핵 스쿼트') || n.includes('펜듈럼') || n.includes('레그 프레스') || n.includes('레그프레스') || n.includes('레그 익스텐션') || n.includes('레그 컬') || n.includes('랫 풀다운') || n.includes('프리처 컬 머신') || n.includes('인클라인 숄더 프레스 콤보')) return 'machine';   /* v1.0.19 — 레거시 콤보(이름에 '머신' 없음)가 bodyweight 로 오분류되던 것 수정 */
+  if (n.includes('머신') || n.includes('스미스') || n.includes('펙 덱') || n.includes('펙 플라이') || n.includes('핵 스쿼트') || n.includes('펜듈럼') || n.includes('레그 프레스') || n.includes('레그프레스') || n.includes('레그 익스텐션') || n.includes('레그 컬') || n.includes('랫 풀다운') || n.includes('프리처 컬 머신') || n.includes('인클라인 숄더 프레스 콤보')) return 'machine';   /* v1.0.20 — 레거시 콤보(이름에 '머신' 없음)가 bodyweight 로 오분류되던 것 수정 */
   if (n.includes('덤벨') || n.includes('크록') || n.includes('조트만') || n.includes('파머스')) return 'dumbbell';
   if (n.includes('바벨') || n.includes('이지바') || n.includes('티바') || n.includes('트랩바') || n.includes('랜드마인') || n.includes('메도우즈') || n.includes('랙 풀') || n.includes('스티프 레그') || n.includes('굿모닝') || n.includes('스컬 크러셔')) return 'barbell';
   return 'bodyweight';
@@ -22367,7 +22630,7 @@ function syncSetupUI() {
   const accent = normalizeAccent(state.prefs.accent || 'cobalt');
   applyTheme(theme, accent);
   document.querySelectorAll('#set-accent-seg [data-accent]').forEach(b => b.classList.toggle('active', b.dataset.accent === accent));
-  const vLabel = '1.0.19';
+  const vLabel = '1.0.20';
   const vPill = document.getElementById('setup-ver-pill'); if (vPill) vPill.textContent = 'RAKFIT ' + vLabel;
   const vBadge = document.getElementById('setup-ver-badge'); if (vBadge) vBadge.textContent = 'v' + vLabel;
   const vTxt = document.getElementById('setup-ver-text');
@@ -22414,7 +22677,7 @@ function syncSetupUI() {
   try { syncMafOffsetUI(); } catch (e) {}
 }
 
-/* v1.0.19 — 파일 저장은 실제 성공 여부(boolean)를 반환한다.
+/* v1.0.20 — 파일 저장은 실제 성공 여부(boolean)를 반환한다.
    · Android WebView에서 네이티브 저장(saveDownloadFile)이 실패하면 <a download>는 조용히 무시되므로
      "완료"라고 말하지 않고 실패를 알린다.
    · 웹 폴백은 다운로드를 건 뒤 blob URL을 해제한다(메모리 누수 방지). */
@@ -22477,7 +22740,7 @@ async function exportBackup() {
       cal: getCardioCalStore(),
       hr: getCardioHrStore()
     },
-    /* v1.0.19 — 백업 파일 메타: 앱·버전·내보낸 시각·건수(복원 확인 창에서 파일 날짜를 함께 보여 준다) */
+    /* v1.0.20 — 백업 파일 메타: 앱·버전·내보낸 시각·건수(복원 확인 창에서 파일 날짜를 함께 보여 준다) */
     _meta: {
       app: 'rakfit',
       appVer: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : ''),
@@ -22488,7 +22751,7 @@ async function exportBackup() {
     }
   });
   try { writeIdbBackupNow(); } catch (e) {}
-  /* v1.0.19 — 파일이 실제로 저장된 경우에만 마지막 JSON 백업 시각·배지를 갱신한다 */
+  /* v1.0.20 — 파일이 실제로 저장된 경우에만 마지막 JSON 백업 시각·배지를 갱신한다 */
   const ok = await saveExportedTextFile(`RAKFIT_backup_${todayISO()}.json`, 'application/json', JSON.stringify(payload, null, 2), 'JSON 백업 저장');
   if (!ok) return;
   /* v5.57 — 마지막 JSON 백업 시각을 남겨 경과 일수를 배지로 알린다 */
@@ -22500,7 +22763,7 @@ async function exportBackup() {
 
 function importBackup(e) {
   const f = e.target.files[0]; if (!f) return;
-  /* v1.0.19 — 운동 진행 중 복원은 진행 중 세션과 참조가 어긋나므로 막는다 */
+  /* v1.0.20 — 운동 진행 중 복원은 진행 중 세션과 참조가 어긋나므로 막는다 */
   if (activeSession && activeSession.started) {
     showToast('운동 진행 중에는 백업을 복원할 수 없습니다. 운동을 마친 뒤 다시 시도해 주세요');
     e.target.value = '';
@@ -22516,7 +22779,7 @@ function importBackup(e) {
         return;
       }
       if (Array.isArray(p.workouts) && Array.isArray(p.routines)) {
-        /* v1.0.19 — 확인 창에 파일·현재의 건수와 최근 운동일·내보낸 날짜를 함께 보여 준다 */
+        /* v1.0.20 — 확인 창에 파일·현재의 건수와 최근 운동일·내보낸 날짜를 함께 보여 준다 */
         const _latestDate = function(list) { const ds = (list || []).map(function(w) { return (w && w.date) ? String(w.date) : ''; }).filter(Boolean).sort(); return ds.length ? ds[ds.length - 1] : '없음'; };
         const _exportedTxt = (p._meta && p._meta.exportedAt) ? String(p._meta.exportedAt).slice(0, 10) : '';
         const _fileInfo = p.workouts.length + '건 · 최근 운동 ' + _latestDate(p.workouts) + (_exportedTxt ? ' · 내보낸 날짜 ' + _exportedTxt : '');
@@ -22529,7 +22792,7 @@ function importBackup(e) {
           warn: '현재 기록이 백업 파일 내용으로 바뀝니다.',
           danger: true, okText: '덮어쓰고 복원',
           onOk: function() {
-        /* v1.0.19 — 덮어쓰기 직전 현재 상태를 되돌리기용으로 보관(로컬 + IDB 별도 슬롯).
+        /* v1.0.20 — 덮어쓰기 직전 현재 상태를 되돌리기용으로 보관(로컬 + IDB 별도 슬롯).
            옛 prev 를 지운 뒤 새로 보관하고, 보관에 실패하면 복원을 중단한다. */
         try { localStorage.removeItem('setarc_app_v1_prev'); } catch (ePrev0) {}
         let prevSaved = false;
@@ -22585,10 +22848,10 @@ try { migrateV52CablePinWeights(state.routines, state.prefs); } catch (e) {}
         }
         try { healRoutineNamesToWeeklySplit(); } catch (e) {}
         state.aiApply = Object.assign(aiApplyDefault(), (state.aiApply && typeof state.aiApply === 'object') ? state.aiApply : {});
-        state.stretchDone = normalizeStretchDone(state.stretchDone);          /* v1.0.19 — 백업의 스트레칭 완료 상태도 검증해 복원 */
+        state.stretchDone = normalizeStretchDone(state.stretchDone);          /* v1.0.20 — 백업의 스트레칭 완료 상태도 검증해 복원 */
         state.stretchDismissed = normalizeStretchDismissed(state.stretchDismissed);
-        window.__setarcLoadFailed = false;   /* v1.0.19 — 백업으로 복원했으므로 이제 저장 허용 */
-        try { aiApplyUndoSnapshot = null; } catch (eAU) {}   /* v1.0.19 — 다른 기록으로 바뀌었으니 AI 되돌리기 스냅샷 폐기 */
+        window.__setarcLoadFailed = false;   /* v1.0.20 — 백업으로 복원했으므로 이제 저장 허용 */
+        try { aiApplyUndoSnapshot = null; } catch (eAU) {}   /* v1.0.20 — 다른 기록으로 바뀌었으니 AI 되돌리기 스냅샷 폐기 */
         saveState();
         applyTheme(state.prefs.theme, state.prefs.accent);
         closeOnboardingTutorial(true);
@@ -22625,9 +22888,9 @@ function resetFreshUserData() {
   state.lastOptimizedWeek = null;
   state.lastBlockRotation = null;
   state.aiApply = aiApplyDefault();
-  state.stretchDone = {}; state.stretchDismissed = '';   /* v1.0.19 — 스트레칭 완료·닫힘 상태도 초기화 */
-  try { aiApplyUndoSnapshot = null; } catch (eAU) {}   /* v1.0.19 — 초기화했으니 AI 되돌리기 스냅샷 폐기 */
-  window.__setarcLoadFailed = false;   /* v1.0.19 — 사용자가 초기화를 선택했으면 이제 저장 허용 */
+  state.stretchDone = {}; state.stretchDismissed = '';   /* v1.0.20 — 스트레칭 완료·닫힘 상태도 초기화 */
+  try { aiApplyUndoSnapshot = null; } catch (eAU) {}   /* v1.0.20 — 초기화했으니 AI 되돌리기 스냅샷 폐기 */
+  window.__setarcLoadFailed = false;   /* v1.0.20 — 사용자가 초기화를 선택했으면 이제 저장 허용 */
   state.prefs.onboardingDone = false;
   /* v5.56 — 전체 초기화 뒤 홈은 이번 주 뷰로 */
   uiState.homeWeek = 0; uiState.nwSelRtId = null; window.__nwPrevCache = null;
@@ -22681,7 +22944,7 @@ function renderSamplePickerSheet() {
 
 function loadSampleData(gender = 'M') {
   const sample = buildKoreanSampleProfile(gender);
-  /* v1.0.19 — 기록·루틴·체성분을 통째로 덮어쓰므로 공통 확인 시트를 한 번 거친다 */
+  /* v1.0.20 — 기록·루틴·체성분을 통째로 덮어쓰므로 공통 확인 시트를 한 번 거친다 */
   askConfirm({
     title: '샘플 기록으로 덮어쓸까요?',
     desc: '현재 운동 기록·루틴·체성분이 ' + sample.label + ' 샘플로 바뀝니다. 되돌릴 수 없어요.',
@@ -22694,7 +22957,7 @@ function loadSampleData(gender = 'M') {
   state.prefs.onboardingDone = true;
   state.prefs.trainingGoal = 'auto';
   syncLatestInbodyFromHistory();
-  try { aiApplyUndoSnapshot = null; } catch (eAU) {}   /* v1.0.19 — 샘플로 덮었으니 AI 되돌리기 스냅샷 폐기 */
+  try { aiApplyUndoSnapshot = null; } catch (eAU) {}   /* v1.0.20 — 샘플로 덮었으니 AI 되돌리기 스냅샷 폐기 */
   saveState();
   closeSheet();
   renderToday();
@@ -23241,7 +23504,7 @@ function applyWeeklyDays(n) {
   try { syncSetupUI(); } catch (e) {}
   try { syncAge40UI(); } catch (e) {}
   syncWeeklyDaysUI();
-  try { previewInbodyCalc(); } catch (e) {} /* v1.0.19 — 주 운동일수 변경 즉시 권장 섭취 칼로리 갱신 */
+  try { previewInbodyCalc(); } catch (e) {} /* v1.0.20 — 주 운동일수 변경 즉시 권장 섭취 칼로리 갱신 */
   showToast(`주 ${n}회 · ${plan.splitTitle} 루틴으로 새로 짰습니다`);
 }
 
@@ -24770,7 +25033,7 @@ document.addEventListener('keydown', e => {
   closeSheet();
 });
 /* =========================================================================
-   RAKFIT 1.0.19 — 자체 UI 컴포넌트
+   RAKFIT 1.0.20 — 자체 UI 컴포넌트
    1) 오버레이 시트(#ov-bg) · 공통 확인 시트 askConfirm
    2) 날짜 달력 바텀시트 (6개 날짜 필드 공용)
    3) 종목별 성장 · 1RM 종목 선택기 (트리거 + 하단 시트)
@@ -25406,7 +25669,7 @@ function setIbActSeg(v) {
   onProteinFactorChange();
 }
 function scrollRtOrderChipIntoView() {
-  /* v1.0.19 — 순서 Day 칩이 많아 가로 스크롤이 생기면 active 칩이 보이도록 맞춘다 */
+  /* v1.0.20 — 순서 Day 칩이 많아 가로 스크롤이 생기면 active 칩이 보이도록 맞춘다 */
   const seg = document.getElementById('ed-rt-order-seg');
   const act = seg && seg.querySelector('.seg-b.active');
   if (!seg || !act) return;
@@ -25416,7 +25679,7 @@ function scrollRtOrderChipIntoView() {
   updateRtOrderSegFade();
 }
 function updateRtOrderSegFade() {
-  /* v1.0.19 — 가로 스크롤이 더 남은 쪽(왼/오른)에만 페이드 단서를 켠다 */
+  /* v1.0.20 — 가로 스크롤이 더 남은 쪽(왼/오른)에만 페이드 단서를 켠다 */
   const seg = document.getElementById('ed-rt-order-seg');
   if (!seg) return;
   const max = seg.scrollWidth - seg.clientWidth;
@@ -25427,7 +25690,7 @@ function setEditRtOrder(n) {
   if (!editRtDraft) return;
   editRtDraft._dayNo = Number(n) || 1;
   const h = document.getElementById('ed-rt-order'); if (h) h.value = String(editRtDraft._dayNo);
-  /* v1.0.19 — active + aria-pressed 동기화 · 선택한 칩이 가로 스크롤 밖이면 보이는 곳으로 */
+  /* v1.0.20 — active + aria-pressed 동기화 · 선택한 칩이 가로 스크롤 밖이면 보이는 곳으로 */
   document.querySelectorAll('#ed-rt-order-seg .seg-b').forEach(function(b) {
     const on = Number(b.getAttribute('data-val')) === editRtDraft._dayNo;
     b.classList.toggle('active', on);
@@ -26754,17 +27017,14 @@ function renderHomeSelection() {
     });
   }
   if (!sel) return;
-  const dayTag = document.getElementById('cockpit-day-tag');
-  if (dayTag) dayTag.textContent = routineDayLabel(sel);
   const title = document.getElementById('cockpit-title');
   if (title) title.textContent = sel.name;
-  const lbl = document.getElementById('cockpit-badge-lbl');
-  if (lbl) lbl.textContent = (rec && sel.id === rec.id) ? '오늘 추천' : '선택';
   const rsAdd = getRoundShoulderAdditionForRoutine(sel);
   const effSets = sel.exercises.reduce(function (a, e) { return a + e.sets.filter(function (x) { return !x.warm; }).length; }, 0) + (rsAdd ? rsAdd.sets.length : 0);
   const estEx = sel.exercises.concat(rsAdd ? [{ name: rsAdd.name, sets: rsAdd.sets }] : []);
   const meta = document.getElementById('cockpit-meta');
-  if (meta) meta.textContent = (sel.exercises.length + (rsAdd ? 1 : 0)) + '종목 · ' + effSets + '세트 · 약 ' + estimateRoutineMinutes(estEx) + '분';
+  if (meta) meta.dataset.base = (sel.exercises.length + (rsAdd ? 1 : 0)) + '종목 · ' + effSets + '세트 · 약 ' + estimateRoutineMinutes(estEx) + '분';
+  syncCockpitDayLabels(sel, rec, computeDayChipPlan());
   const prevEl = document.getElementById('cockpit-preview');
   if (prevEl) {
     const names = sel.exercises.map(function (e) { return e.name; });
@@ -27302,7 +27562,7 @@ function buildWidgetSummary() {
   const _wkGoal = Math.max(0, (state.routines || []).length);
   const weekLine = '이번 주 ' + (cap.weekCount || 0) + (_wkGoal > 0 ? '/' + _wkGoal : '') + '회';
   const payload = {
-    v: 586,
+    v: 587,
     date: todayISO(),
     stamp: Date.now(),
     dark: !(state && state.prefs && state.prefs.theme === 'light'),
@@ -27437,7 +27697,7 @@ function initWidgetBridge() {
 
 
 /* =====================================================================
-   RAKFIT 1.0.19 (락핏) — ① 근거 논문 27편 ② 기구 세팅·흔한 실수 8종
+   RAKFIT 1.0.20 (락핏) — ① 근거 논문 27편 ② 기구 세팅·흔한 실수 8종
    ③ 한 줄 식단(단백질 끼니 자동 배분) ④ 4탭 라벨·테마 보조
    ===================================================================== */
 const EVIDENCE_DATA = {"entries": {"schoenfeld2017vol": {"id": "schoenfeld2017vol", "authors": "Schoenfeld BJ 외", "year": 2017, "journal": "Journal of Sports Sciences", "cite": "J Sports Sci 2017;35(11):1073-1082", "pmid": "27433992", "doi": "10.1080/02640414.2016.1210197", "title": "Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis", "scale": "메타회귀 · 15개 연구, 34개 그룹", "takeaway": "주간 세트가 1세트 늘 때마다 근비대가 조금씩 더 늘어요", "detail": "고볼륨군이 저볼륨군보다 근비대 이득이 3.9% 더 컸어요(점진적 용량-반응).", "tags": ["goal:hypertrophy", "var:volume"], "url": "https://pubmed.ncbi.nlm.nih.gov/27433992/", "type": "meta"}, "schoenfeld2019vol": {"id": "schoenfeld2019vol", "authors": "Schoenfeld BJ 외", "year": 2019, "journal": "Medicine & Science in Sports & Exercise", "cite": "Med Sci Sports Exerc 2019;51(1):94-103", "pmid": "30153194", "doi": "10.1249/MSS.0000000000001764", "title": "Resistance Training Volume Enhances Muscle Hypertrophy but Not Strength in Trained Men", "scale": "RCT · 훈련자 34명, 8주", "takeaway": "훈련자도 주간 세트를 늘리면 근비대가 더 커져요(근력은 차이 없음)", "detail": "종목당 1·3·5세트 비교 — 3·5세트군이 1세트군보다 근비대 ↑, 근력·지구력은 세 군 비슷.", "tags": ["goal:hypertrophy", "var:volume"], "url": "https://pubmed.ncbi.nlm.nih.gov/30153194/", "type": "rct"}, "schoenfeld2017load": {"id": "schoenfeld2017load", "authors": "Schoenfeld BJ 외", "year": 2017, "journal": "Journal of Strength and Conditioning Research", "cite": "J Strength Cond Res 2017;31(12):3508-3523", "pmid": "28834797", "doi": "10.1519/JSC.0000000000002200", "title": "Strength and Hypertrophy Adaptations Between Low- vs. High-Load Resistance Training: A Systematic Review and Meta-analysis", "scale": "메타분석 · 21개 연구", "takeaway": "근력은 무거운 부하, 근비대는 가벼워도 무거워도 비슷해요", "detail": "모두 실패까지 수행한 조건 — 1RM 근력은 >60% 1RM 고부하가 우세, 근비대는 부하 차이 없음.", "tags": ["goal:strength", "goal:hypertrophy", "var:reps"], "url": "https://pubmed.ncbi.nlm.nih.gov/28834797/", "type": "meta"}, "lopez2021": {"id": "lopez2021", "authors": "Lopez P 외", "year": 2021, "journal": "Medicine & Science in Sports & Exercise", "cite": "Med Sci Sports Exerc 2021;53(6):1206-1216", "pmid": "33433148", "doi": "10.1249/MSS.0000000000002585", "title": "Resistance Training Load Effects on Muscle Hypertrophy and Strength Gain: Systematic Review and Network Meta-analysis", "scale": "네트워크 메타분석 · 28개 연구, 747명", "takeaway": "근비대는 반복수 범위 무관, 근력은 고·중부하가 우세해요", "detail": "저부하(>15RM)·중부하(9~15RM)·고부하(≤8RM) 모두 실패까지 — 근력은 고·중부하 > 저부하.", "tags": ["goal:strength", "goal:hypertrophy", "var:reps"], "url": "https://pubmed.ncbi.nlm.nih.gov/33433148/", "type": "meta"}, "schoenfeld2021": {"id": "schoenfeld2021", "authors": "Schoenfeld BJ 외", "year": 2021, "journal": "Sports (Basel)", "cite": "Sports 2021;9(2):32", "pmid": "33671664", "doi": "10.3390/sports9020032", "title": "Loading Recommendations for Muscle Strength, Hypertrophy, and Local Endurance: A Re-Examination of the Repetition Continuum", "scale": "리뷰", "takeaway": "‘8~12회가 근비대’ 공식은 좁아요 — 넓은 반복수 범위가 다 통해요", "detail": "반복수-부하 연속체 재검토: 목적에 따라 부하를 고르되, 근비대는 다양한 범위에서 가능.", "tags": ["var:reps", "goal:hypertrophy"], "url": "https://pubmed.ncbi.nlm.nih.gov/33671664/", "type": "review"}, "refalo2023": {"id": "refalo2023", "authors": "Refalo MC 외", "year": 2023, "journal": "Sports Medicine", "cite": "Sports Med 2023;53(3):649-665", "pmid": "36334240", "doi": "10.1007/s40279-022-01784-y", "title": "Influence of Resistance Training Proximity-to-Failure on Skeletal Muscle Hypertrophy: A Systematic Review with Meta-analysis", "scale": "메타분석 · 15개 연구", "takeaway": "완전 실패까지 안 해도 근비대는 비슷해요(1~3개 남겨도 OK)", "detail": "순간 실패 vs 비실패 근비대 차이 없음(ES 0.12, p=0.343); 세트 실패를 넓게 잡으면 아주 작은 이득(ES 0.19).", "tags": ["goal:hypertrophy", "var:rir"], "url": "https://pubmed.ncbi.nlm.nih.gov/36334240/", "type": "meta"}, "zourdos2016": {"id": "zourdos2016", "authors": "Zourdos MC 외", "year": 2016, "journal": "Journal of Strength and Conditioning Research", "cite": "J Strength Cond Res 2016;30(1):267-275", "pmid": "26049792", "doi": "10.1519/JSC.0000000000001049", "title": "Novel Resistance Training-Specific Rating of Perceived Exertion Scale Measuring Repetitions in Reserve", "scale": "척도 개발·검증", "takeaway": "RIR(남은 반복 수)로 세트 강도를 일정하게 기록해요", "detail": "RPE 대신 “몇 개 남았나(RIR)”로 세트 종료 지점을 표준화하는 척도를 제안·검증.", "tags": ["var:rir"], "url": "https://pubmed.ncbi.nlm.nih.gov/26049792/", "type": "trial"}, "singer2024": {"id": "singer2024", "authors": "Singer A 외", "year": 2024, "journal": "Frontiers in Sports and Active Living", "cite": "Front Sports Act Living 2024;6:1429789", "pmid": "39205815", "doi": "10.3389/fspor.2024.1429789", "title": "Give it a rest: a systematic review with Bayesian meta-analysis on the effect of inter-set rest interval duration on muscle hypertrophy", "scale": "베이지안 메타분석 · 9개 연구, 19개 측정", "takeaway": "휴식은 60초 넘게, 90초 이상이면 더 늘려도 차이가 작아요", "detail": "짧은 휴식보다 긴 휴식이 근비대에 약간 유리; 90초 초과의 추가 이득은 불확실. 실패 여부와 상호작용 없음.", "tags": ["goal:hypertrophy", "var:rest"], "url": "https://pubmed.ncbi.nlm.nih.gov/39205815/", "type": "meta"}, "schoenfeld2016": {"id": "schoenfeld2016", "authors": "Schoenfeld BJ 외", "year": 2016, "journal": "Journal of Strength and Conditioning Research", "cite": "J Strength Cond Res 2016;30(7):1805-1812", "pmid": "26605807", "doi": "10.1519/JSC.0000000000001272", "title": "Longer Interset Rest Periods Enhance Muscle Strength and Hypertrophy in Resistance-Trained Men", "scale": "RCT · 훈련자 21명, 8주", "takeaway": "3분 휴식이 1분보다 근력·대퇴 근비대가 더 컸어요", "detail": "8~12RM 3세트·7종목 — 3분 휴식군이 1분군보다 1RM 벤치·스쿼트와 대퇴 전면 두께에서 우세.", "tags": ["goal:strength", "goal:hypertrophy", "var:rest"], "url": "https://pubmed.ncbi.nlm.nih.gov/26605807/", "type": "rct"}, "grgic2018": {"id": "grgic2018", "authors": "Grgic J 외", "year": 2018, "journal": "Sports Medicine", "cite": "Sports Med 2018;48(1):137-151", "pmid": "28933024", "doi": "10.1007/s40279-017-0788-x", "title": "Effects of Rest Interval Duration in Resistance Training on Measures of Muscular Strength: A Systematic Review", "scale": "체계적 리뷰 · 23개 연구, 491명", "takeaway": "근력 목표면 2분 이상 휴식, 입문자는 60~120초면 충분해요", "detail": "훈련 경험자는 >2분, 비훈련자는 60~120초 휴식이 근력 최대화에 충분; 60초 미만도 근력은 늘어요.", "tags": ["goal:strength", "var:rest"], "url": "https://pubmed.ncbi.nlm.nih.gov/28933024/", "type": "review"}, "schoenfeld2019freq": {"id": "schoenfeld2019freq", "authors": "Schoenfeld BJ 외", "year": 2019, "journal": "Journal of Sports Sciences", "cite": "J Sports Sci 2019;37(11):1286-1295", "pmid": "30558493", "doi": "10.1080/02640414.2018.1555906", "title": "How many times per week should a muscle be trained to maximize muscle hypertrophy? A systematic review and meta-analysis of studies examining the effects of resistance training frequency", "scale": "메타분석 · 25개 연구", "takeaway": "주간 세트만 같으면 주 몇 번 나눠도 근비대는 비슷해요", "detail": "볼륨을 맞춘 비교에서 빈도 차이 없음 — 빈도보다 총 볼륨이 중요.", "tags": ["goal:hypertrophy", "var:frequency", "var:volume"], "url": "https://pubmed.ncbi.nlm.nih.gov/30558493/", "type": "meta"}, "morton2018": {"id": "morton2018", "authors": "Morton RW 외", "year": 2018, "journal": "British Journal of Sports Medicine", "cite": "Br J Sports Med 2018;52(6):376-384", "pmid": "28698222", "doi": "10.1136/bjsports-2017-097608", "title": "A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults", "scale": "메타분석·메타회귀 · 49개 연구, 1,863명", "takeaway": "근량 기준 · 하루 1.62 g/kg 넘기면 추가 이득이 작아요(감량기 예외)", "detail": "보충제가 근량·근력 증가; 총 섭취 1.62 g/kg/일에서 FFM 추가 이득이 멈춤(상한 95% CI ~2.2). 열량 제한 중에는 더 높은 섭취가 필요(Helms 2014).", "tags": ["var:protein", "goal:hypertrophy"], "url": "https://pubmed.ncbi.nlm.nih.gov/28698222/", "type": "meta"}, "helms2014cr": {"id": "helms2014cr", "authors": "Helms ER 외", "year": 2014, "journal": "International Journal of Sport Nutrition and Exercise Metabolism", "cite": "Int J Sport Nutr Exerc Metab 2014;24(2):127-138", "pmid": "24092765", "doi": "10.1123/ijsnem.2013-0054", "title": "A systematic review of dietary protein during caloric restriction in resistance trained lean athletes: a case for higher intakes", "scale": "체계적 리뷰 · 6개 연구, 13개 그룹", "takeaway": "감량 중 근손실을 막으려면 제지방 1kg당 2.3~3.1g 단백질이에요", "detail": "열량 제한이 심할수록·마를수록 권장량 ↑; 체지방률 낮은 선수에게 2.5~2.6 g/kg(체중) 사례.", "tags": ["var:protein", "goal:fatloss"], "url": "https://pubmed.ncbi.nlm.nih.gov/24092765/", "type": "review"}, "jaeger2017": {"id": "jaeger2017", "authors": "Jäger R 외", "year": 2017, "journal": "Journal of the International Society of Sports Nutrition", "cite": "J Int Soc Sports Nutr 2017;14:20", "pmid": "28642676", "doi": "10.1186/s12970-017-0177-8", "title": "International Society of Sports Nutrition Position Stand: protein and exercise", "scale": "ISSN 공식 입장문", "takeaway": "운동하는 사람은 하루 1.4~2.0 g/kg 단백질이면 충분해요", "detail": "ISSN 포지션 스탠드: 대부분의 운동 수행자에게 일일 1.4~2.0 g/kg/d가 충분(체중 기준).", "tags": ["var:protein"], "url": "https://pubmed.ncbi.nlm.nih.gov/28642676/", "type": "position"}, "schoenfeld2018meal": {"id": "schoenfeld2018meal", "authors": "Schoenfeld BJ, Aragon AA", "year": 2018, "journal": "Journal of the International Society of Sports Nutrition", "cite": "J Int Soc Sports Nutr 2018;15:10", "pmid": "29497353", "doi": "10.1186/s12970-018-0215-1", "title": "How much protein can the body use in a single meal for muscle-building? Implications for daily protein distribution", "scale": "리뷰", "takeaway": "한 끼 0.4 g/kg × 4끼면 하루 1.6 g/kg을 고르게 채워요", "detail": "최소 4끼로 0.4 g/kg/끼; 2.2 g/kg/일까지는 0.55 g/kg/끼가 최대.", "tags": ["var:protein", "var:meals"], "url": "https://pubmed.ncbi.nlm.nih.gov/29497353/", "type": "review"}, "bellicha2021": {"id": "bellicha2021", "authors": "Bellicha A 외", "year": 2021, "journal": "Obesity Reviews", "cite": "Obes Rev 2021;22(S4):e13256", "pmid": "33955140", "doi": "10.1111/obr.13256", "title": "Effect of exercise training on weight loss, body composition changes, and weight maintenance in adults with overweight or obesity: An overview of 12 systematic reviews and 149 studies", "scale": "개요 · 12개 리뷰, 149개 연구", "takeaway": "운동은 체중을 1.5~3.5kg 줄이고, 저항운동은 제지방 손실을 막아요", "detail": "운동으로 체중 감량 MD −1.5~−3.5kg·지방 −1.3~−2.6kg; 저항운동은 감량 중 제지방 손실을 0.8kg 줄임.", "tags": ["goal:fatloss", "goal:fitness"], "url": "https://pubmed.ncbi.nlm.nih.gov/33955140/", "type": "review"}, "donnelly2009": {"id": "donnelly2009", "authors": "Donnelly JE 외 (ACSM)", "year": 2009, "journal": "Medicine & Science in Sports & Exercise", "cite": "Med Sci Sports Exerc 2009;41(2):459-471", "pmid": "19127177", "doi": "10.1249/MSS.0b013e3181949333", "title": "American College of Sports Medicine Position Stand. Appropriate physical activity intervention strategies for weight loss and prevention of weight regain for adults", "scale": "ACSM 공식 입장문", "takeaway": "체중 감량엔 주 150~250분 활동, 250분을 넘어야 감량이 커져요", "detail": "중강도 주 150~250분은 체중 유지·소폭 감량; >250분에서 임상적 감량; 저항운동은 제지방 유지·건강 위험 감소.", "tags": ["goal:fatloss", "goal:fitness"], "url": "https://pubmed.ncbi.nlm.nih.gov/19127177/", "type": "position"}, "wewege2017": {"id": "wewege2017", "authors": "Wewege M 외", "year": 2017, "journal": "Obesity Reviews", "cite": "Obes Rev 2017;18(6):635-646", "pmid": "28401638", "doi": "10.1111/obr.12532", "title": "The effects of high-intensity interval training vs. moderate-intensity continuous training on body composition in overweight and obese adults: a systematic review and meta-analysis", "scale": "메타분석 · 13개 연구", "takeaway": "HIIT와 중강도 유산소의 체지방 감소 효과는 비슷해요", "detail": "HIIT·MICT 모두 체지방·허리둘레 감소, 차이 없음(HIIT는 시간 ~40% 절약). 달리기에서 효과 큼.", "tags": ["goal:fatloss", "goal:fitness"], "url": "https://pubmed.ncbi.nlm.nih.gov/28401638/", "type": "meta"}, "maffetone2020": {"id": "maffetone2020", "authors": "Maffetone P, Laursen PB", "year": 2020, "journal": "Frontiers in Physiology", "cite": "Front Physiol 2020;11:296", "pmid": "32300310", "doi": "10.3389/fphys.2020.00296", "title": "Maximum Aerobic Function: Clinical Relevance, Physiological Underpinnings, and Practical Application", "scale": "리뷰 (MAF 180 공식)", "takeaway": "MAF 180(180−나이)은 최대 지방산화 심박을 노리는 저강도 기준이에요", "detail": "MAF HR·180 공식의 임상 배경 정리; 자가 적용 가능하지만 과학적 검증은 더 필요하다고 저자들은 말해요.", "tags": ["goal:fitness", "var:zone2"], "url": "https://pubmed.ncbi.nlm.nih.gov/32300310/", "type": "review"}, "achten2002": {"id": "achten2002", "authors": "Achten J 외", "year": 2002, "journal": "Medicine & Science in Sports & Exercise", "cite": "Med Sci Sports Exerc 2002;34(1):92-97", "pmid": "11782653", "doi": "10.1097/00005768-200201000-00015", "title": "Determination of the exercise intensity that elicits maximal fat oxidation", "scale": "실험 · 18명", "takeaway": "지방을 가장 많이 태우는 강도는 최대산소섭취량의 약 64%(심박의 약 74%)예요", "detail": "Fatmax 64±4% VO2max · 74±3% HRmax; 지방산화 구간 55~72% VO2max. 89% VO2max 이상에선 지방 기여 미미.", "tags": ["goal:fitness", "var:zone2"], "url": "https://pubmed.ncbi.nlm.nih.gov/11782653/", "type": "trial"}, "kodama2009": {"id": "kodama2009", "authors": "Kodama S 외", "year": 2009, "journal": "JAMA", "cite": "JAMA 2009;301(19):2024-2035", "pmid": "19454641", "doi": "10.1001/jama.2009.681", "title": "Cardiorespiratory fitness as a quantitative predictor of all-cause mortality and cardiovascular events in healthy men and women: a meta-analysis", "scale": "메타분석 · 33개 연구, 102,980명", "takeaway": "심폐체력 1 MET 상승마다 전체 사망 위험이 13% 낮아져요", "detail": "1 MET↑ RR 0.87(사망)·0.85(심혈관); 7.9 MET 미만 저체력군은 고체력군보다 사망 위험 1.70배.", "tags": ["goal:fitness"], "url": "https://pubmed.ncbi.nlm.nih.gov/19454641/", "type": "meta"}, "myers2002": {"id": "myers2002", "authors": "Myers J 외", "year": 2002, "journal": "New England Journal of Medicine", "cite": "N Engl J Med 2002;346(11):793-801", "pmid": "11893790", "doi": "10.1056/NEJMoa011858", "title": "Exercise capacity and mortality among men referred for exercise testing", "scale": "코호트 · 남성 6,213명", "takeaway": "운동 능력(최대 MET)은 사망 위험의 가장 강한 예측 지표였어요", "detail": "1 MET 증가마다 생존율 12% 개선; 정상군·심혈관질환군 모두에서 운동능력이 가장 강한 예측인자.", "tags": ["goal:fitness"], "url": "https://pubmed.ncbi.nlm.nih.gov/11893790/", "type": "cohort"}, "pelland2026": {"id": "pelland2025", "authors": "Pelland JC 외", "year": 2026, "journal": "Sports Medicine", "cite": "Sports Med 2026;56(2):481-505 (online 2025-12-04)", "pmid": "41343037", "doi": "10.1007/s40279-025-02344-w", "title": "The Resistance Training Dose Response: Meta-Regressions Exploring the Effects of Weekly Volume and Frequency on Muscle Hypertrophy and Strength Gains", "scale": "메타회귀 · 67개 연구, 2,058명", "takeaway": "주간 세트가 늘수록 근비대·근력이 늘지만, 늘수록 이득은 줄어요", "detail": "간접 세트는 0.5세트로 세는 방식이 가장 잘 맞았고, 근력은 빈도가 늘수록 좋아요(수확체감).", "tags": ["goal:hypertrophy", "goal:strength", "var:volume", "var:frequency"], "url": "https://pubmed.ncbi.nlm.nih.gov/41343037/", "onlineYear": 2025, "type": "meta"}, "currier2026acsm": {"id": "currier2026acsm", "authors": "Currier BS 외", "year": 2026, "journal": "Medicine & Science in Sports & Exercise", "cite": "Med Sci Sports Exerc 2026;58(4):851-872", "pmid": "41843416", "doi": "10.1249/MSS.0000000000003897", "title": "American College of Sports Medicine Position Stand. Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews", "scale": "ACSM 입장문 · 체계적 문헌고찰 137편 종합 (성인 30,000명+)", "takeaway": "근비대는 주당 10세트 이상 · 신장성 과부하, 근력은 고중량(≥80% 1RM) · 주 2회 이상이 유리해요", "detail": "근비대는 부위별 주 10세트 이상의 볼륨과 신장성 과부하에서 유리했습니다(빈도는 근비대에 영향 없음). 근력은 ≥80% 1RM 중량·전 가동범위·2~3세트·세션 초반·주 2회 이상에서 유리했습니다. 주기화는 근비대에 뚜렷한 추가 이득 없음·근력 결론은 불충분, 세트 구성·휴식은 근비대 근거 불충분·근력 영향 없음, 순간적 실패까지 갈 필요는 없고 반복 속도·긴장 시간도 일관된 영향이 없었습니다. 근거 대부분은 훈련 경험이 적은 성인 대상입니다.", "tags": ["goal:hypertrophy", "goal:strength", "var:volume", "var:rir", "var:rest"], "url": "https://pubmed.ncbi.nlm.nih.gov/41843416/", "type": "position"}, "plotkin2022reps": {"id": "plotkin2022reps", "authors": "Plotkin D 외", "year": 2022, "journal": "PeerJ", "cite": "PeerJ 2022;10:e14142", "pmid": "36199287", "doi": "10.7717/peerj.14142", "title": "Progressive overload without progressing load? The effects of load or repetition progression on muscular adaptations", "scale": "RCT · 훈련 경력자 43명, 8주, 하체 4종목", "takeaway": "같은 무게로 반복을 늘리는 진행과 무게를 올리는 진행은 근비대 효과가 비슷했어요", "detail": "무게를 올리며 반복 수를 유지하는 LOAD와 무게를 고정하고 반복을 늘리는 REPS를 비교 — 근비대는 전반 유사(대퇴직근은 REPS 약간 우세), 최대근력은 LOAD가 약간 우세했으나 실용적 의미는 불확실합니다. 경력자·하체·8주 연구라 일반화에는 한계가 있습니다.", "tags": ["goal:hypertrophy", "goal:strength", "var:reps"], "url": "https://pubmed.ncbi.nlm.nih.gov/36199287/", "type": "rct"}, "moesgaard2022periodization": {"id": "moesgaard2022periodization", "authors": "Moesgaard L 외", "year": 2022, "journal": "Sports Medicine", "cite": "Sports Med 2022;52(7):1647-1666", "pmid": "35044672", "doi": "10.1007/s40279-021-01636-1", "title": "Effects of Periodization on Strength and Muscle Hypertrophy in Volume-Equated Resistance Training Programs: A Systematic Review and Meta-analysis", "scale": "메타분석 · 볼륨 동일 조건 연구 종합", "takeaway": "주기화는 비주기화보다 근비대에 유의한 추가 이득이 없었어요", "detail": "근비대는 차이 없음(ES 0.13). 1RM은 주기화가 비주기화보다 유리(전체 ES 0.31), 비선형(UP)이 선형(LP)보다 유리(전체 ES 0.31 · 훈련자 하위군 ES 0.61, 비훈련자 차이 없음)했습니다.", "tags": ["goal:hypertrophy", "goal:strength"], "url": "https://pubmed.ncbi.nlm.nih.gov/35044672/", "type": "meta"}, "delvecchio2019neural": {"id": "delvecchio2019neural", "authors": "Del Vecchio A 외", "year": 2019, "journal": "The Journal of Physiology", "cite": "J Physiol 2019;597(7):1873-1887", "pmid": "30727028", "doi": "10.1113/JP277250", "title": "The increase in muscle force after 4 weeks of strength training is mediated by adaptations in motor unit recruitment and rate coding", "scale": "실험 · 4주 등척성 훈련(발목 배측굴곡) · 28명 등록·25명 완료", "takeaway": "4주 등척성 훈련 뒤 근력 증가는 운동단위 동원 역치 감소·발화율 증가와 함께 나타났어요", "detail": "발목 배측굴곡근(전경골근) 4주 등척성 훈련에서 운동단위 동원 역치 감소·발화율 증가(평균 +3.3pps)를 확인(28명 등록·25명 완료, 대조군 포함). 초기 근력 향상이 척수 운동뉴런 출력 증가에 기인함을 보여줍니다.", "tags": ["goal:strength"], "url": "https://pubmed.ncbi.nlm.nih.gov/30727028/", "type": "trial"}}, "topics": {"goal:hypertrophy": ["currier2026acsm", "pelland2026", "schoenfeld2017vol", "schoenfeld2019vol", "schoenfeld2017load", "lopez2021", "refalo2023", "singer2024", "schoenfeld2019freq", "plotkin2022reps", "moesgaard2022periodization"], "goal:strength": ["currier2026acsm", "lopez2021", "grgic2018", "schoenfeld2016", "pelland2026", "schoenfeld2017load", "moesgaard2022periodization", "delvecchio2019neural"], "goal:fatloss": ["bellicha2021", "donnelly2009", "helms2014cr", "wewege2017"], "goal:fitness": ["kodama2009", "myers2002", "maffetone2020", "achten2002", "wewege2017"], "var:reps": ["plotkin2022reps", "schoenfeld2017load", "lopez2021", "schoenfeld2021"], "var:volume": ["currier2026acsm", "pelland2026", "schoenfeld2017vol", "schoenfeld2019vol", "schoenfeld2019freq"], "var:rest": ["currier2026acsm", "singer2024", "schoenfeld2016", "grgic2018"], "var:rir": ["currier2026acsm", "refalo2023", "zourdos2016"], "var:zone2": ["maffetone2020", "achten2002"], "var:protein": ["morton2018", "helms2014cr", "jaeger2017", "schoenfeld2018meal"]}, "typeLabels": {"meta": "메타분석", "rct": "RCT", "review": "리뷰", "position": "입장문", "cohort": "코호트", "trial": "실험"}};
@@ -29581,7 +29841,7 @@ function aiApplyApplySelected() {
   try { renderToday(); } catch (e) {}
   try { syncSetupUI(); } catch (e) {}
   try { renderReportTab(); } catch (e) {}
-  /* v1.0.19 — 적용 직후 상태를 기록: 이후 사용자가 바꾼 루틴·설정·인바디가 있으면 되돌리기 전에 한 번 더 확인한다 */
+  /* v1.0.20 — 적용 직후 상태를 기록: 이후 사용자가 바꾼 루틴·설정·인바디가 있으면 되돌리기 전에 한 번 더 확인한다 */
   try { if (aiApplyUndoSnapshot) aiApplyUndoSnapshot.after = JSON.stringify(aiApplyStateParts()); } catch (e) {}
 
   a.applied = { count: appliedItems.length, skipped: (plan.skipped || []).length, at: Date.now() };
@@ -29594,7 +29854,7 @@ function aiApplyApplySelected() {
 function aiApplyUndo() {
   const snap = aiApplyUndoSnapshot;
   if (!snap) { showToast('되돌릴 적용 기록이 없습니다'); return; }
-  /* v1.0.19 — 적용 이후에 루틴·설정·인바디를 바꿨다면 그 변경까지 스냅샷으로 덮이므로 한 번 더 확인한다 */
+  /* v1.0.20 — 적용 이후에 루틴·설정·인바디를 바꿨다면 그 변경까지 스냅샷으로 덮이므로 한 번 더 확인한다 */
   if (snap.after && snap.after !== JSON.stringify(aiApplyStateParts())) {
     askConfirm({
       title: '그래도 되돌릴까요?',
