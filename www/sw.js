@@ -1,5 +1,5 @@
-// build 2026-12-23 · RAKFIT 1.0.17 (락핏) — 자동 루틴 추천 이중 점진 증량 개편(decideProgression 공통 판단 · e1RM 예상 반복 게이트 · 고립 RIR 1 모순 해소 · 넛지·다음 주 최적화 정렬 · ACSM 2026 문구 교정 · 근거 논문 4편 추가)
-const CACHE_NAME = 'rakfit-v1.0.17';
+// build 2026-12-23 · RAKFIT 1.0.18 (락핏) — 운동 전 스트레칭 완료·닫힘 상태 저장 누락 수정(stretchDone·stretchDismissed 복원) · 스트레칭 카드 key 불일치 수정 · 앱 전반 저장·복원 점검
+const CACHE_NAME = 'rakfit-v1.0.18';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png'];
 
 self.addEventListener('install', e => {
