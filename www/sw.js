@@ -1,5 +1,5 @@
-// build 2026-12-23 · RAKFIT 1.0.18 (락핏) — 운동 전 스트레칭 완료·닫힘 상태 저장 누락 수정(stretchDone·stretchDismissed 복원) · 스트레칭 카드 key 불일치 수정 · 앱 전반 저장·복원 점검
-const CACHE_NAME = 'rakfit-v1.0.18';
+// build 2026-12-23 · RAKFIT 1.0.19 (락핏) — 인클라인 & 숄더 프레스 콤보 머신 두 모드 분리(인클라인 체스트 프레스 머신 / 콤보 숄더 프레스 머신) · 레거시 콤보 기록 인클라인 매핑 호환 · 기구 안내 모드별 세팅
+const CACHE_NAME = 'rakfit-v1.0.19';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png'];
 
 self.addEventListener('install', e => {
