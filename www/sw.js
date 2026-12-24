@@ -1,5 +1,5 @@
-// build 2026-12-24 · RAKFIT 1.0.24 (락핏) — 유산소 자동 조정 · 루틴 추천 근거 고도화 · 요일 리듬 · rakfit-apply
-const CACHE_NAME = 'rakfit-v1.0.24';
+// build 2026-12-25 · RAKFIT 1.0.25 (락핏) — 스텝밀 속도 레벨 정수(Lv.1·Lv.2 …) · 레벨·층수 정수 입력·표시·저장 · 소수 레벨 버그 수정
+const CACHE_NAME = 'rakfit-v1.0.25';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png'];
 
 self.addEventListener('install', e => {
