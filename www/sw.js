@@ -1,5 +1,5 @@
-// build 2026-12-23 · RAKFIT 1.0.21 (락핏) — 오늘 완료 후 Day 칩 = 오늘 탭 카드 전환 통일 · 1줄 복귀 스트립(오늘 완료 · 요약 보기) · 다음 추천 배지
-const CACHE_NAME = 'rakfit-v1.0.21';
+// build 2026-12-24 · RAKFIT 1.0.22 (락핏) — 근육별 회복·훈련 가능 기준 개편(반감기 3단계·R 25%·히트맵↔배지↔Day 칩 통일) · 이번 주 Day 건너뛰기 → 다음 주 루틴 연결
+const CACHE_NAME = 'rakfit-v1.0.22';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png'];
 
 self.addEventListener('install', e => {
