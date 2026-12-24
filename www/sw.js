@@ -1,5 +1,5 @@
-// build 2026-12-24 · RAKFIT 1.0.22 (락핏) — 근육별 회복·훈련 가능 기준 개편(반감기 3단계·R 25%·히트맵↔배지↔Day 칩 통일) · 이번 주 Day 건너뛰기 → 다음 주 루틴 연결
-const CACHE_NAME = 'rakfit-v1.0.22';
+// build 2026-12-24 · RAKFIT 1.0.23 (락핏) — 홈트(집 대체) 종목 41종 추가 · 홈트 토글 · 집 기록 분리
+const CACHE_NAME = 'rakfit-v1.0.23';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192-v14.png', './icon-512-v14.png'];
 
 self.addEventListener('install', e => {
